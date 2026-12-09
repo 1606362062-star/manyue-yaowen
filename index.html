@@ -4240,16 +4240,21 @@
     var entries = data && Array.isArray(data.broadcasts) ? data.broadcasts : [];
     entries = entries
       .filter(function (item) { return item && Array.isArray(item.points); })
-      .sort(function (a, b) { return (Date.parse(a.start || '') || 0) - (Date.parse(b.start || '') || 0); });
-    var latest = entries.length ? entries[entries.length - 1] : null;
-    var points = latest ? latest.points
-      .map(function (p) {
-        var t = Date.parse(p && p.t);
-        var v = Number(p && p.v);
-        return isFinite(t) && isFinite(v) ? { t: t, v: v } : null;
+      .map(function (item) {
+        var points = item.points
+          .map(function (p) {
+            var t = Date.parse(p && p.t);
+            var v = Number(p && p.v);
+            return isFinite(t) && isFinite(v) ? { t: t, v: v } : null;
+          })
+          .filter(Boolean)
+          .sort(function (a, b) { return a.t - b.t; });
+        return { item: item, points: points };
       })
-      .filter(Boolean)
-      .sort(function (a, b) { return a.t - b.t; }) : [];
+      .sort(function (a, b) { return (Date.parse(a.item.start || '') || 0) - (Date.parse(b.item.start || '') || 0); });
+    var ready = entries.filter(function (entry) { return entry.points.length >= 2; });
+    var latest = ready.length ? ready[ready.length - 1].item : null;
+    var points = ready.length ? ready[ready.length - 1].points : [];
     if (points.length < 2) {
       var next = nextBroadcast();
       var nextText = next
