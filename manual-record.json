@@ -1,6 +1,6 @@
 {
   "meta": {
-    "note": "手动填报：云合等无公开接口的指标。按节目 + 日期登记，daily-record 脚本会自动合并进每日记录表与 CSV。",
+    "note": "手动填报：云合等无公开接口的指标，以及上星收视（按每期）。daily-record 脚本会合并进每日记录表；ratings 由页面直接读取。",
     "updated_at": "2026-12-09"
   },
   "programs": {
@@ -83,5 +83,8 @@
         "dengta_rank": 16
       }
     }
+  },
+  "ratings": {
+    "ssbx": {}
   }
 }

@@ -2984,16 +2984,33 @@
   .tp-empty { margin: 8px 0 2px; color: #9a9da2; font-size: 10px; line-height: 1.6; }
   /* 每日记录表 */
   body.theme-b .record-card { padding: 5px 3px; background: #fff; }
-  body.theme-b .record-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  body.theme-b .record-table { border-collapse: collapse; width: 100%; font-size: 10px; font-variant-numeric: tabular-nums; }
+  body.theme-b .record-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  body.theme-b .record-scroll::-webkit-scrollbar { display: none; }
+  body.theme-b .record-table { border-collapse: collapse; width: 100%; font-size: 11.5px; font-variant-numeric: tabular-nums; }
   body.theme-b .record-table th,
-  body.theme-b .record-table td { padding: 6px 8px; text-align: right; white-space: nowrap; }
-  body.theme-b .record-table thead th { color: #8b8e93; font-size: 8.5px; font-weight: 500; }
-  body.theme-b .record-table tbody td { color: #35373b; border-top: 1px solid rgba(198, 200, 204, .4); }
+  body.theme-b .record-table td { padding: 6px 6px; text-align: right; white-space: nowrap; }
+  body.theme-b .record-table thead th { background: #f6f7f8; color: #55585c; font-size: 10px; font-weight: 500; }
+  body.theme-b .record-table thead tr.is-groups th { text-align: center; color: #2c2f33; font-size: 10.5px; font-weight: 600; padding: 7px 6px 1px; letter-spacing: .01em; border-bottom: 1px solid rgba(198, 200, 204, .7); }
+  body.theme-b .record-table thead tr.is-groups th[colspan] { border-left: 1px solid rgba(180, 184, 190, .8); }
+  body.theme-b .record-table thead tr.is-groups th.is-manual { color: #9a8d78; }
+  body.theme-b .record-table thead tr.is-groups th i { font-style: normal; margin-left: 3px; padding: 0 3px; border-radius: 3px; background: rgba(154, 141, 120, .18); color: #8a7c63; font-size: 7.5px; font-weight: 500; vertical-align: 1px; }
+  body.theme-b .record-table thead tr.is-cols th { padding: 2px 6px 6px; }
+  body.theme-b .record-table td.is-group-start { border-left: 1px solid rgba(180, 184, 190, .65); }
+  body.theme-b .record-table td.record-ep { color: #3c3f43; font-size: 9.5px; }
+  body.theme-b .record-note { margin: 6px 6px 0; color: #a0a3a8; font-size: 8.5px; line-height: 1.6; }
+  body.theme-b .record-scroll.is-collapsed { max-height: 342px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
+  body.theme-b .record-more { display: block; margin: 8px auto 2px; padding: 3px 12px; border: 1px solid rgba(198, 200, 204, .9); border-radius: 999px; background: #fff; color: #5c5f63; font-size: 9.5px; line-height: 1.6; }
+  body.theme-b .record-more:active { background: #f4f5f6; }
+  body.theme-b .rating-table th:first-child,
+  body.theme-b .rating-table td:first-child { box-shadow: none; }
+  body.theme-b .rating-table td.rating-date { color: #6f7277; font-size: 9.5px; text-align: left; }
+  body.theme-b .rating-table td.record-ep { text-align: left; }
+  body.theme-b .record-table tbody td { color: #24262a; border-top: 1px solid rgba(198, 200, 204, .5); }
   body.theme-b .record-table th:first-child,
   body.theme-b .record-table td:first-child { position: sticky; left: 0; z-index: 1; text-align: left; background: #fff; }
-  body.theme-b .record-table td:first-child { color: #8b8e93; font-size: 9px; }
-  body.theme-b .record-table td.is-empty { color: #c2c5c9; }
+  body.theme-b .record-table td:first-child { color: #55585c; font-size: 9.5px; }
+  body.theme-b .record-table td.is-empty { color: #dfe1e4; }
+  body.theme-b .record-table th:first-child, body.theme-b .record-table td:first-child { box-shadow: 1px 0 0 rgba(198, 200, 204, .45); }
   body.theme-b .record-table .record-empty { text-align: left; color: #9a9da2; font-size: 10px; padding: 10px 9px; }
   body.theme-b .record-foot { margin: 7px 6px 2px; text-align: right; }
   body.theme-b .record-foot a { color: #6f7277; font-size: 9px; text-decoration: none; border-bottom: 1px dashed rgba(122, 125, 130, .45); }
@@ -3395,29 +3412,29 @@
               <div class="tp-list" id="ysThirdParty"><p class="tp-empty">读取中…</p></div>
             </article>
 
-            <div class="data-section-label"><h3>每日记录</h3><span>每日 03:00 汇总</span></div>
+            <div class="data-section-label"><h3>宇宙闪烁请注意2 · 每日记录</h3><span>每日 03:00 汇总</span></div>
             <article class="index-card record-card">
               <div class="record-scroll">
                 <table class="record-table" id="ysRecordTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
               </div>
+              <p class="record-note">自动：站内峰值（每天取最高采样） ｜ * 手填：云合</p>
               <p class="record-foot"><a href="./daily-record.csv" download="满月陪耀文-每日记录.csv">下载表格 CSV ↗</a></p>
             </article>
           </div>
 
           <div class="pg-panel" data-program-panel="shengsheng" hidden>
-            <div class="data-section-label"><h3>上星收视</h3><span>湖南卫视</span></div>
+            <div class="data-section-label"><h3>上星收视</h3><span>湖南卫视 · 按每期</span></div>
             <article class="board-card">
               <div class="board-head">
                 <div>
-                  <h4>电视端收视</h4>
+                  <h4>CVB / 酷云</h4>
                 </div>
-                <span class="board-tag is-muted">待接入</span>
+                <span class="board-tag is-muted">手填</span>
               </div>
-              <div class="index-grid is-rows">
-                <div class="index-item"><span>CVB 视听大数据</span><b>-</b></div>
-                <div class="index-item"><span>酷云 EYE 关注度</span><b>-</b></div>
-                <div class="index-item"><span>CSM 全国网</span><b>-</b></div>
+              <div class="record-scroll">
+                <table class="record-table rating-table" id="ssRatingTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
               </div>
+              <p class="record-note">CVB 视听大数据、酷云 EYE 关注度，按期填入</p>
             </article>
 
             <div class="data-section-label"><h3>第三方指数</h3><span id="ssThirdPartyTag">读取中</span></div>
@@ -3425,11 +3442,12 @@
               <div class="tp-list" id="ssThirdParty"><p class="tp-empty">读取中…</p></div>
             </article>
 
-            <div class="data-section-label"><h3>每日记录</h3><span>每日 03:00 汇总</span></div>
+            <div class="data-section-label"><h3>声生不息 · 每日记录</h3><span>每日 03:00 汇总</span></div>
             <article class="index-card record-card">
               <div class="record-scroll">
                 <table class="record-table" id="ssRecordTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
               </div>
+              <p class="record-note">自动：蓝鹰日榜 ｜ * 手填：云合、灯塔</p>
               <p class="record-foot"><a href="./daily-record.csv" download="满月陪耀文-每日记录.csv">下载表格 CSV ↗</a></p>
             </article>
           </div>
@@ -5268,40 +5286,43 @@
 
   /* ---------- 每日记录表 ---------- */
   var DAILY_RECORD_URL = './daily-record.json';
-  var RECORD_COLUMNS = {
+  var RECORD_GROUPS = {
     ys2: [
-      { key: 'heat', label: '热度' },
-      { key: 'danmaku', label: '弹幕' },
-      { key: 'comments', label: '评论' },
-      { key: 'rank_rising', label: '飙升榜' },
-      { key: 'rank_reality', label: '真人秀' },
-      { key: 'rank_mustsee', label: '必看' },
-      { key: 'rank_hot', label: '热播' },
-      { key: 'rank_score', label: '高分' },
-      { key: 'yunhe_share', label: '云合市占' },
-      { key: 'yunhe_rank', label: '云合排名' },
-      { key: 'maoyan', label: '猫眼热度' },
-      { key: 'douyin', label: '抖音' },
-      { key: 'weibo', label: '微博' }
+      { label: '云合', manual: true, cols: [{ key: 'yunhe_rank', label: '排名' }] },
+      { label: '爱奇艺站内', cols: [{ key: 'heat_max', label: '峰值' }] }
     ],
     ssbx: [
-      { key: 'lanying_index', label: '蓝鹰指数' },
-      { key: 'lanying_rank', label: '蓝鹰排名' },
-      { key: 'yunhe_share', label: '云合市占' },
-      { key: 'yunhe_rank', label: '云合排名' },
-      { key: 'dengta_rank', label: '灯塔排名' },
-      { key: 'danmaku', label: '弹幕' },
-      { key: 'comments', label: '评论' },
-      { key: 'maoyan', label: '猫眼热度' },
-      { key: 'douyin', label: '抖音' },
-      { key: 'weibo', label: '微博' }
+      { label: '云合', manual: true, cols: [{ key: 'yunhe_rank', label: '排名' }] },
+      { label: '灯塔', manual: true, cols: [{ key: 'dengta_rank', label: '排名' }] },
+      { label: '蓝鹰', cols: [{ key: 'lanying_index', label: '指数' }, { key: 'lanying_rank', label: '排名' }] }
     ]
   };
   var RECORD_MAX_ROWS = 30;
+  var RECORD_INT_KEYS = { heat_max: 1 };
+  var RECORD_RANK_KEYS = { yunhe_rank: 1, dengta_rank: 1, lanying_rank: 1 };
+  var RECORD_HINTS = {
+    yunhe_rank: '云合数据「综艺霸屏榜」名次（手填）',
+    dengta_rank: '灯塔专业版「正片播放市占」综艺榜名次（手填）',
+    heat_max: '当天所有 30 分钟采样中的最高站内热度',
+    lanying_index: '蓝鹰·美兰德 综艺日榜指数',
+    lanying_rank: '蓝鹰·美兰德 综艺日榜名次'
+  };
+  var RECORD_GROUP_HINTS = {
+    '云合': '手填：云合数据「综艺霸屏榜」',
+    '灯塔': '手填：灯塔专业版「正片播放市占」综艺榜',
+    '爱奇艺站内': '爱奇艺站内热度，每天取最高采样',
+    '蓝鹰': '蓝鹰·美兰德 综艺日榜'
+  };
 
-  function recordCell(value) {
-    if (value === null || typeof value === 'undefined' || value === '') return '<td class="is-empty">—</td>';
-    return '<td>' + esc(String(value)) + '</td>';
+  function recordText(key, value) {
+    var text = String(value);
+    if (RECORD_INT_KEYS[key] && isFinite(Number(value))) {
+      return Number(value).toLocaleString('en-US');
+    }
+    if (RECORD_RANK_KEYS[key] && /^\d+$/.test(text)) {
+      return '#' + text;
+    }
+    return text;
   }
 
   function renderRecordTable(tableId, key, data) {
@@ -5313,17 +5334,55 @@
       table.innerHTML = '<tbody><tr><td class="record-empty">还没有记录，每日 03:00 生成</td></tr></tbody>';
       return;
     }
-    var cols = RECORD_COLUMNS[key] || [];
-    var head = '<thead><tr><th>日期</th>' + cols.map(function (col) {
-      return '<th>' + esc(col.label) + '</th>';
-    }).join('') + '</tr></thead>';
+    var groups = RECORD_GROUPS[key] || [];
+    var cols = [];
+    groups.forEach(function (group) {
+      group.cols.forEach(function (col, index) {
+        cols.push({ key: col.key, label: col.label, groupStart: index === 0 });
+      });
+    });
+    var groupHead = groups.map(function (group) {
+      return '<th colspan="' + group.cols.length + '"' + (group.manual ? ' class="is-manual"' : '') +
+        (RECORD_GROUP_HINTS[group.label] ? ' title="' + esc(RECORD_GROUP_HINTS[group.label]) + '"' : '') + '>' +
+        esc(group.label) + (group.manual ? '<i>手填</i>' : '') + '</th>';
+    }).join('');
+    var head = '<thead><tr class="is-groups"><th rowspan="2">日期</th><th rowspan="2">期数</th>' + groupHead + '</tr>' +
+      '<tr class="is-cols">' + cols.map(function (col) {
+        return '<th' + (RECORD_HINTS[col.key] ? ' title="' + esc(RECORD_HINTS[col.key]) + '"' : '') + '>' + esc(col.label) + '</th>';
+      }).join('') + '</tr></thead>';
     var body = rows.map(function (row) {
       var values = row && row.values ? row.values : {};
       var date = String((row && row.date) || '');
-      return '<tr><td title="' + esc(date) + '">' + esc(date.slice(5)) + '</td>' +
-        cols.map(function (col) { return recordCell(values[col.key]); }).join('') + '</tr>';
+      var episode = row && row.episode ? String(row.episode) : '';
+      var cells = cols.map(function (col) {
+        var value = values[col.key];
+        var empty = value === null || typeof value === 'undefined' || value === '';
+        return '<td class="' + (empty ? 'is-empty' : '') + (col.groupStart ? ' is-group-start' : '') + '">' +
+          (empty ? '—' : esc(recordText(col.key, value))) + '</td>';
+      }).join('');
+      return '<tr><td class="record-date" title="' + esc(date) + '">' + esc(date.slice(5)) + '</td>' +
+        '<td class="record-ep">' + (episode ? esc(episode) : '—') + '</td>' + cells + '</tr>';
     }).join('');
     table.innerHTML = head + '<tbody>' + body + '</tbody>';
+
+    var scroll = table.closest('.record-scroll');
+    if (scroll) {
+      var card = scroll.parentNode;
+      var oldBtn = card.querySelector('.record-more');
+      if (oldBtn) oldBtn.remove();
+      scroll.classList.toggle('is-collapsed', rows.length > 10);
+      if (rows.length > 10) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'record-more';
+        btn.textContent = '展开全部 ' + rows.length + ' 天';
+        btn.addEventListener('click', function () {
+          scroll.classList.remove('is-collapsed');
+          btn.remove();
+        });
+        card.insertBefore(btn, scroll.nextSibling);
+      }
+    }
   }
 
   function renderDailyRecord(data) {
@@ -5333,13 +5392,52 @@
 
   function loadDailyRecord() {
     if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
-    return fetch(bustUrl(DAILY_RECORD_URL), { cache: 'no-store' })
+    var daily = fetch(bustUrl(DAILY_RECORD_URL), { cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('daily-record ' + response.status);
         return response.json();
       })
-      .then(renderDailyRecord)
-      .catch(function () { renderDailyRecord(null); });
+      .catch(function () { return null; });
+    var manual = fetch(bustUrl('./manual-record.json'), { cache: 'no-store' })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .catch(function () { return null; });
+    return Promise.all([daily, manual]).then(function (res) {
+      renderDailyRecord(res[0]);
+      renderSsRatings(res[1]);
+    });
+  }
+
+  function ratingCell(value) {
+    if (value === null || typeof value === 'undefined' || value === '') return '<td class="is-empty">—</td>';
+    var text = String(value);
+    if (/^\d+(\.\d+)?$/.test(text)) text += '%';
+    return '<td>' + esc(text) + '</td>';
+  }
+
+  function renderSsRatings(manual) {
+    var table = document.getElementById('ssRatingTable');
+    if (!table) return;
+    var ratings = manual && manual.ratings && manual.ratings.ssbx ? manual.ratings.ssbx : {};
+    var start = Date.parse('2026-11-20T00:00:00');
+    var now = new Date();
+    var body = '';
+    for (var n = 1; n <= 40; n++) {
+      var d = new Date(start + (n - 1) * 7 * 86400000);
+      if (d > now) break;
+      var name = '第' + n + '期';
+      var item = ratings[name] || {};
+      var shown = item.date ? new Date(String(item.date) + 'T00:00:00') : d;
+      body += '<tr><td class="record-ep">' + name + '</td>' +
+        '<td class="rating-date">' + (shown.getMonth() + 1) + '-' + (shown.getDate() < 10 ? '0' : '') + shown.getDate() + '</td>' +
+        ratingCell(item.cvb) + ratingCell(item.kuyun) + '</tr>';
+    }
+    if (!body) {
+      table.innerHTML = '<tbody><tr><td class="record-empty">还没有已播期数</td></tr></tbody>';
+      return;
+    }
+    table.innerHTML = '<thead><tr><th>期数</th><th>播出</th>' +
+      '<th title="CVB 视听大数据 收视率">CVB</th><th title="酷云 EYE 关注度">酷云</th></tr></thead>' +
+      '<tbody>' + body + '</tbody>';
   }
 
   /* ---------- 综艺：节目切换 ---------- */

@@ -32,22 +32,11 @@ const KEEP_DAYS = 366;
 
 // CSV 列顺序：节目 / 日期 + 各指标（两个节目共用一张表，缺的留空）
 const CSV_COLUMNS = [
-  ['heat', '热度'],
-  ['danmaku', '弹幕'],
-  ['comments', '评论'],
-  ['rank_rising', '飙升榜'],
-  ['rank_reality', '真人秀'],
-  ['rank_mustsee', '必看'],
-  ['rank_hot', '热播'],
-  ['rank_score', '高分'],
-  ['lanying_index', '蓝鹰指数'],
-  ['lanying_rank', '蓝鹰排名'],
-  ['yunhe_share', '云合市占'],
   ['yunhe_rank', '云合排名'],
   ['dengta_rank', '灯塔排名'],
-  ['maoyan', '猫眼热度'],
-  ['douyin', '抖音'],
-  ['weibo', '微博']
+  ['lanying_index', '蓝鹰指数'],
+  ['lanying_rank', '蓝鹰排名'],
+  ['heat_max', '站内峰值']
 ];
 
 const PROGRAMS = {
@@ -55,13 +44,15 @@ const PROGRAMS = {
     name: '宇宙闪烁请注意2',
     platform: '爱奇艺',
     weibo: ['宇宙闪烁', '宇闪'],
-    douyin: 'ys2'
+    douyin: 'ys2',
+    episode: { start: '2026-12-12' }
   },
   ssbx: {
     name: '声生不息·天涯共此时',
     platform: '芒果TV · 湖南卫视',
     weibo: ['声生不息', '声生'],
-    douyin: 'ssbx'
+    douyin: 'ssbx',
+    episode: { start: '2026-11-20' }
   }
 };
 
@@ -81,6 +72,28 @@ const num = (v) => {
 
 function bjDate(date = new Date()) {
   return new Date(date.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+// 某天（北京时间）站内热度的最高采样值
+function heatPeak(history, date) {
+  let max = null;
+  (Array.isArray(history) ? history : []).forEach((p) => {
+    const t = Date.parse(p && p.t);
+    const v = Number(p && p.v);
+    if (!isFinite(t) || !isFinite(v)) return;
+    if (bjDate(new Date(t)) !== date) return;
+    if (max === null || v > max) max = v;
+  });
+  return max;
+}
+
+// 按每周一期的排播把日期归到「第 N 期」（以正片首播日为第 1 期）
+function episodeOf(date, cfg) {
+  if (!cfg || !cfg.start) return '';
+  const day = Date.parse(date + 'T00:00:00Z');
+  const start = Date.parse(cfg.start + 'T00:00:00Z');
+  if (!isFinite(day) || !isFinite(start) || day < start) return '';
+  return '第' + (Math.floor((day - start) / (7 * 86400000)) + 1) + '期';
 }
 
 function bestWeibo(hot, words) {
@@ -104,21 +117,23 @@ function bestDouyin(douyin, keyword) {
     if (!rank) continue;
     if (!best || rank < best.rank) best = { rank, board: m.board || '', word: m.word || '' };
   }
-  return best ? best.board + ' #' + best.rank : '';
+  return best ? String(best.board || '').replace(/榜$/, '') + ' #' + best.rank : '';
 }
 
-function buildValues(key, files) {
+function buildValues(key, files, date) {
   const { iqiyi, mango, rank, lanying, maoyan, douyin, hot } = files;
   const program = PROGRAMS[key];
   const base = {
-    maoyan: null,
+    maoyan_heat: null,
+    maoyan_rank: null,
     douyin: bestDouyin(douyin, program.douyin),
     weibo: bestWeibo(hot, program.weibo)
   };
 
   const my = maoyan && maoyan.programs ? maoyan.programs[key] : null;
-  if (my && my.listed && num(my.heat) !== null) {
-    base.maoyan = num(my.rank) ? num(my.heat) + ' · #' + num(my.rank) : num(my.heat);
+  if (my && my.listed) {
+    base.maoyan_heat = num(my.heat);
+    base.maoyan_rank = num(my.rank);
   }
 
   if (key === 'ys2') {
@@ -130,6 +145,7 @@ function buildValues(key, files) {
     };
     return {
       heat: item ? num(item.heat) : null,
+      heat_max: item ? heatPeak(item.heatHistory, date) : null,
       danmaku: item ? num(item.danmakuTotal) : null,
       comments: item ? num(item.commentsTotal) : null,
       rank_rising: boardRank('rising'),
@@ -142,10 +158,7 @@ function buildValues(key, files) {
   }
 
   const item = mango && mango.items ? mango.items.ssbx : null;
-  const ly = lanying && lanying.program && lanying.program.listed ? lanying.program : null;
   return {
-    lanying_index: ly ? num(ly.index) : null,
-    lanying_rank: ly ? num(ly.rank) : null,
     danmaku: item ? num(item.danmakuTotal) : null,
     comments: item ? num(item.commentsTotal) : null,
     ...base
@@ -185,7 +198,7 @@ function main() {
   for (const key of Object.keys(PROGRAMS)) {
     const prev = old && old.programs && old.programs[key] ? old.programs[key] : { rows: [] };
     const rows = Array.isArray(prev.rows) ? prev.rows.slice() : [];
-    const values = buildValues(key, files);
+    const values = buildValues(key, files, date);
     const idx = rows.findIndex((r) => r && r.date === date);
     if (idx >= 0) {
       rows[idx] = { ...rows[idx], recorded_at: now.toISOString(), values: mergeValues(rows[idx].values, values) };
@@ -199,7 +212,35 @@ function main() {
       if (j >= 0) rows[j] = { ...rows[j], values: mergeValues(rows[j].values, valuesObj) };
       else rows.push({ date: day, recorded_at: now.toISOString(), values: mergeValues(null, valuesObj) });
     }
+    // 蓝鹰是日榜，按榜单自己的日期入表，而不是抓取当天
+    if (key === 'ssbx' && files.lanying && files.lanying.program && files.lanying.program.listed) {
+      const ly = files.lanying.program;
+      const lyDate = files.lanying.meta && /^\d{4}-\d{2}-\d{2}$/.test(String(files.lanying.meta.date || ''))
+        ? String(files.lanying.meta.date) : '';
+      rows.forEach((r) => {
+        if (r.values) { delete r.values.lanying_index; delete r.values.lanying_rank; }
+      });
+      if (lyDate) {
+        const lyValues = { lanying_index: num(ly.index), lanying_rank: num(ly.rank) };
+        const j = rows.findIndex((r) => r && r.date === lyDate);
+        if (j >= 0) rows[j] = { ...rows[j], values: mergeValues(rows[j].values, lyValues) };
+        else rows.push({ date: lyDate, recorded_at: now.toISOString(), values: mergeValues(null, lyValues) });
+      }
+    }
+
     rows.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    rows.forEach((r) => {
+      r.episode = episodeOf(r.date, PROGRAMS[key].episode);
+      if (r.values) delete r.values.maoyan;
+      // 用历史采样回填每天的热度峰值（含次日凌晨补前一天）
+      if (key === 'ys2' && files.iqiyi && files.iqiyi.items && files.iqiyi.items.ys2) {
+        const peak = heatPeak(files.iqiyi.items.ys2.heatHistory, r.date);
+        if (peak !== null) {
+          r.values = r.values || {};
+          r.values.heat_max = peak;
+        }
+      }
+    });
     programs[key] = {
       name: PROGRAMS[key].name,
       platform: PROGRAMS[key].platform,
@@ -219,12 +260,12 @@ function main() {
     const s = v === null || v === undefined ? '' : String(v);
     return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   };
-  const lines = [['节目', '日期'].concat(CSV_COLUMNS.map((col) => col[1])).join(',')];
+  const lines = [['节目', '日期', '期数'].concat(CSV_COLUMNS.map((col) => col[1])).join(',')];
   for (const key of Object.keys(programs)) {
     const program = programs[key];
     for (const row of program.rows) {
       const values = row.values || {};
-      lines.push([program.name, row.date].concat(CSV_COLUMNS.map((col) => values[col[0]])).map(csvCell).join(','));
+      lines.push([program.name, row.date, row.episode || ''].concat(CSV_COLUMNS.map((col) => values[col[0]])).map(csvCell).join(','));
     }
   }
   fs.writeFileSync(OUT_CSV, '\ufeff' + lines.join('\n') + '\n');
