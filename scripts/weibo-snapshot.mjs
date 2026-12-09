@@ -23,7 +23,7 @@ const ACCOUNTS = [
   { id: 'liuyaowen', name: '刘耀文本人', uid: '6177367279' },
   { id: 'main', name: '文后数据组', uid: '3579419321' },
   { id: 'promo', name: '文后网宣组', uid: '6755959233' },
-  { id: 'comment', name: '文后控评组', uid: '7783207047', nickname: '刘耀文月光汇集所' },
+  { id: 'comment', name: '文后控评组', uid: '7195335657', nickname: '刘耀文月光汇集所' },
   { id: 'report', name: '文后音源组', uid: '3157145971', nickname: 'SilverTape_刘耀文音乐磁带' }
 ];
 
