@@ -26,10 +26,6 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Merge third-party boards
-        continue-on-error: true
-        run: node scripts/third-party.mjs
-
       - name: Append daily record
         run: node scripts/daily-record.mjs
 
@@ -43,5 +39,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add daily-record.json daily-record.csv
           git commit -m "Update daily record [skip ci]"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push
