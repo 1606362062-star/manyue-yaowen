@@ -3847,6 +3847,7 @@
   /* ---------- 重点任务：阶梯目标 ---------- */
   var GOALS_URL = './goals.json';
   var IQIYI_METRICS_URL = './iqiyi-metrics.json';
+  var MANGO_METRICS_URL = './mango-metrics.json';
   var goalMetrics = null;
   var goalsCache = null;
   var goalSelection = {};
@@ -4030,10 +4031,13 @@
     }
     return Promise.all([
       readJson(GOALS_URL),
-      readJson(IQIYI_METRICS_URL).catch(function () { return null; })
+      readJson(IQIYI_METRICS_URL).catch(function () { return null; }),
+      readJson(MANGO_METRICS_URL).catch(function () { return null; })
     ])
       .then(function (results) {
-        goalMetrics = results[1];
+        var iqiyi = (results[1] && results[1].items) || {};
+        var mango = (results[2] && results[2].items) || {};
+        goalMetrics = { items: Object.assign({}, iqiyi, mango) };
         renderGoals(results[0]);
       })
       .catch(function () {
