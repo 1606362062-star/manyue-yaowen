@@ -2740,6 +2740,21 @@
   body.theme-b .src-tab.is-active { background: #26282c; border-color: #26282c; color: #fff; }
   body.theme-b .src-tab:focus-visible { outline: 2px solid #26282c; outline-offset: 2px; }
   body.theme-b .src-panel[hidden] { display: none !important; }
+  body.theme-b .src-filter { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  body.theme-b .src-filter-label { margin-right: 2px; color: #8b8e93; font-size: 9.5px; letter-spacing: .04em; }
+  body.theme-b .src-filter-btn {
+    padding: 4px 10px;
+    border: 1px solid rgba(198, 200, 204, .6);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .7);
+    color: #6f7277;
+    font-size: 10px;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  body.theme-b .src-filter-btn.is-active { background: #26282c; border-color: #26282c; color: #fff; }
+  body.theme-b .src-filter-btn:focus-visible { outline: 2px solid #26282c; outline-offset: 2px; }
   body.theme-b .src-summary {
     display: flex;
     align-items: baseline;
@@ -3447,13 +3462,7 @@
 
     <!-- ==================== 外务数据 ==================== -->
     <section class="view" id="view-outbound" data-view="outbound" role="tabpanel" aria-labelledby="tab-outbound" hidden>
-      <section class="section" id="outbound" aria-labelledby="outbound-title">
-        <div class="section-head">
-          <div>
-            <h2 id="outbound-title">数据</h2>
-          </div>
-        </div>
-
+      <section class="section" id="outbound">
         <section class="lyw-today" id="lywToday" aria-labelledby="lywTodayTitle" hidden>
           <div class="section-head section-head-sm">
             <div>
@@ -3579,7 +3588,12 @@
         </div>
 
         <div class="data-panel" data-data-panel="music" hidden>
-          <div class="data-section-label"><h3>歌曲数据</h3><span id="srcMetaNote">15 张专辑 · 21 首曲目</span></div>
+          <div class="data-section-label"><h3>歌曲数据</h3><span id="srcMetaNote">读取中…</span></div>
+          <div class="src-filter" role="group" aria-label="筛选歌曲">
+            <span class="src-filter-label">筛选</span>
+            <button type="button" class="src-filter-btn is-active" data-music-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="src-filter-btn" data-music-filter="ssbx" aria-pressed="false">声生不息</button>
+          </div>
           <div class="src-tabs" role="tablist" aria-label="音源平台">
             <button type="button" class="src-tab is-active" data-src-tab="qq" role="tab" aria-selected="true">QQ音乐</button>
             <button type="button" class="src-tab" data-src-tab="netease" role="tab" aria-selected="false">网易云</button>
@@ -3606,7 +3620,7 @@
             </div>
             <div class="song-list" data-src-list="kugou"><p class="song-empty">读取中…</p></div>
           </div>
-          <p class="fine" id="srcNote">统计范围：刘耀文个人发行专辑 / 单曲，不含综艺 / 演唱会 Live 音频；共 15 张专辑、21 首曲目（含伴奏）。只展示各平台公开页面实际可获取的评论数 / 收藏数；取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。数据来源：<a href="https://y.qq.com/n/ryqq/singer/000mko8y2eLTEx" target="_blank" rel="noopener">QQ音乐</a> · <a href="https://music.163.com/#/artist?id=31155501" target="_blank" rel="noopener">网易云音乐</a> · <a href="https://www.kugou.com/singer/777554.html" target="_blank" rel="noopener">酷狗音乐</a>。</p>
+          <p class="fine" id="srcNote">统计范围：刘耀文个人发行专辑 / 单曲，以及《声生不息·天涯共此时》现场与合作曲；只展示各平台公开页面实际可获取的评论数 / 收藏数，平台未上架或取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。数据来源：<a href="https://y.qq.com/n/ryqq/singer/000mko8y2eLTEx" target="_blank" rel="noopener">QQ音乐</a> · <a href="https://music.163.com/#/artist?id=31155501" target="_blank" rel="noopener">网易云音乐</a> · <a href="https://www.kugou.com/singer/777554.html" target="_blank" rel="noopener">酷狗音乐</a>。</p>
         </div><!-- /数据 · 音源 -->
 
       </section>
@@ -5834,7 +5848,7 @@
     netease: { name: '网易云音乐', metric: '评论' },
     kugou: { name: '酷狗音乐', metric: '收藏' }
   };
-  var MUSIC_KIND_LABEL = { single: '单曲', album: '专辑', collab: '合作', instrumental: '伴奏' };
+  var MUSIC_KIND_LABEL = { single: '单曲', album: '专辑', collab: '合作', instrumental: '伴奏', live: '现场', 'live-collab': '合作现场' };
   var srcTabs = Array.prototype.slice.call(document.querySelectorAll('.src-tab[data-src-tab]'));
   var srcPanels = Array.prototype.slice.call(document.querySelectorAll('.src-panel[data-src-panel]'));
 
@@ -5931,10 +5945,20 @@
     row.appendChild(link);
     return row;
   }
-  function renderMusic(data) {
-    var songs = data && Array.isArray(data.songs) ? data.songs : [];
-    if (!songs.length) throw new Error('empty songs');
-    var totals = (data.meta && data.meta.totals) || {};
+  var musicData = null;
+  var musicFilter = 'all';
+  var srcFilterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-music-filter]'));
+
+  function musicSongs() {
+    var songs = musicData && Array.isArray(musicData.songs) ? musicData.songs : [];
+    if (musicFilter === 'ssbx') {
+      songs = songs.filter(function (song) { return /声生不息/.test(String(song.album || '')); });
+    }
+    return songs;
+  }
+  function renderMusicLists() {
+    if (!musicData) return;
+    var songs = musicSongs();
     MUSIC_PLATFORMS.forEach(function (platform) {
       var list = document.querySelector('[data-src-list="' + platform + '"]');
       var summary = document.querySelector('[data-src-summary="' + platform + '"]');
@@ -5949,20 +5973,46 @@
         if (value != null) { found++; total += Number(value) || 0; }
         list.appendChild(srcBuildRow(song, platform));
       });
-      var totalMeta = totals[platform] || {};
+      if (!songs.length) {
+        var empty = document.createElement('p');
+        empty.className = 'song-empty';
+        empty.textContent = '没有符合条件的歌曲';
+        list.appendChild(empty);
+      }
       if (summary) {
         var foundEl = summary.querySelector('[data-role="found"]');
         var totalEl = summary.querySelector('[data-role="total"]');
         var metricEl = summary.querySelector('[data-role="metric"]');
         if (foundEl) foundEl.textContent = '已收录 ' + found + ' / ' + songs.length + ' 首';
-        if (totalEl) totalEl.textContent = found ? srcCompact(totalMeta.total != null ? totalMeta.total : total) : '—';
+        if (totalEl) totalEl.textContent = found ? srcCompact(total) : '—';
         if (metricEl) metricEl.textContent = meta.metric;
       }
     });
+  }
+  function activateMusicFilter(key) {
+    musicFilter = key === 'ssbx' ? 'ssbx' : 'all';
+    srcFilterButtons.forEach(function (btn) {
+      var on = btn.dataset.musicFilter === musicFilter;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderMusicLists();
+  }
+  srcFilterButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { activateMusicFilter(btn.dataset.musicFilter); });
+  });
+
+  function renderMusic(data) {
+    var songs = data && Array.isArray(data.songs) ? data.songs : [];
+    if (!songs.length) throw new Error('empty songs');
+    musicData = data;
+    renderMusicLists();
     var note = document.getElementById('srcMetaNote');
     if (note) {
       var stamp = String((data.meta && data.meta.updated_at) || '').slice(0, 16).replace('T', ' ');
-      note.textContent = '15 张专辑 · 21 首曲目' + (stamp ? ' · 更新 ' + stamp.slice(5) : '');
+      var counts = (data.meta && data.meta.counts) || {};
+      var scope = counts.songs ? counts.albums + ' 张专辑 · ' + counts.songs + ' 首曲目' : '共 ' + songs.length + ' 首曲目';
+      note.textContent = scope + (stamp ? ' · 更新 ' + stamp.slice(5) : '');
     }
   }
   function loadMusic() {

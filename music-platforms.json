@@ -1,9 +1,13 @@
 {
   "meta": {
-    "updated_at": "2026-12-09T23:43:55.528+08:00",
+    "updated_at": "2026-12-10T00:23:12.868+08:00",
     "artist": "刘耀文",
-    "scope": "个人发行专辑 / 单曲（不含综艺 / 演唱会 Live 音频）：15 张专辑、21 首曲目（含伴奏）",
-    "note": "数据来自各平台公开页面与接口，仅展示实际可获取的评论数 / 收藏数；取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。",
+    "scope": "个人发行专辑 / 单曲 + 声生不息 Live / 合作曲：18 张专辑、25 首曲目（含伴奏）",
+    "note": "数据来自各平台公开页面与接口，仅展示实际可获取的评论数 / 收藏数；平台未上架或取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。",
+    "counts": {
+      "albums": 18,
+      "songs": 25
+    },
     "platforms": {
       "qq": {
         "name": "QQ音乐",
@@ -23,26 +27,130 @@
     },
     "totals": {
       "qq": {
-        "songs": 21,
-        "found": 20,
-        "total": 11975822,
+        "songs": 25,
+        "found": 24,
+        "total": 15931436,
         "metric": "评论"
       },
       "netease": {
-        "songs": 21,
-        "found": 21,
-        "total": 46308,
+        "songs": 25,
+        "found": 23,
+        "total": 48175,
         "metric": "评论"
       },
       "kugou": {
-        "songs": 21,
-        "found": 20,
-        "total": 79352,
+        "songs": 25,
+        "found": 24,
+        "total": 157837,
         "metric": "收藏"
       }
     }
   },
   "songs": [
+    {
+      "key": "lovelovelove",
+      "name": "Love Love Love (Live)",
+      "album": "声生不息·天涯共此时 第1期",
+      "release": "2026-11-20",
+      "duration": 187,
+      "kind": "live",
+      "platforms": {
+        "qq": {
+          "comments": 1084861,
+          "mid": "000Oj1uf1EMT9K",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/000Oj1uf1EMT9K"
+        },
+        "netease": {
+          "comments": 1595,
+          "popularity": 100,
+          "id": "3463596854",
+          "url": "https://music.163.com/#/song?id=3463596854"
+        },
+        "kugou": {
+          "favorites": 57056,
+          "hash": "f24be7c68a9d571d9580310948614b55",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "xianyu",
+      "name": "憨人+咸鱼 (Live)",
+      "album": "声生不息·天涯共此时 第1期",
+      "release": "2026-11-20",
+      "duration": 245,
+      "kind": "live-collab",
+      "platforms": {
+        "qq": {
+          "comments": 992,
+          "mid": "000zo8Io1m7wkC",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/000zo8Io1m7wkC"
+        },
+        "netease": {
+          "comments": 272,
+          "popularity": 100,
+          "id": "3463596829",
+          "url": "https://music.163.com/#/song?id=3463596829"
+        },
+        "kugou": {
+          "favorites": 7498,
+          "hash": "74c148d896618d93feb78e79760362eb",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "dontstop",
+      "name": "DON'T STOP",
+      "album": "DON'T STOP",
+      "release": "2026-08-05",
+      "duration": 189,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 1285210,
+          "mid": "001oOfjE2W6hhF",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/001oOfjE2W6hhF"
+        },
+        "netease": {
+          "comments": null,
+          "popularity": null,
+          "id": null,
+          "url": null
+        },
+        "kugou": {
+          "favorites": 9933,
+          "hash": "4341629ebefd818961cbc53926c463b0",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "upit",
+      "name": "UP IT",
+      "album": "UP IT",
+      "release": "2026-07-06",
+      "duration": 151,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 1584550,
+          "mid": "003envMt4H3x7x",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/003envMt4H3x7x"
+        },
+        "netease": {
+          "comments": null,
+          "popularity": null,
+          "id": null,
+          "url": null
+        },
+        "kugou": {
+          "favorites": 3959,
+          "hash": "ddee03fc551150d2d969b0b9099d86d0",
+          "url": null
+        }
+      }
+    },
     {
       "key": "2many",
       "name": "2 MANY",
@@ -63,7 +171,7 @@
           "url": "https://music.163.com/#/song?id=3370451047"
         },
         "kugou": {
-          "favorites": 2900,
+          "favorites": 2906,
           "hash": "83d54f11b56370bbccec1ea506f44c43",
           "url": null
         }
@@ -141,7 +249,7 @@
           "url": "https://music.163.com/#/song?id=3317928913"
         },
         "kugou": {
-          "favorites": 9795,
+          "favorites": 9787,
           "hash": "4e7e4886f1108d1f10adf09befe0268e",
           "url": null
         }
@@ -167,7 +275,7 @@
           "url": "https://music.163.com/#/song?id=2686646977"
         },
         "kugou": {
-          "favorites": 5736,
+          "favorites": 5750,
           "hash": "472f1e4d66cd1be7b066988765017dcd",
           "url": null
         }
@@ -219,7 +327,7 @@
           "url": "https://music.163.com/#/song?id=2686648426"
         },
         "kugou": {
-          "favorites": 2185,
+          "favorites": 2177,
           "hash": "6f36d6a1bdc4e4e18ee5b2f420e41a38",
           "url": null
         }
@@ -245,7 +353,7 @@
           "url": "https://music.163.com/#/song?id=2686648435"
         },
         "kugou": {
-          "favorites": 3324,
+          "favorites": 3310,
           "hash": "3afbc2416d36f2e2abec33f7c6c82435",
           "url": null
         }
@@ -349,7 +457,7 @@
           "url": "https://music.163.com/#/song?id=2150757592"
         },
         "kugou": {
-          "favorites": 3525,
+          "favorites": 3539,
           "hash": "43511083652f67aa8d63180aa9002a85",
           "url": null
         }
@@ -427,7 +535,7 @@
           "url": "https://music.163.com/#/song?id=2035973291"
         },
         "kugou": {
-          "favorites": 4379,
+          "favorites": 4366,
           "hash": "58b62285848542d59676e1c4369c555a",
           "url": null
         }
@@ -442,7 +550,7 @@
       "kind": "single",
       "platforms": {
         "qq": {
-          "comments": 1259018,
+          "comments": 1259019,
           "mid": "002rD7sS3WeoJn",
           "url": "https://y.qq.com/n/ryqq_v2/songDetail/002rD7sS3WeoJn"
         },
@@ -505,7 +613,7 @@
           "url": "https://music.163.com/#/song?id=1953864505"
         },
         "kugou": {
-          "favorites": 8080,
+          "favorites": 8103,
           "hash": "580a95b728a4a3e6073a431e9a1321af",
           "url": null
         }
@@ -531,7 +639,7 @@
           "url": "https://music.163.com/#/song?id=1903128399"
         },
         "kugou": {
-          "favorites": 6806,
+          "favorites": 6831,
           "hash": "742fe60f9ee5a4dce53c68623af66831",
           "url": null
         }

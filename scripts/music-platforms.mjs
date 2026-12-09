@@ -2,7 +2,7 @@
 /**
  * 刘耀文 · 音源数据快照（QQ音乐 / 网易云音乐 / 酷狗音乐）。
  *
- * 统计范围：刘耀文个人发行专辑/单曲（15 张专辑、21 首曲目，含伴奏）。
+ * 统计范围：刘耀文个人发行专辑/单曲 + 声生不息现场 / 合作曲。
  * 只写入公开页面/接口实际能取到的指标：
  *   - QQ音乐：歌曲评论数（需要无头 Chrome 渲染歌曲页）
  *   - 网易云音乐：歌曲评论数
@@ -25,8 +25,13 @@ const log = (...p) => { if (VERBOSE) console.log('[music]', ...p); };
 const UA_MOBILE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
 const UA_DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36';
 
-/* 15 张专辑 / 21 首曲目；netease 为网易云歌曲 id，用于拉取元数据与评论。 */
+/* 25 首曲目：个人发行 + 声生不息现场 / 合作曲；netease 为网易云歌曲 id，
+   qqMid / kugouHash 用于平台未收录同名版本时精确定位。 */
 const CATALOG = [
+  { key: 'lovelovelove', name: 'Love Love Love (Live)', album: '声生不息·天涯共此时 第1期', netease: 3463596854, qqMid: '000Oj1uf1EMT9K', kugouHash: 'f24be7c68a9d571d9580310948614b55', kind: 'live', release: '2026-11-20', duration: 187 },
+  { key: 'xianyu', name: '憨人+咸鱼 (Live)', album: '声生不息·天涯共此时 第1期', netease: 3463596829, qqMid: '000zo8Io1m7wkC', kugouHash: '74c148d896618d93feb78e79760362eb', kind: 'live-collab', release: '2026-11-20', duration: 245 },
+  { key: 'dontstop', name: "DON'T STOP", album: "DON'T STOP", netease: null, qqMid: '001oOfjE2W6hhF', kugouHash: '4341629ebefd818961cbc53926c463b0', kind: 'single', release: '2026-08-05', duration: 189 },
+  { key: 'upit', name: 'UP IT', album: 'UP IT', netease: null, qqMid: '003envMt4H3x7x', kugouHash: 'ddee03fc551150d2d969b0b9099d86d0', kind: 'single', release: '2026-07-06', duration: 151 },
   { key: '2many', name: '2 MANY', album: '2 MANY', netease: 3370451047, kind: 'single' },
   { key: 'universe', name: '宇宙爆闪天团', album: '宇宙爆闪天团', netease: 3337615956, kind: 'collab' },
   { key: 'universe-inst', name: '宇宙爆闪天团 (伴奏)', album: '宇宙爆闪天团', netease: 3337616880, kind: 'instrumental' },
@@ -149,7 +154,7 @@ function durationSeconds(durationMs) {
 }
 
 async function fetchNeteaseMeta() {
-  const ids = CATALOG.map((s) => s.netease).join(',');
+  const ids = CATALOG.map((s) => s.netease).filter((id) => id != null).join(',');
   const url = 'https://music.163.com/api/song/detail?ids=%5B' + ids + '%5D';
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
@@ -178,6 +183,7 @@ async function fetchNeteaseMeta() {
 }
 
 async function fetchNeteaseComments(song) {
+  if (song.netease == null) return null;
   const url = 'https://music.163.com/api/v1/resource/comments/R_SO_4_' + song.netease + '?limit=1&offset=0';
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
@@ -242,6 +248,17 @@ async function kugouSearchSong(song) {
         encodeURIComponent(kw) + '&page=1&pagesize=30&showtype=1';
       const d = await fetchJson(url, { headers: { 'User-Agent': UA_MOBILE } }, 15000);
       const list = ((d.data || {}).info) || [];
+      if (song.kugouHash) {
+        const exact = list.find((s) => s.hash === song.kugouHash);
+        if (exact) {
+          return {
+            hash: exact.hash || '',
+            album: exact.album_name || '',
+            duration: safeInt(exact.duration),
+            favorites: safeInt(exact.ownercount)
+          };
+        }
+      }
       const candidates = list.filter((s) => nameLike(s.songname, song.name) && /刘耀文/.test(s.singername || ''));
       if (!candidates.length) continue;
       const albumHit = candidates.filter((s) => norm(s.album_name) === norm(song.album));
@@ -408,12 +425,12 @@ async function main() {
       key: item.key,
       name: item.name,
       album: meta.album || item.album,
-      release: meta.release || '',
-      duration: meta.duration || null,
+      release: meta.release || item.release || '',
+      duration: meta.duration || item.duration || null,
       kind: item.kind,
       platforms: {
         qq: { comments: null, mid: null, url: null },
-        netease: { comments: null, popularity: meta.popularity != null ? meta.popularity : null, id: String(item.netease), url: 'https://music.163.com/#/song?id=' + item.netease },
+        netease: { comments: null, popularity: meta.popularity != null ? meta.popularity : null, id: item.netease != null ? String(item.netease) : null, url: item.netease != null ? 'https://music.163.com/#/song?id=' + item.netease : null },
         kugou: { favorites: null, hash: null, url: null }
       }
     };
@@ -467,7 +484,8 @@ async function main() {
   const mids = [];
   for (const song of songs) {
     try {
-      const hit = await qqFindMid(song);
+      const item = CATALOG.find((s) => s.key === song.key);
+      const hit = item.qqMid ? { mid: item.qqMid } : await qqFindMid(item);
       if (hit && hit.mid) {
         song.platforms.qq.mid = hit.mid;
         song.platforms.qq.url = 'https://y.qq.com/n/ryqq_v2/songDetail/' + hit.mid;
@@ -517,12 +535,14 @@ async function main() {
     totals[key] = { songs: songs.length, found, total: found ? sum : null, metric: PLATFORMS[key].metric };
   });
 
+  const albumCount = new Set(songs.map((s) => s.album).filter(Boolean)).size;
   const output = {
     meta: {
       updated_at: nowIso(),
       artist: '刘耀文',
-      scope: '个人发行专辑 / 单曲（不含综艺 / 演唱会 Live 音频）：15 张专辑、21 首曲目（含伴奏）',
-      note: '数据来自各平台公开页面与接口，仅展示实际可获取的评论数 / 收藏数；取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。',
+      scope: '个人发行专辑 / 单曲 + 声生不息 Live / 合作曲：' + albumCount + ' 张专辑、' + songs.length + ' 首曲目（含伴奏）',
+      note: '数据来自各平台公开页面与接口，仅展示实际可获取的评论数 / 收藏数；平台未上架或取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。',
+      counts: { albums: albumCount, songs: songs.length },
       platforms: PLATFORMS,
       totals
     },
