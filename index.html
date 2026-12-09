@@ -2719,63 +2719,134 @@
   body.theme-b .hotrise-heat { grid-column: 3; grid-row: 1 / span 2; align-self: center; color: #8b8e93; font-size: 9.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   body.theme-b .hotrise-empty { padding: 10px 0; color: #8b8e93; font-size: 10px; }
 
-  /* 反黑 */
-  body.theme-b .anti-notice {
+  /* 反黑 · 管理员入口与列表 */
+  body.theme-b .anti-admin-entry {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin-bottom: 10px;
-    padding: 11px 13px;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 14px 14px;
     border: 1px solid rgba(255, 255, 255, .9);
-    border-radius: 14px;
+    border-radius: 16px;
     background: rgba(255, 255, 255, .66);
-    color: #5d6064;
-    font-size: 10.5px;
-    line-height: 1.6;
-  }
-  body.theme-b .anti-notice strong { color: #2f3135; }
-  body.theme-b .anti-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
-  body.theme-b .anti-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; }
-  body.theme-b .anti-card-top { display: flex; align-items: center; gap: 6px; }
-  body.theme-b .anti-badge { padding: 1px 7px; border-radius: 999px; background: #222427; color: #fff; font-size: 9px; letter-spacing: .04em; }
-  body.theme-b .anti-type { color: #8b8e93; font-size: 9.5px; }
-  body.theme-b .anti-card h3 { margin: 2px 0 0; color: #26282c; font-size: 14px; letter-spacing: .03em; }
-  body.theme-b .anti-card p { margin: 0; color: #7a7d82; font-size: 10.5px; line-height: 1.6; }
-  body.theme-b .anti-btn { width: 100%; margin-top: 4px; text-align: center; }
-  body.theme-b .anti-accounts { padding: 14px; }
-  body.theme-b .anti-account-list { margin: 0; padding: 0; list-style: none; }
-  body.theme-b .anti-account-list a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2px 8px;
-    padding: 9px 0;
-    border-bottom: 1px solid rgba(198, 200, 204, .45);
+    box-shadow: 0 10px 30px rgba(31, 35, 41, .06);
     color: inherit;
-    text-decoration: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
   }
-  body.theme-b .anti-account-list li:last-child a,
-  body.theme-b .anti-account-list li:last-child {
-    border-bottom: 0;
-  }
-  body.theme-b .anti-account-list li.is-pending {
+  body.theme-b .anti-admin-entry:active { background: rgba(255, 255, 255, .82); }
+  body.theme-b .anti-admin-icon {
+    flex: none;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2px 8px;
-    padding: 9px 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: #222427;
+    color: #f4f5f6;
   }
-  body.theme-b .anti-account-name { color: #333539; font-size: 11px; font-weight: 500; }
-  body.theme-b .anti-account-role { grid-column: 1; color: #8b8e93; font-size: 9.5px; }
-  body.theme-b .anti-account-go { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: #5d6064; font-size: 9.5px; white-space: nowrap; }
+  body.theme-b .anti-admin-icon svg { width: 18px; height: 18px; }
+  body.theme-b .anti-admin-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  body.theme-b .anti-admin-main strong { color: #26282c; font-size: 13px; letter-spacing: .03em; }
+  body.theme-b .anti-admin-main small { color: #8b8e93; font-size: 9.5px; line-height: 1.5; }
+  body.theme-b .anti-admin-go { flex: none; color: #5d6064; font-size: 10px; white-space: nowrap; }
+  body.theme-b .anti-list-wrap {
+    padding: 13px 14px 6px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .6);
+  }
+  body.theme-b .anti-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(198, 200, 204, .45); }
+  body.theme-b .anti-list-head h3 { margin: 0; color: #2d2f33; font-size: 12.5px; letter-spacing: .05em; }
+  body.theme-b .anti-list-head span { color: #8b8e93; font-size: 9.5px; }
+  body.theme-b .anti-list { display: flex; flex-direction: column; }
+  body.theme-b .anti-item { display: flex; flex-direction: column; gap: 5px; padding: 12px 0; border-bottom: 1px solid rgba(198, 200, 204, .36); }
+  body.theme-b .anti-item:last-child { border-bottom: 0; }
+  body.theme-b .anti-item-top { display: flex; align-items: center; gap: 6px; }
+  body.theme-b .anti-platform { padding: 1px 7px; border-radius: 999px; background: #222427; color: #fff; font-size: 8.5px; line-height: 1.5; letter-spacing: .03em; }
+  body.theme-b .anti-item-time { margin-left: auto; color: #8b8e93; font-size: 9px; font-variant-numeric: tabular-nums; }
+  body.theme-b .anti-item h4 { margin: 0; color: #26282c; font-size: 13px; font-weight: 600; line-height: 1.45; }
+  body.theme-b .anti-item p { margin: 0; color: #7a7d82; font-size: 10.5px; line-height: 1.6; }
+  body.theme-b .anti-item a.anti-link { align-self: flex-start; margin-top: 2px; color: #4b4e52; font-size: 10px; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35); }
+  body.theme-b .anti-empty { margin: 0; padding: 16px 0; color: #8b8e93; font-size: 10.5px; line-height: 1.6; }
   body.theme-b .anti-foot { margin-top: 10px; }
+  body.theme-b .anti-admin-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  body.theme-b .anti-admin-head .btn { min-height: 32px; padding: 6px 10px; font-size: 10.5px; }
+  body.theme-b .anti-panel { display: flex; flex-direction: column; gap: 12px; padding: 16px 15px; }
+  body.theme-b .anti-panel h2 { margin: 0; color: #26282c; font-size: 18px; letter-spacing: .03em; }
+  body.theme-b .anti-panel-sub { margin: -6px 0 0; color: #8b8e93; font-size: 10px; line-height: 1.65; }
+  body.theme-b .anti-config-note { margin: 0; padding: 10px 12px; border-radius: 12px; background: rgba(34, 36, 39, .05); color: #5d6064; font-size: 10.5px; line-height: 1.6; }
+  body.theme-b .anti-form { display: flex; flex-direction: column; gap: 9px; }
+  body.theme-b .anti-form[hidden],
+  body.theme-b .anti-session[hidden],
+  body.theme-b #antiAdminView[hidden],
+  body.theme-b #antiPublic[hidden] { display: none !important; }
+  body.theme-b .anti-form label { display: flex; flex-direction: column; gap: 4px; color: #5d6064; font-size: 10px; letter-spacing: .04em; }
+  body.theme-b .anti-form input,
+  body.theme-b .anti-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid rgba(198, 200, 204, .7);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .85);
+    color: #2f3135;
+    font: inherit;
+    font-size: 12px;
+  }
+  body.theme-b .anti-form textarea { resize: vertical; min-height: 66px; }
+  body.theme-b .anti-form input:focus,
+  body.theme-b .anti-form textarea:focus { outline: 2px solid rgba(34, 36, 39, .25); outline-offset: 1px; }
+  body.theme-b .anti-form .btn { margin-top: 2px; }
+  body.theme-b .anti-session { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(34, 36, 39, .05); }
+  body.theme-b .anti-session p { margin: 0; color: #4a4c50; font-size: 11px; overflow-wrap: anywhere; }
+  body.theme-b .anti-session .btn { min-height: 30px; padding: 5px 10px; font-size: 10px; flex: none; }
+  body.theme-b .anti-form-status { margin: 0; color: #8b8e93; font-size: 10.5px; line-height: 1.6; }
+  body.theme-b .anti-form-status.is-ok { color: #3f5a4a; }
+  body.theme-b .anti-form-status.is-err { color: #8a4a46; }
+  body.theme-b .account-pending { color: #b9bcc1; font-size: 11px; }
+  body.theme-b .account-note { margin-top: 10px; }
+
+  /* 重点任务 · 阶梯目标 */
+  body.theme-b .goals { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(198, 200, 204, .45); }
+  body.theme-b .goal-list { display: flex; flex-direction: column; gap: 10px; }
+  body.theme-b .goal-card { padding: 14px 14px 13px; }
+  body.theme-b .goal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  body.theme-b .goal-name { margin: 0; color: #26282c; font-size: 13px; font-weight: 600; line-height: 1.45; }
+  body.theme-b .goal-platform { flex: none; padding: 1px 7px; border-radius: 999px; background: rgba(34, 36, 39, .08); color: #5d6064; font-size: 8.5px; line-height: 1.6; }
+  body.theme-b .goal-values { display: flex; align-items: baseline; gap: 6px; margin: 9px 0 6px; }
+  body.theme-b .goal-current { color: #2a2c30; font-size: 24px; font-weight: 300; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  body.theme-b .goal-current.is-empty { color: #b9bcc1; }
+  body.theme-b .goal-unit { color: #8b8e93; font-size: 9.5px; }
+  body.theme-b .goal-target { margin-left: auto; color: #8b8e93; font-size: 9.5px; text-align: right; }
+  body.theme-b .goal-bar { height: 6px; overflow: hidden; border-radius: 999px; background: rgba(34, 36, 39, .08); }
+  body.theme-b .goal-bar span { display: block; height: 100%; border-radius: inherit; background: #3a3d41; transition: width .4s ease; }
+  body.theme-b .goal-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; margin-top: 6px; color: #8b8e93; font-size: 9px; line-height: 1.6; }
+  body.theme-b .goal-meta a { color: #4b4e52; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35); }
+  body.theme-b .goal-empty { margin: 0; padding: 14px 0; color: #8b8e93; font-size: 10.5px; }
+  body.theme-b .goal-note { margin-top: 9px; }
+
+  /* 实时热点补充 */
+  body.theme-b .hotrise-plat { padding: 0 5px; border: 1px solid rgba(34, 36, 39, .28); border-radius: 999px; color: #4a4c50; font-size: 8px; line-height: 1.5; }
+  body.theme-b .hotrise-heatup { padding: 0 5px; border-radius: 999px; background: rgba(34, 36, 39, .08); color: #2f3135; font-size: 8px; font-weight: 600; line-height: 1.5; }
+
+  /* 我的记录 · 分组间距 */
+  body.theme-b .record-summary-grid { gap: 12px; margin-bottom: 18px; }
+  body.theme-b .records-card { margin-bottom: 16px; }
+  body.theme-b .record-history li { padding: 9px 0; }
+  body.theme-b .records-card + .fine { margin-top: 0; }
+
   body.theme-b .site-address { margin-top: 4px; font-size: 10px; color: #7a7d82; }
   body.theme-b .site-address a { color: #4b4e52; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .3); }
 
   @media (min-width: 620px) {
     body.theme-b .lyw-hot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     body.theme-b .lyw-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    body.theme-b .anti-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     body.theme-b .other-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     body.theme-b .hotrise-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+    body.theme-b .goal-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     body.theme-b .hero h1 { font-size: 34px; }
     body.theme-b .hero h1 span:last-child { font-size: 24px; }
     body.theme-b .cal-cell { min-height: 74px; }
@@ -3027,44 +3098,57 @@
         <div class="tab-panel" id="task-panel-accounts" role="tabpanel" aria-labelledby="task-tab-accounts" hidden>
           <div class="account-list">
             <div class="account-mini">
-              <h3>官组大号</h3>
-              <p class="account-desc">资讯、公告与统一口径</p>
+              <h3>文后控评组</h3>
+              <p class="account-desc">控评 / 反黑转发</p>
               <div class="account-actions">
-                <a class="btn btn-ghost" href="https://weibo.com" target="_blank" rel="noopener">去微博</a>
-                <button class="btn btn-ghost mark-btn" type="button" data-account="main">手动标记</button>
+                <a class="btn btn-ghost" href="https://m.weibo.cn/u/7195335657" target="_blank" rel="noopener">去微博</a>
               </div>
-              <p class="mark-status" data-status="main">今日未标记</p>
             </div>
             <div class="account-mini">
-              <h3>网宣号</h3>
-              <p class="account-desc">数据维护与物料发布</p>
+              <h3>文后数据组</h3>
+              <p class="account-desc">数据 / 轮博</p>
               <div class="account-actions">
-                <a class="btn btn-ghost" href="https://weibo.com" target="_blank" rel="noopener">去微博</a>
-                <button class="btn btn-ghost mark-btn" type="button" data-account="promo">手动标记</button>
+                <a class="btn btn-ghost" href="https://m.weibo.cn/u/3579419321" target="_blank" rel="noopener">去微博</a>
               </div>
-              <p class="mark-status" data-status="promo">今日未标记</p>
             </div>
             <div class="account-mini">
-              <h3>空瓶号</h3>
-              <p class="account-desc">控评与反黑转发任务</p>
+              <h3>文后网宣组</h3>
+              <p class="account-desc">宣传 / 澄清</p>
               <div class="account-actions">
-                <a class="btn btn-ghost" href="https://weibo.com" target="_blank" rel="noopener">去微博</a>
-                <button class="btn btn-ghost mark-btn" type="button" data-account="comment">手动标记</button>
+                <a class="btn btn-ghost" href="https://m.weibo.cn/u/6755959233" target="_blank" rel="noopener">去微博</a>
               </div>
-              <p class="mark-status" data-status="comment">今日未标记</p>
             </div>
             <div class="account-mini">
-              <h3>咔黑号</h3>
-              <p class="account-desc">咔黑与取证汇总</p>
+              <h3>文后音源组</h3>
+              <p class="account-desc">音源 / 打投</p>
               <div class="account-actions">
-                <a class="btn btn-ghost" href="https://weibo.com" target="_blank" rel="noopener">去微博</a>
-                <button class="btn btn-ghost mark-btn" type="button" data-account="report">手动标记</button>
+                <a class="btn btn-ghost" href="https://m.weibo.cn/u/3157145971" target="_blank" rel="noopener">去微博</a>
               </div>
-              <p class="mark-status" data-status="report">今日未标记</p>
+            </div>
+            <div class="account-mini is-pending">
+              <h3>反黑专项账号</h3>
+              <p class="account-desc">待补充 · 未拿到可核验主页前不填写</p>
+              <div class="account-actions">
+                <span class="account-pending">-</span>
+              </div>
             </div>
           </div>
-          <p class="fine account-note">账号更新每 10 分钟自动检测（微博公开访客页）；手动标记只存在本机。</p>
+          <p class="fine account-note">「去微博」直达账号主页，主页本身带最新微博；未核实账号保持「-」，不指向首页或搜索页。</p>
         </div>
+
+        <section class="goals" aria-labelledby="goalsTitle">
+          <div class="section-head section-head-sm">
+            <div>
+              <h3 id="goalsTitle">重点任务</h3>
+              <p class="section-sub">阶梯目标 · 达标后自动推进下一档</p>
+            </div>
+            <span class="tag" id="goalsTag">读取中</span>
+          </div>
+          <div class="goal-list" id="goalList">
+            <p class="goal-empty">读取中…</p>
+          </div>
+          <p class="fine goal-note">弹幕、评论等数据站方不开放抓取；当前值需由你提供后更新 goals.json，页面不估算、不补数。</p>
+        </section>
       </div>
     </section>
 
@@ -3108,23 +3192,21 @@
           <p class="fine" id="lywMetricsNote">数据源：liuyaowen-metrics.json；读取失败时保留「-」，不影响其他板块。</p>
         </section>
 
-        <section class="hotrise" id="hotrise" aria-labelledby="hotriseTitle">
+        <section class="hotrise" id="hotrise" aria-labelledby="hotriseTitle" hidden>
           <div class="section-head section-head-sm">
             <div>
               <h3 id="hotriseTitle">实时上升热点</h3>
-              <p class="section-sub">微博热搜前 16 · ↑ 为较上次快照上升</p>
+              <p class="section-sub">命中「刘耀文 / 耀文」的微博、抖音热榜条目</p>
             </div>
             <span class="tag" id="hotriseTag">读取中</span>
           </div>
           <article class="card hotrise-card">
             <div class="hotrise-meta">
               <span id="hotriseTime">更新时间 —</span>
-              <span>数据来源：微博热搜 · 热度为官方热度值，非阅读量</span>
+              <span>数据来源：微博热搜 / 抖音热搜 · 热度为官方热度值，非阅读量</span>
             </div>
-            <ol class="hotrise-list" id="hotriseList">
-              <li class="hotrise-item"><span class="hotrise-rank">-</span><div class="hotrise-main"><span class="hotrise-word">读取中…</span></div></li>
-            </ol>
-            <p class="fine hotrise-foot" id="hotriseFoot">每 5 分钟自动更新；接口失败时保留上一份快照并标注延迟。</p>
+            <ol class="hotrise-list" id="hotriseList"></ol>
+            <p class="fine hotrise-foot" id="hotriseFoot">每 5 分钟自动更新；没有命中条目时整块隐藏，不显示空壳。</p>
           </article>
         </section>
 
@@ -3147,8 +3229,8 @@
             <p class="program-value">-</p>
             <p class="program-note">公开榜单仅列前 20 名，本节目不在其中；站内热度等指标未接入。排播按图 2 追综日历推算：12-12 起每周六 12:00 正片上集、周日 12:00 正片下集，周一至周五衍生 / 花絮 / 游戏 / 抢先看。</p>
             <div class="program-actions">
-              <a class="btn btn-ghost program-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去爱奇艺</a>
-              <span class="fine-inline">平台首页占位</span>
+              <a class="btn btn-ghost program-link" href="https://www.iqiyi.com/a_1qa82m2hda9.html" target="_blank" rel="noopener">去爱奇艺节目页</a>
+              <span class="fine-inline">官方节目页</span>
             </div>
             <p class="program-updated">更新于 2026-12-09 · 来源：公开榜单核对 / 图 2 追综日历推算</p>
           </article>
@@ -3164,8 +3246,8 @@
             <p class="program-value">蓝鹰 2026-12-08：83.98 · 第 8；Vlinkage 2026-12-04：68.96 · 第 1；猫眼 2026-12-07：第 5</p>
             <p class="program-note">三个公开榜单独有日期与来源；猫眼只公布名次，因此只写名次。</p>
             <div class="program-actions">
-              <a class="btn btn-ghost program-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去芒果</a>
-              <span class="fine-inline">平台首页占位</span>
+              <a class="btn btn-ghost program-link" href="https://www.mgtv.com/h/918293.html" target="_blank" rel="noopener">去芒果节目页</a>
+              <span class="fine-inline">官方节目页</span>
             </div>
             <p class="program-updated">更新于 2026-12-08 · 来源：<a href="https://bigdata.cmmrmedia.com" target="_blank" rel="noopener">蓝鹰 · 美兰德</a> / <a href="https://weibo.com/u/2041291667" target="_blank" rel="noopener">Vlinkage</a> / <a href="https://weibo.com/u/5585973943" target="_blank" rel="noopener">猫眼专业版</a></p>
           </article>
@@ -3359,54 +3441,70 @@
 
     <!-- ==================== 反黑 ==================== -->
     <section class="view" id="view-variety" data-view="variety" role="tabpanel" aria-labelledby="tab-variety" hidden>
-      <div class="narrow">
+      <div class="narrow" id="antiPublic">
         <div class="section-head">
           <div>
             <h2>反黑</h2>
-            <p class="section-sub">官方投诉入口 + 官组公开主页；不提供任务清单、不代行平台操作</p>
+            <p class="section-sub">管理员发布的反黑条目 · 未核实不列出</p>
           </div>
-          <span class="tag tag-real">官方入口</span>
+          <span class="tag" id="antiSourceTag">读取中</span>
         </div>
 
-        <div class="anti-notice">
-          <strong>先核实，再举报。</strong>
-          <span>只提交可核验的事实与证据，按官方页面指引独立判断并操作。本站不编造任务、不代填内容，也不保存举报记录。</span>
+        <button class="anti-admin-entry" id="antiAdminBtn" type="button">
+          <span class="anti-admin-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/><path d="M12 14.5v2.2"/></svg>
+          </span>
+          <span class="anti-admin-main">
+            <strong>管理员通道</strong>
+            <small>邮箱密码登录后发布 / 更新反黑条目</small>
+          </span>
+          <span class="anti-admin-go">进入 →</span>
+        </button>
+
+        <section class="anti-list-wrap" aria-labelledby="antiListTitle">
+          <div class="anti-list-head">
+            <h3 id="antiListTitle">反黑内容</h3>
+            <span id="antiCount">-</span>
+          </div>
+          <div class="anti-list" id="antiList">
+            <p class="anti-empty">读取中…</p>
+          </div>
+        </section>
+        <p class="fine anti-foot" id="antiFoot">列表优先读取 Supabase；未配置或读取失败时回退 antiblack.json。未核实前保持「-」。</p>
+      </div>
+
+      <div class="narrow" id="antiAdminView" hidden>
+        <div class="anti-admin-head">
+          <button class="btn btn-ghost" id="antiBackBtn" type="button">← 返回反黑</button>
+          <span class="tag" id="antiAdminTag">未登录</span>
         </div>
+        <div class="card anti-panel">
+          <h2>管理员通道</h2>
+          <p class="anti-panel-sub">使用 Supabase Auth 邮箱密码登录；管理员账号由站长在 Supabase 后台创建，页面没有注册入口。</p>
+          <p class="anti-config-note" id="antiConfigNote" hidden>未配置 Supabase：请先在 supabase-config.js 填入 URL 和 anon key。当前列表只读本地 JSON，无法登录或上传。</p>
 
-        <div class="anti-grid">
-          <article class="card anti-card">
-            <div class="anti-card-top"><span class="anti-badge">微博</span><span class="anti-type">投诉 / 举报</span></div>
-            <h3>微博社区管理中心</h3>
-            <p>微博官方投诉与违规信息举报入口；处理结果与进度以平台反馈为准。</p>
-            <a class="btn btn-primary anti-btn" href="https://service.account.weibo.com/" target="_blank" rel="noopener">去微博投诉 ↗</a>
-          </article>
-          <article class="card anti-card">
-            <div class="anti-card-top"><span class="anti-badge">官方</span><span class="anti-type">违法与不良信息</span></div>
-            <h3>中央网信办举报中心</h3>
-            <p>12377 举报中心，受理互联网违法和不良信息；按属地与类别选择入口。</p>
-            <a class="btn btn-primary anti-btn" href="https://www.12377.cn/" target="_blank" rel="noopener">去 12377 举报 ↗</a>
-          </article>
-          <article class="card anti-card">
-            <div class="anti-card-top"><span class="anti-badge">公安</span><span class="anti-type">涉网违法</span></div>
-            <h3>网络违法犯罪举报网站</h3>
-            <p>公安部网络违法犯罪举报网站；涉及违法犯罪线索时，按页面要求提交。</p>
-            <a class="btn btn-primary anti-btn" href="https://cyberpolice.mps.gov.cn/" target="_blank" rel="noopener">去公安部举报 ↗</a>
-          </article>
+          <form class="anti-form" id="antiLoginForm" hidden>
+            <label>邮箱<input type="email" id="antiEmail" autocomplete="username" required /></label>
+            <label>密码<input type="password" id="antiPassword" autocomplete="current-password" required /></label>
+            <button class="btn btn-primary" type="submit" id="antiLoginBtn">登录</button>
+          </form>
+
+          <div class="anti-session" id="antiSession" hidden>
+            <p>已登录：<strong id="antiUserEmail">-</strong></p>
+            <button class="btn btn-ghost" type="button" id="antiLogoutBtn">退出登录</button>
+          </div>
+
+          <form class="anti-form" id="antiUploadForm" hidden>
+            <label>标题<input type="text" id="antiTitle" required maxlength="120" /></label>
+            <label>平台<input type="text" id="antiPlatform" maxlength="40" placeholder="微博 / 抖音 / 小红书" /></label>
+            <label>链接<input type="url" id="antiUrl" placeholder="https://" /></label>
+            <label>说明<textarea id="antiNote" rows="3" maxlength="500"></textarea></label>
+            <label>时间<input type="datetime-local" id="antiTime" /></label>
+            <button class="btn btn-primary" type="submit" id="antiSubmitBtn">发布条目</button>
+          </form>
+
+          <p class="anti-form-status" id="antiFormStatus" role="status"></p>
         </div>
-
-        <article class="card anti-accounts">
-          <div class="lyw-subhead"><h4>官组公开主页</h4><span>来自 weibo.json · 具体分工以官组置顶为准</span></div>
-          <ul class="anti-account-list">
-            <li><a href="https://m.weibo.cn/u/7195335657" target="_blank" rel="noopener"><span class="anti-account-name">文后控评组</span><span class="anti-account-role">控评 / 反黑相关</span><span class="anti-account-go">去主页 ↗</span></a></li>
-            <li><a href="https://m.weibo.cn/u/3579419321" target="_blank" rel="noopener"><span class="anti-account-name">文后数据组</span><span class="anti-account-role">数据 / 轮博</span><span class="anti-account-go">去主页 ↗</span></a></li>
-            <li><a href="https://m.weibo.cn/u/6755959233" target="_blank" rel="noopener"><span class="anti-account-name">文后网宣组</span><span class="anti-account-role">宣传 / 澄清</span><span class="anti-account-go">去主页 ↗</span></a></li>
-            <li><a href="https://m.weibo.cn/u/3157145971" target="_blank" rel="noopener"><span class="anti-account-name">文后音源组</span><span class="anti-account-role">音源 / 打投</span><span class="anti-account-go">去主页 ↗</span></a></li>
-            <li><a href="https://m.weibo.cn/u/6177367279" target="_blank" rel="noopener"><span class="anti-account-name">刘耀文本人</span><span class="anti-account-role">本人账号</span><span class="anti-account-go">去主页 ↗</span></a></li>
-            <li class="is-pending"><span class="anti-account-name">反黑专项账号</span><span class="anti-account-role">待补充 · 未拿到可核验主页前不填写</span><span class="anti-account-go">-</span></li>
-          </ul>
-        </article>
-
-        <p class="fine anti-foot">举报入口均指向官方站点；反黑专项账号与具体任务待补充，未核实前保持「-」。本站只做入口汇总。</p>
       </div>
     </section>
 
@@ -3416,7 +3514,7 @@
         <div class="section-head">
           <div>
             <h2>我的记录</h2>
-            <p class="section-sub">打卡、勾选、已读与手动标记，全部来自本机 localStorage</p>
+            <p class="section-sub">打卡、勾选与来信已读，全部来自本机 localStorage</p>
           </div>
           <span class="tag tag-local">本机数据</span>
         </div>
@@ -3440,7 +3538,7 @@
           <article class="card stat-card">
             <span class="stat-label">来信已读</span>
             <strong class="stat-value" id="recLettersRead">0 / 5</strong>
-            <p class="stat-note" id="recMarksToday">今日官组标记 0 / 4</p>
+            <p class="stat-note">来自月亮来信的已读记录</p>
           </article>
         </div>
 
@@ -3448,13 +3546,6 @@
           <h3>最近记录</h3>
           <ul class="record-history" id="recordHistory">
             <li><span class="rh-label">暂无记录</span><span class="rh-value">勾选或打卡后会出现在这里</span></li>
-          </ul>
-        </article>
-
-        <article class="card records-card">
-          <h3>官组账号标记</h3>
-          <ul class="record-history" id="recordMarks">
-            <li><span class="rh-label">暂无记录</span><span class="rh-value">手动标记后会出现在这里</span></li>
           </ul>
         </article>
 
@@ -3514,6 +3605,7 @@
   </div>
 </div>
 
+<script src="./supabase-config.js"></script>
 <script>
 (function () {
   'use strict';
@@ -3730,52 +3822,102 @@
   });
   renderCheckin();
 
-  /* ---------- Official account marks ---------- */
-  var MARK_KEY = 'manyue.marks.v1';
-  function loadMarks() {
-    try { return JSON.parse(localStorage.getItem(MARK_KEY) || '{}') || {}; }
-    catch (e) { return {}; }
+  /* ---------- 重点任务：阶梯目标（goals.json） ---------- */
+  var GOALS_URL = './goals.json';
+
+  function goalNumber(value) {
+    var n = Number(value);
+    return isFinite(n) && n > 0 ? n : 0;
   }
-  function saveMarks(map) {
-    try { localStorage.setItem(MARK_KEY, JSON.stringify(map)); } catch (e) {}
+  function goalFormat(value) {
+    var n = goalNumber(value);
+    if (!n) return '-';
+    if (n >= 1e8) return (n / 1e8).toFixed(n % 1e8 === 0 ? 0 : 2).replace(/\.0+$/, '') + '亿';
+    if (n >= 1e4) return (n / 1e4).toFixed(n % 1e4 === 0 ? 0 : 1).replace(/\.0$/, '') + '万';
+    return String(n);
   }
-  function formatMark(iso) {
-    var d = new Date(iso);
-    return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  function goalSteps(goal) {
+    return (Array.isArray(goal.steps) ? goal.steps : [])
+      .map(Number)
+      .filter(function (n) { return isFinite(n) && n > 0; })
+      .sort(function (a, b) { return a - b; });
   }
-  function renderMarks() {
-    var marks = loadMarks();
-    document.querySelectorAll('.mark-btn').forEach(function (b) {
-      var id = b.dataset.account;
-      var status = document.querySelector('[data-status="' + id + '"]');
-      var iso = marks[id];
-      if (iso && iso.slice(0, 10) === todayKey) {
-        b.classList.add('is-marked');
-        b.textContent = '再标记';
-        if (status) {
-          status.textContent = '今天 ' + formatMark(iso).slice(6) + ' 已标记';
-          status.classList.add('has-mark');
-        }
-      } else {
-        b.classList.remove('is-marked');
-        b.textContent = '手动标记';
-        if (status) {
-          status.textContent = iso ? ('上次标记 ' + formatMark(iso)) : '今日未标记';
-          status.classList.remove('has-mark');
-        }
+  function renderGoals(data) {
+    var tag = document.getElementById('goalsTag');
+    var list = document.getElementById('goalList');
+    if (!tag || !list) return;
+    var goals = data && Array.isArray(data.goals) ? data.goals.filter(function (g) { return g && g.name; }) : [];
+    if (!goals.length) {
+      tag.className = 'tag';
+      tag.textContent = '待补充';
+      list.innerHTML = '<p class="goal-empty">还没有重点任务；在 goals.json 填好 name / platform / link / current / steps 后显示。</p>';
+      return;
+    }
+    tag.className = 'tag';
+    tag.textContent = goals.length + ' 项';
+    list.innerHTML = goals.map(function (goal) {
+      var steps = goalSteps(goal);
+      var current = Number(goal.current);
+      var hasCurrent = goal.current !== null && goal.current !== '' && isFinite(current) && current >= 0;
+      var next = null;
+      var prev = 0;
+      var reached = false;
+      var i;
+      for (i = 0; i < steps.length; i++) {
+        if (!hasCurrent || current < steps[i]) { next = steps[i]; break; }
+        prev = steps[i];
       }
-    });
+      if (next === null) {
+        reached = steps.length > 0;
+        next = reached ? steps[steps.length - 1] : null;
+        prev = steps.length > 1 ? steps[steps.length - 2] : 0;
+      }
+      var pct = 0;
+      if (hasCurrent && next) {
+        pct = reached ? 100 : Math.max(0, Math.min(100, ((current - prev) / (next - prev)) * 100));
+      }
+      var unit = goal.unit ? String(goal.unit) : '';
+      var target = next
+        ? (reached ? '已达最高档 ' + goalFormat(next) + unit : '下一档 ' + goalFormat(next) + unit)
+        : '目标待补充';
+      var ladder = steps.length
+        ? '阶梯 ' + steps.map(function (s) { return goalFormat(s); }).join(' → ')
+        : '阶梯待补充';
+      var link = /^https?:\/\//i.test(String(goal.link || ''))
+        ? '<a href="' + esc(String(goal.link)) + '" target="_blank" rel="noopener">去' + esc(goal.platform || '平台') + '</a>'
+        : '<span>链接待补充</span>';
+      return '<article class="card goal-card">' +
+        '<div class="goal-top"><h4 class="goal-name">' + esc(goal.name) + '</h4>' +
+        (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
+        '<div class="goal-values"><span class="goal-current' + (hasCurrent ? '' : ' is-empty') + '">' +
+        (hasCurrent ? goalFormat(current) : '-') + '</span>' +
+        (unit ? '<span class="goal-unit">' + esc(unit) + '</span>' : '') +
+        '<span class="goal-target">' + target + '</span></div>' +
+        '<div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
+        '<div class="goal-meta"><span>' + ladder + '</span>' + link + '</div>' +
+        '</article>';
+    }).join('');
   }
-  document.querySelectorAll('.mark-btn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var marks = loadMarks();
-      marks[b.dataset.account] = new Date().toISOString();
-      saveMarks(marks);
-      renderMarks();
-      if (typeof renderRecords === 'function') renderRecords();
-    });
-  });
-  renderMarks();
+  function loadGoals() {
+    var tag = document.getElementById('goalsTag');
+    var list = document.getElementById('goalList');
+    if (!window.fetch || location.protocol === 'file:') {
+      if (tag) tag.textContent = '待读取';
+      if (list) list.innerHTML = '<p class="goal-empty">本地打开时无法读取 goals.json；部署后自动加载，当前值保持「-」。</p>';
+      return Promise.resolve();
+    }
+    return fetch(GOALS_URL, { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('goals unavailable');
+        return response.json();
+      })
+      .then(renderGoals)
+      .catch(function () {
+        if (tag) { tag.className = 'tag'; tag.textContent = '读取失败'; }
+        if (list) list.innerHTML = '<p class="goal-empty">goals.json 读取失败；不猜测数值，当前保持「-」。</p>';
+      });
+  }
+  loadGoals();
 
   /* ---------- Tabs ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('.segmented'), function (group) {
@@ -3919,19 +4061,13 @@
     var taskTodayEl = document.getElementById('recTaskToday');
     var taskDaysEl = document.getElementById('recTaskDays');
     var lettersEl = document.getElementById('recLettersRead');
-    var marksTodayEl = document.getElementById('recMarksToday');
     var historyEl = document.getElementById('recordHistory');
-    var marksEl = document.getElementById('recordMarks');
 
     var done = boxes.filter(function (box) { return box.checked; });
     var taskHistory = loadTaskHistory();
     var taskDays = Object.keys(taskHistory).sort().reverse();
     var read = loadLetterRead();
     var readCount = letterItems.filter(function (item) { return !!read[item.dataset.letter]; }).length;
-    var marks = loadMarks();
-    var todayMarks = Object.keys(marks).filter(function (key) {
-      return marks[key] && String(marks[key]).slice(0, 10) === todayKey;
-    }).length;
 
     streakEl.textContent = check.streak + ' 天';
     totalEl.textContent = (check.total || 0) + ' 天';
@@ -3939,7 +4075,6 @@
     taskTodayEl.textContent = done.length + ' / ' + boxes.length;
     taskDaysEl.textContent = '有勾选记录 ' + taskDays.length + ' 天';
     lettersEl.textContent = readCount + ' / ' + letterItems.length;
-    marksTodayEl.textContent = '今日官组标记 ' + todayMarks + ' / 4';
 
     var rows = [];
     rows.push({
@@ -3970,41 +4105,25 @@
       value: readCount + ' / ' + letterItems.length,
       strong: readCount > 0
     });
-    rows.push({
-      label: '今日官组标记',
-      value: todayMarks + ' / 4',
-      strong: todayMarks > 0
-    });
     historyEl.innerHTML = rows.map(function (row) {
       return '<li><span class="rh-label">' + row.label + '</span><span class="rh-value' +
         (row.strong ? ' is-strong' : '') + '">' + row.value + '</span></li>';
-    }).join('');
-
-    var accounts = [
-      { id: 'main', name: '官组大号' },
-      { id: 'promo', name: '网宣号' },
-      { id: 'comment', name: '空瓶号' },
-      { id: 'report', name: '咔黑号' }
-    ];
-    marksEl.innerHTML = accounts.map(function (account) {
-      var iso = marks[account.id];
-      var text = iso ? formatMark(iso) : '未标记';
-      return '<li><span class="rh-label">' + account.name + '</span><span class="rh-value' +
-        (iso ? ' is-strong' : '') + '">' + text + '</span></li>';
     }).join('');
   }
 
 
   /* ---------- Calendar ---------- */
   var YS2_NOTE = '按图 2 追综日历推算，实际以官宣为准。';
+  var YS2_LINK = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
+  var SSBX_LINK = 'https://www.mgtv.com/h/918293.html';
   function ys2(date, time, label, short) {
-    return { date: date, time: time, type: 'variety', title: '宇宙闪烁请注意2 · ' + label, short: short, place: '爱奇艺', note: YS2_NOTE, link: 'https://www.iqiyi.com', linkLabel: '去爱奇艺' };
+    return { date: date, time: time, type: 'variety', title: '宇宙闪烁请注意2 · ' + label, short: short, place: '爱奇艺', note: YS2_NOTE, link: YS2_LINK, linkLabel: '去爱奇艺节目页' };
   }
   var EVENTS = [
     { date: '2026-09-23', type: 'birthday', title: '刘耀文生日', short: '耀文生日', place: '生日纪念', note: '2005 年 9 月 23 日出生，生日纪念日。', link: '' },
     { date: '2026-12-06', time: '10:00', type: 'schedule', title: '刘耀文发博 · 宇闪2 阵容官宣', short: '发博', place: '微博', note: '真实公开微博，点击查看原帖。', link: 'https://m.weibo.cn/status/5373066747578288', linkLabel: '去微博' },
     { date: '2026-12-07', type: 'festival', title: '大雪', short: '大雪', place: '节气', note: '二十四节气 · 大雪。', link: '' },
-    { date: '2026-12-11', type: 'variety', title: '声生不息·天涯共此时 第四期', short: '声生4', place: '芒果TV / 湖南卫视', note: '官方排播表：第四期正片 + 直拍。', link: 'https://www.mgtv.com', linkLabel: '去芒果', major: true },
+    { date: '2026-12-11', type: 'variety', title: '声生不息·天涯共此时 第四期', short: '声生4', place: '芒果TV / 湖南卫视', note: '官方排播表：第四期正片 + 直拍。', link: SSBX_LINK, linkLabel: '去芒果节目页', major: true },
     ys2('2026-12-12', '12:00', '正片上集', '宇闪上'),
     ys2('2026-12-13', '12:00', '正片下集', '宇闪下'),
     ys2('2026-12-14', '', '衍生上线', '衍生'),
@@ -4012,7 +4131,7 @@
     ys2('2026-12-16', '', '游戏纯享', '游戏'),
     ys2('2026-12-17', '', '花絮合集', '合集'),
     ys2('2026-12-18', '', '精彩抢先看', '抢先'),
-    { date: '2026-12-18', type: 'variety', title: '声生不息·天涯共此时 第五期', short: '声生5', place: '芒果TV / 湖南卫视', note: '官方排播表：第五期正片 + 直拍。', link: 'https://www.mgtv.com', linkLabel: '去芒果', major: true },
+    { date: '2026-12-18', type: 'variety', title: '声生不息·天涯共此时 第五期', short: '声生5', place: '芒果TV / 湖南卫视', note: '官方排播表：第五期正片 + 直拍。', link: SSBX_LINK, linkLabel: '去芒果节目页', major: true },
     ys2('2026-12-19', '12:00', '正片上集', '宇闪上'),
     ys2('2026-12-20', '12:00', '正片下集', '宇闪下'),
     ys2('2026-12-21', '', '衍生上线', '衍生'),
@@ -4240,14 +4359,20 @@
     }
     majorGrid.innerHTML = majors.map(function (event) {
       var d = parseKey(event.date);
-      return '<button type="button" class="major-card" data-date="' + esc(event.date) + '">' +
+      var programUrl = event.type === 'variety' ? safeUrl(event.link) : '';
+      return '<button type="button" class="major-card" data-date="' + esc(event.date) + '"' +
+        (programUrl ? ' data-link="' + esc(programUrl) + '"' : '') + '>' +
         '<span class="major-date">' + (d.getMonth() + 1) + '.' + d.getDate() + ' · 周' + WEEK.charAt(d.getDay()) + '</span>' +
         '<span class="major-title">' + esc(event.title) + '</span>' +
-        '<span class="major-tag">' + TYPE_LABEL[event.type] + '</span>' +
+        '<span class="major-tag">' + TYPE_LABEL[event.type] + (programUrl ? ' · 去节目页 ↗' : '') + '</span>' +
         '</button>';
     }).join('');
     Array.prototype.forEach.call(majorGrid.querySelectorAll('.major-card'), function (card) {
       card.addEventListener('click', function () {
+        if (card.dataset.link) {
+          window.open(card.dataset.link, '_blank', 'noopener');
+          return;
+        }
         selectDate(card.dataset.date, null);
       });
     });
@@ -4975,8 +5100,11 @@
       });
   }
 
-  /* ---------- 实时上升热点：同源读取 hotsearch.json ---------- */
+  /* ---------- 实时上升热点：关键词命中才显示 ---------- */
   var HOTSEARCH_URL = './hotsearch.json';
+  var DOUYIN_HOT_URL = './douyin-hot.json';
+  var HOTSEARCH_KEYWORDS_URL = './hotsearch-keywords.json';
+  var DEFAULT_HOT_KEYWORDS = ['刘耀文', '耀文'];
 
   function hotsearchHeat(value) {
     var n = Number(value);
@@ -4996,123 +5124,530 @@
     return 'https://s.weibo.com/weibo?q=%23' + encodeURIComponent(word) + '%23';
   }
 
-  function renderHotriseUnavailable() {
-    var tag = document.getElementById('hotriseTag');
-    var time = document.getElementById('hotriseTime');
-    var list = document.getElementById('hotriseList');
-    var foot = document.getElementById('hotriseFoot');
-    if (tag) {
-      tag.className = 'tag';
-      tag.textContent = '来源待接入';
-    }
-    if (time) time.textContent = '更新时间 —';
-    if (list) list.innerHTML = '<li class="hotrise-empty">-</li>';
-    if (foot) foot.textContent = '来源待接入；未取得数据时显示「-」，不补数。';
+  function douyinWordUrl(word) {
+    return 'https://www.douyin.com/search/' + encodeURIComponent(word);
   }
 
-  function renderHotrise(data) {
-    var meta = (data && data.meta) || {};
-    var items = data && Array.isArray(data.items) ? data.items : [];
+  function hotFetchJson(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    });
+  }
+
+  function hotKeywordHit(word, keywords) {
+    var text = String(word || '');
+    return keywords.some(function (keyword) { return keyword && text.indexOf(keyword) >= 0; });
+  }
+
+  function hideHotrise() {
+    var section = document.getElementById('hotrise');
+    var list = document.getElementById('hotriseList');
+    if (section) section.hidden = true;
+    if (list) list.innerHTML = '';
+  }
+
+  function renderHotrise(items, meta, keywords) {
+    var section = document.getElementById('hotrise');
     var tag = document.getElementById('hotriseTag');
     var time = document.getElementById('hotriseTime');
     var list = document.getElementById('hotriseList');
     var foot = document.getElementById('hotriseFoot');
+    if (!section || !list) return;
     if (!items.length) {
-      renderHotriseUnavailable();
+      hideHotrise();
       return;
     }
+    section.hidden = false;
 
-    var checked = meta.checked_at ? new Date(meta.checked_at).getTime() : 0;
+    var checked = meta.checked ? new Date(meta.checked).getTime() : 0;
     var stale = checked > 0 && Date.now() - checked > 30 * 60 * 1000;
     if (tag) {
       tag.className = stale ? 'tag tag-est' : 'tag';
-      tag.textContent = stale ? '数据延迟' : '5 分钟快照';
+      tag.textContent = stale ? '数据延迟' : ('命中 ' + items.length + ' 条');
     }
     if (time) {
-      time.textContent = checked ? '更新于 ' + hotsearchClock(meta.checked_at) : '更新时间 —';
-      if (stale) time.textContent += ' · 数据延迟';
+      time.textContent = checked ? ('更新于 ' + hotsearchClock(meta.checked)) : '更新时间 —';
+      if (meta.boards.length) time.textContent += ' · ' + meta.boards.join(' / ');
+      if (stale) time.textContent += ' · 超过 30 分钟未更新';
     }
 
-    if (list) {
-      list.innerHTML = '';
-      items.slice(0, 16).forEach(function (item) {
-        if (!item || !item.word) return;
-        var li = document.createElement('li');
-        li.className = 'hotrise-item';
+    list.innerHTML = '';
+    items.forEach(function (item) {
+      var li = document.createElement('li');
+      li.className = 'hotrise-item';
 
-        var rank = document.createElement('span');
-        rank.className = 'hotrise-rank';
-        rank.textContent = item.rank ? '#' + item.rank : '-';
+      var rank = document.createElement('span');
+      rank.className = 'hotrise-rank';
+      rank.textContent = item.rank ? '#' + item.rank : '-';
 
-        var main = document.createElement('div');
-        main.className = 'hotrise-main';
-        var link = document.createElement('a');
-        link.className = 'hotrise-word';
-        link.textContent = item.word;
-        link.href = item.url || hotsearchWordUrl(item.word);
-        link.target = '_blank';
-        link.rel = 'noopener';
-        main.appendChild(link);
+      var main = document.createElement('div');
+      main.className = 'hotrise-main';
+      var link = document.createElement('a');
+      link.className = 'hotrise-word';
+      link.textContent = item.word;
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      main.appendChild(link);
 
-        var sub = document.createElement('span');
-        sub.className = 'hotrise-sub';
-        if (item.label) {
-          var label = document.createElement('span');
-          label.className = 'hotrise-label' + (item.label === '新' ? ' is-new' : '');
-          label.textContent = item.label;
-          sub.appendChild(label);
-        }
-        if (item.is_new) {
-          var fresh = document.createElement('span');
-          fresh.className = 'hotrise-delta';
-          fresh.textContent = '新上榜';
-          sub.appendChild(fresh);
-        } else if (Number(item.rank_delta) >= 2) {
-          var delta = document.createElement('span');
-          delta.className = 'hotrise-delta';
-          delta.textContent = '↑' + Number(item.rank_delta);
-          sub.appendChild(delta);
-        }
-        if (sub.childNodes.length) main.appendChild(sub);
+      var sub = document.createElement('span');
+      sub.className = 'hotrise-sub';
+      var plat = document.createElement('span');
+      plat.className = 'hotrise-plat';
+      plat.textContent = item.platform;
+      sub.appendChild(plat);
+      var board = document.createElement('span');
+      board.textContent = item.board;
+      sub.appendChild(board);
+      if (item.label) {
+        var label = document.createElement('span');
+        label.className = 'hotrise-label' + (item.label === '新' ? ' is-new' : '');
+        label.textContent = item.label;
+        sub.appendChild(label);
+      }
+      if (item.isNew) {
+        var fresh = document.createElement('span');
+        fresh.className = 'hotrise-delta';
+        fresh.textContent = '新上榜';
+        sub.appendChild(fresh);
+      } else if (Number(item.delta) >= 2) {
+        var delta = document.createElement('span');
+        delta.className = 'hotrise-delta';
+        delta.textContent = '↑' + Number(item.delta);
+        sub.appendChild(delta);
+      }
+      if (item.heatup) {
+        var heatup = document.createElement('span');
+        heatup.className = 'hotrise-heatup';
+        heatup.textContent = '可加热';
+        sub.appendChild(heatup);
+      }
+      main.appendChild(sub);
 
-        var heat = document.createElement('span');
-        heat.className = 'hotrise-heat';
-        heat.textContent = hotsearchHeat(item.hot);
+      var heat = document.createElement('span');
+      heat.className = 'hotrise-heat';
+      heat.textContent = hotsearchHeat(item.hot);
 
-        li.appendChild(rank);
-        li.appendChild(main);
-        li.appendChild(heat);
-        list.appendChild(li);
-      });
+      li.appendChild(rank);
+      li.appendChild(main);
+      li.appendChild(heat);
+      list.appendChild(li);
+    });
+    if (foot) {
+      foot.textContent = '命中关键词：' + keywords.join(' / ') + '；每 5 分钟自动更新，没有命中条目时整块隐藏。';
     }
-    if (foot) foot.textContent = '每 5 分钟自动更新；接口失败时保留上一份快照并标注延迟。';
   }
 
-  function loadHotsearch() {
+  function loadHotrise() {
     if (!window.fetch || location.protocol === 'file:') {
-      renderHotriseUnavailable();
+      hideHotrise();
       return Promise.resolve();
     }
-    return fetch(HOTSEARCH_URL, { cache: 'no-store' })
+    var keywordConfig = hotFetchJson(HOTSEARCH_KEYWORDS_URL).catch(function () { return null; });
+    keywordConfig.then(function (cfg) {
+      var keywords = (cfg && Array.isArray(cfg.keywords) && cfg.keywords.length ? cfg.keywords : DEFAULT_HOT_KEYWORDS)
+        .map(function (k) { return String(k).trim(); })
+        .filter(Boolean);
+      if (!keywords.length) keywords = DEFAULT_HOT_KEYWORDS.slice();
+      var limit = cfg && Number(cfg.limit) > 0 ? Math.min(30, Math.floor(Number(cfg.limit))) : 20;
+
+      Promise.all([
+        hotFetchJson(HOTSEARCH_URL).catch(function () { return null; }),
+        hotFetchJson(DOUYIN_HOT_URL).catch(function () { return null; })
+      ]).then(function (sources) {
+        var weibo = sources[0];
+        var douyin = sources[1];
+        var items = [];
+        var boards = [];
+        var latest = 0;
+
+        if (weibo && Array.isArray(weibo.items)) {
+          boards.push('微博热搜');
+          var wt = weibo.meta && weibo.meta.checked_at ? new Date(weibo.meta.checked_at).getTime() : 0;
+          if (wt > latest) latest = wt;
+          weibo.items.forEach(function (row) {
+            if (!row || !row.word || !hotKeywordHit(row.word, keywords)) return;
+            items.push({
+              platform: '微博',
+              board: '热搜榜',
+              rank: Number(row.rank) || 0,
+              word: String(row.word),
+              hot: Number(row.hot) || 0,
+              label: row.label === '热' || row.label === '新' ? row.label : '',
+              delta: Number(row.rank_delta) || 0,
+              isNew: !!row.is_new,
+              heatup: false,
+              url: /^https?:\/\//i.test(String(row.url || '')) ? row.url : hotsearchWordUrl(row.word)
+            });
+          });
+        }
+
+        if (douyin && Array.isArray(douyin.top)) {
+          boards.push('抖音热搜');
+          var dt = douyin.meta && douyin.meta.checked_at ? new Date(douyin.meta.checked_at).getTime() : 0;
+          if (dt > latest) latest = dt;
+          var douyinBoard = String((douyin.meta && douyin.meta.board) || '热搜总榜');
+          douyin.top.forEach(function (row) {
+            if (!row || !row.word || !hotKeywordHit(row.word, keywords)) return;
+            items.push({
+              platform: '抖音',
+              board: douyinBoard,
+              rank: Number(row.rank) || 0,
+              word: String(row.word),
+              hot: Number(row.hot) || 0,
+              label: '',
+              delta: 0,
+              isNew: false,
+              heatup: /上升/.test(douyinBoard),
+              url: douyinWordUrl(row.word)
+            });
+          });
+        }
+
+        var seen = {};
+        items = items.filter(function (item) {
+          var key = item.platform + '|' + item.word;
+          if (seen[key]) return false;
+          seen[key] = true;
+          return true;
+        }).sort(function (a, b) {
+          return (a.rank || 999) - (b.rank || 999) || a.platform.localeCompare(b.platform);
+        }).slice(0, limit);
+
+        if (!items.length) {
+          hideHotrise();
+          return;
+        }
+        renderHotrise(items, { checked: latest ? new Date(latest).toISOString() : '', boards: boards }, keywords);
+      }).catch(function () {
+        hideHotrise();
+      });
+    });
+  }
+
+  /* ---------- 反黑：Supabase 公开列表 + 管理员通道 ---------- */
+  var ANTI_CONFIG = {
+    url: String(window.SUPABASE_URL || '').trim().replace(/\/+$/, ''),
+    key: String(window.SUPABASE_ANON_KEY || '').trim()
+  };
+  var ANTI_FALLBACK_URL = './antiblack.json';
+  var ANTI_SESSION_KEY = 'manyue.anti.session.v1';
+  var ANTI_TABLE_URL = ANTI_CONFIG.url + '/rest/v1/antiblack_tasks';
+  var antiSession = null;
+
+  function antiConfigured() {
+    return !!(ANTI_CONFIG.url && ANTI_CONFIG.key);
+  }
+  function antiEl(id) {
+    return document.getElementById(id);
+  }
+  function antiStatus(message, kind) {
+    var el = antiEl('antiFormStatus');
+    if (!el) return;
+    el.textContent = message || '';
+    el.className = 'anti-form-status' + (kind ? ' is-' + kind : '');
+  }
+  function antiLoadSession() {
+    try {
+      var raw = localStorage.getItem(ANTI_SESSION_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.access_token || !s.expires_at || Number(s.expires_at) < Date.now()) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function antiSaveSession(session) {
+    antiSession = session;
+    try {
+      if (session) localStorage.setItem(ANTI_SESSION_KEY, JSON.stringify(session));
+      else localStorage.removeItem(ANTI_SESSION_KEY);
+    } catch (e) {}
+    antiSyncUI();
+  }
+  function antiSyncUI() {
+    var note = antiEl('antiConfigNote');
+    var login = antiEl('antiLoginForm');
+    var box = antiEl('antiSession');
+    var upload = antiEl('antiUploadForm');
+    var tag = antiEl('antiAdminTag');
+    var email = antiEl('antiUserEmail');
+    if (!note || !login || !box || !upload) return;
+
+    if (!antiConfigured()) {
+      note.hidden = false;
+      login.hidden = true;
+      box.hidden = true;
+      upload.hidden = true;
+      if (tag) { tag.className = 'tag'; tag.textContent = '未配置'; }
+      antiStatus('未配置 Supabase：反黑列表回退 antiblack.json，无法登录或上传。');
+      return;
+    }
+    note.hidden = true;
+    if (antiSession) {
+      login.hidden = true;
+      box.hidden = false;
+      upload.hidden = false;
+      if (email) email.textContent = antiSession.email || '-';
+      if (tag) { tag.className = 'tag'; tag.textContent = '管理员已登录'; }
+    } else {
+      login.hidden = false;
+      box.hidden = true;
+      upload.hidden = true;
+      if (tag) { tag.className = 'tag'; tag.textContent = '未登录'; }
+    }
+  }
+  function antiTime(value) {
+    if (!value) return '-';
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return '-';
+    return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function antiNormalize(row) {
+    row = row || {};
+    return {
+      id: row.id || '',
+      title: row.title != null ? String(row.title) : '',
+      platform: row.platform != null ? String(row.platform) : '',
+      url: /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '',
+      note: row.note != null ? String(row.note) : '',
+      created_at: row.created_at != null ? String(row.created_at) : ''
+    };
+  }
+  function renderAntiList(rows, sourceLabel, footNote) {
+    var list = antiEl('antiList');
+    var count = antiEl('antiCount');
+    var tag = antiEl('antiSourceTag');
+    var foot = antiEl('antiFoot');
+    if (!list) return;
+    var items = (Array.isArray(rows) ? rows : []).map(antiNormalize).filter(function (item) {
+      return item.title;
+    });
+    if (tag) { tag.className = 'tag'; tag.textContent = sourceLabel; }
+    if (count) count.textContent = items.length + ' 条';
+    if (!items.length) {
+      list.innerHTML = '<p class="anti-empty">暂无可核实的反黑条目；管理员登录后可发布，未核实前保持空列表。</p>';
+    } else {
+      list.innerHTML = items.map(function (item) {
+        return '<article class="anti-item">' +
+          '<div class="anti-item-top"><span class="anti-platform">' + esc(item.platform || '-') + '</span>' +
+          '<span class="anti-item-time">' + antiTime(item.created_at) + '</span></div>' +
+          '<h4>' + esc(item.title) + '</h4>' +
+          (item.note ? '<p>' + esc(item.note) + '</p>' : '') +
+          (item.url ? '<a class="anti-link" href="' + esc(item.url) + '" target="_blank" rel="noopener">查看原文 ↗</a>' : '') +
+          '</article>';
+      }).join('');
+    }
+    if (foot) foot.textContent = footNote || '列表优先读取 Supabase；未配置或读取失败时回退 antiblack.json。未核实前保持「-」。';
+  }
+  function loadAntiJson(label, footNote) {
+    if (!window.fetch || location.protocol === 'file:') {
+      renderAntiList([], label, '本地打开无法读取 antiblack.json；部署后自动加载。');
+      return Promise.resolve();
+    }
+    return fetch(ANTI_FALLBACK_URL, { cache: 'no-store' })
       .then(function (response) {
-        if (!response.ok) throw new Error('hotsearch unavailable');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
         return response.json();
       })
       .then(function (data) {
-        if (!data || !Array.isArray(data.items)) throw new Error('hotsearch malformed');
-        renderHotrise(data);
+        renderAntiList(data && Array.isArray(data.items) ? data.items : [], label, footNote);
       })
       .catch(function () {
-        renderHotriseUnavailable();
+        renderAntiList([], '读取失败', 'antiblack.json 读取失败；未核实前保持空列表，不补数。');
       });
   }
+  function loadAntiList() {
+    if (!antiConfigured()) {
+      return loadAntiJson('本地 JSON · 未配置', '未配置 Supabase：当前显示 antiblack.json；管理员通道暂不可用。');
+    }
+    return fetch(ANTI_TABLE_URL + '?select=id,title,platform,url,note,created_at&order=created_at.desc&limit=100', {
+      cache: 'no-store',
+      headers: { apikey: ANTI_CONFIG.key }
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (rows) {
+        if (!Array.isArray(rows)) throw new Error('malformed');
+        renderAntiList(rows, 'Supabase 实时', '数据来源：Supabase antiblack_tasks；管理员发布后刷新列表。');
+      })
+      .catch(function () {
+        loadAntiJson('本地 JSON · 读取失败', 'Supabase 读取失败，已回退 antiblack.json；未写入的内容不会显示。');
+      });
+  }
+  function antiShowAdmin(show) {
+    var pub = antiEl('antiPublic');
+    var admin = antiEl('antiAdminView');
+    if (!pub || !admin) return;
+    pub.hidden = !!show;
+    admin.hidden = !show;
+    if (show) {
+      antiSyncUI();
+      if (antiSession) loadAntiList();
+      var email = antiEl('antiEmail');
+      if (email && !antiSession) email.focus();
+    }
+  }
+  function initAntiBlack() {
+    if (!antiEl('antiList')) return;
+    antiSession = antiLoadSession();
+    antiSyncUI();
+    loadAntiList();
+
+    var entry = antiEl('antiAdminBtn');
+    var back = antiEl('antiBackBtn');
+    if (entry) entry.addEventListener('click', function () { antiShowAdmin(true); });
+    if (back) back.addEventListener('click', function () { antiShowAdmin(false); });
+
+    var loginForm = antiEl('antiLoginForm');
+    if (loginForm) {
+      loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!antiConfigured()) { antiStatus('未配置 Supabase，无法登录。', 'err'); return; }
+        var email = antiEl('antiEmail').value.trim();
+        var password = antiEl('antiPassword').value;
+        var btn = antiEl('antiLoginBtn');
+        if (!email || !password) { antiStatus('请输入邮箱和密码。', 'err'); return; }
+        btn.disabled = true;
+        btn.textContent = '登录中…';
+        antiStatus('正在验证邮箱密码…');
+        fetch(ANTI_CONFIG.url + '/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          headers: { apikey: ANTI_CONFIG.key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: password })
+        })
+          .then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+              return { response: response, data: data };
+            });
+          })
+          .then(function (result) {
+            var data = result.data || {};
+            if (!result.response.ok || !data.access_token) {
+              var message = result.response.status === 400
+                ? '邮箱或密码不正确；管理员账号需先在 Supabase Auth 中创建。'
+                : '登录失败（HTTP ' + result.response.status + '）。';
+              if (data.error_description) message += ' ' + data.error_description;
+              antiStatus(message, 'err');
+              return;
+            }
+            antiSaveSession({
+              access_token: data.access_token,
+              refresh_token: data.refresh_token || '',
+              email: (data.user && data.user.email) || email,
+              expires_at: Date.now() + ((Number(data.expires_in) || 3600) - 60) * 1000
+            });
+            antiEl('antiPassword').value = '';
+            antiStatus('已登录，可以在下方发布条目。', 'ok');
+            loadAntiList();
+          })
+          .catch(function () {
+            antiStatus('网络连接失败，请稍后再试。', 'err');
+          })
+          .then(function () {
+            btn.disabled = false;
+            btn.textContent = '登录';
+          });
+      });
+    }
+
+    var logout = antiEl('antiLogoutBtn');
+    if (logout) {
+      logout.addEventListener('click', function () {
+        if (antiSession && antiConfigured()) {
+          fetch(ANTI_CONFIG.url + '/auth/v1/logout', {
+            method: 'POST',
+            headers: { apikey: ANTI_CONFIG.key, Authorization: 'Bearer ' + antiSession.access_token }
+          }).catch(function () {});
+        }
+        antiSaveSession(null);
+        antiStatus('已退出登录。');
+      });
+    }
+
+    var uploadForm = antiEl('antiUploadForm');
+    if (uploadForm) {
+      uploadForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!antiConfigured()) { antiStatus('未配置 Supabase，无法上传。', 'err'); return; }
+        if (!antiSession) { antiStatus('请先登录管理员账号。', 'err'); return; }
+        var title = antiEl('antiTitle').value.trim();
+        if (!title) { antiStatus('标题不能为空。', 'err'); return; }
+        var url = antiEl('antiUrl').value.trim();
+        var payload = {
+          title: title,
+          platform: antiEl('antiPlatform').value.trim() || null,
+          url: /^https?:\/\//i.test(url) ? url : null,
+          note: antiEl('antiNote').value.trim() || null
+        };
+        var timeValue = antiEl('antiTime').value;
+        if (timeValue) {
+          var parsed = new Date(timeValue);
+          if (!isNaN(parsed.getTime())) payload.created_at = parsed.toISOString();
+        }
+        var btn = antiEl('antiSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = '发布中…';
+        antiStatus('正在写入 Supabase…');
+        fetch(ANTI_TABLE_URL, {
+          method: 'POST',
+          headers: {
+            apikey: ANTI_CONFIG.key,
+            Authorization: 'Bearer ' + antiSession.access_token,
+            'Content-Type': 'application/json',
+            Prefer: 'return=representation'
+          },
+          body: JSON.stringify(payload)
+        })
+          .then(function (response) {
+            return response.text().then(function (text) {
+              return { response: response, text: text };
+            });
+          })
+          .then(function (result) {
+            var status = result.response.status;
+            if (status === 200 || status === 201) {
+              antiStatus('发布成功，列表已刷新。', 'ok');
+              uploadForm.reset();
+              loadAntiList();
+              return;
+            }
+            if (status === 401) {
+              antiSaveSession(null);
+              antiStatus('登录已失效，请重新登录后再发布。', 'err');
+              return;
+            }
+            if (status === 403) {
+              antiStatus('当前账号没有写入权限：请确认 Supabase RLS 策略允许已登录管理员写入。', 'err');
+              return;
+            }
+            var detail = '';
+            try {
+              var body = JSON.parse(result.text);
+              detail = (body && (body.message || body.hint || body.details)) || '';
+            } catch (e) {}
+            antiStatus('发布失败（HTTP ' + status + '）' + (detail ? '：' + detail : '') + '；未写入任何内容。', 'err');
+          })
+          .catch(function () {
+            antiStatus('网络连接失败，未写入任何内容；请稍后再试。', 'err');
+          })
+          .then(function () {
+            btn.disabled = false;
+            btn.textContent = '发布条目';
+          });
+      });
+    }
+  }
+  initAntiBlack();
 
   snapshotTasks();
   renderRecords();
   activateView(savedView() || 'calendar', { keepScroll: true });
   loadExternalData().then(loadLiveData, loadLiveData);
   loadLywMetrics();
-  loadHotsearch();
+  loadHotrise();
 
 })();
 </script>
