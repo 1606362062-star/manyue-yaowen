@@ -3098,6 +3098,7 @@
   body.theme-b .ght-table td:first-child { text-align: left; }
   body.theme-b .ght-table tbody tr:last-child td { border-bottom: 0; }
   body.theme-b .ght-table tr.is-mark td { background: rgba(141, 150, 162, .13); font-weight: 600; }
+  body.theme-b .ght-table td.ght-empty { text-align: center; color: #9a9da2; font-size: 9px; white-space: normal; padding: 12px 8px; }
 
   /* 数据页 · 综艺：节目切换 / 站内榜 / 第三方指数 */
   .pg-tabs { display: flex; gap: 4px; margin: 0 0 14px; padding: 4px; border-radius: 14px; background: rgba(141, 150, 162, .10); }
@@ -4235,21 +4236,33 @@
     return n > 0 ? '+' + heatInt(n) : heatInt(n);
   }
   function heatTableHtml(goal, data) {
-    if (!goal || goal.metric !== 'ys2' || !data || !Array.isArray(data.broadcasts)) return '';
-    var entries = data.broadcasts
+    if (!goal || goal.metric !== 'ys2') return '';
+    var entries = data && Array.isArray(data.broadcasts) ? data.broadcasts : [];
+    entries = entries
       .filter(function (item) { return item && Array.isArray(item.points); })
       .sort(function (a, b) { return (Date.parse(a.start || '') || 0) - (Date.parse(b.start || '') || 0); });
-    if (!entries.length) return '';
-    var latest = entries[entries.length - 1];
-    var points = latest.points
+    var latest = entries.length ? entries[entries.length - 1] : null;
+    var points = latest ? latest.points
       .map(function (p) {
         var t = Date.parse(p && p.t);
         var v = Number(p && p.v);
         return isFinite(t) && isFinite(v) ? { t: t, v: v } : null;
       })
       .filter(Boolean)
-      .sort(function (a, b) { return a.t - b.t; });
-    if (points.length < 2) return '';
+      .sort(function (a, b) { return a.t - b.t; }) : [];
+    if (points.length < 2) {
+      var next = nextBroadcast();
+      var nextText = next
+        ? '下一场 ' + (heatBj(next.t).getUTCMonth() + 1) + '月' + heatBj(next.t).getUTCDate() + '日 ' + heatClock(next.t) + ' · ' + esc(next.short || '正片')
+        : '以官方上线时间为准';
+      return '<div class="goal-heat-table">' +
+        '<p class="ght-title">开播热度数据（正片开播后每 10 分钟记录）</p>' +
+        '<div class="ght-wrap"><table class="ght-table">' +
+        '<thead><tr><th>时间</th><th>热度数值</th><th>较上一次增量</th><th>较开播累计增量</th></tr></thead>' +
+        '<tbody><tr><td colspan="4" class="ght-empty">' + nextText + ' 开播后自动生成</td></tr></tbody>' +
+        '</table></div>' +
+        '</div>';
+    }
     var first = points[0].v;
     var rows = points.map(function (point, index) {
       var delta = index ? point.v - points[index - 1].v : null;
@@ -4273,6 +4286,19 @@
       '<tbody>' + rows + '</tbody>' +
       '</table></div>' +
       '</div>';
+  }
+  /* 下一场宇宙闪烁请注意2正片（北京时间） */
+  function nextBroadcast() {
+    if (typeof EVENTS === 'undefined' || !EVENTS) return null;
+    var now = Date.now();
+    var list = EVENTS.filter(function (ev) {
+      return ev && ev.type === 'variety' && /宇宙闪烁请注意2/.test(ev.title || '') && /正片/.test(ev.title || '');
+    }).map(function (ev) {
+      var t = Date.parse(String(ev.date) + 'T' + (/^\d{2}:\d{2}$/.test(ev.time || '') ? ev.time : '12:00') + ':00+08:00');
+      return { t: t, short: ev.short || '正片' };
+    }).filter(function (item) { return isFinite(item.t) && item.t >= now - 300000; });
+    list.sort(function (a, b) { return a.t - b.t; });
+    return list.length ? list[0] : null;
   }
 
   /* 曲线节点：点按/悬停显示该点时间与热度 */
