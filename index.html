@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>满月陪耀文 · 日历记录站</title>
 <meta name="description" content="满月陪耀文，做你想做的。刘耀文的行程日历、月亮来信、任务打卡、外务数据与综艺更新记录。" />
-<meta name="theme-color" content="#fcfcfd" />
+<meta name="theme-color" content="#ececed" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fcfcfd'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23b9c0c8' stroke-width='2'/%3E%3Ccircle cx='26' cy='27' r='2.6' fill='%23d9dfe7'/%3E%3Ccircle cx='38' cy='36' r='2' fill='%23e2e7ee'/%3E%3C/svg%3E" />
 <style>
   :root {
@@ -2120,8 +2120,467 @@
     .theme-a .variety-flag { display: none; }
   }
 </style>
+
+<style id="theme-b-override">
+  /* ===== B · 月霞：纯中性银灰玻璃视觉，无紫调、无粉色铺色 ===== */
+  body.theme-b {
+    --site-bg: #ececed;
+    --site-fg: #222427;
+    --site-muted: #6f7278;
+    --site-border: rgba(255, 255, 255, .85);
+    --site-surface: rgba(255, 255, 255, .72);
+    --site-accent: #2a2c30;
+    --site-on-accent: #ffffff;
+    --site-radius: 18px;
+    --pink: #c6c9ce;
+    --pink-soft: rgba(255, 255, 255, .6);
+    --pink-ink: #4a4c50;
+    color: #222427;
+    background:
+      radial-gradient(130% 70% at 104% -8%, rgba(206, 208, 212, .42) 0%, rgba(214, 216, 219, .16) 36%, rgba(214, 216, 219, 0) 60%),
+      radial-gradient(90% 55% at -16% 6%, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, 0) 58%),
+      linear-gradient(165deg, #f4f4f5 0%, #e4e5e6 46%, #ececed 100%);
+    background-attachment: fixed;
+  }
+  body.theme-b::before {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    left: -80px;
+    top: 40px;
+    width: 560px;
+    height: 280px;
+    transform: rotate(-16deg);
+    filter: blur(24px);
+    pointer-events: none;
+    background: linear-gradient(100deg,
+      rgba(255, 255, 255, 0) 12%,
+      rgba(196, 198, 202, .30) 38%,
+      rgba(198, 199, 201, .22) 50%,
+      rgba(216, 217, 219, .30) 66%,
+      rgba(255, 255, 255, 0) 88%);
+  }
+  body.theme-b .wrap {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 32px, 1120px);
+    padding-top: 26px;
+  }
+  body.theme-b .hero { padding: 0 4px; }
+  body.theme-b .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  body.theme-b .hero-copy { min-width: 0; }
+  body.theme-b .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: .22em;
+    color: #828489;
+  }
+  body.theme-b .eyebrow::before { content: ""; width: 16px; height: 1px; background: currentColor; opacity: .5; }
+  body.theme-b .hero h1 {
+    margin: 10px 0 0;
+    font-size: 31px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: .02em;
+    color: #202225;
+  }
+  body.theme-b .hero h1 span:first-child { display: block; font-size: inherit; }
+  body.theme-b .hero h1 span:last-child {
+    display: block;
+    margin-top: 4px;
+    font-size: 23px;
+    font-weight: 300;
+    letter-spacing: .1em;
+    color: #56585c;
+  }
+  body.theme-b .moon-wrap {
+    position: relative;
+    flex: none;
+    width: 88px;
+    height: 88px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  body.theme-b .moon-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .5) 36%, rgba(198, 201, 206, .26) 56%, rgba(198, 201, 206, 0) 74%);
+  }
+  body.theme-b .moon-wrap::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .7);
+    box-shadow: 0 0 26px rgba(255, 255, 255, .85), 0 0 54px rgba(130, 133, 138, .16);
+  }
+  body.theme-b .moon-svg {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    filter: drop-shadow(0 10px 18px rgba(98, 101, 106, .25));
+  }
+  body.theme-b .hero-moon-img { position: absolute; inset: 6px; display: none; border-radius: 50%; overflow: hidden; background: #e9eaec; z-index: 1; }
+  body.theme-b .hero-moon-img img { position: absolute; left: -152%; top: -75%; width: 316%; height: auto; max-width: none; filter: saturate(.32) contrast(1.1) brightness(1.08); }
+  body.theme-b .hero-moon-img::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(120% 120% at 38% 34%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 46%), linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 40%, rgba(40, 42, 46, .24) 100%); }
+  body.theme-b .moon-wrap.has-photo .moon-svg { display: none; }
+  body.theme-b .moon-wrap.has-photo .hero-moon-img { display: block; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85), inset 0 -10px 18px rgba(40, 42, 46, .18); }
+  body.theme-b .lede { margin-top: 14px; max-width: 36em; font-size: 12.5px; line-height: 1.7; color: #6f7278; }
+  body.theme-b .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+  body.theme-b .stat {
+    padding: 10px 11px 9px;
+    background: rgba(255, 255, 255, .55);
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(82, 84, 88, .10);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  body.theme-b .stat span { display: block; margin-bottom: 3px; font-size: 9px; letter-spacing: .1em; color: #727478; }
+  body.theme-b .stat b { font-size: 17px; font-weight: 600; color: #222427; }
+  body.theme-b .stat b span { display: inline; margin: 0; font-size: inherit; letter-spacing: inherit; color: inherit; }
+  body.theme-b .stat i { margin-left: 2px; font-size: 9px; font-style: normal; color: #7c7e82; }
+
+  body.theme-b .section-head { align-items: baseline; margin: 24px 4px 10px; }
+  body.theme-b .section-head h2 { font-size: 16px; font-weight: 600; color: #26282b; }
+  body.theme-b .section-sub { font-size: 11px; color: #7c7e82; }
+  body.theme-b .tag {
+    padding: 1px 8px;
+    font-size: 9.5px;
+    letter-spacing: .04em;
+    color: #5c5f63;
+    background: rgba(255, 255, 255, .55);
+    border: 1px solid rgba(255, 255, 255, .9);
+  }
+  body.theme-b .tag-real,
+  body.theme-b .tag-local,
+  body.theme-b .tag-sample,
+  body.theme-b .tag-est { color: #4d5054; border-color: rgba(122, 125, 130, .45); background: rgba(255, 255, 255, .55); }
+
+  body.theme-b .card,
+  body.theme-b .letter-notify,
+  body.theme-b .task-card,
+  body.theme-b .program-card,
+  body.theme-b .variety-card,
+  body.theme-b .records-card,
+  body.theme-b .stat-card,
+  body.theme-b .account-mini {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .88), rgba(255, 255, 255, .70));
+    border: 1px solid rgba(255, 255, 255, .92);
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(76, 78, 82, .12), 0 28px 70px rgba(120, 123, 128, .10), inset 0 1px 0 #fff;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  body.theme-b .cal-card { padding: 14px 12px 12px; border-radius: 24px; }
+  body.theme-b .letter-notify { padding: 13px 14px 9px; border-radius: 22px; }
+  body.theme-b .task-card { padding: 14px; }
+  body.theme-b .program-card { padding: 14px; }
+  body.theme-b .variety-card { border-radius: 22px; overflow: hidden; }
+  body.theme-b .records-card { padding: 14px; }
+  body.theme-b .stat-card { padding: 13px 14px; }
+  body.theme-b .account-mini { border-radius: 16px; padding: 9px 11px; }
+
+  body.theme-b .cal-month strong { font-size: 13.5px; color: #2a2c2f; }
+  body.theme-b .icon-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .9);
+    background: rgba(255, 255, 255, .6);
+    color: #5f6165;
+    font-size: 13px;
+  }
+  body.theme-b .icon-btn:hover { background: rgba(255, 255, 255, .9); border-color: #fff; }
+  body.theme-b .today-btn {
+    border: 1px solid rgba(255, 255, 255, .9);
+    background: rgba(255, 255, 255, .55);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 10px;
+    color: #5f6165;
+  }
+  body.theme-b .today-btn:hover { background: rgba(255, 255, 255, .9); }
+  body.theme-b .cal-filters { gap: 6px; padding-bottom: 9px; }
+  body.theme-b .filter-chip {
+    min-height: 26px;
+    padding: 3px 10px;
+    font-size: 10px;
+    letter-spacing: .04em;
+    border: 1px solid rgba(255, 255, 255, .85);
+    background: rgba(255, 255, 255, .45);
+    color: #727478;
+  }
+  body.theme-b .filter-chip.is-active {
+    background: #222427;
+    border-color: #222427;
+    color: #ffffff;
+    font-weight: 500;
+    box-shadow: 0 6px 14px rgba(34, 36, 39, .2);
+  }
+  body.theme-b .cal-weekdays span { font-size: 9.5px; letter-spacing: .06em; color: #93969b; }
+  body.theme-b .cal-grid { gap: 3px; }
+  body.theme-b .cal-cell {
+    min-height: 56px;
+    padding: 4px 3px 3px;
+    gap: 2px;
+    border-radius: 10px;
+  }
+  body.theme-b .cal-cell.has-events { background: rgba(255, 255, 255, .55); }
+  body.theme-b .cal-cell:hover { background: rgba(255, 255, 255, .78); }
+  body.theme-b .cal-cell.is-selected { background: rgba(255, 255, 255, .9); border-color: rgba(255, 255, 255, .95); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9); }
+  body.theme-b .cal-cell.is-selected:not(.is-today) .day-num { color: #2b2d30; font-weight: 600; box-shadow: inset 0 0 0 1.5px #7d8085; }
+  body.theme-b .day-num { width: 18px; height: 17px; font-size: 10px; color: #484a4e; }
+  body.theme-b .cal-cell.is-today {
+    background: radial-gradient(circle at 50% 24%, rgba(255, 255, 255, .95), rgba(244, 245, 246, .55) 72%);
+  }
+  body.theme-b .cal-cell.is-today .day-num {
+    background: #fff;
+    border-color: transparent;
+    color: #2b2d30;
+    font-weight: 700;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .85), inset 0 0 0 1px #7d8085;
+  }
+  /* 已过日期：淡灰底 + 灰日期 + 褪色条目，与未来日期明确区分 */
+  body.theme-b .cal-cell.is-past { background: rgba(122, 126, 132, .07); }
+  body.theme-b .cal-cell.is-past.has-events { background: rgba(122, 126, 132, .10); }
+  body.theme-b .cal-cell.is-past .day-num { color: #a4a8ae; opacity: 1; }
+  body.theme-b .cal-cell.is-past .event-stack { opacity: .5; filter: grayscale(.35); }
+  body.theme-b .cal-cell.is-past:hover { background: rgba(122, 126, 132, .14); }
+  body.theme-b .cal-cell.is-past.is-selected { background: rgba(255, 255, 255, .82); border-color: rgba(255, 255, 255, .95); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9); }
+  body.theme-b .event-pill {
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 8px;
+    line-height: 1.35;
+    font-weight: 500;
+    background: rgba(236, 238, 240, .95);
+    color: #56585c;
+  }
+  body.theme-b .event-pill.type-schedule { background: rgba(240, 241, 242, .92); color: #65676b; }
+  body.theme-b .event-pill.type-variety { background: rgba(232, 234, 237, .95); color: #54575b; }
+  body.theme-b .event-pill.type-live { background: rgba(236, 239, 240, .95); color: #5f6366; }
+  body.theme-b .event-pill.type-offline { background: rgba(238, 236, 232, .95); color: #62605c; }
+  body.theme-b .event-pill.type-sale { background: rgba(234, 234, 232, .95); color: #5c5c58; }
+  body.theme-b .event-pill.type-birthday { background: rgba(222, 224, 227, .95); color: #4b4d51; }
+  body.theme-b .event-pill.type-festival { background: rgba(239, 240, 241, .9); color: #707276; }
+  body.theme-b .event-pill.is-focused { outline: 1.5px solid #6f7885; }
+  body.theme-b .event-more { font-size: 7px; color: #93969b; }
+  body.theme-b .cal-major { color: #8f9298; }
+  body.theme-b .cal-legend { gap: 5px 11px; font-size: 9.5px; color: #7c7e82; }
+  body.theme-b .dot { width: 4px; height: 4px; }
+  body.theme-b .dot-schedule { background: #aeb0b4; }
+  body.theme-b .dot-variety { background: #b3b7bc; }
+  body.theme-b .dot-live { background: #c0c3c7; }
+  body.theme-b .dot-offline { background: #c6c3bd; }
+  body.theme-b .dot-sale { background: #c4c1bb; }
+  body.theme-b .dot-birthday { background: #909399; }
+  body.theme-b .dot-festival { background: #c3c5c8; }
+  body.theme-b .major-mark { color: #8f9298; }
+
+  body.theme-b .day-detail { border-top-color: rgba(198, 200, 204, .8); }
+  body.theme-b .detail-date { color: #2a2c2f; }
+  body.theme-b .entry {
+    border: 1px solid rgba(255, 255, 255, .92);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .6);
+  }
+  body.theme-b .entry.is-focused { background: #fff; border-color: #8d9299; box-shadow: 0 0 0 2px rgba(120, 124, 130, .14); }
+  body.theme-b .type-chip { padding: 0 7px; font-size: 9.5px; color: #5c5f63; border-color: #e4e6e9; background: #f3f4f5; }
+  body.theme-b .type-variety { color: #4f5257; border-color: #dfe1e4; background: #eceef0; }
+  body.theme-b .type-festival { color: #6f7276; border-color: #e6e7e9; background: #f4f5f6; }
+  body.theme-b .type-birthday { color: #55585d; border-color: #e2e3e6; background: #eef0f2; }
+  body.theme-b .entry-link,
+  body.theme-b .letter-go,
+  body.theme-b .variety-link,
+  body.theme-b .notice-item-link { color: #4a4c50; border-bottom-color: #c9ccd1; }
+  body.theme-b .entry-link:hover,
+  body.theme-b .letter-go:hover,
+  body.theme-b .variety-link:hover,
+  body.theme-b .notice-item-link:hover { border-bottom-color: #6f7278; }
+  body.theme-b .major-card {
+    border: 1px solid rgba(255, 255, 255, .9);
+    background: rgba(255, 255, 255, .55);
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(82, 84, 88, .08);
+  }
+  body.theme-b .major-card:hover { background: rgba(255, 255, 255, .9); border-color: #fff; }
+  body.theme-b .major-empty { border-color: rgba(198, 200, 204, .8); background: rgba(255, 255, 255, .35); }
+
+  body.theme-b .letters-meta { border-bottom-color: rgba(255, 255, 255, .9); }
+  body.theme-b .notify-label { letter-spacing: .14em; color: #828489; }
+  body.theme-b .notify-label::before { width: 16px; background: currentColor; }
+  body.theme-b .notify-text { font-size: 12.5px; color: #222427; }
+  body.theme-b .notify-meta { font-size: 9.5px; color: #7c7e82; }
+  body.theme-b .notify-unread {
+    padding: 1px 8px;
+    border: 1px solid rgba(122, 125, 130, .5);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .55);
+    color: #4a4c50;
+    font-size: 9px;
+  }
+  body.theme-b .mini-btn {
+    border: 1px solid rgba(255, 255, 255, .9);
+    background: rgba(255, 255, 255, .55);
+    border-radius: 999px;
+    color: #4a4c50;
+  }
+  body.theme-b .mini-btn:hover { background: rgba(255, 255, 255, .95); }
+  body.theme-b .letters-panel { border-top-color: rgba(255, 255, 255, .9); }
+  body.theme-b .letter { border-bottom-color: rgba(255, 255, 255, .9); }
+  body.theme-b .letter-source { font-size: 12px; color: #26282b; }
+  body.theme-b .letter-time { color: #7c7e82; }
+  body.theme-b .letter-text { color: #3b3d41; }
+  body.theme-b .letter.is-read { opacity: .55; }
+  body.theme-b .letter-read {
+    border: 1px solid rgba(255, 255, 255, .95);
+    background: rgba(255, 255, 255, .6);
+    border-radius: 999px;
+    color: #6f7278;
+  }
+  body.theme-b .letter-read[aria-pressed="true"] { border-color: #cfd2d6; background: rgba(255, 255, 255, .92); color: #3f4347; }
+  body.theme-b .letter-note { color: #7c7e82; }
+
+  body.theme-b .segmented {
+    background: rgba(255, 255, 255, .5);
+    border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: inset 0 1px 0 #fff;
+  }
+  body.theme-b .segmented button[aria-selected="true"] {
+    background: #222427;
+    border-color: #222427;
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(34, 36, 39, .18);
+  }
+  body.theme-b .checkin { border-bottom-color: rgba(255, 255, 255, .9); }
+  body.theme-b .streak-num { color: #222427; }
+  body.theme-b .btn-primary { background: #222427; }
+  body.theme-b .btn-primary:hover { background: #3a3d42; }
+  body.theme-b .btn-ghost { border-color: rgba(122, 125, 130, .35); background: rgba(255, 255, 255, .45); }
+  body.theme-b .task-list li + li { border-top-color: rgba(255, 255, 255, .9); }
+  body.theme-b .task-list input[type="checkbox"] { border-color: #c3c7cc; background: rgba(255, 255, 255, .8); }
+  body.theme-b .task-list input[type="checkbox"]:checked { background: #2a2c30; border-color: #2a2c30; }
+  body.theme-b .account-actions .btn-ghost.is-marked { border-color: #c3c7cc; background: rgba(255, 255, 255, .8); color: #3f4347; }
+  body.theme-b .mark-status.has-mark { color: #3f4347; }
+
+  body.theme-b .program-top h3 { font-size: 15px; }
+  body.theme-b .program-value { color: #232528; font-size: 15px; }
+  body.theme-b .program-sub { font-size: 11px; color: #7c7e82; }
+  body.theme-b .program-note { font-size: 11px; color: #6f7278; }
+  body.theme-b .source-group-head { border-bottom-color: rgba(255, 255, 255, .9); }
+  body.theme-b .source-item { border-bottom-color: rgba(198, 200, 204, .55); }
+  body.theme-b .source-value { color: #7c7e82; }
+  body.theme-b .source-value.is-real { color: #2b2d31; }
+  body.theme-b .badge {
+    color: #5a5d62;
+    border-color: rgba(255, 255, 255, .95);
+    background: rgba(255, 255, 255, .55);
+  }
+  body.theme-b .badge-ok { color: #3f4348; border-color: #cfd2d6; background: rgba(228, 230, 233, .9); }
+  body.theme-b .badge-login,
+  body.theme-b .badge-mini,
+  body.theme-b .badge-app,
+  body.theme-b .badge-block,
+  body.theme-b .badge-none { color: #6a6d72; border-color: rgba(255, 255, 255, .95); background: rgba(255, 255, 255, .5); }
+  body.theme-b .data-foot { border-top-color: rgba(255, 255, 255, .9); }
+  body.theme-b .other-head { border-bottom-color: rgba(255, 255, 255, .9); }
+  body.theme-b .mini-record { border-radius: 16px; }
+  body.theme-b .record-list li { border-bottom-color: rgba(198, 200, 204, .55); }
+  body.theme-b .record-value { color: #4a4c50; font-weight: 600; }
+
+  body.theme-b .variety-row { border-bottom-color: rgba(255, 255, 255, .9); }
+  body.theme-b .variety-date strong { color: #2a2c2f; }
+  body.theme-b .variety-flag { color: #5c5f63; background: rgba(255, 255, 255, .6); border-color: rgba(255, 255, 255, .95); }
+  body.theme-b .variety-title:hover { color: #222427; }
+  body.theme-b .stat-value { color: #222427; }
+  body.theme-b .record-history li { border-bottom-color: rgba(198, 200, 204, .55); }
+  body.theme-b .record-history .rh-value.is-strong { color: #3f4347; }
+
+  body.theme-b footer { border-top-color: rgba(255, 255, 255, .9); }
+
+  body.theme-b .tabbar {
+    background: linear-gradient(180deg, rgba(236, 236, 237, 0) 0%, rgba(236, 236, 237, .86) 40%, rgba(236, 236, 237, .98) 100%);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  }
+  body.theme-b .tabbar-inner {
+    width: min(100%, 540px);
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, .72);
+    box-shadow: 0 14px 34px rgba(76, 78, 82, .18), inset 0 1px 0 #fff;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  body.theme-b .tab-btn { border-radius: 16px; color: #7c7e82; }
+  body.theme-b .tab-btn svg { width: 18px; height: 18px; }
+  body.theme-b .tab-btn span { font-size: 9.5px; }
+  body.theme-b .tab-btn:hover { background: rgba(255, 255, 255, .7); color: #3b3e42; }
+  body.theme-b .tab-btn[aria-selected="true"] {
+    background: #222427;
+    border-color: #222427;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(34, 36, 39, .2);
+  }
+  body.theme-b .tab-btn[aria-selected="true"]:hover { background: #34373b; }
+
+  body.theme-b .notice-overlay { background: rgba(30, 32, 36, .32); }
+  body.theme-b .notice-dialog {
+    border: 1px solid rgba(255, 255, 255, .95);
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(250, 250, 251, .9));
+    box-shadow: 0 24px 60px rgba(34, 37, 42, .24), inset 0 1px 0 #fff;
+  }
+  body.theme-b .notice-close { border-color: rgba(122, 125, 130, .3); background: rgba(255, 255, 255, .7); border-radius: 50%; }
+  body.theme-b .notice-item { border: 1px solid rgba(198, 200, 204, .5); background: rgba(255, 255, 255, .6); border-radius: 12px; }
+
+  @media (min-width: 620px) {
+    body.theme-b .hero h1 { font-size: 34px; }
+    body.theme-b .hero h1 span:last-child { font-size: 24px; }
+    body.theme-b .cal-cell { min-height: 74px; }
+    body.theme-b .day-num { font-size: 11.5px; }
+    body.theme-b .event-pill { font-size: 9px; padding: 1px 3px; }
+    body.theme-b .event-more { font-size: 8.5px; }
+    body.theme-b .tab-btn span { font-size: 10.5px; }
+  }
+  @media (min-width: 980px) {
+    body.theme-b .wrap { padding-top: 34px; }
+    body.theme-b .hero { padding: 0 4px; }
+    body.theme-b .hero h1 { font-size: 40px; }
+    body.theme-b .hero h1 span:last-child { font-size: 26px; }
+    body.theme-b .moon-wrap { width: 104px; height: 104px; }
+    body.theme-b .moon-svg { width: 104px; height: 104px; }
+    body.theme-b .cal-cell { min-height: 88px; }
+    body.theme-b .event-pill { font-size: 9.5px; }
+    body.theme-b .tabbar-inner { width: min(100%, 560px); padding: 7px; }
+    body.theme-b .tab-btn { min-height: 50px; }
+    body.theme-b .tab-btn svg { width: 20px; height: 20px; }
+  }
+  @media (max-width: 359px) {
+    body.theme-b .wrap { width: calc(100% - 24px); }
+    body.theme-b .hero h1 { font-size: 28px; }
+    body.theme-b .hero h1 span:last-child { font-size: 21px; }
+    body.theme-b .moon-wrap { width: 76px; height: 76px; }
+    body.theme-b .moon-svg { width: 76px; height: 76px; }
+    body.theme-b .event-pill { font-size: 7.5px; }
+    body.theme-b .variety-row { grid-template-columns: 40px minmax(0, 1fr) auto; }
+    body.theme-b .variety-flag { display: none; }
+  }
+</style>
 </head>
-<body class="theme-a">
+<body class="theme-b">
 <div class="wrap">
 
   <header class="hero">
@@ -2130,7 +2589,7 @@
         <span class="eyebrow">满月 · 记录站</span>
         <h1><span>满月陪耀文</span><span>做你想做的</span></h1>
       </div>
-      <div class="moon-wrap" aria-hidden="true">
+      <div class="moon-wrap has-photo" aria-hidden="true">
         <svg class="moon-svg" viewBox="0 0 120 120" aria-hidden="true">
           <defs>
             <radialGradient id="moonGrad" cx="35%" cy="30%" r="78%">
@@ -2145,9 +2604,10 @@
           <circle class="moon-crater" cx="71" cy="68" r="4.2" fill="#dfe5ec" opacity=".6"/>
           <circle class="moon-crater" cx="54" cy="72" r="2.4" fill="#e7ecf2" opacity=".6"/>
         </svg>
+        <div class="hero-moon-img"><img src="./assets/moon.jpg" alt="" /></div>
       </div>
     </div>
-    <p class="lede">行程、来信、打卡与外务，按日历慢慢整理。示例数据都标了「示例」，真实数据标日期与来源。</p>
+    <p class="lede">行程、来信、打卡与外务，按日历慢慢整理。事实与推算分开标注，真实数据标日期与来源。</p>
     <div class="stats hero-stats" aria-label="今日概览">
       <div class="stat"><span>今日任务</span><b><span id="heroTaskDone">0</span><i>/ <span id="heroTaskTotal">4</span></i></b></div>
       <div class="stat"><span>连续打卡</span><b><span id="heroStreak">0</span><i>天</i></b></div>
@@ -2165,7 +2625,7 @@
             <h2 id="cal-title">行程日历</h2>
             <p class="section-sub">月视图 · 格内直接看条目 · 点日期展开当天</p>
           </div>
-          <span class="tag tag-sample" id="calTag">示例日程</span>
+          <span class="tag tag-real" id="calTag">事实 + 推算</span>
         </div>
 
         <div class="card cal-card">
@@ -2182,6 +2642,7 @@
             <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
             <button class="filter-chip" type="button" data-filter="schedule" aria-pressed="false">行程</button>
             <button class="filter-chip" type="button" data-filter="variety" aria-pressed="false">综艺</button>
+            <button class="filter-chip" type="button" data-filter="festival" aria-pressed="false">节日</button>
             <button class="filter-chip" type="button" data-filter="sale" aria-pressed="false">周边</button>
             <button class="filter-chip" type="button" data-filter="birthday" aria-pressed="false">生日</button>
           </div>
@@ -2194,11 +2655,9 @@
               <div class="cal-grid" id="calGrid" role="grid" aria-label="行程月历"></div>
 
               <div class="cal-legend" aria-hidden="true">
-                <span><i class="dot dot-schedule"></i>行程 · 待确认</span>
+                <span><i class="dot dot-schedule"></i>行程</span>
                 <span><i class="dot dot-variety"></i>综艺</span>
-                <span><i class="dot dot-live"></i>直播</span>
-                <span><i class="dot dot-offline"></i>线下</span>
-                <span><i class="dot dot-sale"></i>周边</span>
+                <span><i class="dot dot-festival"></i>节日 · 节气</span>
                 <span><i class="dot dot-birthday"></i>生日</span>
                 <span><i class="major-mark">◆</i>本月大事</span>
               </div>
@@ -2223,7 +2682,7 @@
           <div class="notify-main">
             <span class="notify-label" id="letters-title">月亮来信</span>
             <p class="notify-text" id="letterNotifyText">刘耀文本人 · 2 小时前：发微博了</p>
-            <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span><span id="letterNotifyMeta"> · 自动检测未接入 · 本地已读 · 示例动态</span></p>
+            <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span><span id="letterNotifyMeta"> · 每 10 分钟自动检测 · 本地已读 · 微博公开访客页</span></p>
           </div>
           <div class="notify-actions">
             <button class="mini-btn" id="lettersToggle" type="button" aria-expanded="false" aria-controls="lettersPanel">查看来信</button>
@@ -2289,7 +2748,7 @@
             </li>
           </ul>
 
-          <p class="fine letter-note" id="letterLiveNote">自动检测：每 10 分钟读取一次微博公开访客页；未加载到快照时显示示例，登录与本地已读仍由你控制。</p>
+          <p class="fine letter-note" id="letterLiveNote">每 10 分钟读取一次微博公开访客页；快照读取失败时保留上一次内容，不显示报错。</p>
         </div>
       </section>
     </section>
@@ -2386,7 +2845,7 @@
         <div class="section-head">
           <div>
             <h2 id="outbound-title">外务数据</h2>
-            <p class="section-sub" id="outboundSub">14 个源状态看板 · 2 项已接入</p>
+            <p class="section-sub" id="outboundSub">14 个源状态看板 · 3 项已接入</p>
           </div>
           <span class="tag tag-real">部分真实</span>
         </div>
@@ -2398,15 +2857,15 @@
                 <h3 class="program-name">宇宙闪烁请注意2</h3>
                 <p class="program-sub">爱奇艺 · 综艺</p>
               </div>
-              <span class="tag tag-sample program-tag">示例排期</span>
+              <span class="tag tag-est program-tag">推算排播</span>
             </div>
-            <p class="program-value" hidden></p>
-            <p class="program-note">公开榜单前 20 未收录（2026-12-09 核对）；站内热度等指标暂未接入。</p>
+            <p class="program-value">-</p>
+            <p class="program-note">公开榜单仅列前 20 名，本节目不在其中；站内热度等指标未接入。排播按图 2 追综日历推算：12-12 起每周六 12:00 正片上集、周日 12:00 正片下集，周一至周五衍生 / 花絮 / 游戏 / 抢先看。</p>
             <div class="program-actions">
               <a class="btn btn-ghost program-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去爱奇艺</a>
               <span class="fine-inline">平台首页占位</span>
             </div>
-            <p class="program-updated">更新于 2026-12-09 · 来源：官宣待确认</p>
+            <p class="program-updated">更新于 2026-12-09 · 来源：公开榜单核对 / 图 2 追综日历推算</p>
           </article>
 
           <article class="card program-card" data-program="shengsheng">
@@ -2436,7 +2895,7 @@
             <ul class="source-list">
               <li class="source-item" data-source-key="iqiyi_heat">
                 <div class="source-top"><span class="source-name">爱奇艺站内热度</span><span class="badge badge-login">需登录</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：爱奇艺</span></div>
+                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：爱奇艺</span></div>
               </li>
               <li class="source-item" data-source-key="maoyan_heat">
                 <div class="source-top"><span class="source-name">猫眼热度</span><span class="badge badge-ok">已接入</span></div>
@@ -2444,19 +2903,19 @@
               </li>
               <li class="source-item" data-source-key="lighthouse_share">
                 <div class="source-top"><span class="source-name">灯塔播放市占</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：灯塔专业版</span></div>
+                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：灯塔专业版</span></div>
               </li>
               <li class="source-item" data-source-key="yunhe_share">
                 <div class="source-top"><span class="source-name">云合播放市占</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
+                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
               </li>
               <li class="source-item" data-source-key="yushan_yunhe">
                 <div class="source-top"><span class="source-name">宇闪云合个页</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
+                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
               </li>
               <li class="source-item" data-source-key="shengsheng_yunhe">
                 <div class="source-top"><span class="source-name">声生不息云合个页</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
+                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
               </li>
             </ul>
           </article>
@@ -2469,23 +2928,23 @@
             <ul class="source-list">
               <li class="source-item" data-source-key="weibo_topic_index">
                 <div class="source-top"><span class="source-name">微博综艺热度指数</span><span class="badge badge-login">需登录</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：微博</span></div>
+                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：微博</span></div>
               </li>
               <li class="source-item" data-source-key="douyin_heat">
                 <div class="source-top"><span class="source-name">抖音综艺热度</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：抖音</span></div>
+                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：抖音</span></div>
               </li>
               <li class="source-item" data-source-key="douyin_topic_views">
                 <div class="source-top"><span class="source-name">抖音话题播放量</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：抖音</span></div>
+                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：抖音</span></div>
               </li>
               <li class="source-item" data-source-key="xhs_yushan">
                 <div class="source-top"><span class="source-name">小红书宇闪话题</span><span class="badge badge-login">需登录</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：小红书</span></div>
+                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：小红书</span></div>
               </li>
               <li class="source-item" data-source-key="xhs_shengsheng">
                 <div class="source-top"><span class="source-name">小红书声生不息话题</span><span class="badge badge-login">需登录</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：小红书</span></div>
+                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：小红书</span></div>
               </li>
             </ul>
           </article>
@@ -2506,7 +2965,7 @@
               </li>
               <li class="source-item" data-source-key="baidu_index">
                 <div class="source-top"><span class="source-name">百度指数</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：百度指数</span></div>
+                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：百度指数</span></div>
               </li>
             </ul>
             <p class="fine" id="blueEagleNote">蓝鹰日榜每天 11:00 自动抓取一次；T+1 更新，失败保留上次快照。</p>
@@ -2516,29 +2975,29 @@
         <div class="other-records">
           <div class="other-head">
             <h3>音源与小红书日榜</h3>
-            <span>示例 · 不计入 14 个源</span>
+            <span>未接入 · 不计入 14 个源</span>
           </div>
           <div class="other-grid">
             <article class="card mini-record">
               <div class="mini-record-head">
                 <h4>音源平台</h4>
-                <span class="tag tag-sample">示例</span>
+                <span class="tag">未接入</span>
               </div>
               <ul class="record-list">
-                <li><span class="record-name">QQ音乐</span><span class="record-value">示例 · 未接入</span></li>
-                <li><span class="record-name">网易云音乐</span><span class="record-value">示例 · 未接入</span></li>
-                <li><span class="record-name">酷狗音乐</span><span class="record-value">示例 · 未接入</span></li>
+                <li><span class="record-name">QQ音乐</span><span class="record-value">-</span></li>
+                <li><span class="record-name">网易云音乐</span><span class="record-value">-</span></li>
+                <li><span class="record-name">酷狗音乐</span><span class="record-value">-</span></li>
               </ul>
               <p class="fine">保留三平台入口，暂不抓取音源数据。</p>
             </article>
             <article class="card mini-record">
               <div class="mini-record-head">
                 <h4>小红书日榜</h4>
-                <span class="tag tag-sample">示例</span>
+                <span class="tag">未接入</span>
               </div>
               <ul class="record-list">
-                <li><span class="record-name">宇宙闪烁请注意2 话题</span><span class="record-value">示例 · 未接入</span></li>
-                <li><span class="record-name">声生不息 话题</span><span class="record-value">示例 · 未接入</span></li>
+                <li><span class="record-name">宇宙闪烁请注意2 话题</span><span class="record-value">-</span></li>
+                <li><span class="record-name">声生不息 话题</span><span class="record-value">-</span></li>
               </ul>
               <p class="fine">日榜需登录，暂不抓取；仅保留栏目。</p>
             </article>
@@ -2546,7 +3005,7 @@
         </div>
 
         <div class="data-foot">
-          <p id="dataStatus">数据源：内置示例</p>
+          <p id="dataStatus">数据源：data.json</p>
           <p>状态说明：已接入 = 有公开值；需登录 = 需登录后查看；未接入 = 暂不抓取。未接入不代表 0，本页不编造数值。</p>
         </div>
       </section>
@@ -2558,71 +3017,89 @@
         <div class="section-head">
           <div>
             <h2>综艺更新日历</h2>
-            <p class="section-sub">未来 4 周 · 每期带节目、平台、期数与跳转 · 当前手动维护</p>
+            <p class="section-sub">已核实排播 + 推算节奏 · 每期带平台与跳转</p>
           </div>
-          <span class="tag tag-sample">示例排期</span>
+          <span class="tag tag-real">排播 + 推算</span>
         </div>
 
         <div class="card variety-card">
           <ul class="variety-list">
             <li class="variety-row">
+              <div class="variety-date"><strong>12.11</strong><span>周五</span></div>
+              <div class="variety-info">
+                <a class="variety-title" href="https://www.mgtv.com" target="_blank" rel="noopener">声生不息 · 天涯共此时</a>
+                <span class="variety-meta">第 4 期 + 直拍 · 芒果TV / 湖南卫视</span>
+              </div>
+              <span class="variety-flag">排播</span>
+              <a class="variety-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去看</a>
+            </li>
+            <li class="variety-row">
               <div class="variety-date"><strong>12.12</strong><span>周六</span></div>
               <div class="variety-info">
                 <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
-                <span class="variety-meta">第 6 期 · 爱奇艺</span>
+                <span class="variety-meta">正片上集 · 12:00 · 爱奇艺 · 推算</span>
               </div>
-              <span class="variety-flag">待确认</span>
+              <span class="variety-flag">推算</span>
               <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
             </li>
             <li class="variety-row">
               <div class="variety-date"><strong>12.13</strong><span>周日</span></div>
               <div class="variety-info">
-                <a class="variety-title" href="https://www.mgtv.com" target="_blank" rel="noopener">声生不息 · 天涯共此时</a>
-                <span class="variety-meta">第 4 期 · 芒果TV / 湖南卫视</span>
+                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
+                <span class="variety-meta">正片下集 · 12:00 · 爱奇艺 · 推算</span>
               </div>
-              <span class="variety-flag">待确认</span>
+              <span class="variety-flag">推算</span>
+              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
+            </li>
+            <li class="variety-row">
+              <div class="variety-date"><strong>12.18</strong><span>周五</span></div>
+              <div class="variety-info">
+                <a class="variety-title" href="https://www.mgtv.com" target="_blank" rel="noopener">声生不息 · 天涯共此时</a>
+                <span class="variety-meta">第 5 期 + 直拍 · 芒果TV / 湖南卫视</span>
+              </div>
+              <span class="variety-flag">排播</span>
               <a class="variety-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去看</a>
             </li>
             <li class="variety-row">
               <div class="variety-date"><strong>12.19</strong><span>周六</span></div>
               <div class="variety-info">
                 <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
-                <span class="variety-meta">第 7 期 · 爱奇艺</span>
+                <span class="variety-meta">正片上集 · 12:00 · 爱奇艺 · 推算</span>
               </div>
-              <span class="variety-flag">待确认</span>
+              <span class="variety-flag">推算</span>
               <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
             </li>
             <li class="variety-row">
               <div class="variety-date"><strong>12.20</strong><span>周日</span></div>
               <div class="variety-info">
-                <a class="variety-title" href="https://www.mgtv.com" target="_blank" rel="noopener">声生不息 · 天涯共此时</a>
-                <span class="variety-meta">第 5 期 · 芒果TV / 湖南卫视</span>
+                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
+                <span class="variety-meta">正片下集 · 12:00 · 爱奇艺 · 推算</span>
               </div>
-              <span class="variety-flag">待确认</span>
-              <a class="variety-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去看</a>
+              <span class="variety-flag">推算</span>
+              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
             </li>
             <li class="variety-row">
               <div class="variety-date"><strong>12.26</strong><span>周六</span></div>
               <div class="variety-info">
                 <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
-                <span class="variety-meta">第 8 期 · 爱奇艺</span>
+                <span class="variety-meta">正片上集 · 12:00 · 爱奇艺 · 推算</span>
               </div>
-              <span class="variety-flag">待确认</span>
+              <span class="variety-flag">推算</span>
               <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
             </li>
             <li class="variety-row">
               <div class="variety-date"><strong>12.27</strong><span>周日</span></div>
               <div class="variety-info">
-                <a class="variety-title" href="https://www.mgtv.com" target="_blank" rel="noopener">声生不息 · 天涯共此时</a>
-                <span class="variety-meta">第 6 期 · 芒果TV / 湖南卫视</span>
+                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
+                <span class="variety-meta">正片下集 · 12:00 · 爱奇艺 · 推算</span>
               </div>
-              <span class="variety-flag">待确认</span>
-              <a class="variety-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去看</a>
+              <span class="variety-flag">推算</span>
+              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
             </li>
           </ul>
         </div>
 
-        <p class="fine variety-note">排期待确认 / 示例，以官方排期为准；当前为手动维护，每周更新一次。</p>
+        <p class="fine variety-note">声生不息日期按官方排播表；宇宙闪烁请注意2 节奏按图 2 追综日历推算，实际以官宣为准。</p>
       </div>
     </section>
 
@@ -2682,7 +3159,7 @@
 
   <footer>
     <p>满月陪耀文 · 个人记录站，与官方无关。</p>
-    <p>示例数据仅作占位；真实数据标注日期与来源。自动抓取仅覆盖微博公开访客页与公开榜单，受登录态与平台限制。</p>
+    <p>日历区分事实与推算，未上榜数据统一显示「-」；真实数据标注日期与来源。自动抓取仅覆盖微博公开访客页与公开榜单，受登录态与平台限制。</p>
   </footer>
 </div>
 
@@ -3183,33 +3660,50 @@
 
 
   /* ---------- Calendar ---------- */
+  var YS2_NOTE = '按图 2 追综日历推算，实际以官宣为准。';
+  function ys2(date, time, label, short) {
+    return { date: date, time: time, type: 'variety', title: '宇宙闪烁请注意2 · ' + label, short: short, place: '爱奇艺', note: YS2_NOTE, link: 'https://www.iqiyi.com', linkLabel: '去爱奇艺' };
+  }
   var EVENTS = [
-    { date: '2026-09-23', time: '00:00', type: 'birthday', title: '刘耀文生日', short: '耀文生日', place: '纪念日', note: '示例生日记录。', link: '' },
-    { date: '2026-11-28', time: '20:10', type: 'variety', title: '声生不息 · 天涯共此时 第 2 期', short: '声生不息', place: '芒果TV / 湖南卫视', note: '示例排期，以官方为准。', link: 'https://www.mgtv.com', linkLabel: '去芒果' },
-    { date: '2026-12-06', time: '20:10', type: 'variety', title: '声生不息 · 天涯共此时 第 3 期', short: '声生不息', place: '芒果TV / 湖南卫视', note: '示例排期，以官方为准。', link: 'https://www.mgtv.com', linkLabel: '去芒果' },
-    { date: '2026-12-09', time: '10:30', type: 'schedule', title: '刘耀文发博', short: '发博', place: '微博', note: '示例动态。', link: 'https://weibo.com', linkLabel: '微博看看' },
-    { date: '2026-12-12', time: '20:00', type: 'variety', title: '宇宙闪烁请注意2 第 6 期', short: '宇闪2', place: '爱奇艺', note: '示例排期，以官宣为准。', link: 'https://www.iqiyi.com', linkLabel: '去爱奇艺', major: true },
-    { date: '2026-12-13', time: '20:10', type: 'variety', title: '声生不息 · 天涯共此时 第 4 期', short: '声生不息', place: '芒果TV / 湖南卫视', note: '示例排期，以官方为准。', link: 'https://www.mgtv.com', linkLabel: '去芒果' },
-    { date: '2026-12-19', time: '20:00', type: 'variety', title: '宇宙闪烁请注意2 第 7 期', short: '宇闪2', place: '爱奇艺', note: '示例排期，以官宣为准。', link: 'https://www.iqiyi.com', linkLabel: '去爱奇艺' },
-    { date: '2026-12-20', time: '20:10', type: 'variety', title: '声生不息 · 天涯共此时 第 5 期', short: '声生不息', place: '芒果TV / 湖南卫视', note: '示例排期，以官方为准。', link: 'https://www.mgtv.com', linkLabel: '去芒果' },
-    { date: '2026-12-22', time: '19:00', type: 'schedule', title: '公开舞台', short: '公开舞台', place: '北京 · 场馆待定', note: '示例行程，以官宣为准。', link: 'https://weibo.com', linkLabel: '微博看看' },
-    { date: '2026-12-24', time: '20:00', type: 'sale', title: '生日限定周边开售', short: '周边开售', place: '线上', note: '示例周边，非真实商品链接。', link: 'https://weibo.com', linkLabel: '微博看看' },
-    { date: '2026-12-26', time: '12:00', type: 'birthday', title: '生日应援物料发放', short: '生日应援', place: '线下 · 城市待定', note: '示例应援，以官组通知为准。', link: 'https://weibo.com', linkLabel: '微博看看', major: true },
-    { date: '2026-12-26', time: '20:00', type: 'variety', title: '宇宙闪烁请注意2 第 8 期', short: '宇闪2', place: '爱奇艺', note: '示例排期，以官宣为准。', link: 'https://www.iqiyi.com', linkLabel: '去爱奇艺' },
-    { date: '2026-12-26', time: '21:00', type: 'schedule', title: '生日直播', short: '生日直播', place: '线上 · 平台待定', note: '示例行程，以官宣为准。', link: 'https://weibo.com', linkLabel: '微博看看' },
-    { date: '2026-12-27', time: '20:10', type: 'variety', title: '声生不息 · 天涯共此时 第 6 期', short: '声生不息', place: '芒果TV / 湖南卫视', note: '示例排期，以官方为准。', link: 'https://www.mgtv.com', linkLabel: '去芒果' },
-    { date: '2026-12-31', time: '19:30', type: 'schedule', title: '跨年舞台', short: '跨年舞台', place: '城市待官宣', note: '示例行程，以官宣为准。', link: 'https://weibo.com', linkLabel: '微博看看', major: true },
-    { date: '2027-01-02', time: '19:00', type: 'schedule', title: '新年公开活动', short: '新年活动', place: '城市待定', note: '示例行程，以官宣为准。', link: 'https://weibo.com', linkLabel: '微博看看' },
-    { date: '2027-01-09', time: '20:00', type: 'variety', title: '宇宙闪烁请注意2 第 9 期', short: '宇闪2', place: '爱奇艺', note: '示例排期，以官宣为准。', link: 'https://www.iqiyi.com', linkLabel: '去爱奇艺' }
+    { date: '2026-09-23', type: 'birthday', title: '刘耀文生日', short: '耀文生日', place: '生日纪念', note: '2005 年 9 月 23 日出生，生日纪念日。', link: '' },
+    { date: '2026-12-06', time: '10:00', type: 'schedule', title: '刘耀文发博 · 宇闪2 阵容官宣', short: '发博', place: '微博', note: '真实公开微博，点击查看原帖。', link: 'https://m.weibo.cn/status/5373066747578288', linkLabel: '去微博' },
+    { date: '2026-12-07', type: 'festival', title: '大雪', short: '大雪', place: '节气', note: '二十四节气 · 大雪。', link: '' },
+    { date: '2026-12-11', type: 'variety', title: '声生不息·天涯共此时 第四期', short: '声生4', place: '芒果TV / 湖南卫视', note: '官方排播表：第四期正片 + 直拍。', link: 'https://www.mgtv.com', linkLabel: '去芒果', major: true },
+    ys2('2026-12-12', '12:00', '正片上集', '宇闪上'),
+    ys2('2026-12-13', '12:00', '正片下集', '宇闪下'),
+    ys2('2026-12-14', '', '衍生上线', '衍生'),
+    ys2('2026-12-15', '', '超长花絮', '超花'),
+    ys2('2026-12-16', '', '游戏纯享', '游戏'),
+    ys2('2026-12-17', '', '花絮合集', '合集'),
+    ys2('2026-12-18', '', '精彩抢先看', '抢先'),
+    { date: '2026-12-18', type: 'variety', title: '声生不息·天涯共此时 第五期', short: '声生5', place: '芒果TV / 湖南卫视', note: '官方排播表：第五期正片 + 直拍。', link: 'https://www.mgtv.com', linkLabel: '去芒果', major: true },
+    ys2('2026-12-19', '12:00', '正片上集', '宇闪上'),
+    ys2('2026-12-20', '12:00', '正片下集', '宇闪下'),
+    ys2('2026-12-21', '', '衍生上线', '衍生'),
+    ys2('2026-12-22', '', '超长花絮', '超花'),
+    { date: '2026-12-22', type: 'festival', title: '冬至', short: '冬至', place: '节气', note: '二十四节气 · 冬至。', link: '' },
+    ys2('2026-12-23', '', '游戏纯享', '游戏'),
+    ys2('2026-12-24', '', '花絮合集', '合集'),
+    { date: '2026-12-24', type: 'festival', title: '平安夜', short: '平安夜', place: '节日', note: '12 月 24 日 · 平安夜。', link: '' },
+    ys2('2026-12-25', '', '精彩抢先看', '抢先'),
+    { date: '2026-12-25', type: 'festival', title: '圣诞节', short: '圣诞', place: '节日', note: '12 月 25 日 · 圣诞节。', link: '' },
+    ys2('2026-12-26', '12:00', '正片上集', '宇闪上'),
+    ys2('2026-12-27', '12:00', '正片下集', '宇闪下'),
+    ys2('2026-12-28', '', '衍生上线', '衍生'),
+    ys2('2026-12-29', '', '超长花絮', '超花'),
+    ys2('2026-12-30', '', '游戏纯享', '游戏'),
+    ys2('2026-12-31', '', '花絮合集', '合集'),
+    { date: '2026-12-31', type: 'festival', title: '跨年夜', short: '跨年', place: '节日', note: '12 月 31 日 · 跨年夜。', link: '' },
+    { date: '2027-01-01', type: 'festival', title: '元旦', short: '元旦', place: '节日', note: '1 月 1 日 · 元旦。', link: '' }
   ];
-  var TYPE_LABEL = { schedule: '行程', variety: '综艺', live: '直播', offline: '线下', sale: '周边', birthday: '生日' };
-  var TYPE_ORDER = ['schedule', 'variety', 'live', 'offline', 'sale', 'birthday'];
+  var TYPE_LABEL = { schedule: '行程', variety: '综艺', live: '直播', offline: '线下', sale: '周边', birthday: '生日', festival: '节日' };
+  var TYPE_ORDER = ['festival', 'schedule', 'variety', 'live', 'offline', 'sale', 'birthday'];
   var TYPE_ALIASES = {
     '行程': 'schedule', '综艺': 'variety', '直播': 'live', '线下': 'offline',
     '周边': 'sale', '售卖': 'sale', '生日': 'birthday',
     '节日': 'festival', '节气': 'festival', 'festival': 'festival', 'holiday': 'festival'
   };
-  var calendarIsSample = true;
+  var calendarIsSample = false;
   var state = {
     viewYear: today.getFullYear(),
     viewMonth: today.getMonth(),
@@ -3371,7 +3865,7 @@
     var head = (date.getMonth() + 1) + ' 月 ' + date.getDate() + ' 日 · 周' + WEEK.charAt(date.getDay()) + (isToday ? ' · 今天' : '');
     if (!evs.length) {
       var msg = state.filter === 'all'
-        ? (calendarIsSample ? '这一天暂无公开安排（示例数据）。' : '这一天暂无公开安排。')
+        ? '这一天暂无公开安排。'
         : '当前筛选下没有条目。';
       dayDetail.innerHTML =
         '<div class="detail-head"><span class="detail-date">' + head + '</span><span class="detail-count">0 条</span></div>' +
@@ -3388,8 +3882,7 @@
       return '<li class="entry' + focused + '" id="event-' + esc(event.id) + '" tabindex="-1">' +
         '<div class="entry-top"><span class="entry-time">' + esc(timeText) + '</span>' +
         '<span class="type-chip type-' + esc(event.type) + '">' + TYPE_LABEL[event.type] + '</span>' +
-        (event.type === 'schedule' ? '<span class="entry-pending">待确认</span>' : '') +
-        (calendarIsSample ? '<span class="entry-sample">示例</span>' : '') + link + '</div>' +
+        link + '</div>' +
         '<p class="entry-title">' + esc(event.title) + '</p>' +
         (event.place ? '<p class="entry-place">' + esc(event.place) + '</p>' : '') +
         (event.note ? '<p class="entry-note">' + esc(event.note) + '</p>' : '') +
@@ -3397,7 +3890,7 @@
     }).join('');
     dayDetail.innerHTML =
       '<div class="detail-head"><span class="detail-date">' + head + '</span><span class="detail-count">' +
-      evs.length + ' 条' + (calendarIsSample ? ' · 示例' : '') + '</span></div>' +
+      evs.length + ' 条' + '</span></div>' +
       '<ul class="entry-list">' + items + '</ul>';
   }
   function renderMajors() {
@@ -3414,7 +3907,7 @@
       return '<button type="button" class="major-card" data-date="' + esc(event.date) + '">' +
         '<span class="major-date">' + (d.getMonth() + 1) + '.' + d.getDate() + ' · 周' + WEEK.charAt(d.getDay()) + '</span>' +
         '<span class="major-title">' + esc(event.title) + '</span>' +
-        '<span class="major-tag">' + TYPE_LABEL[event.type] + (calendarIsSample ? ' · 示例' : '') + '</span>' +
+        '<span class="major-tag">' + TYPE_LABEL[event.type] + '</span>' +
         '</button>';
     }).join('');
     Array.prototype.forEach.call(majorGrid.querySelectorAll('.major-card'), function (card) {
@@ -3446,7 +3939,6 @@
     list.forEach(function (item, index) {
       if (!item || !/^\d{4}-\d{2}-\d{2}$/.test(String(item.date || ''))) return;
       var type = TYPE_ALIASES[item.type] || item.type;
-      if (type === 'festival' || type === 'holiday') return;
       if (!TYPE_LABEL[type]) type = 'schedule';
       normalized.push({
         id: item.id || ('ext-' + item.date + '-' + index),
@@ -3468,8 +3960,8 @@
     assignEventIds();
     calendarIsSample = isSample === true;
     if (calTag) {
-      calTag.textContent = calendarIsSample ? '示例日程' : 'data.json 日程';
-      calTag.className = calendarIsSample ? 'tag tag-sample' : 'tag';
+      calTag.textContent = '事实 + 推算';
+      calTag.className = 'tag tag-real';
     }
     state.focusedEvent = null;
     renderAll();
@@ -3516,7 +4008,7 @@
   };
   var PROGRAM_META = {
     connected: { label: '真实数据', cls: 'tag tag-real' },
-    sample_schedule: { label: '示例排期', cls: 'tag tag-sample' },
+    inferred_schedule: { label: '推算排播', cls: 'tag tag-est' },
     not_connected: { label: '未接入', cls: 'tag' }
   };
 
@@ -3553,9 +4045,9 @@
     }
   }
   function displayValue(item) {
-    if (item.status !== 'connected') return '未接入';
+    if (item.status !== 'connected') return '-';
     var v = item.value;
-    if (v === null || v === undefined || String(v).trim() === '') return '未接入';
+    if (v === null || v === undefined || String(v).trim() === '') return '-';
     return String(v);
   }
   function updateSource(item) {
@@ -3577,7 +4069,7 @@
     if (valueEl) {
       var text = displayValue(item);
       valueEl.textContent = text;
-      valueEl.classList.toggle('is-real', text !== '未接入');
+      valueEl.classList.toggle('is-real', text !== '-');
     }
     var updateEl = row.querySelector('.source-update');
     if (updateEl) updateEl.textContent = item.updated_at ? ('更新于 ' + fmtUpdated(item.updated_at)) : '更新 —';
@@ -3602,13 +4094,8 @@
       tagEl.textContent = item.status_label || info.label;
     }
     if (valueEl) {
-      if (item.value) {
-        valueEl.textContent = item.value;
-        valueEl.hidden = false;
-      } else {
-        valueEl.textContent = '';
-        valueEl.hidden = true;
-      }
+      valueEl.textContent = item.value ? item.value : '-';
+      valueEl.hidden = false;
     }
     if (noteEl && item.note) noteEl.textContent = item.note;
     if (linkEl) {
@@ -3851,7 +4338,7 @@
     if (!data || !data.program) return;
     var program = data.program;
     var meta = data.meta || {};
-    var value = '未上榜（前 20）';
+    var value = '-';
     if (program.listed && program.index !== null && program.index !== undefined) {
       value = program.index + ' · 第 ' + program.rank;
     }
@@ -3868,7 +4355,7 @@
     var note = document.getElementById('blueEagleNote');
     if (note) {
       note.textContent = (data.date ? '蓝鹰日榜 ' + data.date + ' · ' : '蓝鹰日榜 · ') +
-        (program.listed ? '《' + program.title + '》指数 ' + program.index + '，第 ' + program.rank + ' 位' : '《' + program.title + '》暂未进入前 20') +
+        (program.listed ? '《' + program.title + '》指数 ' + program.index + '，第 ' + program.rank + ' 位' : '《' + program.title + '》未进入公开前 20') +
         '；每天 11:00 自动抓取，T+1 更新，失败保留上次快照。';
     }
   }
