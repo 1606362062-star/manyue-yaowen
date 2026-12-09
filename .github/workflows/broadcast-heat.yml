@@ -1,0 +1,43 @@
+name: Broadcast heat
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 北京时间 11:00–17:50，每 10 分钟一次；脚本内部只认正片播出窗口
+    - cron: '*/10 3-9 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sample iQiyi heat during broadcast
+        run: node scripts/broadcast-heat.mjs
+
+      - name: Commit table data if changed
+        run: |
+          if git diff --quiet -- ys2-broadcast-heat.json; then
+            echo "No content change; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ys2-broadcast-heat.json
+          git commit -m "Update broadcast heat table [skip ci]"
+          git pull --rebase --autostash origin main
+          git push

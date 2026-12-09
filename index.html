@@ -3087,6 +3087,18 @@
   .goal-heat-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin-top: 1px; color: #9a9da2; font-size: 8.5px; line-height: 1.6; }
   .goal-heat-foot b { color: #3c3f43; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
+  /* 开播热度表 */
+  body.theme-b .goal-heat-table { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(198, 200, 204, .7); }
+  body.theme-b .ght-title { margin: 0 0 6px; color: #5d6064; font-size: 9.5px; line-height: 1.6; }
+  body.theme-b .ght-wrap { overflow-x: auto; border: 1px solid rgba(198, 200, 204, .55); border-radius: 10px; background: rgba(255, 255, 255, .72); }
+  body.theme-b .ght-table { width: 100%; border-collapse: collapse; font-size: 9.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  body.theme-b .ght-table th { padding: 5px 6px; background: rgba(141, 150, 162, .12); color: #5d6064; font-weight: 600; text-align: right; white-space: nowrap; border-bottom: 1px solid rgba(198, 200, 204, .55); }
+  body.theme-b .ght-table td { padding: 4px 6px; color: #3c3f43; text-align: right; white-space: nowrap; border-bottom: 1px solid rgba(240, 241, 243, .9); }
+  body.theme-b .ght-table th:first-child,
+  body.theme-b .ght-table td:first-child { text-align: left; }
+  body.theme-b .ght-table tbody tr:last-child td { border-bottom: 0; }
+  body.theme-b .ght-table tr.is-mark td { background: rgba(141, 150, 162, .13); font-weight: 600; }
+
   /* 数据页 · 综艺：节目切换 / 站内榜 / 第三方指数 */
   .pg-tabs { display: flex; gap: 4px; margin: 0 0 14px; padding: 4px; border-radius: 14px; background: rgba(141, 150, 162, .10); }
   .pg-tab {
@@ -3261,49 +3273,6 @@
 
     <!-- ==================== 行程 ==================== -->
     <section class="view" id="view-calendar" data-view="calendar" role="tabpanel" aria-labelledby="tab-calendar">
-      <section class="calendar-section" id="calendar" aria-labelledby="cal-title">
-        <div class="section-head">
-          <div>
-            <h2 id="cal-title">行程日历</h2>
-            <p class="section-sub">点日期展开当天</p>
-          </div>
-        </div>
-
-        <div class="card cal-card">
-          <div class="cal-toolbar">
-            <div class="cal-month">
-              <button class="icon-btn" id="calPrev" type="button" aria-label="上一个月">‹</button>
-              <strong id="calMonthLabel">2026 年 12 月</strong>
-              <button class="icon-btn" id="calNext" type="button" aria-label="下一个月">›</button>
-            </div>
-            <button class="today-btn" id="calToday" type="button">今天</button>
-          </div>
-
-          <div class="cal-filters" role="group" aria-label="按类型筛选">
-            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
-            <button class="filter-chip" type="button" data-filter="variety" aria-pressed="false">综艺</button>
-            <button class="filter-chip" type="button" data-filter="festival" aria-pressed="false">节日</button>
-          </div>
-
-          <div class="cal-body">
-            <div class="cal-main">
-              <div class="cal-weekdays" aria-hidden="true">
-                <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
-              </div>
-              <div class="cal-grid" id="calGrid" role="grid" aria-label="行程月历"></div>
-
-              <div class="cal-legend" aria-hidden="true">
-                <span><i class="dot kind-ys2"></i>宇宙闪烁请注意</span>
-                <span><i class="dot kind-ss"></i>声生不息</span>
-                <span><i class="dot kind-festival"></i>节日</span>
-              </div>
-            </div>
-
-            <div class="day-detail" id="dayDetail" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
       <!-- 月亮来信通知条 -->
       <section class="letter-notify card" id="letters" aria-labelledby="letters-title">
         <div class="notify-row">
@@ -3379,6 +3348,49 @@
           <p class="fine letter-note" id="letterLiveNote">每 30 分钟同步微博公开动态。</p>
         </div>
       </section>
+      <section class="calendar-section" id="calendar" aria-labelledby="cal-title">
+        <div class="section-head">
+          <div>
+            <h2 id="cal-title">行程日历</h2>
+            <p class="section-sub">点日期展开当天</p>
+          </div>
+        </div>
+
+        <div class="card cal-card">
+          <div class="cal-toolbar">
+            <div class="cal-month">
+              <button class="icon-btn" id="calPrev" type="button" aria-label="上一个月">‹</button>
+              <strong id="calMonthLabel">2026 年 12 月</strong>
+              <button class="icon-btn" id="calNext" type="button" aria-label="下一个月">›</button>
+            </div>
+            <button class="today-btn" id="calToday" type="button">今天</button>
+          </div>
+
+          <div class="cal-filters" role="group" aria-label="按类型筛选">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter-chip" type="button" data-filter="variety" aria-pressed="false">综艺</button>
+            <button class="filter-chip" type="button" data-filter="festival" aria-pressed="false">节日</button>
+          </div>
+
+          <div class="cal-body">
+            <div class="cal-main">
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+              </div>
+              <div class="cal-grid" id="calGrid" role="grid" aria-label="行程月历"></div>
+
+              <div class="cal-legend" aria-hidden="true">
+                <span><i class="dot kind-ys2"></i>宇宙闪烁请注意</span>
+                <span><i class="dot kind-ss"></i>声生不息</span>
+                <span><i class="dot kind-festival"></i>节日</span>
+              </div>
+            </div>
+
+            <div class="day-detail" id="dayDetail" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
     </section>
 
     <!-- ==================== 任务 ==================== -->
@@ -3422,11 +3434,9 @@
 
             <ul class="task-list" id="taskList">
               <li><label><input type="checkbox" data-task="superlike" /> <span class="task-text">完成超like</span></label></li>
-              <li><label><input type="checkbox" data-task="weibo-vote" /> <span class="task-text">微博金曲投票 · 每日9票</span></label></li>
-              <li><label><input type="checkbox" data-task="tv-vote" /> <span class="task-text">TV站内金曲投票 · 每日15票</span></label></li>
             </ul>
             <div class="task-foot">
-              <span id="taskProgress">今日任务 0 / 3</span>
+              <span id="taskProgress">今日任务 0 / 1</span>
             </div>
           </div>
         </div>
@@ -4030,8 +4040,10 @@
   var GOALS_URL = './goals.json';
   var IQIYI_METRICS_URL = './iqiyi-metrics.json';
   var MANGO_METRICS_URL = './mango-metrics.json';
+  var BROADCAST_HEAT_URL = './ys2-broadcast-heat.json';
   var goalMetrics = null;
   var goalsCache = null;
+  var broadcastHeat = null;
   var goalSelection = {};
   var goalTab = 'ys2';
 
@@ -4213,6 +4225,54 @@
       (todayLast ? esc(heatClock(todayLast.t, true)) : '等待首个采样') + '</span></div>';
     html += '</div>';
     return html;
+  }
+  /* 开播热度表：正片播出窗口内每 10 分钟一个点，展示增量 */
+  function heatInt(value) {
+    return String(Math.round(Number(value) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function heatDelta(value) {
+    var n = Math.round(Number(value) || 0);
+    return n > 0 ? '+' + heatInt(n) : heatInt(n);
+  }
+  function heatTableHtml(goal, data) {
+    if (!goal || goal.metric !== 'ys2' || !data || !Array.isArray(data.broadcasts)) return '';
+    var entries = data.broadcasts
+      .filter(function (item) { return item && Array.isArray(item.points); })
+      .sort(function (a, b) { return (Date.parse(a.start || '') || 0) - (Date.parse(b.start || '') || 0); });
+    if (!entries.length) return '';
+    var latest = entries[entries.length - 1];
+    var points = latest.points
+      .map(function (p) {
+        var t = Date.parse(p && p.t);
+        var v = Number(p && p.v);
+        return isFinite(t) && isFinite(v) ? { t: t, v: v } : null;
+      })
+      .filter(Boolean)
+      .sort(function (a, b) { return a.t - b.t; });
+    if (points.length < 2) return '';
+    var first = points[0].v;
+    var rows = points.map(function (point, index) {
+      var delta = index ? point.v - points[index - 1].v : null;
+      var cumulative = point.v - first;
+      var mark = index === 0 || index === points.length - 1 ? ' class="is-mark"' : '';
+      return '<tr' + mark + '>' +
+        '<td>' + esc(heatClock(point.t)) + '</td>' +
+        '<td>' + heatInt(point.v) + '</td>' +
+        '<td>' + (index ? heatDelta(delta) : '基准') + '</td>' +
+        '<td>' + (index ? heatDelta(cumulative) : '0') + '</td>' +
+        '</tr>';
+    }).join('');
+    var title = (latest.label ? String(latest.label) + ' · ' : '') + '开播热度数据（' + (function () {
+      var d = heatBj(points[0].t);
+      return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日 ';
+    })() + heatClock(points[0].t) + '—' + heatClock(points[points.length - 1].t) + '）';
+    return '<div class="goal-heat-table">' +
+      '<p class="ght-title">' + esc(title) + '</p>' +
+      '<div class="ght-wrap"><table class="ght-table">' +
+      '<thead><tr><th>时间</th><th>热度数值</th><th>较上一次增量</th><th>较开播累计增量</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+      '</table></div>' +
+      '</div>';
   }
 
   /* 曲线节点：点按/悬停显示该点时间与热度 */
@@ -4435,6 +4495,7 @@
       var tasks = Array.isArray(goal.tasks) ? goal.tasks.filter(function (task) { return task && task.id && task.label; }) : [];
       var tasksHtml = goalTaskHtml(goal, selected, episodeUrl, tasks);
       var heatBlock = goalHeatBlock(goal, metric);
+      var heatTable = heatTableHtml(goal, broadcastHeat);
       return '<article class="card goal-card">' +
         '<div class="goal-top"><h4 class="goal-name">' + esc(goal.name) + '</h4>' +
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
@@ -4446,6 +4507,7 @@
         '<div class="goal-meta">' +
         '<span>' + (captured ? esc(captured) : '数据接入中') + '</span>' + link + '</div>' +
         heatBlock +
+        heatTable +
         '</article>';
     }).join('');
     tabButtons.forEach(function (btn) {
@@ -4503,12 +4565,14 @@
     return Promise.all([
       readJson(GOALS_URL),
       readJson(IQIYI_METRICS_URL).catch(function () { return null; }),
-      readJson(MANGO_METRICS_URL).catch(function () { return null; })
+      readJson(MANGO_METRICS_URL).catch(function () { return null; }),
+      readJson(BROADCAST_HEAT_URL).catch(function () { return null; })
     ])
       .then(function (results) {
         var iqiyi = (results[1] && results[1].items) || {};
         var mango = (results[2] && results[2].items) || {};
         goalMetrics = { items: Object.assign({}, iqiyi, mango) };
+        broadcastHeat = results[3];
         renderGoals(results[0]);
       })
       .catch(function () {
