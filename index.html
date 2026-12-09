@@ -1589,6 +1589,12 @@
   .theme-a .dot-offline { background: #b8b2a6; }
   .theme-a .dot-sale { background: #c9c4b6; }
   .theme-a .dot-birthday { background: #6f757e; }
+  .theme-a .dot.kind-ys2 { background: #bda3ab; }
+  .theme-a .dot.kind-ss { background: #9db0c3; }
+  .theme-a .dot.kind-festival,
+  .theme-a .dot.kind-other { background: #c3c6ca; }
+  .theme-a .event-pill.kind-ys2::before { background: #c9aab3; }
+  .theme-a .event-pill.kind-ss::before { background: #a6b8ca; }
 
   .theme-a .day-detail {
     margin-top: 12px;
@@ -2412,20 +2418,14 @@
   body.theme-b .dot-sale { background: #c4c1bb; }
   body.theme-b .dot-birthday { background: #909399; }
   body.theme-b .dot-festival { background: #c3c5c8; }
-  body.theme-b .dot.kind-main { background: #d89aa9; }
+  body.theme-b .dot.kind-ys2 { background: #d89aa9; }
   body.theme-b .dot.kind-ss { background: #93acc9; }
-  body.theme-b .dot.kind-extra { background: #d3b273; }
-  body.theme-b .dot.kind-bts { background: #86b2a4; }
-  body.theme-b .dot.kind-game { background: #a696c2; }
-  body.theme-b .dot.kind-preview { background: #d99b79; }
   body.theme-b .dot.kind-festival { background: #babcc0; }
-  body.theme-b .event-pill.kind-main { background: rgba(246, 223, 229, .96); color: #8d5563; }
+  body.theme-b .dot.kind-other { background: #c3c5c8; }
+  body.theme-b .event-pill.kind-ys2 { background: rgba(246, 223, 229, .96); color: #8d5563; }
   body.theme-b .event-pill.kind-ss { background: rgba(222, 233, 246, .96); color: #4d6483; }
-  body.theme-b .event-pill.kind-extra { background: rgba(247, 235, 214, .96); color: #82683c; }
-  body.theme-b .event-pill.kind-bts { background: rgba(219, 238, 232, .96); color: #4b7268; }
-  body.theme-b .event-pill.kind-game { background: rgba(233, 225, 246, .96); color: #665689; }
-  body.theme-b .event-pill.kind-preview { background: rgba(250, 228, 217, .96); color: #8f5a3b; }
   body.theme-b .event-pill.kind-festival { background: rgba(240, 240, 241, .9); color: #6f7175; }
+  body.theme-b .event-pill.kind-other { background: rgba(233, 234, 236, .95); color: #66696e; }
   body.theme-b .major-mark { color: #8f9298; }
 
   body.theme-b .day-detail { border-top-color: rgba(198, 200, 204, .8); }
@@ -2440,13 +2440,10 @@
   body.theme-b .type-variety { color: #4f5257; border-color: #dfe1e4; background: #eceef0; }
   body.theme-b .type-festival { color: #6f7276; border-color: #e6e7e9; background: #f4f5f6; }
   body.theme-b .type-birthday { color: #55585d; border-color: #e2e3e6; background: #eef0f2; }
-  body.theme-b .type-chip.kind-main { color: #8d5563; border-color: #f0d7de; background: #fbeef1; }
+  body.theme-b .type-chip.kind-ys2 { color: #8d5563; border-color: #f0d7de; background: #fbeef1; }
   body.theme-b .type-chip.kind-ss { color: #4d6483; border-color: #d9e4f1; background: #f0f5fb; }
-  body.theme-b .type-chip.kind-extra { color: #82683c; border-color: #f0e3c9; background: #fbf6ec; }
-  body.theme-b .type-chip.kind-bts { color: #4b7268; border-color: #d7ece6; background: #eff8f5; }
-  body.theme-b .type-chip.kind-game { color: #665689; border-color: #e3dcf1; background: #f5f1fb; }
-  body.theme-b .type-chip.kind-preview { color: #8f5a3b; border-color: #f4ddce; background: #fcf3ed; }
   body.theme-b .type-chip.kind-festival { color: #6f7276; border-color: #e6e7e9; background: #f4f5f6; }
+  body.theme-b .type-chip.kind-other { color: #66696e; border-color: #e5e6e8; background: #f3f4f5; }
   body.theme-b .entry-link,
   body.theme-b .letter-go,
   body.theme-b .variety-link,
@@ -2988,26 +2985,24 @@
   body.theme-b .record-scroll::-webkit-scrollbar { display: none; }
   body.theme-b .record-table { border-collapse: collapse; width: 100%; font-size: 11.5px; font-variant-numeric: tabular-nums; }
   body.theme-b .record-table th,
-  body.theme-b .record-table td { padding: 6px 6px; text-align: right; white-space: nowrap; }
+  body.theme-b .record-table td { padding: 6px 6px; text-align: center; white-space: nowrap; }
   body.theme-b .record-table thead th { background: #f6f7f8; color: #55585c; font-size: 10px; font-weight: 500; }
   body.theme-b .record-table thead tr.is-groups th { text-align: center; color: #2c2f33; font-size: 10.5px; font-weight: 600; padding: 7px 6px 1px; letter-spacing: .01em; border-bottom: 1px solid rgba(198, 200, 204, .7); }
   body.theme-b .record-table thead tr.is-groups th[colspan] { border-left: 1px solid rgba(180, 184, 190, .8); }
-  body.theme-b .record-table thead tr.is-groups th.is-manual { color: #9a8d78; }
-  body.theme-b .record-table thead tr.is-groups th i { font-style: normal; margin-left: 3px; padding: 0 3px; border-radius: 3px; background: rgba(154, 141, 120, .18); color: #8a7c63; font-size: 7.5px; font-weight: 500; vertical-align: 1px; }
   body.theme-b .record-table thead tr.is-cols th { padding: 2px 6px 6px; }
   body.theme-b .record-table td.is-group-start { border-left: 1px solid rgba(180, 184, 190, .65); }
-  body.theme-b .record-table td.record-ep { color: #3c3f43; font-size: 9.5px; }
+  body.theme-b .record-table td.record-ep { color: #3c3f43; font-size: 9.5px; font-weight: 600; vertical-align: top; }
   body.theme-b .record-note { margin: 6px 6px 0; color: #a0a3a8; font-size: 8.5px; line-height: 1.6; }
   body.theme-b .record-scroll.is-collapsed { max-height: 342px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
   body.theme-b .record-more { display: block; margin: 8px auto 2px; padding: 3px 12px; border: 1px solid rgba(198, 200, 204, .9); border-radius: 999px; background: #fff; color: #5c5f63; font-size: 9.5px; line-height: 1.6; }
   body.theme-b .record-more:active { background: #f4f5f6; }
   body.theme-b .rating-table th:first-child,
   body.theme-b .rating-table td:first-child { box-shadow: none; }
-  body.theme-b .rating-table td.rating-date { color: #6f7277; font-size: 9.5px; text-align: left; }
-  body.theme-b .rating-table td.record-ep { text-align: left; }
+  body.theme-b .rating-table td.rating-date { color: #6f7277; font-size: 9.5px; }
+  body.theme-b .rating-table td.record-ep { font-weight: 600; }
   body.theme-b .record-table tbody td { color: #24262a; border-top: 1px solid rgba(198, 200, 204, .5); }
   body.theme-b .record-table th:first-child,
-  body.theme-b .record-table td:first-child { position: sticky; left: 0; z-index: 1; text-align: left; background: #fff; }
+  body.theme-b .record-table td:first-child { position: sticky; left: 0; z-index: 1; text-align: center; background: #fff; }
   body.theme-b .record-table td:first-child { color: #55585c; font-size: 9.5px; }
   body.theme-b .record-table td.is-empty { color: #dfe1e4; }
   body.theme-b .record-table th:first-child, body.theme-b .record-table td:first-child { box-shadow: 1px 0 0 rgba(198, 200, 204, .45); }
@@ -3140,12 +3135,8 @@
               <div class="cal-grid" id="calGrid" role="grid" aria-label="行程月历"></div>
 
               <div class="cal-legend" aria-hidden="true">
-                <span><i class="dot kind-main"></i>正片</span>
-                <span><i class="dot kind-ss"></i>声生</span>
-                <span><i class="dot kind-extra"></i>衍生</span>
-                <span><i class="dot kind-bts"></i>花絮</span>
-                <span><i class="dot kind-game"></i>游戏</span>
-                <span><i class="dot kind-preview"></i>抢先看</span>
+                <span><i class="dot kind-ys2"></i>宇宙闪烁请注意</span>
+                <span><i class="dot kind-ss"></i>声生不息</span>
                 <span><i class="dot kind-festival"></i>节日</span>
               </div>
             </div>
@@ -3417,8 +3408,8 @@
               <div class="record-scroll">
                 <table class="record-table" id="ysRecordTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
               </div>
-              <p class="record-note">自动：站内峰值（每天取最高采样） ｜ * 手填：云合</p>
-              <p class="record-foot"><a href="./daily-record.csv" download="满月陪耀文-每日记录.csv">下载表格 CSV ↗</a></p>
+              <p class="record-note">自动：站内峰值（每天取最高采样）</p>
+              <p class="record-foot"><a href="./daily-record.csv" download="宇宙闪烁请注意2-每日记录.csv">下载表格 CSV ↗</a></p>
             </article>
           </div>
 
@@ -3429,7 +3420,6 @@
                 <div>
                   <h4>CVB / 酷云</h4>
                 </div>
-                <span class="board-tag is-muted">手填</span>
               </div>
               <div class="record-scroll">
                 <table class="record-table rating-table" id="ssRatingTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
@@ -3447,8 +3437,8 @@
               <div class="record-scroll">
                 <table class="record-table" id="ssRecordTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
               </div>
-              <p class="record-note">自动：蓝鹰日榜 ｜ * 手填：云合、灯塔</p>
-              <p class="record-foot"><a href="./daily-record.csv" download="满月陪耀文-每日记录.csv">下载表格 CSV ↗</a></p>
+              <p class="record-note">自动：蓝鹰日榜</p>
+              <p class="record-foot"><a href="./daily-record.csv" download="声生不息·天涯共此时-每日记录.csv">下载表格 CSV ↗</a></p>
             </article>
           </div>
 
@@ -4510,44 +4500,49 @@
     return { date: date, time: time, type: 'variety', title: '宇宙闪烁请注意2 · ' + label, short: short, place: '爱奇艺', note: YS2_NOTE, link: YS2_LINK, linkLabel: '去爱奇艺节目页' };
   }
   var EVENTS = [
-    { date: '2026-12-11', type: 'variety', title: '声生不息·天涯共此时 第四期', short: '声生4', place: '芒果TV / 湖南卫视', note: '官方排播表：第四期正片 + 直拍。', link: SSBX_LINK, linkLabel: '去芒果节目页', major: true },
-    ys2('2026-12-12', '12:00', '正片上集', '宇闪上'),
-    ys2('2026-12-13', '12:00', '正片下集', '宇闪下'),
+    { date: '2026-12-11', type: 'variety', title: '声生不息·天涯共此时 第四期', short: '第4期', place: '芒果TV / 湖南卫视', note: '官方排播表：第四期正片 + 直拍。', link: SSBX_LINK, linkLabel: '去芒果节目页', major: true },
+    ys2('2026-12-12', '12:00', '正片上集', '正片上'),
+    ys2('2026-12-13', '12:00', '正片下集', '正片下'),
     ys2('2026-12-14', '', '衍生上线', '衍生'),
-    ys2('2026-12-15', '', '超长花絮', '超花'),
+    ys2('2026-12-15', '', '超长花絮', '花絮'),
     ys2('2026-12-16', '', '游戏纯享', '游戏'),
     ys2('2026-12-17', '', '花絮合集', '合集'),
-    ys2('2026-12-18', '', '精彩抢先看', '抢先'),
-    { date: '2026-12-18', type: 'variety', title: '声生不息·天涯共此时 第五期', short: '声生5', place: '芒果TV / 湖南卫视', note: '官方排播表：第五期正片 + 直拍。', link: SSBX_LINK, linkLabel: '去芒果节目页', major: true },
-    ys2('2026-12-19', '12:00', '正片上集', '宇闪上'),
-    ys2('2026-12-20', '12:00', '正片下集', '宇闪下'),
+    ys2('2026-12-18', '', '精彩抢先看', '抢先看'),
+    { date: '2026-12-18', type: 'variety', title: '声生不息·天涯共此时 第五期', short: '第5期', place: '芒果TV / 湖南卫视', note: '官方排播表：第五期正片 + 直拍。', link: SSBX_LINK, linkLabel: '去芒果节目页', major: true },
+    ys2('2026-12-19', '12:00', '正片上集', '正片上'),
+    ys2('2026-12-20', '12:00', '正片下集', '正片下'),
     ys2('2026-12-21', '', '衍生上线', '衍生'),
-    ys2('2026-12-22', '', '超长花絮', '超花'),
+    ys2('2026-12-22', '', '超长花絮', '花絮'),
     ys2('2026-12-23', '', '游戏纯享', '游戏'),
     ys2('2026-12-24', '', '花絮合集', '合集'),
     { date: '2026-12-24', type: 'festival', title: '平安夜', short: '平安夜', place: '节日', note: '12 月 24 日 · 平安夜。', link: '' },
-    ys2('2026-12-25', '', '精彩抢先看', '抢先'),
+    ys2('2026-12-25', '', '精彩抢先看', '抢先看'),
     { date: '2026-12-25', type: 'festival', title: '圣诞节', short: '圣诞', place: '节日', note: '12 月 25 日 · 圣诞节。', link: '' },
-    ys2('2026-12-26', '12:00', '正片上集', '宇闪上'),
-    ys2('2026-12-27', '12:00', '正片下集', '宇闪下'),
+    ys2('2026-12-26', '12:00', '正片上集', '正片上'),
+    ys2('2026-12-27', '12:00', '正片下集', '正片下'),
     ys2('2026-12-28', '', '衍生上线', '衍生'),
-    ys2('2026-12-29', '', '超长花絮', '超花'),
+    ys2('2026-12-29', '', '超长花絮', '花絮'),
     ys2('2026-12-30', '', '游戏纯享', '游戏'),
     ys2('2026-12-31', '', '花絮合集', '合集'),
     { date: '2026-12-31', type: 'festival', title: '跨年夜', short: '跨年', place: '节日', note: '12 月 31 日 · 跨年夜。', link: '' },
     { date: '2027-01-01', type: 'festival', title: '元旦', short: '元旦', place: '节日', note: '1 月 1 日 · 元旦。', link: '' }
   ];
   var TYPE_LABEL = { schedule: '行程', variety: '综艺', live: '直播', offline: '线下', sale: '周边', birthday: '生日', festival: '节日' };
-  var KIND_LABEL = { main: '正片', ss: '声生', extra: '衍生', bts: '花絮', game: '游戏', preview: '抢先看', festival: '节日' };
   function kindOf(event) {
     if (event.type === 'festival') return 'festival';
     var title = String(event.title || '');
     if (title.indexOf('声生不息') >= 0) return 'ss';
-    if (title.indexOf('衍生') >= 0) return 'extra';
-    if (title.indexOf('花絮') >= 0) return 'bts';
-    if (title.indexOf('游戏') >= 0) return 'game';
-    if (title.indexOf('抢先') >= 0) return 'preview';
-    return 'main';
+    if (title.indexOf('宇宙闪烁') >= 0) return 'ys2';
+    return 'other';
+  }
+  function subtypeOf(event) {
+    if (event.type === 'festival') return '节日';
+    var title = String(event.title || '');
+    if (title.indexOf('衍生') >= 0) return '衍生';
+    if (title.indexOf('花絮') >= 0) return '花絮';
+    if (title.indexOf('游戏') >= 0) return '游戏';
+    if (title.indexOf('抢先') >= 0) return '抢先看';
+    return '正片';
   }
   var TYPE_ORDER = ['festival', 'schedule', 'variety', 'live', 'offline', 'sale', 'birthday'];
   var TYPE_ALIASES = {
@@ -4728,7 +4723,7 @@
       var timeText = event.time || '时间待定';
       return '<li class="entry' + focused + '" id="event-' + esc(event.id) + '" tabindex="-1">' +
         '<div class="entry-top"><span class="entry-time">' + esc(timeText) + '</span>' +
-        '<span class="type-chip kind-' + kindOf(event) + '">' + KIND_LABEL[kindOf(event)] + '</span>' +
+        '<span class="type-chip kind-' + kindOf(event) + '">' + subtypeOf(event) + '</span>' +
         link + '</div>' +
         '<p class="entry-title">' + esc(event.title) + '</p>' +
         (event.place ? '<p class="entry-place">' + esc(event.place) + '</p>' : '') +
@@ -5288,28 +5283,33 @@
   var DAILY_RECORD_URL = './daily-record.json';
   var RECORD_GROUPS = {
     ys2: [
-      { label: '云合', manual: true, cols: [{ key: 'yunhe_rank', label: '排名' }] },
+      { label: '云合', cols: [{ key: 'yunhe_rank', label: '排名' }] },
+      { label: '灯塔', cols: [{ key: 'dengta_rank', label: '排名' }] },
+      { label: '猫眼', cols: [{ key: 'maoyan_heat', label: '热度' }] },
       { label: '爱奇艺站内', cols: [{ key: 'heat_max', label: '峰值' }] }
     ],
     ssbx: [
-      { label: '云合', manual: true, cols: [{ key: 'yunhe_rank', label: '排名' }] },
-      { label: '灯塔', manual: true, cols: [{ key: 'dengta_rank', label: '排名' }] },
+      { label: '云合', cols: [{ key: 'yunhe_rank', label: '排名' }] },
+      { label: '灯塔', cols: [{ key: 'dengta_rank', label: '排名' }] },
+      { label: '猫眼', cols: [{ key: 'maoyan_heat', label: '热度' }] },
       { label: '蓝鹰', cols: [{ key: 'lanying_index', label: '指数' }, { key: 'lanying_rank', label: '排名' }] }
     ]
   };
   var RECORD_MAX_ROWS = 30;
-  var RECORD_INT_KEYS = { heat_max: 1 };
+  var RECORD_INT_KEYS = { heat_max: 1, maoyan_heat: 1 };
   var RECORD_RANK_KEYS = { yunhe_rank: 1, dengta_rank: 1, lanying_rank: 1 };
   var RECORD_HINTS = {
-    yunhe_rank: '云合数据「综艺霸屏榜」名次（手填）',
-    dengta_rank: '灯塔专业版「正片播放市占」综艺榜名次（手填）',
+    yunhe_rank: '云合数据「综艺霸屏榜」名次',
+    dengta_rank: '灯塔专业版「正片播放市占」综艺榜名次',
+    maoyan_heat: '猫眼专业版「综艺热度」数值',
     heat_max: '当天所有 30 分钟采样中的最高站内热度',
     lanying_index: '蓝鹰·美兰德 综艺日榜指数',
     lanying_rank: '蓝鹰·美兰德 综艺日榜名次'
   };
   var RECORD_GROUP_HINTS = {
-    '云合': '手填：云合数据「综艺霸屏榜」',
-    '灯塔': '手填：灯塔专业版「正片播放市占」综艺榜',
+    '云合': '云合数据「综艺霸屏榜」',
+    '灯塔': '灯塔专业版「正片播放市占」综艺榜',
+    '猫眼': '猫眼专业版「综艺热度」',
     '爱奇艺站内': '爱奇艺站内热度，每天取最高采样',
     '蓝鹰': '蓝鹰·美兰德 综艺日榜'
   };
@@ -5342,15 +5342,24 @@
       });
     });
     var groupHead = groups.map(function (group) {
-      return '<th colspan="' + group.cols.length + '"' + (group.manual ? ' class="is-manual"' : '') +
+      return '<th colspan="' + group.cols.length + '"' +
         (RECORD_GROUP_HINTS[group.label] ? ' title="' + esc(RECORD_GROUP_HINTS[group.label]) + '"' : '') + '>' +
-        esc(group.label) + (group.manual ? '<i>手填</i>' : '') + '</th>';
+        esc(group.label) + '</th>';
     }).join('');
-    var head = '<thead><tr class="is-groups"><th rowspan="2">日期</th><th rowspan="2">期数</th>' + groupHead + '</tr>' +
+    var head = '<thead><tr class="is-groups"><th rowspan="2">期数</th><th rowspan="2">日期</th>' + groupHead + '</tr>' +
       '<tr class="is-cols">' + cols.map(function (col) {
         return '<th' + (RECORD_HINTS[col.key] ? ' title="' + esc(RECORD_HINTS[col.key]) + '"' : '') + '>' + esc(col.label) + '</th>';
       }).join('') + '</tr></thead>';
-    var body = rows.map(function (row) {
+    // 同一期的连续行合并成一格，日期收在期数里面
+    var spans = rows.map(function (row, i) {
+      var ep = String((row && row.episode) || '');
+      var prevEp = i > 0 ? String((rows[i - 1] && rows[i - 1].episode) || '') : null;
+      if (i > 0 && ep === prevEp) return 0;
+      var n = 1;
+      while (i + n < rows.length && String((rows[i + n] && rows[i + n].episode) || '') === ep) n++;
+      return n;
+    });
+    var body = rows.map(function (row, i) {
       var values = row && row.values ? row.values : {};
       var date = String((row && row.date) || '');
       var episode = row && row.episode ? String(row.episode) : '';
@@ -5360,8 +5369,9 @@
         return '<td class="' + (empty ? 'is-empty' : '') + (col.groupStart ? ' is-group-start' : '') + '">' +
           (empty ? '—' : esc(recordText(col.key, value))) + '</td>';
       }).join('');
-      return '<tr><td class="record-date" title="' + esc(date) + '">' + esc(date.slice(5)) + '</td>' +
-        '<td class="record-ep">' + (episode ? esc(episode) : '—') + '</td>' + cells + '</tr>';
+      var epCell = spans[i] ? '<td class="record-ep" rowspan="' + spans[i] + '">' + esc(episode || '未播出') + '</td>' : '';
+      return '<tr>' + epCell +
+        '<td class="record-date" title="' + esc(date) + '">' + esc(date.slice(5)) + '</td>' + cells + '</tr>';
     }).join('');
     table.innerHTML = head + '<tbody>' + body + '</tbody>';
 

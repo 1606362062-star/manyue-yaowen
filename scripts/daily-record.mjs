@@ -34,6 +34,7 @@ const KEEP_DAYS = 366;
 const CSV_COLUMNS = [
   ['yunhe_rank', '云合排名'],
   ['dengta_rank', '灯塔排名'],
+  ['maoyan_heat', '猫眼热度'],
   ['lanying_index', '蓝鹰指数'],
   ['lanying_rank', '蓝鹰排名'],
   ['heat_max', '站内峰值']
