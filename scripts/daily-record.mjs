@@ -25,6 +25,8 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const OUT = path.resolve(ROOT, 'daily-record.json');
 const OUT_CSV = path.resolve(ROOT, 'daily-record.csv');
+const TOPIC_OUT = path.resolve(ROOT, 'topic-plays.json');
+const TOPIC_METRIC_IDS = { douyin_liuyaowen: 'douyin_topic_liuyaowen' };
 const VERBOSE = new Set(process.argv.slice(2)).has('--verbose');
 const log = (...p) => { if (VERBOSE) console.log('[daily-record]', ...p); };
 
@@ -166,6 +168,57 @@ function buildValues(key, files, date) {
   };
 }
 
+
+function topicDisplay(v) {
+  if (v >= 1e8) return (v / 1e8).toFixed(2) + '亿';
+  if (v >= 1e4) return (v / 1e4).toFixed(1) + '万';
+  return String(v);
+}
+
+// 话题播放量：抖音取 liuyaowen-metrics.json 的最新值，小红书取 manual-record.json 的 topics
+function appendTopics(metricsData, manual) {
+  let file = { meta: {}, topics: {} };
+  try { file = JSON.parse(fs.readFileSync(TOPIC_OUT, 'utf8')); } catch (e) {}
+  file.topics = file.topics || {};
+  const day = bjDate();
+  let changed = false;
+  const upsert = (id, date, value) => {
+    if (!isFinite(value) || value <= 0) return;
+    const topic = file.topics[id] || (file.topics[id] = { name: '', platform: '', url: '', unit: '', samples: [] });
+    const samples = Array.isArray(topic.samples) ? topic.samples : [];
+    const idx = samples.findIndex((s) => s && s.date === date);
+    if (idx >= 0) {
+      if (value > Number(samples[idx].value)) {
+        samples[idx] = { ...samples[idx], value, display: topicDisplay(value) };
+        changed = true;
+      }
+    } else {
+      samples.push({ t: date + 'T23:59:00+08:00', date, value, display: topicDisplay(value) });
+      changed = true;
+    }
+    samples.sort((a, b) => String(a.t || a.date).localeCompare(String(b.t || b.date)));
+    topic.samples = samples.slice(-400);
+  };
+  const metrics = metricsData && Array.isArray(metricsData.metrics) ? metricsData.metrics : [];
+  for (const [topicId, metricId] of Object.entries(TOPIC_METRIC_IDS)) {
+    const m = metrics.find((x) => x && x.id === metricId);
+    if (m && m.status === 'ok') upsert(topicId, day, num(m.value));
+  }
+  const manualTopics = manual && manual.topics ? manual.topics : {};
+  for (const [topicId, byDate] of Object.entries(manualTopics)) {
+    if (!byDate || typeof byDate !== 'object') continue;
+    for (const [date, raw] of Object.entries(byDate)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+      upsert(topicId, date, num(raw));
+    }
+  }
+  if (changed) {
+    file.meta = { ...(file.meta || {}), updated_at: nowIso() };
+    fs.writeFileSync(TOPIC_OUT, JSON.stringify(file, null, 2) + '\n');
+    log('topics updated', Object.keys(file.topics).map((k) => k + ':' + (file.topics[k].samples || []).length).join(' '));
+  }
+}
+
 function mergeValues(prev, next) {
   const out = { ...(prev || {}) };
   for (const [k, v] of Object.entries(next || {})) {
@@ -188,7 +241,8 @@ function main() {
     lanying: readJson('blue-eagle.json'),
     maoyan: readJson('maoyan-heat.json'),
     douyin: readJson('douyin-hot.json'),
-    hot: readJson('hotsearch.json')
+    hot: readJson('hotsearch.json'),
+    metrics: readJson('liuyaowen-metrics.json')
   };
 
   let old = null;
@@ -270,6 +324,8 @@ function main() {
     }
   }
   fs.writeFileSync(OUT_CSV, '\ufeff' + lines.join('\n') + '\n');
+
+  appendTopics(files.metrics, manual);
 
   log('wrote', OUT, 'rows', Object.keys(programs).map((k) => k + ':' + programs[k].rows.length).join(' '));
 }

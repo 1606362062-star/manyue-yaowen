@@ -2703,6 +2703,11 @@
   body.theme-b .lyw-topic-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
   body.theme-b .lyw-topic-card .lyw-topic-value { margin: 0; color: #2a2c30; font-size: 28px; font-weight: 300; line-height: 1.1; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
   body.theme-b .lyw-topic-card.is-empty .lyw-topic-value { color: #b9bcc1; }
+  body.theme-b .lyw-topic-head { display: flex; align-items: baseline; justify-content: space-between; margin: 16px 2px 7px; }
+  body.theme-b .lyw-topic-label { color: #2a2c30; font-size: 12px; font-weight: 600; }
+  body.theme-b .lyw-topic-note { color: #9a9da2; font-size: 9px; letter-spacing: .02em; }
+  body.theme-b .lyw-topic-platform { margin-left: 6px; padding: 0 5px; border-radius: 999px; background: #f1f2f4; color: #8b8e93; font-size: 8.5px; line-height: 1.7; }
+  body.theme-b .lyw-topic-delta { margin: 4px 0 0; color: #3f7d5c; font-size: 10px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 
   /* 实时上升热点 */
   body.theme-b .hotrise { margin: 8px 0 2px; }
@@ -2985,27 +2990,25 @@
   body.theme-b .record-scroll::-webkit-scrollbar { display: none; }
   body.theme-b .record-table { border-collapse: collapse; width: 100%; font-size: 11.5px; font-variant-numeric: tabular-nums; }
   body.theme-b .record-table th,
-  body.theme-b .record-table td { padding: 6px 6px; text-align: center; white-space: nowrap; }
+  body.theme-b .record-table td { padding: 6px 6px; text-align: center; white-space: nowrap; border: 1px solid rgba(198, 200, 204, .62); }
   body.theme-b .record-table thead th { background: #f6f7f8; color: #55585c; font-size: 10px; font-weight: 500; }
-  body.theme-b .record-table thead tr.is-groups th { text-align: center; color: #2c2f33; font-size: 10.5px; font-weight: 600; padding: 7px 6px 1px; letter-spacing: .01em; border-bottom: 1px solid rgba(198, 200, 204, .7); }
-  body.theme-b .record-table thead tr.is-groups th[colspan] { border-left: 1px solid rgba(180, 184, 190, .8); }
+  body.theme-b .record-table thead tr.is-groups th { text-align: center; color: #2c2f33; font-size: 10.5px; font-weight: 600; padding: 7px 6px 1px; letter-spacing: .01em; }
+  body.theme-b .record-table thead tr.is-groups th[colspan] { border-left-color: rgba(168, 172, 178, .85); }
   body.theme-b .record-table thead tr.is-cols th { padding: 2px 6px 6px; }
-  body.theme-b .record-table td.is-group-start { border-left: 1px solid rgba(180, 184, 190, .65); }
+  body.theme-b .record-table td.is-group-start { border-left-color: rgba(168, 172, 178, .8); }
   body.theme-b .record-table td.record-ep { color: #3c3f43; font-size: 9.5px; font-weight: 600; vertical-align: top; }
   body.theme-b .record-note { margin: 6px 6px 0; color: #a0a3a8; font-size: 8.5px; line-height: 1.6; }
   body.theme-b .record-scroll.is-collapsed { max-height: 342px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
   body.theme-b .record-more { display: block; margin: 8px auto 2px; padding: 3px 12px; border: 1px solid rgba(198, 200, 204, .9); border-radius: 999px; background: #fff; color: #5c5f63; font-size: 9.5px; line-height: 1.6; }
   body.theme-b .record-more:active { background: #f4f5f6; }
-  body.theme-b .rating-table th:first-child,
-  body.theme-b .rating-table td:first-child { box-shadow: none; }
   body.theme-b .rating-table td.rating-date { color: #6f7277; font-size: 9.5px; }
   body.theme-b .rating-table td.record-ep { font-weight: 600; }
-  body.theme-b .record-table tbody td { color: #24262a; border-top: 1px solid rgba(198, 200, 204, .5); }
+  body.theme-b .record-table tbody td { color: #24262a; }
   body.theme-b .record-table th:first-child,
   body.theme-b .record-table td:first-child { position: sticky; left: 0; z-index: 1; text-align: center; background: #fff; }
+  body.theme-b .record-table thead th:first-child { background: #f6f7f8; }
   body.theme-b .record-table td:first-child { color: #55585c; font-size: 9.5px; }
   body.theme-b .record-table td.is-empty { color: #dfe1e4; }
-  body.theme-b .record-table th:first-child, body.theme-b .record-table td:first-child { box-shadow: 1px 0 0 rgba(198, 200, 204, .45); }
   body.theme-b .record-table .record-empty { text-align: left; color: #9a9da2; font-size: 10px; padding: 10px 9px; }
   body.theme-b .record-foot { margin: 7px 6px 2px; text-align: right; }
   body.theme-b .record-foot a { color: #6f7277; font-size: 9px; text-decoration: none; border-bottom: 1px dashed rgba(122, 125, 130, .45); }
@@ -3352,6 +3355,27 @@
               <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hot" target="_blank" rel="noopener">抖音热榜 ↗</a>
             </article>
           </div>
+
+          <div class="lyw-topic-head">
+            <span class="lyw-topic-label">话题播放量</span>
+            <span class="lyw-topic-note">抖音 · 小红书</span>
+          </div>
+          <div class="lyw-topic-grid" id="lywTopicGrid">
+            <article class="card lyw-card lyw-topic-card" data-lyw-topic="douyin_liuyaowen">
+              <div class="lyw-card-top"><span class="lyw-card-title">#刘耀文</span><span class="lyw-topic-platform">抖音</span><span class="lyw-card-date" data-role="date">—</span></div>
+              <p class="lyw-topic-value" data-role="value">-</p>
+              <p class="lyw-card-detail" data-role="detail">话题播放量 · 读取中…</p>
+              <p class="lyw-topic-delta" data-role="delta" hidden></p>
+              <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hashtag/1583093219756045" target="_blank" rel="noopener">抖音话题页 ↗</a>
+            </article>
+            <article class="card lyw-card lyw-topic-card" data-lyw-topic="xhs_liuyaowen">
+              <div class="lyw-card-top"><span class="lyw-card-title">#刘耀文</span><span class="lyw-topic-platform">小红书</span><span class="lyw-card-date" data-role="date">—</span></div>
+              <p class="lyw-topic-value" data-role="value">-</p>
+              <p class="lyw-card-detail" data-role="detail">话题浏览量 · 待补录</p>
+              <p class="lyw-topic-delta" data-role="delta" hidden></p>
+              <span class="lyw-card-source" data-role="source">小红书话题页</span>
+            </article>
+          </div>
         </section>
 
         <section class="hotrise" id="hotrise" aria-labelledby="hotriseTitle" hidden>
@@ -3445,48 +3469,24 @@
         </div>
 
         <div class="data-panel" data-data-panel="music" hidden>
-          <section class="lyw-music" aria-labelledby="lywMusicTitle">
-            <div class="section-head section-head-sm">
-              <div>
-                <h3 id="lywMusicTitle">音乐与话题</h3>
-                <p class="section-sub">抖音话题播放量</p>
-              </div>
-              <span class="tag">公开榜单</span>
-            </div>
-            <div class="lyw-topic-grid">
-              <article class="card lyw-card lyw-topic-card" data-lyw-card="douyin_topic_liuyaowen">
-                <div class="lyw-card-top"><span class="lyw-card-title">#刘耀文</span><span class="lyw-card-date" data-role="date">—</span></div>
-                <p class="lyw-topic-value" data-role="value">-</p>
-                <p class="lyw-card-detail" data-role="detail">话题播放量 · 读取中…</p>
-                <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hashtag/1583093219756045" target="_blank" rel="noopener">抖音话题页 ↗</a>
-              </article>
-              <article class="card lyw-card lyw-topic-card" data-lyw-card="douyin_topic_ssbx">
-                <div class="lyw-card-top"><span class="lyw-card-title">#声生不息</span><span class="lyw-card-date" data-role="date">—</span></div>
-                <p class="lyw-topic-value" data-role="value">-</p>
-                <p class="lyw-card-detail" data-role="detail">话题播放量 · 读取中…</p>
-                <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hashtag/1660936418013198" target="_blank" rel="noopener">抖音话题页 ↗</a>
-              </article>
-            </div>
-          </section>
-
-          <div class="other-records">
-            <div class="other-head">
-              <h3>音源平台</h3>
-            </div>
-            <div class="other-grid">
-              <article class="card mini-record">
-                <div class="mini-record-head">
-                  <h4>平台入口</h4>
-                  <span class="tag">未接入</span>
-                </div>
-                <ul class="record-list">
-                  <li><span class="record-name">QQ音乐</span><span class="record-value">-</span></li>
-                  <li><span class="record-name">网易云音乐</span><span class="record-value">-</span></li>
-                  <li><span class="record-name">酷狗音乐</span><span class="record-value">-</span></li>
-                </ul>
-              </article>
-            </div>
+          <div class="data-section-label"><h3>平台话题数据</h3><span>刘耀文 · 仅展示可获取的平台</span></div>
+          <div class="lyw-topic-grid" id="musicTopicGrid">
+            <article class="card lyw-card lyw-topic-card" data-lyw-topic="douyin_liuyaowen">
+              <div class="lyw-card-top"><span class="lyw-card-title">#刘耀文</span><span class="lyw-topic-platform">抖音</span><span class="lyw-card-date" data-role="date">—</span></div>
+              <p class="lyw-topic-value" data-role="value">-</p>
+              <p class="lyw-card-detail" data-role="detail">话题播放量 · 读取中…</p>
+              <p class="lyw-topic-delta" data-role="delta" hidden></p>
+              <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hashtag/1583093219756045" target="_blank" rel="noopener">抖音话题页 ↗</a>
+            </article>
+            <article class="card lyw-card lyw-topic-card" data-lyw-topic="xhs_liuyaowen">
+              <div class="lyw-card-top"><span class="lyw-card-title">#刘耀文</span><span class="lyw-topic-platform">小红书</span><span class="lyw-card-date" data-role="date">—</span></div>
+              <p class="lyw-topic-value" data-role="value">-</p>
+              <p class="lyw-card-detail" data-role="detail">话题浏览量 · 待补录</p>
+              <p class="lyw-topic-delta" data-role="delta" hidden></p>
+              <a class="lyw-card-source" data-role="source" href="https://www.xiaohongshu.com/topic/normal/5c5e64377d46b4000176cd6b" target="_blank" rel="noopener">小红书话题页 ↗</a>
+            </article>
           </div>
+          <p class="fine">目前可稳定获取的平台数据：抖音话题播放量、小红书话题浏览量；其余音源平台暂无公开接口，不再占位展示。</p>
         </div><!-- /数据 · 音乐 -->
 
       </section>
@@ -5551,12 +5551,6 @@
   function lywUsable(metric) {
     return metric && (metric.status === 'ok' || metric.status === 'stale');
   }
-  function lywFind(metrics, id) {
-    for (var i = 0; i < metrics.length; i++) {
-      if (metrics[i] && metrics[i].id === id) return metrics[i];
-    }
-    return null;
-  }
   function lywHeat(value) {
     var n = Number(value);
     if (!isFinite(n) || n <= 0) return '';
@@ -5615,27 +5609,95 @@
     return rows.length;
   }
 
-  function renderLywTopic(id, metric) {
-    var card = document.querySelector('[data-lyw-card="' + id + '"]');
-    if (!card || !metric) return;
-    var dateEl = card.querySelector('[data-role="date"]');
-    var valueEl = card.querySelector('[data-role="value"]');
-    var detailEl = card.querySelector('[data-role="detail"]');
-    var sourceEl = card.querySelector('[data-role="source"]');
-    var usable = lywUsable(metric) && metric.display_value;
-    if (dateEl) dateEl.textContent = lywDate(metric.date);
-    if (valueEl) valueEl.textContent = usable ? metric.display_value : '-';
-    card.classList.toggle('is-empty', !usable);
-    if (detailEl) {
-      var note = '话题播放量';
-      if (metric.date) note += ' · 截至 ' + lywDate(metric.date);
-      if (metric.status === 'stale') note += '（沿用上次）';
-      detailEl.textContent = note;
+  var TOPIC_PLAYS_URL = './topic-plays.json';
+  var lywTopicCount = 0;
+  function topicGapText(value) {
+    var n = Math.abs(Number(value) || 0);
+    if (n >= 1e8) return (n / 1e8).toFixed(2) + '亿';
+    if (n >= 1e4) {
+      var w = n / 1e4;
+      return (w >= 100 ? String(Math.round(w)) : w.toFixed(1)) + '万';
     }
-    if (sourceEl) {
-      if (metric.source_url) sourceEl.href = metric.source_url;
-      if (metric.source) sourceEl.textContent = metric.source + ' ↗';
-    }
+    return String(n);
+  }
+  function renderTopics(data) {
+    var topics = data && data.topics ? data.topics : {};
+    var shown = 0;
+    ['douyin_liuyaowen', 'xhs_liuyaowen'].forEach(function (id) {
+      var cards = document.querySelectorAll('[data-lyw-topic="' + id + '"]');
+      if (!cards.length) return;
+      var topic = topics[id] || {};
+      var isXhs = id.indexOf('xhs') === 0;
+      var samples = (Array.isArray(topic.samples) ? topic.samples : []).filter(function (x) {
+        return x && (x.display || isFinite(Number(x.value)));
+      }).sort(function (a, b) {
+        return String(a.t || a.date || '').localeCompare(String(b.t || b.date || ''));
+      });
+      var last = samples.length ? samples[samples.length - 1] : null;
+      var prev = samples.length > 1 ? samples[samples.length - 2] : null;
+      if (last) shown++;
+      Array.prototype.forEach.call(cards, function (card) {
+        var dateEl = card.querySelector('[data-role="date"]');
+        var valueEl = card.querySelector('[data-role="value"]');
+        var detailEl = card.querySelector('[data-role="detail"]');
+        var deltaEl = card.querySelector('[data-role="delta"]');
+        var sourceEl = card.querySelector('[data-role="source"]');
+        if (last) {
+          card.classList.remove('is-empty');
+          if (valueEl) valueEl.textContent = last.display ? String(last.display) : topicGapText(last.value);
+          if (dateEl) dateEl.textContent = String(last.date || '').slice(5) || '—';
+          if (detailEl) detailEl.textContent = (isXhs ? '话题浏览量' : '话题播放量') + (last.date ? ' · 截至 ' + String(last.date).slice(5) : '');
+        } else {
+          card.classList.add('is-empty');
+          if (valueEl) valueEl.textContent = '-';
+          if (dateEl) dateEl.textContent = '—';
+          if (detailEl) detailEl.textContent = (isXhs ? '话题浏览量' : '话题播放量') + ' · 待补录';
+        }
+        if (deltaEl) {
+          var lastVal = last && last.value != null ? Number(last.value) : NaN;
+          var prevVal = prev && prev.value != null ? Number(prev.value) : NaN;
+          var diff = isFinite(lastVal) && isFinite(prevVal) ? lastVal - prevVal : 0;
+          if (diff > 0) {
+            var stamp = String(prev.date || '').slice(5);
+            if (String(prev.date || '') === String(last.date || '')) {
+              var hm = String(prev.t || '').match(/T(\d{2}:\d{2})/);
+              if (hm) stamp += ' ' + hm[1];
+            }
+            deltaEl.textContent = '较 ' + stamp + ' +' + topicGapText(diff);
+            deltaEl.hidden = false;
+          } else {
+            deltaEl.hidden = true;
+          }
+        }
+        if (sourceEl) {
+          if (/^https?:\/\//i.test(String(topic.url || ''))) {
+            sourceEl.setAttribute('href', String(topic.url));
+            sourceEl.setAttribute('target', '_blank');
+            sourceEl.setAttribute('rel', 'noopener');
+            sourceEl.textContent = (topic.platform || '话题') + '话题页 ↗';
+          } else {
+            sourceEl.removeAttribute('href');
+            sourceEl.removeAttribute('target');
+            sourceEl.textContent = (topic.platform || '') + '话题页';
+          }
+        }
+      });
+    });
+    lywTopicCount = shown;
+    var today = document.getElementById('lywToday');
+    if (shown && today) today.hidden = false;
+  }
+  function loadTopics() {
+    if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
+    return fetch(bustUrl(TOPIC_PLAYS_URL), { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('topics ' + response.status);
+        return response.json();
+      })
+      .then(renderTopics)
+      .catch(function () {
+        lywTopicCount = 0;
+      });
   }
 
   function renderLywPrograms(metrics) {
@@ -5666,8 +5728,6 @@
   function renderLywMetrics(data) {
     var metrics = Array.isArray(data && data.metrics) ? data.metrics : [];
     if (!metrics.length) throw new Error('metrics empty');
-    renderLywTopic('douyin_topic_liuyaowen', lywFind(metrics, 'douyin_topic_liuyaowen'));
-    renderLywTopic('douyin_topic_ssbx', lywFind(metrics, 'douyin_topic_ssbx'));
     renderLywPrograms(metrics);
   }
 
@@ -5831,7 +5891,7 @@
       var grid = document.getElementById('lywHotGrid');
       var today = document.getElementById('lywToday');
       if (grid) grid.hidden = true;
-      if (today) today.hidden = true;
+      if (today) today.hidden = !lywTopicCount;
     }
     if (!window.fetch || location.protocol === 'file:') {
       hideHotrise();
@@ -5943,7 +6003,7 @@
         var grid = document.getElementById('lywHotGrid');
         var today = document.getElementById('lywToday');
         if (grid) grid.hidden = !(wCount || dCount);
-        if (today) today.hidden = !(wCount || dCount);
+        if (today) today.hidden = !(wCount || dCount || lywTopicCount);
         var boards = [];
         if (risingRows.length) boards.push('微博实时上升热点');
         if (wCount) boards.push('微博热搜榜');
@@ -6284,6 +6344,7 @@
   activateView(savedView() || 'calendar', { keepScroll: true });
   loadExternalData().then(loadLiveData, loadLiveData);
   loadLywMetrics();
+  loadTopics();
   loadHotrise();
   loadIqiyiRank();
   loadThirdParty();
@@ -6298,6 +6359,7 @@
       Promise.all([
         loadExternalData().then(loadLiveData, loadLiveData),
         loadLywMetrics(),
+        loadTopics(),
         loadHotrise(),
         loadIqiyiRank(),
         loadThirdParty(),
