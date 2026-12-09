@@ -1,0 +1,198 @@
+#!/usr/bin/env node
+/**
+ * 微博「实时上升热点」快照。
+ *
+ * 只读 m.weibo.cn 的公开热搜接口（匿名访客身份），取实时热搜卡片里的
+ * 「实时上升热点」分组，输出 rising-hot.json 给页面直接渲染。
+ *
+ * 不登录、不付费、不绕风控；抓不到就保留旧文件，绝不补数。
+ *
+ * 用法：
+ *   node scripts/rising-hot-snapshot.mjs --dry-run --verbose
+ *   node scripts/rising-hot-snapshot.mjs
+ */
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const OUT = path.resolve(ROOT, 'rising-hot.json');
+const args = new Set(process.argv.slice(2));
+const DRY = args.has('--dry-run');
+const VERBOSE = args.has('--verbose') || DRY;
+
+const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+const API = 'https://m.weibo.cn/api/container/getIndex?containerid=106003type%3D25%26t%3D3%26disable_hot%3D1%26filter_type%3Drealtimehot';
+const SOURCE_URL = 'https://s.weibo.com/top/summary';
+
+const log = (...p) => { if (VERBOSE) console.log(...p); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function absorbCookies(jar, res) {
+  const list = res.headers.getSetCookie ? res.headers.getSetCookie() : [];
+  for (const raw of list) {
+    const pair = String(raw).split(';')[0];
+    const i = pair.indexOf('=');
+    if (i > 0) jar.set(pair.slice(0, i).trim(), pair.slice(i + 1));
+  }
+}
+
+function cookieHeader(jar) {
+  return [...jar].map(([k, v]) => k + '=' + v).join('; ');
+}
+
+function jsonpPayload(text) {
+  const a = text.indexOf('(');
+  const b = text.lastIndexOf(')');
+  return JSON.parse(text.slice(a + 1, b));
+}
+
+async function createVisitorSession() {
+  const jar = new Map();
+  const requestId = [...crypto.getRandomValues(new Uint8Array(16))]
+    .map((b) => b.toString(16).padStart(2, '0')).join('');
+  const body = new URLSearchParams({
+    cb: 'visitor_gray_callback',
+    ver: '20250916',
+    request_id: requestId,
+    tid: '',
+    from: 'weibo',
+    webdriver: 'false',
+    rid: String(Date.now()) + Math.floor(Math.random() * 1000),
+    return_url: 'https://m.weibo.cn/'
+  });
+
+  const genRes = await fetch('https://visitor.passport.weibo.cn/visitor/genvisitor2', {
+    method: 'POST',
+    headers: {
+      'user-agent': UA,
+      'content-type': 'application/x-www-form-urlencoded',
+      origin: 'https://visitor.passport.weibo.cn',
+      referer: 'https://visitor.passport.weibo.cn/'
+    },
+    body
+  });
+  absorbCookies(jar, genRes);
+  if (!genRes.ok) throw new Error('genvisitor2 HTTP ' + genRes.status);
+  const data = jsonpPayload(await genRes.text()).data;
+  if (!data || !data.tid) throw new Error('genvisitor2 no tid');
+  if (data.sub && data.subp) {
+    if (!jar.has('SUB')) jar.set('SUB', data.sub);
+    if (!jar.has('SUBP')) jar.set('SUBP', data.subp);
+  }
+
+  const incUrl = 'https://visitor.passport.weibo.cn/visitor/visitor?a=incarnate' +
+    '&t=' + encodeURIComponent(data.tid) +
+    '&w=2&c=' + encodeURIComponent(String(data.confidence || 100)) +
+    '&gc=&cb=cross_domain&from=weibo&_rand=' + Math.random();
+  const incRes = await fetch(incUrl, {
+    headers: { 'user-agent': UA, referer: 'https://visitor.passport.weibo.cn/' },
+    redirect: 'manual'
+  });
+  absorbCookies(jar, incRes);
+  log('visitor session HTTP', incRes.status, 'cookies=' + [...jar.keys()].join(','));
+  if (!jar.has('SUB') || !jar.has('SUBP')) {
+    throw new Error('visitor session has no SUB/SUBP (HTTP ' + incRes.status + ')');
+  }
+  return jar;
+}
+
+function cleanWord(value) {
+  return String(value || '').replace(/[\u200b-\u200d\ufeff]/g, '').trim();
+}
+
+function formatHeat(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return null;
+  if (value >= 1e8) return (value / 1e8).toFixed(2) + '亿';
+  if (value >= 1e4) return (value / 1e4).toFixed(1) + '万';
+  return String(value);
+}
+
+async function fetchBoard(jar) {
+  let lastError = '';
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    let res;
+    try {
+      res = await fetch(API, {
+        headers: {
+          'user-agent': UA,
+          referer: 'https://m.weibo.cn/',
+          'x-requested-with': 'XMLHttpRequest',
+          cookie: cookieHeader(jar)
+        }
+      });
+    } catch (e) {
+      lastError = 'network ' + e.message;
+      await sleep(2000 * attempt);
+      continue;
+    }
+    log('rising API HTTP', res.status, 'attempt=' + attempt);
+    if (res.status !== 200) { lastError = 'HTTP ' + res.status; await sleep(1500 * attempt); continue; }
+    let json;
+    try { json = await res.json(); } catch (e) { lastError = 'JSON parse failed'; await sleep(1500); continue; }
+    const cards = (json && json.data && json.data.cards) || [];
+    const card = cards.find((c) => c && String(c.title || '').includes('实时上升热点'));
+    if (!card || !Array.isArray(card.card_group)) { lastError = '实时上升热点分组缺失'; await sleep(1200); continue; }
+    return card.card_group;
+  }
+  throw new Error(lastError || 'unknown');
+}
+
+function buildItems(group) {
+  const items = [];
+  for (const row of group) {
+    const word = cleanWord(row && (row.desc || row.word));
+    if (!word || word.includes('查看更多')) continue;
+    const raw = row.desc_extr;
+    const heat = typeof raw === 'number' && Number.isFinite(raw) ? raw : null;
+    items.push({
+      rank: items.length + 1,
+      word,
+      heat,
+      heat_text: heat === null ? (typeof raw === 'string' && raw ? raw : null) : formatHeat(heat),
+      scheme: row.scheme || ''
+    });
+    if (items.length >= 20) break;
+  }
+  return items;
+}
+
+async function main() {
+  const jar = await createVisitorSession().catch(async (e) => {
+    log('session failed, retry once:', e.message);
+    return createVisitorSession();
+  });
+  const group = await fetchBoard(jar);
+  const items = buildItems(group);
+  if (!items.length) throw new Error('实时上升热点为空');
+
+  const payload = {
+    meta: {
+      checked_at: new Date().toISOString(),
+      source: '微博实时热搜 · 实时上升热点',
+      source_url: SOURCE_URL,
+      method: 'public_visitor_session',
+      status: 'ok',
+      total: items.length,
+      note: '接口只给出「热度」字段，未单独给出阅读量与讨论量；页面不补数。'
+    },
+    items
+  };
+
+  if (VERBOSE) {
+    console.log('meta', payload.meta);
+    for (const it of items) console.log(`  #${it.rank} ${it.word} heat=${it.heat_text || '-'}`);
+  }
+  if (DRY) {
+    console.log(JSON.stringify(payload, null, 2));
+    return;
+  }
+
+  fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n');
+  console.log('rising hot snapshot written:', OUT, 'total=' + items.length);
+}
+
+main().catch((e) => {
+  console.error('rising hot fetch failed (' + ((e && e.message) || e) + '); keep existing rising-hot.json');
+  process.exitCode = 0;
+});

@@ -74,12 +74,22 @@ async function fetchBoard() {
   return { status: 'error', http: lastStatus, error: lastError || 'unknown error', activeTime: '', list: [] };
 }
 
-function buildMatches(list) {
+function buildMatches(list, top) {
+  const byWord = new Map((top || []).map((row) => [row.word, row]));
   const out = [];
   for (const kw of KEYWORDS) {
     for (const row of list) {
       if (kw.words.some((w) => row.word.includes(w))) {
-        out.push({ keyword: kw.id, keyword_name: kw.name, word: row.word, rank: row.rank, hot: row.hot });
+        const topRow = byWord.get(row.word);
+        out.push({
+          keyword: kw.id,
+          keyword_name: kw.name,
+          word: row.word,
+          rank: row.rank,
+          hot: row.hot,
+          rank_delta: topRow ? topRow.rank_delta : null,
+          is_new: topRow ? topRow.is_new : false
+        });
       }
     }
   }
@@ -89,8 +99,23 @@ function buildMatches(list) {
 async function main() {
   log('start', nowIso());
   const result = await fetchBoard();
-  const top = result.list.slice(0, 50);
-  const matches = buildMatches(result.list);
+
+  let old = null;
+  try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
+  const prevMap = new Map();
+  for (const row of (old && old.top) || []) {
+    if (row && row.word && row.rank) prevMap.set(String(row.word), Number(row.rank));
+  }
+
+  const top = result.list.slice(0, 50).map((row) => {
+    const prevRank = prevMap.get(row.word) || 0;
+    return {
+      ...row,
+      rank_delta: prevRank > 0 ? prevRank - row.rank : null,
+      is_new: prevRank === 0
+    };
+  });
+  const matches = buildMatches(result.list, top);
   const meta = {
     checked_at: nowIso(),
     source: SOURCE,
@@ -100,13 +125,15 @@ async function main() {
     http: result.http,
     active_time: result.activeTime,
     total: result.list.length,
-    matched: matches.length
+    matched: matches.length,
+    previous_checked_at: old && old.meta ? old.meta.checked_at || null : null,
+    note: '名次变化按上一次公开快照计算；供页面按需使用，未命中不补数。'
   };
   if (result.status !== 'ok') meta.error = result.error;
 
   if (VERBOSE) {
     console.log(meta);
-    for (const m of matches) console.log(`  match #${m.rank} ${m.word} hot=${m.hot} kw=${m.keyword}`);
+    for (const m of matches) console.log(`  match #${m.rank} ${m.word} hot=${m.hot} kw=${m.keyword} delta=${m.rank_delta === null ? 'new' : m.rank_delta}`);
   }
 
   if (DRY) {
@@ -120,9 +147,11 @@ async function main() {
     return;
   }
 
-  let old = null;
-  try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
-  if (old && JSON.stringify(old.top || []) === JSON.stringify(top)) {
+  const baseOf = (rows) => (rows || []).map((row) => ({ rank: row.rank, word: row.word, hot: row.hot, label: row.label }));
+  const moveOf = (rows) => (rows || []).map((row) => ({ rank: row.rank, rank_delta: row.rank_delta === undefined ? null : row.rank_delta, is_new: !!row.is_new }));
+  if (old &&
+      JSON.stringify(baseOf(old.top)) === JSON.stringify(baseOf(top)) &&
+      JSON.stringify(moveOf(old.top)) === JSON.stringify(moveOf(top))) {
     console.log('douyin hot snapshot unchanged');
     return;
   }

@@ -2611,6 +2611,8 @@
   body.theme-b .section-head-sm h3 { margin: 0; font-size: 15px; letter-spacing: .04em; color: #26282c; }
   body.theme-b .section-head-sm .section-sub { margin-top: 3px; font-size: 10.5px; }
   body.theme-b .lyw-hot-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; }
+  body.theme-b .lyw-hot-grid[hidden],
+  body.theme-b .lyw-card[hidden] { display: none !important; }
   body.theme-b .lyw-card { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 13px 14px; }
   body.theme-b .lyw-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   body.theme-b .lyw-card-title { font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: #2c2e32; }
@@ -2687,6 +2689,18 @@
   /* 实时上升热点 */
   body.theme-b .hotrise { margin: 8px 0 2px; }
   body.theme-b .hotrise-card { padding: 12px 14px; }
+  body.theme-b .hotrise-group[hidden] { display: none !important; }
+  body.theme-b .hotrise-group + .hotrise-group { margin-top: 10px; }
+  body.theme-b .hotrise-group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 10px 0 2px;
+    color: #8b8e93;
+    font-size: 9px;
+  }
+  body.theme-b .hotrise-group-head strong { color: #3c3f43; font-size: 10px; font-weight: 600; letter-spacing: .04em; }
   body.theme-b .hotrise-meta {
     display: flex;
     flex-wrap: wrap;
@@ -3198,19 +3212,19 @@
           <div class="section-head section-head-sm">
             <div>
               <h3 id="lywTodayTitle">刘耀文 · 今日关注</h3>
-              <p class="section-sub">公开热搜与官组动态；未命中、未接入统一显示「-」</p>
+              <p class="section-sub">公开热搜只保留命中「刘耀文 / 耀文」的词条；没有命中的榜单直接隐藏</p>
             </div>
             <span class="tag" id="lywMetricsTag">读取中</span>
           </div>
-          <div class="lyw-hot-grid">
-            <article class="card lyw-card" data-lyw-card="weibo_hot">
-              <div class="lyw-card-top"><span class="lyw-card-title">微博热搜</span><span class="lyw-card-date" data-role="date">—</span></div>
+          <div class="lyw-hot-grid" id="lywHotGrid">
+            <article class="card lyw-card" data-lyw-card="weibo_hot" hidden>
+              <div class="lyw-card-top"><span class="lyw-card-title">微博热搜 · 在榜</span><span class="lyw-card-date" data-role="date">—</span></div>
               <div class="lyw-hot-body" data-role="body"><span class="lyw-empty-value">-</span></div>
               <p class="lyw-card-detail" data-role="detail">读取中…</p>
               <a class="lyw-card-source" data-role="source" href="https://s.weibo.com/top/summary" target="_blank" rel="noopener">微博实时热搜榜 ↗</a>
             </article>
-            <article class="card lyw-card" data-lyw-card="douyin_hot">
-              <div class="lyw-card-top"><span class="lyw-card-title">抖音热搜</span><span class="lyw-card-date" data-role="date">—</span></div>
+            <article class="card lyw-card" data-lyw-card="douyin_hot" hidden>
+              <div class="lyw-card-top"><span class="lyw-card-title">抖音热搜 · 在榜</span><span class="lyw-card-date" data-role="date">—</span></div>
               <div class="lyw-hot-body" data-role="body"><span class="lyw-empty-value">-</span></div>
               <p class="lyw-card-detail" data-role="detail">读取中…</p>
               <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hot" target="_blank" rel="noopener">抖音热搜总榜 ↗</a>
@@ -3227,17 +3241,20 @@
           <div class="section-head section-head-sm">
             <div>
               <h3 id="hotriseTitle">实时上升热点</h3>
-              <p class="section-sub">命中「刘耀文 / 耀文」的微博、抖音热榜条目</p>
+              <p class="section-sub">微博「实时上升热点」中命中「刘耀文 / 耀文」的条目</p>
             </div>
             <span class="tag" id="hotriseTag">读取中</span>
           </div>
           <article class="card hotrise-card">
             <div class="hotrise-meta">
               <span id="hotriseTime">更新时间 —</span>
-              <span>整理自微博 / 抖音公开榜单 · 热度为官方热度值，非阅读量</span>
+              <span>有排名的命中条目见上方「在榜」卡片 · 热度为官方热度值，非阅读量</span>
             </div>
-            <ol class="hotrise-list" id="hotriseList"></ol>
-            <p class="fine hotrise-foot" id="hotriseFoot">每 5 分钟自动更新；没有命中条目时整块隐藏，不显示空壳。</p>
+            <div class="hotrise-group" id="hotriseRisingGroup" hidden>
+              <div class="hotrise-group-head"><strong>实时上升</strong><span>微博实时热搜 · 公开榜单</span></div>
+              <ol class="hotrise-list" id="hotriseRisingList"></ol>
+            </div>
+            <p class="fine hotrise-foot" id="hotriseFoot">来源：微博实时热搜「实时上升热点」公开榜单；只保留命中关键词的词条；每 30 分钟更新，没有命中条目时整块隐藏。</p>
           </article>
         </section>
 
@@ -5041,57 +5058,53 @@
     return String(n);
   }
 
-  function renderLywHot(id, metric) {
+  function renderLywBoard(id, items, meta, sourceName, sourceUrl) {
     var card = document.querySelector('[data-lyw-card="' + id + '"]');
-    if (!card || !metric) return;
+    if (!card) return 0;
+    var rows = Array.isArray(items) ? items : [];
+    card.hidden = !rows.length;
+    if (!rows.length) return 0;
+
     var dateEl = card.querySelector('[data-role="date"]');
     var bodyEl = card.querySelector('[data-role="body"]');
     var detailEl = card.querySelector('[data-role="detail"]');
     var sourceEl = card.querySelector('[data-role="source"]');
-    if (dateEl) dateEl.textContent = lywDate(metric.date);
+    if (dateEl) dateEl.textContent = lywDate(meta && meta.checked_at);
     if (bodyEl) {
       bodyEl.innerHTML = '';
-      if (lywUsable(metric) && Array.isArray(metric.items) && metric.items.length) {
-        var ul = document.createElement('ul');
-        ul.className = 'lyw-hot-list';
-        metric.items.slice(0, 5).forEach(function (item) {
-          var li = document.createElement('li');
-          li.className = 'lyw-hot-item';
-          var rank = document.createElement('span');
-          rank.className = 'lyw-hot-rank';
-          rank.textContent = item.rank ? '#' + item.rank : '-';
-          var word = document.createElement('span');
-          word.className = 'lyw-hot-word';
-          word.textContent = item.word || '-';
-          word.title = item.word || '';
-          li.appendChild(rank);
-          li.appendChild(word);
-          var heat = lywHeat(item.hot);
-          if (heat) {
-            var heatEl = document.createElement('span');
-            heatEl.className = 'lyw-hot-heat';
-            heatEl.textContent = heat;
-            li.appendChild(heatEl);
-          }
-          ul.appendChild(li);
-        });
-        bodyEl.appendChild(ul);
-      } else {
-        var empty = document.createElement('span');
-        empty.className = 'lyw-empty-value';
-        empty.textContent = '-';
-        bodyEl.appendChild(empty);
-      }
+      var ul = document.createElement('ul');
+      ul.className = 'lyw-hot-list';
+      rows.slice(0, 5).forEach(function (item) {
+        var li = document.createElement('li');
+        li.className = 'lyw-hot-item';
+        var rank = document.createElement('span');
+        rank.className = 'lyw-hot-rank';
+        rank.textContent = item.rank ? '#' + item.rank : '-';
+        var word = document.createElement('span');
+        word.className = 'lyw-hot-word';
+        word.textContent = item.word || '-';
+        word.title = item.word || '';
+        li.appendChild(rank);
+        li.appendChild(word);
+        var heat = lywHeat(item.hot);
+        if (heat) {
+          var heatEl = document.createElement('span');
+          heatEl.className = 'lyw-hot-heat';
+          heatEl.textContent = heat;
+          li.appendChild(heatEl);
+        }
+        ul.appendChild(li);
+      });
+      bodyEl.appendChild(ul);
     }
     if (detailEl) {
-      detailEl.textContent = lywUsable(metric) && Array.isArray(metric.items) && metric.items.length
-        ? (metric.detail || ('命中 ' + metric.items.length + ' 条'))
-        : (metric.status === 'error' ? '抓取失败，保留「-」' : (metric.detail || '榜单前 50 无命中'));
+      detailEl.textContent = '命中 ' + rows.length + ' 条 · 当前有排名' + (rows.length > 5 ? ' · 展示前 5' : '');
     }
     if (sourceEl) {
-      if (metric.source_url) sourceEl.href = metric.source_url;
-      if (metric.source) sourceEl.textContent = metric.source + ' ↗';
+      if (sourceUrl) sourceEl.href = sourceUrl;
+      if (sourceName) sourceEl.textContent = sourceName + ' ↗';
     }
+    return rows.length;
   }
 
   function renderLywTopic(id, metric) {
@@ -5186,8 +5199,6 @@
   function renderLywMetrics(data) {
     var metrics = Array.isArray(data && data.metrics) ? data.metrics : [];
     if (!metrics.length) throw new Error('metrics empty');
-    renderLywHot('weibo_hot', lywFind(metrics, 'weibo_hot'));
-    renderLywHot('douyin_hot', lywFind(metrics, 'douyin_hot'));
     renderLywTopic('douyin_topic_liuyaowen', lywFind(metrics, 'douyin_topic_liuyaowen'));
     renderLywTopic('douyin_topic_ssbx', lywFind(metrics, 'douyin_topic_ssbx'));
     renderLywPrograms(metrics);
@@ -5200,10 +5211,7 @@
     }
     var note = document.getElementById('lywMetricsNote');
     if (note) {
-      var meta = data.meta || {};
-      note.textContent = '整理自公开页面' +
-        (meta.generated_at ? ' · 更新于 ' + fmtUpdated(meta.generated_at) : '') +
-        '；热搜只保留命中词条，暂时拿不到时显示「-」。';
+      note.textContent = '热搜卡片按最近一次公开榜单筛选，只保留命中「刘耀文 / 耀文」的词条；没有命中的榜单会隐藏。';
     }
   }
 
@@ -5239,6 +5247,7 @@
   /* ---------- 实时上升热点：关键词命中才显示 ---------- */
   var HOTSEARCH_URL = './hotsearch.json';
   var DOUYIN_HOT_URL = './douyin-hot.json';
+  var RISING_HOT_URL = './rising-hot.json';
   var HOTSEARCH_KEYWORDS_URL = './hotsearch-keywords.json';
   var DEFAULT_HOT_KEYWORDS = ['刘耀文', '耀文'];
 
@@ -5278,110 +5287,114 @@
 
   function hideHotrise() {
     var section = document.getElementById('hotrise');
-    var list = document.getElementById('hotriseList');
+    var group = document.getElementById('hotriseRisingGroup');
+    var list = document.getElementById('hotriseRisingList');
     if (section) section.hidden = true;
+    if (group) group.hidden = true;
     if (list) list.innerHTML = '';
+  }
+
+  function hotriseNode(item) {
+    var li = document.createElement('li');
+    li.className = 'hotrise-item';
+
+    var rank = document.createElement('span');
+    rank.className = 'hotrise-rank';
+    rank.textContent = item.rank ? '#' + item.rank : '-';
+
+    var main = document.createElement('div');
+    main.className = 'hotrise-main';
+    var link = document.createElement('a');
+    link.className = 'hotrise-word';
+    link.textContent = item.word;
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    main.appendChild(link);
+
+    var sub = document.createElement('span');
+    sub.className = 'hotrise-sub';
+    var plat = document.createElement('span');
+    plat.className = 'hotrise-plat';
+    plat.textContent = item.platform;
+    sub.appendChild(plat);
+    var board = document.createElement('span');
+    board.textContent = item.board;
+    sub.appendChild(board);
+    if (item.label && !(item.isNew && item.label === '新')) {
+      var label = document.createElement('span');
+      label.className = 'hotrise-label' + (item.label === '新' ? ' is-new' : '');
+      label.textContent = item.label;
+      sub.appendChild(label);
+    }
+    if (item.isNew || Number(item.delta) >= 2) {
+      var move = document.createElement('span');
+      move.className = 'hotrise-delta';
+      move.textContent = item.isNew ? '新上榜' : ('↑' + Number(item.delta));
+      sub.appendChild(move);
+    }
+    main.appendChild(sub);
+
+    var heat = document.createElement('span');
+    heat.className = 'hotrise-heat';
+    heat.textContent = item.heatText || hotsearchHeat(item.hot);
+
+    li.appendChild(rank);
+    li.appendChild(main);
+    li.appendChild(heat);
+    return li;
   }
 
   function renderHotrise(items, meta, keywords) {
     var section = document.getElementById('hotrise');
     var tag = document.getElementById('hotriseTag');
     var time = document.getElementById('hotriseTime');
-    var list = document.getElementById('hotriseList');
+    var group = document.getElementById('hotriseRisingGroup');
+    var list = document.getElementById('hotriseRisingList');
     var foot = document.getElementById('hotriseFoot');
-    if (!section || !list) return;
+    if (!section || !group || !list) return;
     if (!items.length) {
       hideHotrise();
       return;
     }
     section.hidden = false;
+    group.hidden = false;
 
     var checked = meta.checked ? new Date(meta.checked).getTime() : 0;
-    var stale = checked > 0 && Date.now() - checked > 30 * 60 * 1000;
+    var stale = checked > 0 && Date.now() - checked > 45 * 60 * 1000;
     if (tag) {
       tag.className = stale ? 'tag tag-est' : 'tag';
-      tag.textContent = stale ? '数据延迟' : ('命中 ' + items.length + ' 条');
+      tag.textContent = stale ? '数据延迟' : ('上升 ' + items.length + ' 条');
     }
     if (time) {
       time.textContent = checked ? ('更新于 ' + hotsearchClock(meta.checked)) : '更新时间 —';
       if (meta.boards.length) time.textContent += ' · ' + meta.boards.join(' / ');
-      if (stale) time.textContent += ' · 超过 30 分钟未更新';
+      if (stale) time.textContent += ' · 超过 45 分钟未更新';
     }
 
     list.innerHTML = '';
     items.forEach(function (item) {
-      var li = document.createElement('li');
-      li.className = 'hotrise-item';
-
-      var rank = document.createElement('span');
-      rank.className = 'hotrise-rank';
-      rank.textContent = item.rank ? '#' + item.rank : '-';
-
-      var main = document.createElement('div');
-      main.className = 'hotrise-main';
-      var link = document.createElement('a');
-      link.className = 'hotrise-word';
-      link.textContent = item.word;
-      link.href = item.url;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      main.appendChild(link);
-
-      var sub = document.createElement('span');
-      sub.className = 'hotrise-sub';
-      var plat = document.createElement('span');
-      plat.className = 'hotrise-plat';
-      plat.textContent = item.platform;
-      sub.appendChild(plat);
-      var board = document.createElement('span');
-      board.textContent = item.board;
-      sub.appendChild(board);
-      if (item.label) {
-        var label = document.createElement('span');
-        label.className = 'hotrise-label' + (item.label === '新' ? ' is-new' : '');
-        label.textContent = item.label;
-        sub.appendChild(label);
-      }
-      if (item.isNew) {
-        var fresh = document.createElement('span');
-        fresh.className = 'hotrise-delta';
-        fresh.textContent = '新上榜';
-        sub.appendChild(fresh);
-      } else if (Number(item.delta) >= 2) {
-        var delta = document.createElement('span');
-        delta.className = 'hotrise-delta';
-        delta.textContent = '↑' + Number(item.delta);
-        sub.appendChild(delta);
-      }
-      if (item.heatup) {
-        var heatup = document.createElement('span');
-        heatup.className = 'hotrise-heatup';
-        heatup.textContent = '可加热';
-        sub.appendChild(heatup);
-      }
-      main.appendChild(sub);
-
-      var heat = document.createElement('span');
-      heat.className = 'hotrise-heat';
-      heat.textContent = hotsearchHeat(item.hot);
-
-      li.appendChild(rank);
-      li.appendChild(main);
-      li.appendChild(heat);
-      list.appendChild(li);
+      list.appendChild(hotriseNode(item));
     });
     if (foot) {
-      foot.textContent = '命中关键词：' + keywords.join(' / ') + '；每 5 分钟自动更新，没有命中条目时整块隐藏。';
+      foot.textContent = '来源：微博实时热搜「实时上升热点」公开榜单；只保留命中「' + keywords.join(' / ') + '」的词条；每 30 分钟更新，没有命中条目时整块隐藏。';
     }
   }
 
   function loadHotrise() {
+    function hideBoards() {
+      renderLywBoard('weibo_hot', [], null, '', '');
+      renderLywBoard('douyin_hot', [], null, '', '');
+      var grid = document.getElementById('lywHotGrid');
+      if (grid) grid.hidden = true;
+    }
     if (!window.fetch || location.protocol === 'file:') {
       hideHotrise();
+      hideBoards();
       return Promise.resolve();
     }
     var keywordConfig = hotFetchJson(HOTSEARCH_KEYWORDS_URL).catch(function () { return null; });
-    keywordConfig.then(function (cfg) {
+    return keywordConfig.then(function (cfg) {
       var keywords = (cfg && Array.isArray(cfg.keywords) && cfg.keywords.length ? cfg.keywords : DEFAULT_HOT_KEYWORDS)
         .map(function (k) { return String(k).trim(); })
         .filter(Boolean);
@@ -5391,78 +5404,90 @@
         .filter(Boolean);
       if (!douyinKeywords.length) douyinKeywords = keywords.slice();
       var shownKeywords = keywords.concat(douyinKeywords.filter(function (k) { return keywords.indexOf(k) < 0; }));
-      var limit = cfg && Number(cfg.limit) > 0 ? Math.min(30, Math.floor(Number(cfg.limit))) : 20;
 
-      Promise.all([
+      return Promise.all([
+        hotFetchJson(RISING_HOT_URL).catch(function () { return null; }),
         hotFetchJson(HOTSEARCH_URL).catch(function () { return null; }),
         hotFetchJson(DOUYIN_HOT_URL).catch(function () { return null; })
       ]).then(function (sources) {
-        var weibo = sources[0];
-        var douyin = sources[1];
-        var items = [];
-        var boards = [];
+        var risingSource = sources[0];
+        var weibo = sources[1];
+        var douyin = sources[2];
+        var risingRows = [];
+        var weiboRows = [];
+        var douyinRows = [];
         var latest = 0;
 
+        if (risingSource && Array.isArray(risingSource.items)) {
+          var rt = risingSource.meta && risingSource.meta.checked_at ? new Date(risingSource.meta.checked_at).getTime() : 0;
+          if (rt > latest) latest = rt;
+          risingSource.items.forEach(function (row) {
+            if (!row || !row.word || !hotKeywordHit(row.word, keywords)) return;
+            risingRows.push({
+              platform: '微博',
+              board: '实时上升热点',
+              rank: Number(row.rank) || 0,
+              word: String(row.word),
+              hot: Number(row.heat) || 0,
+              heatText: row.heat_text ? String(row.heat_text) : '',
+              url: /^https?:\/\//i.test(String(row.scheme || '')) ? row.scheme : hotsearchWordUrl(row.word)
+            });
+          });
+        }
+
         if (weibo && Array.isArray(weibo.items)) {
-          boards.push('微博热搜');
           var wt = weibo.meta && weibo.meta.checked_at ? new Date(weibo.meta.checked_at).getTime() : 0;
           if (wt > latest) latest = wt;
           weibo.items.forEach(function (row) {
             if (!row || !row.word || !hotKeywordHit(row.word, keywords)) return;
-            items.push({
+            weiboRows.push({
               platform: '微博',
               board: '热搜榜',
               rank: Number(row.rank) || 0,
               word: String(row.word),
               hot: Number(row.hot) || 0,
-              label: row.label === '热' || row.label === '新' ? row.label : '',
-              delta: Number(row.rank_delta) || 0,
-              isNew: !!row.is_new,
-              heatup: false,
               url: /^https?:\/\//i.test(String(row.url || '')) ? row.url : hotsearchWordUrl(row.word)
             });
           });
         }
 
         if (douyin && Array.isArray(douyin.top)) {
-          boards.push('抖音热搜');
           var dt = douyin.meta && douyin.meta.checked_at ? new Date(douyin.meta.checked_at).getTime() : 0;
           if (dt > latest) latest = dt;
           var douyinBoard = String((douyin.meta && douyin.meta.board) || '热搜总榜');
           douyin.top.forEach(function (row) {
             if (!row || !row.word || !hotKeywordHit(row.word, douyinKeywords)) return;
-            items.push({
+            douyinRows.push({
               platform: '抖音',
               board: douyinBoard,
               rank: Number(row.rank) || 0,
               word: String(row.word),
               hot: Number(row.hot) || 0,
-              label: '',
-              delta: 0,
-              isNew: false,
-              heatup: /上升/.test(douyinBoard),
               url: douyinWordUrl(row.word)
             });
           });
         }
 
-        var seen = {};
-        items = items.filter(function (item) {
-          var key = item.platform + '|' + item.word;
-          if (seen[key]) return false;
-          seen[key] = true;
-          return true;
-        }).sort(function (a, b) {
-          return (a.rank || 999) - (b.rank || 999) || a.platform.localeCompare(b.platform);
-        }).slice(0, limit);
+        var wCount = renderLywBoard('weibo_hot', weiboRows, weibo && weibo.meta, '微博实时热搜榜', 'https://s.weibo.com/top/summary');
+        var dCount = renderLywBoard('douyin_hot', douyinRows, douyin && douyin.meta, '抖音热搜总榜', 'https://www.douyin.com/hot');
+        var grid = document.getElementById('lywHotGrid');
+        if (grid) grid.hidden = !(wCount || dCount);
+        var boards = [];
+        if (risingRows.length) boards.push('微博实时上升热点');
+        if (wCount) boards.push('微博热搜榜');
+        if (dCount) boards.push('抖音热搜总榜');
 
-        if (!items.length) {
+        if (!risingRows.length) {
           hideHotrise();
           return;
         }
-        renderHotrise(items, { checked: latest ? new Date(latest).toISOString() : '', boards: boards }, shownKeywords);
+        renderHotrise(risingRows, {
+          checked: latest ? new Date(latest).toISOString() : '',
+          boards: boards
+        }, shownKeywords);
       }).catch(function () {
         hideHotrise();
+        hideBoards();
       });
     });
   }
