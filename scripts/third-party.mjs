@@ -3,9 +3,10 @@
  * 汇总外部公开数据源，生成 third-party.json。
  *
  * 目前接入：
- *   1. 蓝鹰 · 美兰德 综艺日榜（blue-eagle.json，每日 11:00 左右更新）
- *   2. 猫眼专业版 综艺网播热度（maoyan-heat.json，每 30 分钟更新）
- *   3. 抖音热榜 5 个分类榜（douyin-hot.json，每 30 分钟更新；只在节目上榜时输出）
+ *   1. 云合数据 综艺霸屏榜（daily-record.json 最新一组记录）
+ *   2. 灯塔专业版 正片播放市占（daily-record.json 最新一组记录）
+ *   3. 猫眼专业版 综艺网播热度（maoyan-heat.json，每 30 分钟更新）
+ *   4. 抖音热榜 5 个分类榜（douyin-hot.json，每 30 分钟更新；只在节目上榜时输出）
  *
  * 两台节目各自输出一个 items 数组；前端只按 items 渲染，
  * 没上榜的写明「未上榜」并带数据日期，不估算、不补数。
@@ -46,26 +47,47 @@ function heatText(hot) {
   return n >= 10000 ? (Math.round(n / 1000) / 10) + '万' : String(n);
 }
 
+function rankOf(value) {
+  const s = String(value === null || value === undefined ? '' : value).trim();
+  return /^\d+$/.test(s) ? Number(s) : null;
+}
+
 function buildRows() {
   const rows = { ys2: [], ssbx: [] };
   const checked = [];
 
-  const lanying = readJson('blue-eagle.json');
-  if (lanying && lanying.meta && lanying.meta.status === 'ok') {
-    const date = dateOf(lanying.date || lanying.meta.date);
-    const hit = lanying.program && lanying.program.listed ? lanying.program : null;
+  // 云合 / 灯塔：没有公开接口，取 daily-record.json 里手动合并后的最新有效值
+  const daily = readJson('daily-record.json');
+  const ssbxRows = daily && daily.programs && daily.programs.ssbx && Array.isArray(daily.programs.ssbx.rows)
+    ? daily.programs.ssbx.rows
+    : [];
+  const latestValue = (field) => {
+    for (let i = ssbxRows.length - 1; i >= 0; i -= 1) {
+      const values = ssbxRows[i].values || {};
+      if (values[field] !== null && values[field] !== undefined && values[field] !== '') {
+        return { raw: values[field], date: dateOf(ssbxRows[i].date) };
+      }
+    }
+    return null;
+  };
+  [
+    { key: 'yunhe', source: '云合数据', board: '综艺霸屏榜', field: 'yunhe_rank', url: 'https://www.enlightent.cn/' },
+    { key: 'dengta', source: '灯塔专业版', board: '正片播放市占', field: 'dengta_rank', url: 'https://www.dengta.com/' }
+  ].forEach((item) => {
+    const hit = latestValue(item.field);
+    const rank = hit ? rankOf(hit.raw) : null;
+    if (!hit) return;
     rows.ssbx.push({
-      key: 'lanying',
-      source: '蓝鹰 · 美兰德',
-      board: '综艺日榜',
-      status: hit ? 'ok' : 'not_ranked',
-      rank: hit && hit.rank ? hit.rank : null,
-      value: hit && typeof hit.index === 'number' ? String(hit.index) : '',
-      date,
-      url: lanying.meta.source_url || 'http://bigdata.cmmrmedia.com/tops/'
+      key: item.key,
+      source: item.source,
+      board: item.board,
+      status: rank ? 'ok' : 'not_ranked',
+      rank,
+      value: '',
+      date: hit.date,
+      url: item.url
     });
-    checked.push(lanying.meta.checked_at || '');
-  }
+  });
 
   const maoyan = readJson('maoyan-heat.json');
   if (maoyan && maoyan.meta && maoyan.meta.status === 'ok' && Array.isArray(maoyan.list) && maoyan.list.length) {
@@ -112,6 +134,8 @@ function buildRows() {
   }
 
   const stamps = checked.filter(Boolean).sort();
+  const order = { yunhe: 0, maoyan: 1, dengta: 2 };
+  rows.ssbx.sort((a, b) => (order[a.key] ?? 9) - (order[b.key] ?? 9));
   return {
     updatedAt: new Date().toISOString(),
     checkedAt: stamps.length ? stamps[stamps.length - 1] : '',

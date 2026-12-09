@@ -13,13 +13,12 @@
     "note": "热搜只保留命中词条，不收录全站榜单；未命中/未上榜用空值，页面显示“-”。",
     "counts": {
       "empty": 2,
-      "ok": 9,
-      "unlisted": 4
+      "ok": 8,
+      "unlisted": 3
     },
     "sources": {
       "weibo_hot": "ok",
       "douyin_hot": "ok",
-      "blue_eagle": "ok",
       "guduo": "ok",
       "yunhe": "ok",
       "weibo_accounts": "ok"
@@ -80,34 +79,6 @@
       "source_url": "https://www.douyin.com/hashtag/1660936418013198",
       "status": "ok",
       "detail": "话题名：声生不息（通用话题，未确认单季独立话题）",
-      "items": []
-    },
-    {
-      "id": "program_shengsheng_lanying",
-      "group": "节目榜单",
-      "name": "声生不息·天涯共此时 · 蓝鹰指数",
-      "value": 83.98,
-      "display_value": "83.98",
-      "rank": 8,
-      "date": "2026-12-08",
-      "source": "蓝鹰·美兰德（公开综艺日榜）",
-      "source_url": "http://bigdata.cmmrmedia.com/tops/",
-      "status": "ok",
-      "detail": "平台：湖南卫视 芒果TV",
-      "items": []
-    },
-    {
-      "id": "program_yushan2_lanying",
-      "group": "节目榜单",
-      "name": "宇宙闪烁请注意2 · 蓝鹰指数",
-      "value": null,
-      "display_value": null,
-      "rank": null,
-      "date": "2026-12-08",
-      "source": "蓝鹰·美兰德（公开综艺日榜）",
-      "source_url": "http://bigdata.cmmrmedia.com/tops/",
-      "status": "unlisted",
-      "detail": "公开日榜 TOP20 未收录",
       "items": []
     },
     {

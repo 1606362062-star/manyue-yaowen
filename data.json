@@ -8,9 +8,6 @@
       "云合数据",
       "微博",
       "抖音",
-      "小红书",
-      "Vlinkage",
-      "蓝鹰 · 美兰德",
       "百度指数"
     ],
     "sample": false,
@@ -39,23 +36,23 @@
       "link_text": "去芒果节目页",
       "status": "connected",
       "status_label": "真实数据",
-      "value": "蓝鹰 2026-12-08：83.98 · 第 8；Vlinkage 2026-12-04：68.96 · 第 1；猫眼 2026-12-07：第 5",
-      "note": "三个公开榜单独有日期与来源；猫眼只公布名次，因此只写名次。",
+      "value": "云合 2026-12-08：非前10；灯塔 2026-12-08：第 16；猫眼 2026-12-09：未上榜",
+      "note": "只保留云合、猫眼、灯塔三个公开榜单；猫眼未上榜时只写「未上榜」。",
       "updated_at": "2026-12-08",
-      "source": "蓝鹰 · 美兰德",
-      "source_url": "https://bigdata.cmmrmedia.com",
+      "source": "云合数据 / 灯塔专业版 / 猫眼专业版",
+      "source_url": "https://www.enlightent.cn",
       "sources": [
         {
-          "name": "蓝鹰 · 美兰德",
-          "url": "https://bigdata.cmmrmedia.com"
+          "name": "云合数据",
+          "url": "https://www.enlightent.cn"
         },
         {
-          "name": "Vlinkage",
-          "url": "https://weibo.com/u/2041291667"
+          "name": "灯塔专业版",
+          "url": "https://www.dengta.com"
         },
         {
           "name": "猫眼专业版",
-          "url": "https://weibo.com/u/5585973943"
+          "url": "https://piaofang.maoyan.com/dashboard/web-heat"
         }
       ]
     }
@@ -149,49 +146,9 @@
       "updated_at": "",
       "source": "抖音",
       "source_url": ""
-    },
-    {
-      "key": "xhs_yushan",
-      "platform": "小红书",
-      "topic": "宇闪话题",
-      "name": "小红书宇闪话题",
-      "status": "login_required",
-      "value": "",
-      "updated_at": "",
-      "source": "小红书",
-      "source_url": ""
-    },
-    {
-      "key": "xhs_shengsheng",
-      "platform": "小红书",
-      "topic": "声生不息话题",
-      "name": "小红书声生不息话题",
-      "status": "login_required",
-      "value": "",
-      "updated_at": "",
-      "source": "小红书",
-      "source_url": ""
     }
   ],
   "indices": [
-    {
-      "key": "vlinkage",
-      "name": "Vlinkage",
-      "status": "connected",
-      "value": "68.96 · 第 1",
-      "updated_at": "2026-12-04",
-      "source": "Vlinkage 综艺播放指数 ·《声生不息·天涯共此时》",
-      "source_url": "https://weibo.com/u/2041291667"
-    },
-    {
-      "key": "blue_eagle",
-      "name": "美兰德（蓝鹰）",
-      "status": "connected",
-      "value": "83.98 · 第 8",
-      "updated_at": "2026-12-08",
-      "source": "蓝鹰 ·《声生不息》",
-      "source_url": "https://bigdata.cmmrmedia.com"
-    },
     {
       "key": "baidu_index",
       "name": "百度指数",

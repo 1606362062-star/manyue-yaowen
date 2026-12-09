@@ -1,28 +1,52 @@
 {
   "meta": {
-    "updated_at": "",
-    "note": "重点任务数值来自节目公开页面的定期采集；缺失时显示「-」，不估算、不补数。"
+    "updated_at": "2026-12-09",
+    "note": "重点任务数值来自节目公开页面；评论 / 弹幕各一条进度，目标按 1 万 / 1 千起步、每达成一档翻倍递增。缺失时显示「-」，不估算、不补数。"
   },
   "goals": [
     {
-      "id": "ys2-danmu",
+      "id": "ys2",
       "name": "宇宙闪烁请注意2",
       "platform": "爱奇艺",
       "link": "https://www.iqiyi.com/a_1qa82m2hda9.html",
       "metric": "ys2",
-      "current": null,
       "unit": "条",
-      "steps": [10000, 20000, 50000]
+      "bars": [
+        {
+          "key": "comments",
+          "label": "评论",
+          "base": 10000,
+          "thumb": "./assets/goal-thumb-comments.png"
+        },
+        {
+          "key": "danmaku",
+          "label": "弹幕",
+          "base": 1000,
+          "thumb": "./assets/goal-thumb-danmaku.png"
+        }
+      ]
     },
     {
-      "id": "ssbx-danmu",
+      "id": "ssbx",
       "name": "声生不息·天涯共此时",
       "platform": "芒果TV",
       "link": "https://www.mgtv.com/h/918293.html",
       "metric": "ssbx",
-      "current": null,
       "unit": "条",
-      "steps": [10000, 20000, 50000]
+      "bars": [
+        {
+          "key": "comments",
+          "label": "评论",
+          "base": 10000,
+          "thumb": "./assets/goal-thumb-comments.png"
+        },
+        {
+          "key": "danmaku",
+          "label": "弹幕",
+          "base": 1000,
+          "thumb": "./assets/goal-thumb-danmaku.png"
+        }
+      ]
     }
   ]
 }

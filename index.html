@@ -3004,6 +3004,20 @@
   body.theme-b .goal-captured { margin-left: auto; color: #9a9da2; font-size: 8.5px; }
   body.theme-b .goal-episode { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; color: #8b8e93; font-size: 9.5px; line-height: 1.5; }
   body.theme-b .goal-episode select { flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 3px 7px; border: 1px solid rgba(198, 200, 204, .8); border-radius: 8px; background: rgba(255, 255, 255, .78); color: #3c3f43; font-size: 10px; }
+  /* 任务进度：评论 / 弹幕双条，进度节点用人物头像 */
+  body.theme-b .goal-bars { margin-top: 12px; margin-bottom: 10px; }
+  body.theme-b .goal-bar-row + .goal-bar-row { margin-top: 14px; }
+  body.theme-b .goal-bar-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 7px; }
+  body.theme-b .goal-bar-label { flex: none; color: #26282c; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+  body.theme-b .goal-bar-num { margin-left: auto; color: #8b8e93; font-size: 9.5px; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  body.theme-b .goal-bar-num b { color: #2a2c30; font-size: 13px; font-weight: 600; }
+  body.theme-b .goal-bar-num em { margin: 0 3px; color: #b0b3b8; font-style: normal; }
+  body.theme-b .goal-bar-num i { color: #6f7277; font-style: normal; }
+  body.theme-b .goal-bar-num .is-reached { margin-left: 3px; color: #4d6b52; }
+  body.theme-b .goal-bar-head .goal-pct { flex: none; min-width: 36px; margin-left: 2px; font-size: 11px; }
+  body.theme-b .goal-track { position: relative; height: 8px; border-radius: 999px; background: rgba(34, 36, 39, .1); }
+  body.theme-b .goal-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4a4e54, #26282c); transition: width .45s ease; }
+  body.theme-b .goal-thumb { position: absolute; top: 50%; width: 24px; height: 24px; margin-top: -12px; margin-left: -12px; border: 2px solid #fff; border-radius: 50%; background: #eef0f2; box-shadow: 0 2px 7px rgba(40, 42, 46, .24); object-fit: cover; pointer-events: none; }
   body.theme-b .goal-hint, body.theme-b .goal-total { margin: 6px 0 0; color: #8b8e93; font-size: 9px; line-height: 1.55; }
   body.theme-b .goal-total { color: #9a9da2; }
   /* 爱奇艺热度曲线 */
@@ -3462,17 +3476,12 @@
 
           <div class="lyw-topic-head">
             <span class="lyw-topic-label">话题播放量</span>
-            <span class="lyw-topic-note">抖音 · 小红书</span>
+            <span class="lyw-topic-note">抖音</span>
           </div>
           <div class="topic-board" id="lywTopicGrid">
             <div class="topic-board-head"><span>话题</span><span>总量</span><span>今日涨幅</span></div>
             <div class="topic-row" data-lyw-topic="douyin_liuyaowen">
               <div class="tb-name"><strong>#刘耀文</strong><span class="tb-sub">抖音 · 播放量</span><a class="tb-link" data-role="source" href="https://www.douyin.com/hashtag/1583093219756045" target="_blank" rel="noopener" title="抖音话题页">↗</a></div>
-              <div class="tb-value-cell"><p class="tb-value" data-role="value">-</p><span class="tb-date" data-role="date">—</span></div>
-              <p class="tb-delta is-flat" data-role="delta">—</p>
-            </div>
-            <div class="topic-row" data-lyw-topic="xhs_liuyaowen">
-              <div class="tb-name"><strong>#刘耀文</strong><span class="tb-sub">小红书 · 浏览量</span><a class="tb-link" data-role="source" href="https://www.xiaohongshu.com/topic/normal/5c5e64377d46b4000176cd6b" target="_blank" rel="noopener" title="小红书话题页">↗</a></div>
               <div class="tb-value-cell"><p class="tb-value" data-role="value">-</p><span class="tb-date" data-role="date">—</span></div>
               <p class="tb-delta is-flat" data-role="delta">—</p>
             </div>
@@ -3549,7 +3558,7 @@
               <div class="record-scroll">
                 <table class="record-table rating-table" id="ssRatingTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
               </div>
-              <p class="record-note">CVB 视听大数据、酷云 EYE 关注度，按期填入</p>
+              <p class="record-note">CVB 视听大数据、酷云 EYE 关注度（整期均值 / 峰值 分 / 峰值 秒），按期填入</p>
             </article>
 
             <div class="data-section-label"><h3>第三方指数</h3><span id="ssThirdPartyTag">读取中</span></div>
@@ -3562,7 +3571,7 @@
               <div class="record-scroll">
                 <table class="record-table" id="ssRecordTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
               </div>
-              <p class="record-note">自动：蓝鹰日榜</p>
+              <p class="record-note">云合 / 灯塔 / 猫眼：手动记录合并进每日表</p>
               <p class="record-foot"><a href="./daily-record.csv" download="声生不息·天涯共此时-每日记录.csv">下载表格 CSV ↗</a></p>
             </article>
           </div>
@@ -4009,12 +4018,6 @@
     if (n >= 1e4) return (n / 1e4).toFixed(n % 1e4 === 0 ? 0 : 1).replace(/\.0$/, '') + '万';
     return String(n);
   }
-  function goalSteps(goal) {
-    return (Array.isArray(goal.steps) ? goal.steps : [])
-      .map(Number)
-      .filter(function (n) { return isFinite(n) && n > 0; })
-      .sort(function (a, b) { return a - b; });
-  }
   function goalMetric(goal) {
     if (!goal || !goal.metric || !goalMetrics || !goalMetrics.items) return null;
     return goalMetrics.items[goal.metric] || null;
@@ -4243,6 +4246,63 @@
     });
   }
 
+  function goalTiers(base) {
+    var out = [];
+    var v = Number(base);
+    if (!isFinite(v) || v <= 0) return out;
+    for (var i = 0; i < 20; i++) { out.push(v); v *= 2; }
+    return out;
+  }
+  function goalPercentText(pct, hasCurrent) {
+    if (!hasCurrent) return '—';
+    if (pct <= 0) return '0%';
+    if (pct >= 100) return '100%';
+    return (pct >= 10 ? pct.toFixed(0) : pct >= 1 ? pct.toFixed(1) : pct.toFixed(2)) + '%';
+  }
+  function goalBarState(bar, selected) {
+    var tiers = goalTiers(bar && bar.base);
+    var raw = selected && bar && bar.key ? selected[bar.key] : null;
+    var hasCurrent = raw !== null && typeof raw !== 'undefined' && raw !== '' && isFinite(Number(raw)) && Number(raw) >= 0;
+    var current = hasCurrent ? Number(raw) : 0;
+    var next = tiers.length ? tiers[0] : null;
+    var prev = 0;
+    var reached = false;
+    if (hasCurrent && tiers.length) {
+      for (var i = 0; i < tiers.length; i++) {
+        if (current < tiers[i]) { next = tiers[i]; break; }
+        prev = tiers[i];
+        next = null;
+      }
+      if (next === null) {
+        reached = true;
+        next = tiers[tiers.length - 1];
+        prev = tiers.length > 1 ? tiers[tiers.length - 2] : 0;
+      }
+    }
+    var pct = 0;
+    if (hasCurrent && next) {
+      pct = Math.max(0, Math.min(100, (current / next) * 100));
+    }
+    return { tiers: tiers, current: current, hasCurrent: hasCurrent, next: next, prev: prev, reached: reached, pct: pct };
+  }
+  function goalBarHtml(bar, state, unit) {
+    if (!bar || !bar.key) return '';
+    var label = bar.label || bar.key;
+    var target = state.next ? goalFormat(state.next) + unit : '—';
+    var left = 'clamp(12px, ' + state.pct.toFixed(1) + '%, calc(100% - 12px))';
+    var thumb = /^\.?\/?[\w./-]+\.(png|jpe?g|webp|svg)$/i.test(String(bar.thumb || '')) ? String(bar.thumb) : '';
+    return '<div class="goal-bar-row">' +
+      '<div class="goal-bar-head"><span class="goal-bar-label">' + esc(label) + '</span>' +
+      '<span class="goal-bar-num"><b>' + (state.hasCurrent ? goalFormat(state.current) : '-') + '</b>' +
+      '<em>/</em><i>' + target + '</i>' +
+      (state.reached ? '<span class="is-reached">已达成</span>' : '') + '</span>' +
+      '<span class="goal-pct' + (state.hasCurrent ? '' : ' is-empty') + '">' +
+      goalPercentText(state.pct, state.hasCurrent) + '</span></div>' +
+      '<div class="goal-track" role="progressbar" aria-label="' + esc(label) + '进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(state.pct) + '">' +
+      '<span class="goal-fill" style="width:' + state.pct.toFixed(1) + '%"></span>' +
+      (thumb ? '<img class="goal-thumb" src="' + esc(thumb) + '" alt="" loading="lazy" style="left:' + left + '">' : '') +
+      '</div></div>';
+  }
   function renderGoals(data) {
     var tag = document.getElementById('goalsTag');
     var list = document.getElementById('goalList');
@@ -4263,37 +4323,13 @@
       var picked = pickEpisode(goal, metric);
       var selected = picked ? picked.ep : null;
       var selectedIndex = picked ? picked.index : -1;
-      var steps = goalSteps(goal);
-      var rawCurrent = goal.current;
-      if ((rawCurrent === null || rawCurrent === '' || typeof rawCurrent === 'undefined') && selected && typeof selected.danmaku === 'number') {
-        rawCurrent = selected.danmaku;
-      }
-      var current = Number(rawCurrent);
-      var hasCurrent = rawCurrent !== null && rawCurrent !== '' && typeof rawCurrent !== 'undefined' && isFinite(current) && current >= 0;
-      var next = null;
-      var prev = 0;
-      var reached = false;
-      var i;
-      for (i = 0; i < steps.length; i++) {
-        if (!hasCurrent || current < steps[i]) { next = steps[i]; break; }
-        prev = steps[i];
-      }
-      if (next === null) {
-        reached = steps.length > 0;
-        next = reached ? steps[steps.length - 1] : null;
-        prev = steps.length > 1 ? steps[steps.length - 2] : 0;
-      }
-      var pct = 0;
-      if (hasCurrent && next) {
-        pct = reached ? 100 : Math.max(0, Math.min(100, ((current - prev) / (next - prev)) * 100));
-      }
       var unit = goal.unit ? String(goal.unit) : '';
-      var target = next
-        ? (reached ? '最高档 ' + goalFormat(next) + unit : '目标 ' + goalFormat(next) + unit)
-        : '目标待补充';
-      var ladder = steps.length
-        ? '阶梯 ' + steps.map(function (s) { return goalFormat(s); }).join(' → ')
-        : '阶梯待补充';
+      var bars = Array.isArray(goal.bars) ? goal.bars.filter(function (bar) { return bar && bar.key; }) : [];
+      var barsHtml = bars.length
+        ? '<div class="goal-bars">' + bars.map(function (bar) {
+            return goalBarHtml(bar, goalBarState(bar, selected), unit);
+          }).join('') + '</div>'
+        : '<p class="goal-hint">目标待补充</p>';
       var link = /^https?:\/\//i.test(String(goal.link || ''))
         ? '<a href="' + esc(String(goal.link)) + '" target="_blank" rel="noopener">去' + esc(goal.platform || '平台') + '</a>'
         : '<span>链接待补充</span>';
@@ -4304,18 +4340,6 @@
             : esc(selected.title)) + '</p>'
         : '';
       var captured = selected ? goalCaptured(selected.capturedAt) : '';
-      var heatText = metric && typeof metric.heat === 'number' ? metricValue(metric.heat) : '';
-      var metricsRow = goal.metric
-        ? '<div class="goal-metrics">' +
-          '<span>弹幕 <i>' + metricValue(selected ? selected.danmaku : null) + '</i></span>' +
-          '<span>评论 <i>' + metricValue(selected ? selected.comments : null) + '</i></span>' +
-          (heatText ? '<span>热度 <i>' + heatText + '</i></span>' : '') +
-          '<span class="goal-captured">' + (captured ? esc(captured) : '数据接入中') + '</span>' +
-          '</div>'
-        : '';
-      var pctText = hasCurrent
-        ? (pct >= 100 ? '100%' : (pct >= 10 ? pct.toFixed(0) : pct >= 1 ? pct.toFixed(1) : pct.toFixed(2)) + '%')
-        : '—';
       var selector = goalEpisodeSelect(goal, metric, episodes, selectedIndex);
       var hintParts = [];
       if (metric && metric.note) hintParts.push(metric.note);
@@ -4335,16 +4359,11 @@
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
         selector +
         episode +
-        '<div class="goal-values"><span class="goal-current' + (hasCurrent ? '' : ' is-empty') + '">' +
-        (hasCurrent ? goalFormat(current) : '-') + '</span>' +
-        (unit ? '<span class="goal-unit">' + esc(unit) + '</span>' : '') +
-        '<span class="goal-target' + (reached ? ' is-reached' : '') + '">' + target + '</span></div>' +
-        metricsRow +
+        barsHtml +
         totalLine +
         hint +
-        '<div class="goal-progress"><div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
-        '<span class="goal-pct' + (hasCurrent ? '' : ' is-empty') + '">' + pctText + '</span></div>' +
-        '<div class="goal-meta"><span>' + ladder + '</span>' + link + '</div>' +
+        '<div class="goal-meta"><span>每达成一档目标 ×2</span>' +
+        '<span>' + (captured ? esc(captured) : '数据接入中') + '</span>' + link + '</div>' +
         heatBlock +
         '</article>';
     }).join('');
@@ -5270,31 +5289,6 @@
     renderLetters();
     renderLetterNotify();
   }
-  function applyBlueEagleSnapshot(data) {
-    if (!data || !data.program) return;
-    var program = data.program;
-    var meta = data.meta || {};
-    var value = '-';
-    if (program.listed && program.index !== null && program.index !== undefined) {
-      value = program.index + ' · 第 ' + program.rank;
-    }
-    updateSource({
-      key: 'blue_eagle',
-      name: '蓝鹰 · 美兰德综艺指数',
-      status: 'connected',
-      value: value,
-      source: meta.source || '蓝鹰·美兰德（公开综艺日榜）',
-      source_url: meta.source_url || 'http://bigdata.cmmrmedia.com/tops/',
-      /* 榜单日期优先：这是“哪一天的榜”，比抓取时间更有意义 */
-      updated_at: data.date || meta.date || meta.updated_at
-    });
-    var note = document.getElementById('blueEagleNote');
-    if (note) {
-      note.textContent = (data.date ? '蓝鹰日榜 ' + data.date + ' · ' : '蓝鹰日榜 · ') +
-        (program.listed ? '《' + program.title + '》指数 ' + program.index + '，第 ' + program.rank + ' 位' : '《' + program.title + '》未进入公开前 20') +
-        '；每天上午更新';
-    }
-  }
   function fetchLiveJson(url, apply) {
     return fetch(url, { cache: 'no-store' })
       .then(function (response) {
@@ -5311,8 +5305,7 @@
   function loadLiveData() {
     if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
     return Promise.all([
-      fetchLiveJson('./weibo.json', applyWeiboSnapshot),
-      fetchLiveJson('./blue-eagle.json', applyBlueEagleSnapshot)
+      fetchLiveJson('./weibo.json', applyWeiboSnapshot)
     ]);
   }
   function applyExternalData(data) {
@@ -5410,27 +5403,23 @@
     ssbx: [
       { label: '云合', cols: [{ key: 'yunhe_rank', label: '排名' }] },
       { label: '灯塔', cols: [{ key: 'dengta_rank', label: '排名' }] },
-      { label: '猫眼', cols: [{ key: 'maoyan_heat', label: '热度' }] },
-      { label: '蓝鹰', cols: [{ key: 'lanying_index', label: '指数' }, { key: 'lanying_rank', label: '排名' }] }
+      { label: '猫眼', cols: [{ key: 'maoyan_heat', label: '热度' }] }
     ]
   };
   var RECORD_MAX_ROWS = 30;
   var RECORD_INT_KEYS = { heat_max: 1, maoyan_heat: 1 };
-  var RECORD_RANK_KEYS = { yunhe_rank: 1, dengta_rank: 1, lanying_rank: 1 };
+  var RECORD_RANK_KEYS = { yunhe_rank: 1, dengta_rank: 1 };
   var RECORD_HINTS = {
     yunhe_rank: '云合数据「综艺霸屏榜」名次',
     dengta_rank: '灯塔专业版「正片播放市占」综艺榜名次',
     maoyan_heat: '猫眼专业版「综艺热度」数值',
-    heat_max: '当天所有 30 分钟采样中的最高站内热度',
-    lanying_index: '蓝鹰·美兰德 综艺日榜指数',
-    lanying_rank: '蓝鹰·美兰德 综艺日榜名次'
+    heat_max: '当天所有 30 分钟采样中的最高站内热度'
   };
   var RECORD_GROUP_HINTS = {
     '云合': '云合数据「综艺霸屏榜」',
     '灯塔': '灯塔专业版「正片播放市占」综艺榜',
     '猫眼': '猫眼专业版「综艺热度」',
-    '爱奇艺站内': '爱奇艺站内热度，每天取最高采样',
-    '蓝鹰': '蓝鹰·美兰德 综艺日榜'
+    '爱奇艺站内': '爱奇艺站内热度，每天取最高采样'
   };
 
   function recordText(key, value) {
@@ -5460,6 +5449,18 @@
         cols.push({ key: col.key, label: col.label, groupStart: index === 0 });
       });
     });
+    // 当天没有任何可展示值时（例如只采到弹幕 / 评论）不占一行
+    rows = rows.filter(function (row) {
+      var values = row && row.values ? row.values : {};
+      return cols.some(function (col) {
+        var value = values[col.key];
+        return value !== null && typeof value !== 'undefined' && value !== '';
+      });
+    });
+    if (!rows.length) {
+      table.innerHTML = '<tbody><tr><td class="record-empty">还没有记录，每日 03:00 生成</td></tr></tbody>';
+      return;
+    }
     var groupHead = groups.map(function (group) {
       return '<th colspan="' + group.cols.length + '"' +
         (RECORD_GROUP_HINTS[group.label] ? ' title="' + esc(RECORD_GROUP_HINTS[group.label]) + '"' : '') + '>' +
@@ -5558,14 +5559,18 @@
       var shown = item.date ? new Date(String(item.date) + 'T00:00:00') : d;
       body += '<tr><td class="record-ep">' + name + '</td>' +
         '<td class="rating-date">' + (shown.getMonth() + 1) + '-' + (shown.getDate() < 10 ? '0' : '') + shown.getDate() + '</td>' +
-        ratingCell(item.cvb) + ratingCell(item.kuyun) + '</tr>';
+        ratingCell(item.cvb) + ratingCell(item.kuyun) +
+        ratingCell(item.peak_min) + ratingCell(item.peak_sec) + '</tr>';
     }
     if (!body) {
       table.innerHTML = '<tbody><tr><td class="record-empty">还没有已播期数</td></tr></tbody>';
       return;
     }
     table.innerHTML = '<thead><tr><th>期数</th><th>播出</th>' +
-      '<th title="CVB 视听大数据 收视率">CVB</th><th title="酷云 EYE 关注度">酷云</th></tr></thead>' +
+      '<th title="CVB 视听大数据 收视率">CVB</th>' +
+      '<th title="酷云 EYE 直播关注度（整期平均）">酷云</th>' +
+      '<th title="酷云 EYE 峰值关注度（分钟）">峰值/分</th>' +
+      '<th title="酷云 EYE 峰值关注度（秒）">峰值/秒</th></tr></thead>' +
       '<tbody>' + body + '</tbody>';
   }
 
@@ -5742,7 +5747,7 @@
   function renderTopics(data) {
     var topics = data && data.topics ? data.topics : {};
     var shown = 0;
-    ['douyin_liuyaowen', 'xhs_liuyaowen'].forEach(function (id) {
+    ['douyin_liuyaowen'].forEach(function (id) {
       var rows = document.querySelectorAll('[data-lyw-topic="' + id + '"]');
       if (!rows.length) return;
       var topic = topics[id] || {};
@@ -5996,10 +6001,8 @@
     });
     var note = document.getElementById('lywProgramNote');
     if (note) {
-      note.textContent = '蓝鹰 ' + lywDate(dates.program_shengsheng_lanying) +
-        ' / 骨朵 ' + lywDate(dates.program_shengsheng_guduo) +
-        ' / 云合 ' + lywDate(dates.program_shengsheng_yunhe) +
-        '';
+      note.textContent = '骨朵 ' + lywDate(dates.program_shengsheng_guduo) +
+        ' / 云合 ' + lywDate(dates.program_shengsheng_yunhe);
     }
   }
 

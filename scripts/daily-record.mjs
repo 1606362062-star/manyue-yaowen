@@ -6,7 +6,6 @@
  *   iqiyi-metrics.json   宇宙闪烁：热度 / 弹幕 / 评论
  *   iqiyi-rank.json      宇宙闪烁：爱奇艺风云榜 5 个榜位
  *   mango-metrics.json   声生不息：弹幕 / 评论
- *   blue-eagle.json      声生不息：蓝鹰指数 / 排名
  *   maoyan-heat.json     两台节目：猫眼综艺网播热度（未上榜记空）
  *   douyin-hot.json      两台节目：抖音热榜最好名次
  *   hotsearch.json       两台节目：微博热搜最好名次
@@ -37,8 +36,6 @@ const CSV_COLUMNS = [
   ['yunhe_rank', '云合排名'],
   ['dengta_rank', '灯塔排名'],
   ['maoyan_heat', '猫眼热度'],
-  ['lanying_index', '蓝鹰指数'],
-  ['lanying_rank', '蓝鹰排名'],
   ['heat_max', '站内峰值']
 ];
 
@@ -124,7 +121,7 @@ function bestDouyin(douyin, keyword) {
 }
 
 function buildValues(key, files, date) {
-  const { iqiyi, mango, rank, lanying, maoyan, douyin, hot } = files;
+  const { iqiyi, mango, rank, maoyan, douyin, hot } = files;
   const program = PROGRAMS[key];
   const base = {
     maoyan_heat: null,
@@ -175,7 +172,7 @@ function topicDisplay(v) {
   return String(v);
 }
 
-// 话题播放量：抖音取 liuyaowen-metrics.json 的最新值，小红书取 manual-record.json 的 topics
+// 话题播放量：抖音取 liuyaowen-metrics.json 的最新值，手动补录的 topics 一并合并
 function appendTopics(metricsData, manual) {
   let file = { meta: {}, topics: {} };
   try { file = JSON.parse(fs.readFileSync(TOPIC_OUT, 'utf8')); } catch (e) {}
@@ -202,7 +199,10 @@ function appendTopics(metricsData, manual) {
   const metrics = metricsData && Array.isArray(metricsData.metrics) ? metricsData.metrics : [];
   for (const [topicId, metricId] of Object.entries(TOPIC_METRIC_IDS)) {
     const m = metrics.find((x) => x && x.id === metricId);
-    if (m && m.status === 'ok') upsert(topicId, day, num(m.value));
+    if (!m || m.status !== 'ok') continue;
+    // 采样日期以指标自己的日期为准，避免跨零点把昨天的值记成今天
+    const metricDay = /^\d{4}-\d{2}-\d{2}$/.test(String(m.date || '')) ? String(m.date) : day;
+    upsert(topicId, metricDay, num(m.value));
   }
   const manualTopics = manual && manual.topics ? manual.topics : {};
   for (const [topicId, byDate] of Object.entries(manualTopics)) {
@@ -213,7 +213,7 @@ function appendTopics(metricsData, manual) {
     }
   }
   if (changed) {
-    file.meta = { ...(file.meta || {}), updated_at: nowIso() };
+    file.meta = { ...(file.meta || {}), updated_at: new Date().toISOString() };
     fs.writeFileSync(TOPIC_OUT, JSON.stringify(file, null, 2) + '\n');
     log('topics updated', Object.keys(file.topics).map((k) => k + ':' + (file.topics[k].samples || []).length).join(' '));
   }
@@ -238,7 +238,6 @@ function main() {
     iqiyi: readJson('iqiyi-metrics.json'),
     mango: readJson('mango-metrics.json'),
     rank: readJson('iqiyi-rank.json'),
-    lanying: readJson('blue-eagle.json'),
     maoyan: readJson('maoyan-heat.json'),
     douyin: readJson('douyin-hot.json'),
     hot: readJson('hotsearch.json'),
@@ -266,21 +265,6 @@ function main() {
       const j = rows.findIndex((r) => r && r.date === day);
       if (j >= 0) rows[j] = { ...rows[j], values: mergeValues(rows[j].values, valuesObj) };
       else rows.push({ date: day, recorded_at: now.toISOString(), values: mergeValues(null, valuesObj) });
-    }
-    // 蓝鹰是日榜，按榜单自己的日期入表，而不是抓取当天
-    if (key === 'ssbx' && files.lanying && files.lanying.program && files.lanying.program.listed) {
-      const ly = files.lanying.program;
-      const lyDate = files.lanying.meta && /^\d{4}-\d{2}-\d{2}$/.test(String(files.lanying.meta.date || ''))
-        ? String(files.lanying.meta.date) : '';
-      rows.forEach((r) => {
-        if (r.values) { delete r.values.lanying_index; delete r.values.lanying_rank; }
-      });
-      if (lyDate) {
-        const lyValues = { lanying_index: num(ly.index), lanying_rank: num(ly.rank) };
-        const j = rows.findIndex((r) => r && r.date === lyDate);
-        if (j >= 0) rows[j] = { ...rows[j], values: mergeValues(rows[j].values, lyValues) };
-        else rows.push({ date: lyDate, recorded_at: now.toISOString(), values: mergeValues(null, lyValues) });
-      }
     }
 
     rows.sort((a, b) => String(a.date).localeCompare(String(b.date)));
