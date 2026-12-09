@@ -1,42 +1,42 @@
 {
   "meta": {
-    "checked_at": "2026-12-09T12:35:18.352Z",
+    "checked_at": "2026-12-09T13:00:18.114Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 20,
-    "previous_checked_at": "2026-12-09T12:23:48.860Z",
+    "previous_checked_at": "2026-12-09T12:35:18.352Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
+      "word": "云初令",
+      "hot": 1079059,
+      "label": "新",
+      "category": "剧集",
+      "onboard_time": 1796817079,
+      "rank_delta": 3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%23"
+    },
+    {
+      "rank": 2,
       "word": "字节内部全员信",
-      "hot": 1082835,
+      "hot": 798952,
       "label": "",
       "category": "互联网",
       "onboard_time": 1796801061,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%AD%97%E8%8A%82%E5%86%85%E9%83%A8%E5%85%A8%E5%91%98%E4%BF%A1%23"
     },
     {
-      "rank": 2,
-      "word": "马航MH370可能坠落地",
-      "hot": 796723,
-      "label": "热",
-      "category": "民生新闻",
-      "onboard_time": 1796804240,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E8%88%AAMH370%E5%8F%AF%E8%83%BD%E5%9D%A0%E8%90%BD%E5%9C%B0%23"
-    },
-    {
       "rank": 3,
       "word": "2026金砖国家治国理政研讨会暨人文交流论坛",
-      "hot": 597085,
+      "hot": 628957,
       "label": "新",
       "category": "国内时政",
       "onboard_time": 1796817441,
@@ -46,30 +46,30 @@
     },
     {
       "rank": 4,
-      "word": "云初令",
-      "hot": 404694,
-      "label": "新",
-      "category": "剧集",
-      "onboard_time": 1796817079,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%23"
-    },
-    {
-      "rank": 5,
       "word": "贾冰豆角炖排骨太下饭",
-      "hot": 404237,
+      "hot": 371636,
       "label": "新",
       "category": "综艺",
       "onboard_time": 1796815821,
-      "rank_delta": 2,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%B4%BE%E5%86%B0%E8%B1%86%E8%A7%92%E7%82%96%E6%8E%92%E9%AA%A8%E5%A4%AA%E4%B8%8B%E9%A5%AD%23"
     },
     {
+      "rank": 5,
+      "word": "马航MH370可能坠落地",
+      "hot": 360939,
+      "label": "热",
+      "category": "民生新闻",
+      "onboard_time": 1796804240,
+      "rank_delta": -3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E8%88%AAMH370%E5%8F%AF%E8%83%BD%E5%9D%A0%E8%90%BD%E5%9C%B0%23"
+    },
+    {
       "rank": 6,
       "word": "杨有林被执行死刑",
-      "hot": 403572,
+      "hot": 356245,
       "label": "",
       "category": "国内时政",
       "onboard_time": 1796809100,
@@ -79,279 +79,279 @@
     },
     {
       "rank": 7,
-      "word": "油价",
-      "hot": 402979,
-      "label": "",
-      "category": "财经",
-      "onboard_time": 1796812580,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%B2%B9%E4%BB%B7%23"
-    },
-    {
-      "rank": 8,
-      "word": "元旦可以请4休9",
-      "hot": 402299,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1796802261,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%85%83%E6%97%A6%E5%8F%AF%E4%BB%A5%E8%AF%B74%E4%BC%919%23"
-    },
-    {
-      "rank": 9,
       "word": "顺丰回应货到付款事件",
-      "hot": 401248,
+      "hot": 350408,
       "label": "新",
       "category": "互联网",
       "onboard_time": 1796819061,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 2,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%A1%BA%E4%B8%B0%E5%9B%9E%E5%BA%94%E8%B4%A7%E5%88%B0%E4%BB%98%E6%AC%BE%E4%BA%8B%E4%BB%B6%23"
     },
     {
-      "rank": 10,
+      "rank": 8,
+      "word": "王楚钦孙颖莎回应3比1邱党温特",
+      "hot": 329661,
+      "label": "新",
+      "category": "体育",
+      "onboard_time": 1796817380,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%AD%99%E9%A2%96%E8%8E%8E%E5%9B%9E%E5%BA%943%E6%AF%941%E9%82%B1%E5%85%9A%E6%B8%A9%E7%89%B9%23"
+    },
+    {
+      "rank": 9,
       "word": "人类的牙齿形状和脸型有关",
-      "hot": 400751,
+      "hot": 329614,
       "label": "新",
       "category": "科学科普",
       "onboard_time": 1796818159,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 1,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BA%BA%E7%B1%BB%E7%9A%84%E7%89%99%E9%BD%BF%E5%BD%A2%E7%8A%B6%E5%92%8C%E8%84%B8%E5%9E%8B%E6%9C%89%E5%85%B3%23"
     },
     {
-      "rank": 11,
-      "word": "杨有林受贿22.14亿余元",
-      "hot": 400292,
-      "label": "",
-      "category": "国内时政",
-      "onboard_time": 1796807900,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%A8%E6%9C%89%E6%9E%97%E5%8F%97%E8%B4%BF22.14%E4%BA%BF%E4%BD%99%E5%85%83%23"
+      "rank": 10,
+      "word": "星光大赏阵容",
+      "hot": 329255,
+      "label": "新",
+      "category": "综艺",
+      "onboard_time": 1796820920,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F%E9%98%B5%E5%AE%B9%23"
     },
     {
-      "rank": 12,
+      "rank": 11,
       "word": "刘亦菲用自己好莱坞前程去撑一个立场",
-      "hot": 399735,
+      "hot": 329203,
       "label": "热",
       "category": "艺人",
       "onboard_time": 1796813360,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E4%BA%A6%E8%8F%B2%E7%94%A8%E8%87%AA%E5%B7%B1%E5%A5%BD%E8%8E%B1%E5%9D%9E%E5%89%8D%E7%A8%8B%E5%8E%BB%E6%92%91%E4%B8%80%E4%B8%AA%E7%AB%8B%E5%9C%BA%23"
     },
     {
+      "rank": 12,
+      "word": "杨有林受贿22.14亿余元",
+      "hot": 328830,
+      "label": "",
+      "category": "国内时政",
+      "onboard_time": 1796807900,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%A8%E6%9C%89%E6%9E%97%E5%8F%97%E8%B4%BF22.14%E4%BA%BF%E4%BD%99%E5%85%83%23"
+    },
+    {
       "rank": 13,
-      "word": "谷建芬起诉抖音",
-      "hot": 399023,
+      "word": "印度人凌晨排队办中国签证",
+      "hot": 328575,
       "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1796818340,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8D%B0%E5%BA%A6%E4%BA%BA%E5%87%8C%E6%99%A8%E6%8E%92%E9%98%9F%E5%8A%9E%E4%B8%AD%E5%9B%BD%E7%AD%BE%E8%AF%81%23"
+    },
+    {
+      "rank": 14,
+      "word": "谷建芬起诉抖音",
+      "hot": 328344,
+      "label": "热",
       "category": "艺人",
       "onboard_time": 1796815700,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%B0%B7%E5%BB%BA%E8%8A%AC%E8%B5%B7%E8%AF%89%E6%8A%96%E9%9F%B3%23"
     },
     {
-      "rank": 14,
-      "word": "纯稚",
-      "hot": 398104,
+      "rank": 15,
+      "word": "曝时代峰峻未来不再出团体",
+      "hot": 328247,
       "label": "新",
-      "category": "综艺,电竞",
-      "onboard_time": 1796817321,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%BA%AF%E7%A8%9A%23"
+      "category": "艺人",
+      "onboard_time": 1796820021,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E6%97%B6%E4%BB%A3%E5%B3%B0%E5%B3%BB%E6%9C%AA%E6%9D%A5%E4%B8%8D%E5%86%8D%E5%87%BA%E5%9B%A2%E4%BD%93%23"
     },
     {
-      "rank": 15,
+      "rank": 16,
+      "word": "李子柒世界top20网红",
+      "hot": 328112,
+      "label": "",
+      "category": "网红",
+      "onboard_time": 1796815761,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%8E%E5%AD%90%E6%9F%92%E4%B8%96%E7%95%8Ctop20%E7%BD%91%E7%BA%A2%23"
+    },
+    {
+      "rank": 17,
       "word": "沈腾 长剧",
-      "hot": 397572,
-      "label": "热",
+      "hot": 327829,
+      "label": "",
       "category": "艺人",
       "onboard_time": 1796806820,
-      "rank_delta": 0,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%B2%88%E8%85%BE%20%E9%95%BF%E5%89%A7%23"
     },
     {
-      "rank": 16,
+      "rank": 18,
       "word": "杨有林立功不足以从轻",
-      "hot": 396536,
+      "hot": 327469,
       "label": "",
       "category": "国内时政",
       "onboard_time": 1796813240,
-      "rank_delta": 0,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9D%A8%E6%9C%89%E6%9E%97%E7%AB%8B%E5%8A%9F%E4%B8%8D%E8%B6%B3%E4%BB%A5%E4%BB%8E%E8%BD%BB%23"
     },
     {
-      "rank": 17,
-      "word": "谢娜十年没联系张卫健",
-      "hot": 396424,
-      "label": "热",
-      "category": "艺人",
-      "onboard_time": 1796793920,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%B0%A2%E5%A8%9C%E5%8D%81%E5%B9%B4%E6%B2%A1%E8%81%94%E7%B3%BB%E5%BC%A0%E5%8D%AB%E5%81%A5%23"
-    },
-    {
-      "rank": 18,
-      "word": "马拉松喷水哥被举报",
-      "hot": 393228,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1796819301,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E6%8B%89%E6%9D%BE%E5%96%B7%E6%B0%B4%E5%93%A5%E8%A2%AB%E4%B8%BE%E6%8A%A5%23"
-    },
-    {
       "rank": 19,
-      "word": "顺丰速运道歉",
-      "hot": 391312,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1796818881,
+      "word": "纽约地铁上基本看不到亚裔了",
+      "hot": 327430,
+      "label": "",
+      "category": "海外新闻",
+      "onboard_time": 1796808081,
       "rank_delta": null,
       "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%A1%BA%E4%B8%B0%E9%80%9F%E8%BF%90%E9%81%93%E6%AD%89%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E4%B8%8A%E5%9F%BA%E6%9C%AC%E7%9C%8B%E4%B8%8D%E5%88%B0%E4%BA%9A%E8%A3%94%E4%BA%86%23"
     },
     {
       "rank": 20,
-      "word": "搜狐删除田栩宁时尚盛典相关内容",
-      "hot": 390872,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1796813721,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%90%9C%E7%8B%90%E5%88%A0%E9%99%A4%E7%94%B0%E6%A0%A9%E5%AE%81%E6%97%B6%E5%B0%9A%E7%9B%9B%E5%85%B8%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9%23"
+      "word": "热泵洗烘一体机比冷凝好在哪",
+      "hot": 327204,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1796819721,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%83%AD%E6%B3%B5%E6%B4%97%E7%83%98%E4%B8%80%E4%BD%93%E6%9C%BA%E6%AF%94%E5%86%B7%E5%87%9D%E5%A5%BD%E5%9C%A8%E5%93%AA%23"
     }
   ],
   "top": [
     {
       "rank": 1,
-      "word": "字节内部全员信",
-      "hot": 1082835,
-      "label": ""
+      "word": "云初令",
+      "hot": 1079059,
+      "label": "新"
     },
     {
       "rank": 2,
-      "word": "马航MH370可能坠落地",
-      "hot": 796723,
-      "label": "热"
+      "word": "字节内部全员信",
+      "hot": 798952,
+      "label": ""
     },
     {
       "rank": 3,
       "word": "2026金砖国家治国理政研讨会暨人文交流论坛",
-      "hot": 597085,
+      "hot": 628957,
       "label": "新"
     },
     {
       "rank": 4,
-      "word": "云初令",
-      "hot": 404694,
+      "word": "贾冰豆角炖排骨太下饭",
+      "hot": 371636,
       "label": "新"
     },
     {
       "rank": 5,
-      "word": "贾冰豆角炖排骨太下饭",
-      "hot": 404237,
-      "label": "新"
+      "word": "马航MH370可能坠落地",
+      "hot": 360939,
+      "label": "热"
     },
     {
       "rank": 6,
       "word": "杨有林被执行死刑",
-      "hot": 403572,
+      "hot": 356245,
       "label": ""
     },
     {
       "rank": 7,
-      "word": "油价",
-      "hot": 402979,
-      "label": ""
+      "word": "顺丰回应货到付款事件",
+      "hot": 350408,
+      "label": "新"
     },
     {
       "rank": 8,
-      "word": "元旦可以请4休9",
-      "hot": 402299,
-      "label": ""
+      "word": "王楚钦孙颖莎回应3比1邱党温特",
+      "hot": 329661,
+      "label": "新"
     },
     {
       "rank": 9,
-      "word": "顺丰回应货到付款事件",
-      "hot": 401248,
+      "word": "人类的牙齿形状和脸型有关",
+      "hot": 329614,
       "label": "新"
     },
     {
       "rank": 10,
-      "word": "人类的牙齿形状和脸型有关",
-      "hot": 400751,
+      "word": "星光大赏阵容",
+      "hot": 329255,
       "label": "新"
     },
     {
       "rank": 11,
-      "word": "杨有林受贿22.14亿余元",
-      "hot": 400292,
-      "label": ""
-    },
-    {
-      "rank": 12,
       "word": "刘亦菲用自己好莱坞前程去撑一个立场",
-      "hot": 399735,
+      "hot": 329203,
       "label": "热"
     },
     {
+      "rank": 12,
+      "word": "杨有林受贿22.14亿余元",
+      "hot": 328830,
+      "label": ""
+    },
+    {
       "rank": 13,
-      "word": "谷建芬起诉抖音",
-      "hot": 399023,
+      "word": "印度人凌晨排队办中国签证",
+      "hot": 328575,
       "label": "新"
     },
     {
       "rank": 14,
-      "word": "纯稚",
-      "hot": 398104,
-      "label": "新"
-    },
-    {
-      "rank": 15,
-      "word": "沈腾 长剧",
-      "hot": 397572,
+      "word": "谷建芬起诉抖音",
+      "hot": 328344,
       "label": "热"
     },
     {
+      "rank": 15,
+      "word": "曝时代峰峻未来不再出团体",
+      "hot": 328247,
+      "label": "新"
+    },
+    {
       "rank": 16,
-      "word": "杨有林立功不足以从轻",
-      "hot": 396536,
+      "word": "李子柒世界top20网红",
+      "hot": 328112,
       "label": ""
     },
     {
       "rank": 17,
-      "word": "谢娜十年没联系张卫健",
-      "hot": 396424,
-      "label": "热"
+      "word": "沈腾 长剧",
+      "hot": 327829,
+      "label": ""
     },
     {
       "rank": 18,
-      "word": "马拉松喷水哥被举报",
-      "hot": 393228,
-      "label": "新"
+      "word": "杨有林立功不足以从轻",
+      "hot": 327469,
+      "label": ""
     },
     {
       "rank": 19,
-      "word": "顺丰速运道歉",
-      "hot": 391312,
-      "label": "新"
+      "word": "纽约地铁上基本看不到亚裔了",
+      "hot": 327430,
+      "label": ""
     },
     {
       "rank": 20,
-      "word": "搜狐删除田栩宁时尚盛典相关内容",
-      "hot": 390872,
-      "label": ""
+      "word": "热泵洗烘一体机比冷凝好在哪",
+      "hot": 327204,
+      "label": "新"
     }
   ]
 }
