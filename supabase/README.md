@@ -5,7 +5,7 @@
 ## 一次性配置步骤
 
 1. 在 [supabase.com](https://supabase.com/) 新建项目，等待数据库就绪。
-2. 打开 **SQL Editor**，把 `schema.sql` 全文粘贴执行。它会建表并开启 RLS：所有人可读，只有已登录用户可增删改。
+2. 打开 **SQL Editor**，把 `schema.sql` 全文粘贴执行（或直接执行 `migrations/20261209120000_antiblack_tasks.sql`）。它会建表并开启 RLS：所有人可读，只有已登录用户可增删改。脚本是幂等的，重复执行不会报错。
 3. 打开 **Authentication → Users → Add user**，用邮箱和密码创建管理员账号。不要开启公开注册，页面也没有注册入口。
 4. 打开 **Project Settings → API**，复制 **Project URL** 和 **anon public key**。
 5. 把两个值填进站点根目录的 `supabase-config.js`：
@@ -14,6 +14,10 @@
    window.SUPABASE_ANON_KEY = 'eyJ...';
    ```
 6. 重新发布站点。打开反黑页 → 管理员通道，用第 3 步创建的邮箱密码登录，即可看到上传表单。
+
+## Supabase GitHub Integration（可选）
+
+若后台已连接本仓库：Working directory 填 `.`（`supabase/` 在仓库根目录），Production branch 填 `main`。集成只自动执行 `supabase/migrations/` 下的文件；`schema.sql` 仅作手动执行与查阅用，两者内容保持一致。建表与策略均幂等，首次同步不会和手动执行过的 SQL 冲突。
 
 ## 注意
 
