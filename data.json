@@ -1,0 +1,506 @@
+{
+  "meta": {
+    "updated_at": "2026-12-09T11:34:00+08:00",
+    "sources": [
+      "爱奇艺",
+      "猫眼专业版",
+      "灯塔专业版",
+      "云合数据",
+      "微博",
+      "抖音",
+      "小红书",
+      "Vlinkage",
+      "蓝鹰 · 美兰德",
+      "百度指数"
+    ],
+    "sample": true
+  },
+  "programs": [
+    {
+      "id": "yushan2",
+      "name": "宇宙闪烁请注意2",
+      "platform": "爱奇艺 · 综艺",
+      "link": "https://www.iqiyi.com",
+      "link_text": "去爱奇艺",
+      "status": "sample_schedule",
+      "status_label": "示例排期",
+      "value": "",
+      "note": "公开榜单前 10 未收录（2026-12-09 核对）；站内热度等指标暂未接入。",
+      "updated_at": "2026-12-09",
+      "source": "官宣待确认",
+      "source_url": ""
+    },
+    {
+      "id": "shengsheng",
+      "name": "声生不息 · 天涯共此时",
+      "platform": "芒果TV / 湖南卫视 · 上星",
+      "link": "https://www.mgtv.com",
+      "link_text": "去芒果",
+      "status": "connected",
+      "status_label": "真实数据",
+      "value": "蓝鹰 2026-12-08：83.98 · 第 8",
+      "note": "其余指标暂未接入。",
+      "updated_at": "2026-12-08",
+      "source": "蓝鹰 · 美兰德",
+      "source_url": "https://bigdata.cmmrmedia.com"
+    }
+  ],
+  "platform_heat": [
+    {
+      "key": "iqiyi_heat",
+      "name": "爱奇艺站内热度",
+      "status": "login_required",
+      "value": "",
+      "updated_at": "",
+      "source": "爱奇艺",
+      "source_url": "https://www.iqiyi.com"
+    },
+    {
+      "key": "maoyan_heat",
+      "name": "猫眼热度",
+      "status": "not_connected",
+      "value": "",
+      "updated_at": "",
+      "source": "猫眼专业版",
+      "source_url": ""
+    },
+    {
+      "key": "lighthouse_share",
+      "name": "灯塔播放市占",
+      "status": "not_connected",
+      "value": "",
+      "updated_at": "",
+      "source": "灯塔专业版",
+      "source_url": ""
+    },
+    {
+      "key": "yunhe_share",
+      "name": "云合播放市占",
+      "status": "not_connected",
+      "value": "",
+      "updated_at": "",
+      "source": "云合数据",
+      "source_url": ""
+    },
+    {
+      "key": "yushan_yunhe",
+      "name": "宇闪云合个页",
+      "status": "not_connected",
+      "value": "",
+      "updated_at": "",
+      "source": "云合数据",
+      "source_url": ""
+    },
+    {
+      "key": "shengsheng_yunhe",
+      "name": "声生不息云合个页",
+      "status": "not_connected",
+      "value": "",
+      "updated_at": "",
+      "source": "云合数据",
+      "source_url": ""
+    }
+  ],
+  "social_topics": [
+    {
+      "key": "weibo_topic_index",
+      "platform": "微博",
+      "topic": "综艺热度指数",
+      "name": "微博综艺热度指数",
+      "status": "login_required",
+      "value": "",
+      "updated_at": "",
+      "source": "微博",
+      "source_url": "https://weibo.com"
+    },
+    {
+      "key": "douyin_heat",
+      "platform": "抖音",
+      "topic": "综艺热度",
+      "name": "抖音综艺热度",
+      "status": "not_connected",
+      "value": "",
+      "updated_at": "",
+      "source": "抖音",
+      "source_url": ""
+    },
+    {
+      "key": "douyin_topic_views",
+      "platform": "抖音",
+      "topic": "话题播放量",
+      "name": "抖音话题播放量",
+      "status": "not_connected",
+      "value": "",
+      "updated_at": "",
+      "source": "抖音",
+      "source_url": ""
+    },
+    {
+      "key": "xhs_yushan",
+      "platform": "小红书",
+      "topic": "宇闪话题",
+      "name": "小红书宇闪话题",
+      "status": "login_required",
+      "value": "",
+      "updated_at": "",
+      "source": "小红书",
+      "source_url": ""
+    },
+    {
+      "key": "xhs_shengsheng",
+      "platform": "小红书",
+      "topic": "声生不息话题",
+      "name": "小红书声生不息话题",
+      "status": "login_required",
+      "value": "",
+      "updated_at": "",
+      "source": "小红书",
+      "source_url": ""
+    }
+  ],
+  "indices": [
+    {
+      "key": "vlinkage",
+      "name": "Vlinkage",
+      "status": "connected",
+      "value": "52.04 · 第 1",
+      "updated_at": "2026-12-08",
+      "source": "Vlinkage ·《奔跑吧 · 大湾区篇》",
+      "source_url": "https://www.vlinkage.com"
+    },
+    {
+      "key": "blue_eagle",
+      "name": "美兰德（蓝鹰）",
+      "status": "connected",
+      "value": "83.98 · 第 8",
+      "updated_at": "2026-12-08",
+      "source": "蓝鹰 ·《声生不息》",
+      "source_url": "https://bigdata.cmmrmedia.com"
+    },
+    {
+      "key": "baidu_index",
+      "name": "百度指数",
+      "status": "not_connected",
+      "value": "",
+      "updated_at": "",
+      "source": "百度指数",
+      "source_url": "https://index.baidu.com"
+    }
+  ],
+  "letters": [
+    {
+      "id": "liuyaowen",
+      "source": "刘耀文本人",
+      "has_update": true,
+      "updated_at": "2026-12-09T09:34:00+08:00",
+      "text": "发微博了",
+      "link": "https://weibo.com"
+    },
+    {
+      "id": "main",
+      "source": "官组大号",
+      "has_update": true,
+      "updated_at": "2026-12-09T06:34:00+08:00",
+      "text": "发微博了",
+      "link": "https://weibo.com"
+    },
+    {
+      "id": "promo",
+      "source": "网宣号",
+      "has_update": true,
+      "updated_at": "2026-12-08T22:10:00+08:00",
+      "text": "更新了数据帖",
+      "link": "https://weibo.com"
+    },
+    {
+      "id": "comment",
+      "source": "空瓶号",
+      "has_update": true,
+      "updated_at": "2026-12-08T20:45:00+08:00",
+      "text": "发了控评任务",
+      "link": "https://weibo.com"
+    },
+    {
+      "id": "report",
+      "source": "咔黑号",
+      "has_update": true,
+      "updated_at": "2026-12-08T21:00:00+08:00",
+      "text": "汇总了一条咔黑记录",
+      "link": "https://weibo.com"
+    }
+  ],
+  "events": [
+    {
+      "id": "birthday-2026",
+      "date": "2026-09-23",
+      "time": "00:00",
+      "type": "birthday",
+      "title": "刘耀文生日",
+      "short": "耀文生日",
+      "location": "纪念日",
+      "note": "示例生日记录。",
+      "link": ""
+    },
+    {
+      "id": "ss-20261128",
+      "date": "2026-11-28",
+      "time": "20:10",
+      "type": "variety",
+      "title": "声生不息 · 天涯共此时 第 2 期",
+      "short": "声生不息",
+      "location": "芒果TV / 湖南卫视",
+      "note": "示例排期，以官方为准。",
+      "link": "https://www.mgtv.com",
+      "link_text": "去芒果"
+    },
+    {
+      "id": "ss-20261206",
+      "date": "2026-12-06",
+      "time": "20:10",
+      "type": "variety",
+      "title": "声生不息 · 天涯共此时 第 3 期",
+      "short": "声生不息",
+      "location": "芒果TV / 湖南卫视",
+      "note": "示例排期，以官方为准。",
+      "link": "https://www.mgtv.com",
+      "link_text": "去芒果"
+    },
+    {
+      "id": "daxue-2026",
+      "date": "2026-12-07",
+      "time": "",
+      "type": "festival",
+      "title": "大雪",
+      "short": "大雪",
+      "location": "",
+      "note": "节气 · 示例。",
+      "link": ""
+    },
+    {
+      "id": "weibo-20261209",
+      "date": "2026-12-09",
+      "time": "10:30",
+      "type": "schedule",
+      "title": "刘耀文发博",
+      "short": "发博",
+      "location": "微博",
+      "note": "示例动态。",
+      "link": "https://weibo.com",
+      "link_text": "微博看看"
+    },
+    {
+      "id": "ys2-20261212",
+      "date": "2026-12-12",
+      "time": "20:00",
+      "type": "variety",
+      "title": "宇宙闪烁请注意2 第 6 期",
+      "short": "宇闪2",
+      "location": "爱奇艺",
+      "note": "示例排期，以官宣为准。",
+      "link": "https://www.iqiyi.com",
+      "link_text": "去爱奇艺",
+      "major": true
+    },
+    {
+      "id": "ss-20261213",
+      "date": "2026-12-13",
+      "time": "20:10",
+      "type": "variety",
+      "title": "声生不息 · 天涯共此时 第 4 期",
+      "short": "声生不息",
+      "location": "芒果TV / 湖南卫视",
+      "note": "示例排期，以官方为准。",
+      "link": "https://www.mgtv.com",
+      "link_text": "去芒果"
+    },
+    {
+      "id": "ys2-20261219",
+      "date": "2026-12-19",
+      "time": "20:00",
+      "type": "variety",
+      "title": "宇宙闪烁请注意2 第 7 期",
+      "short": "宇闪2",
+      "location": "爱奇艺",
+      "note": "示例排期，以官宣为准。",
+      "link": "https://www.iqiyi.com",
+      "link_text": "去爱奇艺"
+    },
+    {
+      "id": "ss-20261220",
+      "date": "2026-12-20",
+      "time": "20:10",
+      "type": "variety",
+      "title": "声生不息 · 天涯共此时 第 5 期",
+      "short": "声生不息",
+      "location": "芒果TV / 湖南卫视",
+      "note": "示例排期，以官方为准。",
+      "link": "https://www.mgtv.com",
+      "link_text": "去芒果"
+    },
+    {
+      "id": "dongzhi-2026",
+      "date": "2026-12-22",
+      "time": "",
+      "type": "festival",
+      "title": "冬至",
+      "short": "冬至",
+      "location": "",
+      "note": "节气 · 2026 年冬至为 12 月 22 日。",
+      "link": ""
+    },
+    {
+      "id": "stage-20261222",
+      "date": "2026-12-22",
+      "time": "19:00",
+      "type": "schedule",
+      "title": "公开舞台",
+      "short": "公开舞台",
+      "location": "北京 · 场馆待定",
+      "note": "示例行程，以官宣为准。",
+      "link": "https://weibo.com",
+      "link_text": "微博看看"
+    },
+    {
+      "id": "pinganye-2026",
+      "date": "2026-12-24",
+      "time": "",
+      "type": "festival",
+      "title": "平安夜",
+      "short": "平安夜",
+      "location": "",
+      "note": "节日 · 示例。",
+      "link": ""
+    },
+    {
+      "id": "sale-20261224",
+      "date": "2026-12-24",
+      "time": "20:00",
+      "type": "sale",
+      "title": "生日限定周边开售",
+      "short": "周边开售",
+      "location": "线上",
+      "note": "示例售卖，非真实商品链接。",
+      "link": "https://weibo.com",
+      "link_text": "微博看看"
+    },
+    {
+      "id": "shengdan-2026",
+      "date": "2026-12-25",
+      "time": "",
+      "type": "festival",
+      "title": "圣诞",
+      "short": "圣诞",
+      "location": "",
+      "note": "节日 · 示例。",
+      "link": ""
+    },
+    {
+      "id": "support-20261226",
+      "date": "2026-12-26",
+      "time": "12:00",
+      "type": "birthday",
+      "title": "生日应援物料发放",
+      "short": "生日应援",
+      "location": "线下 · 城市待定",
+      "note": "示例应援，以官组通知为准。",
+      "link": "https://weibo.com",
+      "link_text": "微博看看",
+      "major": true
+    },
+    {
+      "id": "ys2-20261226",
+      "date": "2026-12-26",
+      "time": "20:00",
+      "type": "variety",
+      "title": "宇宙闪烁请注意2 第 8 期",
+      "short": "宇闪2",
+      "location": "爱奇艺",
+      "note": "示例排期，以官宣为准。",
+      "link": "https://www.iqiyi.com",
+      "link_text": "去爱奇艺"
+    },
+    {
+      "id": "live-20261226",
+      "date": "2026-12-26",
+      "time": "21:00",
+      "type": "schedule",
+      "title": "生日直播",
+      "short": "生日直播",
+      "location": "线上 · 平台待定",
+      "note": "示例行程，以官宣为准。",
+      "link": "https://weibo.com",
+      "link_text": "微博看看"
+    },
+    {
+      "id": "ss-20261227",
+      "date": "2026-12-27",
+      "time": "20:10",
+      "type": "variety",
+      "title": "声生不息 · 天涯共此时 第 6 期",
+      "short": "声生不息",
+      "location": "芒果TV / 湖南卫视",
+      "note": "示例排期，以官方为准。",
+      "link": "https://www.mgtv.com",
+      "link_text": "去芒果"
+    },
+    {
+      "id": "kuanian-2026",
+      "date": "2026-12-31",
+      "time": "",
+      "type": "festival",
+      "title": "跨年",
+      "short": "跨年",
+      "location": "",
+      "note": "节日 · 示例。",
+      "link": ""
+    },
+    {
+      "id": "newyear-stage-2026",
+      "date": "2026-12-31",
+      "time": "19:30",
+      "type": "schedule",
+      "title": "跨年舞台",
+      "short": "跨年舞台",
+      "location": "城市待官宣",
+      "note": "示例行程，以官宣为准。",
+      "link": "https://weibo.com",
+      "link_text": "微博看看",
+      "major": true
+    },
+    {
+      "id": "yuandan-2027",
+      "date": "2027-01-01",
+      "time": "",
+      "type": "festival",
+      "title": "元旦",
+      "short": "元旦",
+      "location": "",
+      "note": "节日 · 示例。",
+      "link": ""
+    },
+    {
+      "id": "newyear-20270102",
+      "date": "2027-01-02",
+      "time": "19:00",
+      "type": "schedule",
+      "title": "新年公开活动",
+      "short": "新年活动",
+      "location": "城市待定",
+      "note": "示例行程，以官宣为准。",
+      "link": "https://weibo.com",
+      "link_text": "微博看看"
+    },
+    {
+      "id": "ys2-20270109",
+      "date": "2027-01-09",
+      "time": "20:00",
+      "type": "variety",
+      "title": "宇宙闪烁请注意2 第 9 期",
+      "short": "宇闪2",
+      "location": "爱奇艺",
+      "note": "示例排期，以官宣为准。",
+      "link": "https://www.iqiyi.com",
+      "link_text": "去爱奇艺"
+    }
+  ]
+}

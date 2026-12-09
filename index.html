@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>满月陪耀文 · 日历记录站</title>
+<meta name="description" content="满月陪耀文，做你想做的。刘耀文的行程日历、月亮来信、任务打卡、外务数据与综艺更新记录。" />
+<meta name="theme-color" content="#f4f5f7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23eef0f3'/%3E%3Ccircle cx='32' cy='25' r='12' fill='%23f3b8c6'/%3E%3Cpath d='M13 51a19 19 0 0 1 38 0z' fill='%238e97a3'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --site-bg: #f4f5f7;
+    --site-fg: #22252a;
+    --site-accent: #8d96a2;
+    --site-on-accent: #ffffff;
+    --site-surface: #ffffff;
+    --site-muted: #6f7681;
+    --site-border: #e3e6ea;
+    --site-font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --site-radius: 16px;
+    --site-space: 1;
+    --site-type: 1;
+    --site-motion: 1;
+    --pink: #e79aae;
+    --pink-soft: #fdf1f4;
+    --pink-ink: #b25d72;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background:
+      linear-gradient(180deg, #fbfbfc 0%, rgba(251, 251, 252, 0) 320px),
+      var(--site-bg);
+    color: var(--site-fg);
+    font-family: var(--site-font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input { font: inherit; }
+  a { color: inherit; }
+
+  .wrap {
+    width: min(100% - 28px, 1180px);
+    margin: 0 auto;
+    padding: calc(22px * var(--site-space, 1)) 0 calc(48px * var(--site-space, 1));
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 6px 2px calc(18px * var(--site-space, 1)); }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    color: var(--site-muted);
+    margin-bottom: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--site-accent);
+    opacity: 0.65;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: calc(29px * var(--site-type, 1));
+    line-height: 1.28;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  h1 span { display: block; }
+  .lede {
+    margin: 0;
+    max-width: 38em;
+    font-size: 14px;
+    color: var(--site-muted);
+    line-height: 1.75;
+  }
+
+  /* ---------- Pill nav ---------- */
+  .pill-nav { margin: 2px 0 calc(22px * var(--site-space, 1)); }
+  .pill-track {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 7px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .pill-track::-webkit-scrollbar { display: none; }
+  .pill {
+    flex: 0 0 auto;
+    appearance: none;
+    border: 1px solid var(--site-border);
+    background: var(--site-surface);
+    color: var(--site-muted);
+    border-radius: 999px;
+    padding: 8px 15px;
+    min-height: 36px;
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background calc(160ms * var(--site-motion, 1)) ease,
+                border-color calc(160ms * var(--site-motion, 1)) ease,
+                color calc(160ms * var(--site-motion, 1)) ease,
+                box-shadow calc(160ms * var(--site-motion, 1)) ease;
+  }
+  .pill:hover { border-color: #c7cdd5; color: var(--site-fg); }
+  .pill:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .pill.is-active {
+    background: linear-gradient(180deg, #f8f9fb 0%, #e5e8ec 100%);
+    border-color: #7e8794;
+    color: var(--site-fg);
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+                0 1px 2px rgba(34, 37, 42, 0.06);
+  }
+
+  /* ---------- Layout ---------- */
+  .top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(24px * var(--site-space, 1));
+    align-items: start;
+  }
+  .side-col {
+    display: grid;
+    gap: calc(24px * var(--site-space, 1));
+    align-content: start;
+    min-width: 0;
+  }
+  .section { margin-top: calc(48px * var(--site-space, 1)); scroll-margin-top: 20px; }
+  .calendar-section, .letters-section, .tasks-section { scroll-margin-top: 20px; min-width: 0; }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: calc(19px * var(--site-type, 1));
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .section-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--site-muted);
+    line-height: 1.5;
+  }
+  .tag {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+    border: 1px solid var(--site-border);
+    color: var(--site-muted);
+    background: var(--site-surface);
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .tag-sample { color: var(--pink-ink); border-color: #f0cdd6; background: var(--pink-soft); }
+  .tag-local { color: #4f6b57; border-color: #d3e2d8; background: #f2f8f4; }
+  .tag-real { color: #3f5a4a; border-color: #cfe0d5; background: #f1f7f3; }
+
+  .card {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius);
+    box-shadow: 0 1px 2px rgba(34, 37, 42, 0.035);
+  }
+
+  /* ---------- Calendar ---------- */
+  .cal-card { padding: 14px; }
+  .cal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cal-month {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .cal-month strong {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .icon-btn {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--site-border);
+    background: var(--site-surface);
+    color: var(--site-fg);
+    border-radius: 9px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    transition: border-color calc(160ms * var(--site-motion, 1)) ease,
+                background calc(160ms * var(--site-motion, 1)) ease;
+  }
+  .icon-btn:hover { border-color: #b7bec8; background: #fafbfc; }
+  .icon-btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .today-btn {
+    flex: none;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--site-muted);
+    font-size: 12px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .today-btn:hover { background: #eef0f3; color: var(--site-fg); }
+
+  .cal-filters {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0 8px;
+    scrollbar-width: none;
+  }
+  .cal-filters::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--site-border);
+    background: var(--site-surface);
+    color: var(--site-muted);
+    border-radius: 999px;
+    padding: 5px 11px;
+    min-height: 30px;
+    font-size: 12px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background calc(160ms * var(--site-motion, 1)) ease,
+                border-color calc(160ms * var(--site-motion, 1)) ease,
+                color calc(160ms * var(--site-motion, 1)) ease;
+  }
+  .filter-chip:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .filter-chip.is-active {
+    background: linear-gradient(180deg, #f8f9fb 0%, #e9ebef 100%);
+    border-color: #8d96a2;
+    color: var(--site-fg);
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 #ffffff;
+  }
+
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    padding: 2px 0 4px;
+  }
+  .cal-weekdays span {
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--site-muted);
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .cal-cell {
+    min-width: 0;
+    min-height: 52px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    padding: 5px 3px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    color: var(--site-fg);
+    transition: background calc(140ms * var(--site-motion, 1)) ease,
+                border-color calc(140ms * var(--site-motion, 1)) ease;
+  }
+  .cal-cell:hover { background: #f5f6f8; }
+  .cal-cell:focus-visible { outline: 2px solid var(--pink); outline-offset: 1px; }
+  .cal-cell.is-empty { visibility: hidden; pointer-events: none; }
+  .cal-cell.is-dim { opacity: 0.38; }
+  .cal-cell.is-selected {
+    background: #eff1f4;
+    border-color: #8d96a2;
+    box-shadow: inset 0 1px 0 #ffffff;
+  }
+  .cal-cell.is-today .day-num {
+    background: var(--pink-soft);
+    border-color: #eec3ce;
+    color: var(--pink-ink);
+    font-weight: 600;
+  }
+  .day-num {
+    width: 24px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 12.5px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .cal-major { font-size: 7px; margin-left: 1px; color: #5d6572; vertical-align: 4px; }
+  .day-dots { display: flex; align-items: center; gap: 3px; height: 6px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; flex: none; }
+  .dot-schedule { background: #7f8b9c; }
+  .dot-variety { background: #d98fa4; }
+  .dot-sale { background: #c9a26b; }
+  .dot-birthday { background: #a38fbe; }
+
+  .cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    margin-top: 10px;
+    font-size: 10.5px;
+    color: var(--site-muted);
+  }
+  .cal-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .major-mark { font-size: 8px; color: #5d6572; line-height: 1; }
+
+  .day-detail {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--site-border);
+    min-height: 78px;
+  }
+  .detail-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .detail-date { font-size: 13.5px; font-weight: 600; }
+  .detail-count { font-size: 11px; color: var(--site-muted); }
+  .entry-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .entry {
+    padding: 9px 10px;
+    border: 1px solid var(--site-border);
+    border-radius: 11px;
+    background: #fafbfc;
+  }
+  .entry-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--site-muted);
+  }
+  .entry-time { font-weight: 500; color: var(--site-fg); font-variant-numeric: tabular-nums; }
+  .entry-sample { font-size: 10.5px; color: var(--site-muted); }
+  .entry-link {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--pink-ink);
+    text-decoration: none;
+    border-bottom: 1px solid #f0cdd6;
+    white-space: nowrap;
+  }
+  .entry-link:hover { border-bottom-color: var(--pink); }
+  .entry-title { margin: 2px 0 0; font-size: 13px; font-weight: 500; line-height: 1.45; }
+  .entry-place { margin: 1px 0 0; font-size: 11px; color: var(--site-muted); line-height: 1.5; }
+  .detail-empty { margin: 0; font-size: 11.5px; color: var(--site-muted); line-height: 1.7; }
+
+  .type-chip {
+    display: inline-block;
+    padding: 0 6px;
+    border: 1px solid;
+    border-radius: 999px;
+    font-size: 10px;
+    line-height: 1.7;
+    white-space: nowrap;
+  }
+  .type-schedule { color: #5d6878; border-color: #dbe0e6; background: #f6f7f9; }
+  .type-variety { color: #a6546a; border-color: #f0cdd6; background: #fdf2f5; }
+  .type-sale { color: #8a6a3f; border-color: #eadbc4; background: #fdf8ef; }
+  .type-birthday { color: #6f5b8f; border-color: #ded3ee; background: #f8f5fc; }
+
+  .major-block { margin-top: 16px; }
+  .major-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .major-head h3 { margin: 0; font-size: 14px; font-weight: 600; }
+  .major-head span { font-size: 11px; color: var(--site-muted); }
+  .major-grid { display: grid; gap: 8px; }
+  .major-card {
+    text-align: left;
+    border: 1px solid var(--site-border);
+    background: var(--site-surface);
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: border-color calc(160ms * var(--site-motion, 1)) ease,
+                background calc(160ms * var(--site-motion, 1)) ease;
+  }
+  .major-card:hover { border-color: #b7bec8; background: #fafbfc; }
+  .major-card:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .major-date { font-size: 10.5px; color: var(--site-muted); font-variant-numeric: tabular-nums; }
+  .major-title { font-size: 12.5px; font-weight: 500; line-height: 1.45; }
+  .major-tag { font-size: 10px; color: var(--site-muted); }
+  .major-empty {
+    margin: 0;
+    padding: 10px;
+    border: 1px dashed var(--site-border);
+    border-radius: 10px;
+    font-size: 11.5px;
+    color: var(--site-muted);
+  }
+
+  /* ---------- Letters ---------- */
+  .letters-card { padding: 12px 14px; }
+  .letters-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--site-border);
+    font-size: 11px;
+    color: var(--site-muted);
+  }
+  .mini-btn {
+    border: 1px solid var(--site-border);
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 4px 9px;
+    min-height: 28px;
+    font-size: 11px;
+    color: var(--site-fg);
+    cursor: pointer;
+    transition: border-color calc(160ms * var(--site-motion, 1)) ease,
+                background calc(160ms * var(--site-motion, 1)) ease;
+  }
+  .mini-btn:hover { border-color: #b7bec8; background: #ffffff; }
+  .mini-btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+  .letter-list { list-style: none; margin: 0; padding: 0; }
+  .letter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--site-border);
+    align-items: start;
+    transition: opacity calc(160ms * var(--site-motion, 1)) ease;
+  }
+  .letter:last-child { border-bottom: 0; }
+  .letter.is-read { opacity: 0.52; }
+  .letter-main { min-width: 0; }
+  .letter-source { font-size: 12.5px; font-weight: 600; }
+  .letter-time { margin-left: 4px; font-size: 10.5px; color: var(--site-muted); }
+  .letter-text { margin: 1px 0 0; font-size: 11.5px; color: var(--site-muted); line-height: 1.5; }
+  .letter-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .letter-go {
+    font-size: 11px;
+    color: var(--pink-ink);
+    text-decoration: none;
+    border-bottom: 1px solid #f0cdd6;
+    white-space: nowrap;
+  }
+  .letter-go:hover { border-bottom-color: var(--pink); }
+  .letter-read {
+    border: 1px solid var(--site-border);
+    background: var(--site-surface);
+    border-radius: 7px;
+    padding: 3px 7px;
+    min-height: 24px;
+    font-size: 10px;
+    color: var(--site-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .letter-read[aria-pressed="true"] {
+    background: #f2f8f4;
+    border-color: #d3e2d8;
+    color: #4f6b57;
+  }
+  .letter-read:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .letter-note { margin-top: 8px; }
+
+  /* ---------- Tasks ---------- */
+  .segmented {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 10px;
+    background: #e9ebef;
+    border: 1px solid var(--site-border);
+    border-radius: 999px;
+  }
+  .segmented button {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--site-muted);
+    border-radius: 999px;
+    padding: 7px 8px;
+    min-height: 34px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background calc(160ms * var(--site-motion, 1)) ease,
+                border-color calc(160ms * var(--site-motion, 1)) ease,
+                color calc(160ms * var(--site-motion, 1)) ease;
+  }
+  .segmented button:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .segmented button[aria-selected="true"] {
+    background: linear-gradient(180deg, #ffffff 0%, #eef0f3 100%);
+    border-color: #9aa3af;
+    color: var(--site-fg);
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(34, 37, 42, 0.05);
+  }
+
+  .task-card { padding: 14px; }
+  .checkin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--site-border);
+  }
+  .streak-block { flex: 1; min-width: 0; }
+  .streak-line { display: flex; align-items: baseline; gap: 4px; line-height: 1.2; }
+  .streak-num {
+    font-size: calc(25px * var(--site-type, 1));
+    font-weight: 600;
+    color: var(--pink-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .streak-unit { font-size: 12px; color: var(--site-muted); }
+  .checkin-hint { margin: 3px 0 0; font-size: 11px; color: var(--site-muted); line-height: 1.5; }
+
+  .btn {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1;
+    padding: 11px 15px;
+    min-height: 40px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background calc(160ms * var(--site-motion, 1)) ease,
+                border-color calc(160ms * var(--site-motion, 1)) ease,
+                color calc(160ms * var(--site-motion, 1)) ease;
+  }
+  .btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .btn-primary { background: var(--site-accent); color: var(--site-on-accent); white-space: nowrap; }
+  .btn-primary:hover { background: #7f8895; }
+  .btn-primary:disabled { background: #e9ecf0; color: #9aa1ab; cursor: default; }
+  .btn-ghost {
+    background: transparent;
+    border-color: var(--site-border);
+    color: var(--site-fg);
+    font-size: 12px;
+    padding: 8px 11px;
+    min-height: 34px;
+    border-radius: 9px;
+  }
+  .btn-ghost:hover { border-color: var(--site-accent); color: var(--site-accent); }
+
+  .task-list { list-style: none; margin: 4px 0 0; padding: 0; }
+  .task-list li + li { border-top: 1px solid var(--site-border); }
+  .task-list label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .task-list input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    border: 1.5px solid #cfd4da;
+    border-radius: 6px;
+    background: var(--site-surface);
+    display: grid;
+    place-content: center;
+    transition: background calc(160ms * var(--site-motion, 1)) ease,
+                border-color calc(160ms * var(--site-motion, 1)) ease;
+  }
+  .task-list input[type="checkbox"]::after {
+    content: "";
+    width: 9px;
+    height: 5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg) translate(1px, -1px) scale(0);
+    transition: transform calc(160ms * var(--site-motion, 1)) ease;
+  }
+  .task-list input[type="checkbox"]:checked {
+    background: var(--site-accent);
+    border-color: var(--site-accent);
+  }
+  .task-list input[type="checkbox"]:checked::after {
+    transform: rotate(-45deg) translate(1px, -1px) scale(1);
+  }
+  .task-list input[type="checkbox"]:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .task-text { flex: 1; font-size: 13px; }
+  .task-list label:has(input:checked) .task-text {
+    color: var(--site-muted);
+    text-decoration: line-through;
+    text-decoration-color: #c4c9d0;
+  }
+  .task-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 10.5px;
+    color: var(--site-muted);
+  }
+
+  .account-list { display: grid; gap: 8px; }
+  .account-mini {
+    border: 1px solid var(--site-border);
+    background: var(--site-surface);
+    border-radius: 12px;
+    padding: 9px 11px;
+  }
+  .account-mini h3 { margin: 0; font-size: 12.5px; font-weight: 600; }
+  .account-desc { margin: 1px 0 0; font-size: 10.5px; color: var(--site-muted); }
+  .account-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .account-actions .btn-ghost { min-height: 30px; padding: 6px 9px; font-size: 11px; }
+  .account-actions .btn-ghost.is-marked {
+    border-color: #d3e2d8;
+    color: #4f6b57;
+    background: #f6faf7;
+  }
+  .mark-status { margin: 6px 0 0; font-size: 10px; color: var(--site-muted); }
+  .mark-status.has-mark { color: #4f6b57; }
+  .account-note { margin-top: 10px; }
+
+  .fine {
+    margin: 10px 0 0;
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: var(--site-muted);
+  }
+  .fine-inline { font-size: 10.5px; color: var(--site-muted); }
+
+  /* ---------- Outbound ---------- */
+  .program-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .program-card { padding: 16px; }
+  .program-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .program-top h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .program-sub { margin: 2px 0 0; font-size: 11.5px; color: var(--site-muted); }
+  .program-note { margin: 10px 0 0; font-size: 11.5px; color: var(--site-muted); line-height: 1.65; }
+  .program-value {
+    margin: 10px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2f4a3a;
+    font-variant-numeric: tabular-nums;
+  }
+  .program-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-top: 11px;
+  }
+  .program-note a, .source-from a {
+    color: var(--site-muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--site-border);
+  }
+  .program-note a:hover, .source-from a:hover {
+    color: var(--site-fg);
+    border-bottom-color: var(--site-accent);
+  }
+
+  .source-groups {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .source-group { padding: 15px; }
+  .source-group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--site-border);
+  }
+  .source-group-head h3 { margin: 0; font-size: 13.5px; font-weight: 600; }
+  .source-group-head span { font-size: 10.5px; color: var(--site-muted); }
+  .source-list { list-style: none; margin: 0; padding: 0; }
+  .source-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--site-border);
+  }
+  .source-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .source-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .source-name {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .badge {
+    flex: none;
+    padding: 1px 6px;
+    border: 1px solid;
+    border-radius: 999px;
+    font-size: 9.5px;
+    line-height: 1.7;
+    white-space: nowrap;
+  }
+  .badge-ok { color: #3f5a4a; border-color: #cfe0d5; background: #f1f7f3; }
+  .badge-login { color: #806031; border-color: #e7d6b8; background: #fbf6ec; }
+  .badge-mini { color: #506478; border-color: #d6e0e8; background: #f3f7fa; }
+  .badge-app { color: #6c5b82; border-color: #e0d6ee; background: #f8f5fc; }
+  .badge-block { color: #8a4b4b; border-color: #ead2d2; background: #fbf1f1; }
+  .badge-none { color: #5f6672; border-color: #dfe3e8; background: #f6f7f9; }
+  .source-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 7px;
+    margin-top: 2px;
+    font-size: 10px;
+    line-height: 1.55;
+    color: var(--site-muted);
+  }
+  .source-meta > span + span::before {
+    content: "·";
+    margin-right: 5px;
+    color: #c3c8cf;
+  }
+  .source-value { color: var(--site-muted); font-weight: 500; }
+  .source-value.is-real { color: #2f4a3a; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .source-update { font-variant-numeric: tabular-nums; }
+  .data-foot { margin-top: 11px; font-size: 10.5px; color: var(--site-muted); line-height: 1.8; }
+
+  /* ---------- Variety calendar ---------- */
+  .variety-card { margin-top: 14px; overflow: hidden; }
+  .variety-list { list-style: none; margin: 0; padding: 0; }
+  .variety-row {
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--site-border);
+  }
+  .variety-row:last-child { border-bottom: 0; }
+  .variety-date {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .variety-date strong { font-size: 13px; font-weight: 600; }
+  .variety-date span { font-size: 9.5px; color: var(--site-muted); margin-top: 1px; }
+  .variety-info { min-width: 0; }
+  .variety-title {
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--site-fg);
+    text-decoration: none;
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .variety-title:hover { color: var(--pink-ink); }
+  .variety-meta { font-size: 10.5px; color: var(--site-muted); line-height: 1.5; }
+  .variety-flag {
+    font-size: 9.5px;
+    color: #8a6a3f;
+    background: #fdf8ef;
+    border: 1px solid #eadbc4;
+    border-radius: 999px;
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+  .variety-link {
+    font-size: 11px;
+    color: var(--pink-ink);
+    text-decoration: none;
+    border-bottom: 1px solid #f0cdd6;
+    white-space: nowrap;
+  }
+  .variety-link:hover { border-bottom-color: var(--pink); }
+  .variety-note { margin-top: 10px; }
+
+  footer {
+    margin-top: calc(48px * var(--site-space, 1));
+    padding-top: 16px;
+    border-top: 1px solid var(--site-border);
+    font-size: 10.5px;
+    line-height: 1.8;
+    color: var(--site-muted);
+  }
+  footer p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (min-width: 620px) {
+    .cal-card { padding: 18px; }
+    .cal-cell { min-height: 58px; }
+    .day-num { font-size: 13px; }
+    .major-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 980px) {
+    .wrap { padding-top: calc(34px * var(--site-space, 1)); }
+    h1 { font-size: calc(40px * var(--site-type, 1)); }
+    .lede { font-size: 15px; }
+    .top-grid {
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.85fr);
+      gap: calc(24px * var(--site-space, 1));
+    }
+    .section { margin-top: calc(60px * var(--site-space, 1)); }
+    .cal-card { padding: 20px; }
+    .cal-cell { min-height: 64px; }
+    .side-col { gap: calc(26px * var(--site-space, 1)); }
+  }
+
+  @media (min-width: 1080px) {
+    .source-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 359px) {
+    .variety-row { grid-template-columns: 44px minmax(0, 1fr) auto; }
+    .variety-flag { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+<style>
+  /* ===== v7: five-page layout, fixed bottom tabs, inline calendar ===== */
+  body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .view[hidden] { display: none !important; }
+  .view { display: grid; gap: calc(22px * var(--site-space, 1)); min-width: 0; }
+  .view > .section,
+  .view > .calendar-section,
+  .view > .letters-section,
+  .view > .tasks-section { margin-top: 0; }
+  .narrow { width: 100%; max-width: 780px; margin: 0 auto; }
+  .view .section-head { margin-bottom: 0; }
+
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    display: flex;
+    justify-content: center;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(244, 245, 247, 0) 0%, rgba(244, 245, 247, 0.9) 26%, rgba(244, 245, 247, 0.98) 100%);
+    pointer-events: none;
+  }
+  .tabbar-inner {
+    pointer-events: auto;
+    width: min(100%, 540px);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    padding: 5px;
+    border: 1px solid var(--site-border);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 6px 24px rgba(34, 37, 42, 0.1), inset 0 1px 0 #ffffff;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--site-muted);
+    border-radius: 13px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 5px 2px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: background calc(160ms * var(--site-motion, 1)) ease,
+                color calc(160ms * var(--site-motion, 1)) ease,
+                border-color calc(160ms * var(--site-motion, 1)) ease;
+  }
+  .tab-btn svg { width: 19px; height: 19px; display: block; }
+  .tab-btn span { font-size: 10.5px; line-height: 1.2; white-space: nowrap; letter-spacing: 0.01em; }
+  .tab-btn:hover { color: var(--site-fg); background: #f5f6f8; }
+  .tab-btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 1px; }
+  .tab-btn[aria-selected="true"] {
+    background: #2f3339;
+    border-color: #2f3339;
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 7px rgba(34, 37, 42, 0.18);
+  }
+  .tab-btn[aria-selected="true"]:hover { background: #3a3f47; }
+
+  /* Letters notification */
+  .letter-notify { padding: 12px 14px; }
+  .notify-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+  .notify-main { min-width: 0; }
+  .notify-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: 0.1em; color: var(--site-muted); }
+  .notify-label::before { content: ""; width: 14px; height: 1px; background: var(--site-accent); }
+  .notify-text { margin: 2px 0 0; font-size: 13px; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
+  .notify-meta { margin: 1px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--site-muted); }
+  .notify-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .notify-unread { font-size: 10px; color: var(--pink-ink); white-space: nowrap; }
+  .letters-panel { margin-top: 12px; padding-top: 2px; border-top: 1px solid var(--site-border); }
+  .letters-panel[hidden] { display: none; }
+  .letters-panel .letters-meta { padding-top: 9px; }
+
+  /* My records */
+  .record-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat-card { padding: 13px 14px; }
+  .stat-label { display: block; font-size: 10.5px; color: var(--site-muted); letter-spacing: 0.04em; }
+  .stat-value { display: block; margin-top: 2px; font-size: 22px; font-weight: 600; line-height: 1.25; color: var(--site-fg); font-variant-numeric: tabular-nums; }
+  .stat-note { margin: 3px 0 0; font-size: 10.5px; color: var(--site-muted); line-height: 1.5; }
+  .records-card { padding: 14px; }
+  .records-card h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 600; }
+  .record-history { list-style: none; margin: 0; padding: 0; }
+  .record-history li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--site-border); font-size: 11.5px; }
+  .record-history li:last-child { border-bottom: 0; padding-bottom: 1px; }
+  .record-history .rh-label { color: var(--site-muted); flex: none; }
+  .record-history .rh-value { text-align: right; overflow-wrap: anywhere; }
+  .record-history .rh-value.is-strong { font-weight: 600; color: #3f5a4a; }
+
+  /* Inline event calendar */
+  .cal-body { display: block; }
+  .cal-main { min-width: 0; }
+  .cal-cell {
+    min-width: 0;
+    min-height: 58px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    padding: 4px 3px 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    cursor: pointer;
+    color: var(--site-fg);
+    text-align: left;
+    transition: background calc(140ms * var(--site-motion, 1)) ease,
+                border-color calc(140ms * var(--site-motion, 1)) ease;
+  }
+  .cal-cell.has-events { background: #f8f9fb; }
+  .cal-cell:hover { background: #f2f4f6; }
+  .cal-cell:focus-visible { outline: 2px solid var(--pink); outline-offset: 1px; }
+  .cal-cell.is-empty { visibility: hidden; pointer-events: none; }
+  .cal-cell.is-dim { opacity: 0.38; }
+  .cal-cell.is-selected { background: #eef1f4; border-color: #8d96a2; box-shadow: inset 0 1px 0 #ffffff; }
+  .cal-cell.is-today .day-num { background: var(--pink-soft); border-color: #eec3ce; color: var(--pink-ink); font-weight: 600; }
+  .cal-cell.is-past .day-num { color: #c2c7cf; opacity: 0.7; }
+  .cal-cell.is-past .event-stack { opacity: 0.66; filter: saturate(0.55); }
+  .cal-cell.is-past.has-events { background: transparent; }
+  .cal-cell.is-past.is-selected { background: transparent; border-color: #c9ced5; box-shadow: none; }
+  .cal-cell.is-past:hover { background: #f7f8f9; }
+  .day-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-height: 18px; }
+  .day-num { width: 20px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 999px; font-size: 11.5px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .cal-major { font-size: 7px; color: #a8adb5; font-weight: 400; line-height: 1; letter-spacing: 0.02em; }
+  .event-stack { display: flex; flex-direction: column; gap: 1.5px; min-width: 0; }
+  .event-pill {
+    display: block; width: 100%; min-width: 0; margin: 0;
+    border: 1px solid transparent; border-radius: 4px; padding: 1px 2px;
+    font: inherit; font-size: 8.5px; line-height: 1.35; font-weight: 500;
+    text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+  }
+  .event-pill:focus-visible { outline: 1.5px solid var(--pink); outline-offset: 0; }
+  .event-pill.is-focused { outline: 1.5px solid #6f7885; outline-offset: 0; }
+  .event-pill.type-schedule { background: #f0f2f4; color: #6b7280; }
+  .event-pill.type-variety { background: #f8eef1; color: #8d5e69; }
+  .event-pill.type-live { background: #eef3f5; color: #5d7480; }
+  .event-pill.type-offline { background: #f2f0ea; color: #7b7263; }
+  .event-pill.type-sale { background: #f5f1e9; color: #7c6f58; }
+  .event-pill.type-birthday { background: #f3f0f7; color: #6d6379; }
+  .event-more { display: block; font-size: 8px; line-height: 1.3; color: var(--site-muted); text-align: right; padding-right: 1px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; flex: none; }
+  .dot-schedule { background: #b3b8c0; }
+  .dot-variety { background: #cfa8b2; }
+  .dot-live { background: #a9bbc4; }
+  .dot-offline { background: #c2b7a6; }
+  .dot-sale { background: #c7b795; }
+  .dot-birthday { background: #b4a9c4; }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 10px; font-size: 10.5px; color: var(--site-muted); }
+  .cal-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .major-mark { font-size: 8px; color: #a8adb5; line-height: 1; }
+
+  .day-detail { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--site-border); min-height: 78px; }
+  .detail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .detail-date { font-size: 13.5px; font-weight: 600; }
+  .detail-count { font-size: 11px; color: var(--site-muted); }
+  .entry-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .entry { padding: 9px 10px; border: 1px solid var(--site-border); border-radius: 11px; background: #fafbfc; transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease; }
+  .entry:focus { outline: none; }
+  .entry.is-focused { border-color: #8d96a2; background: #ffffff; box-shadow: 0 0 0 2px rgba(141, 150, 162, 0.16); }
+  .entry-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--site-muted); }
+  .entry-time { font-weight: 500; color: var(--site-fg); font-variant-numeric: tabular-nums; }
+  .entry-sample { font-size: 10.5px; color: var(--site-muted); }
+  .entry-link { margin-left: auto; font-size: 11px; color: var(--pink-ink); text-decoration: none; border-bottom: 1px solid #f0cdd6; white-space: nowrap; }
+  .entry-link:hover { border-bottom-color: var(--pink); }
+  .entry-title { margin: 2px 0 0; font-size: 13px; font-weight: 500; line-height: 1.45; }
+  .entry-place { margin: 1px 0 0; font-size: 11px; color: var(--site-muted); line-height: 1.5; }
+  .entry-note { margin: 2px 0 0; font-size: 10.5px; color: var(--site-muted); line-height: 1.55; }
+  .detail-empty { margin: 0; font-size: 11.5px; color: var(--site-muted); line-height: 1.7; }
+  .type-chip { display: inline-block; padding: 0 6px; border: 1px solid; border-radius: 999px; font-size: 10px; line-height: 1.7; white-space: nowrap; }
+  .type-schedule { color: #6b7280; border-color: #e1e4e8; background: #f3f4f6; }
+  .type-variety { color: #8d5e69; border-color: #ebd8dd; background: #f9f1f3; }
+  .type-live { color: #5d7480; border-color: #d9e2e6; background: #f0f4f6; }
+  .type-offline { color: #7b7263; border-color: #e3ded4; background: #f4f2ec; }
+  .type-sale { color: #7c6f58; border-color: #e5ddce; background: #f7f3ea; }
+  .type-birthday { color: #6d6379; border-color: #e0dae8; background: #f4f1f8; }
+  .entry-pending { font-size: 9.5px; color: #a6acb5; }
+  .major-block { margin-top: 16px; }
+  .major-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .major-head h3 { margin: 0; font-size: 14px; font-weight: 600; }
+  .major-head span { font-size: 11px; color: var(--site-muted); }
+  .major-grid { display: grid; gap: 8px; }
+  .major-card { text-align: left; border: 1px solid var(--site-border); background: var(--site-surface); border-radius: 12px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+  .major-card:hover { border-color: #b7bec8; background: #fafbfc; }
+  .major-card:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .major-date { font-size: 10.5px; color: var(--site-muted); font-variant-numeric: tabular-nums; }
+  .major-title { font-size: 12.5px; font-weight: 500; line-height: 1.45; }
+  .major-tag { font-size: 10px; color: var(--site-muted); }
+  .major-empty { margin: 0; padding: 10px; border: 1px dashed var(--site-border); border-radius: 10px; font-size: 11.5px; color: var(--site-muted); }
+
+  @media (min-width: 620px) {
+    .format-none { display: none; }
+    .record-summary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tab-btn span { font-size: 11px; }
+    .cal-cell { min-height: 74px; }
+    .day-num { font-size: 12.5px; }
+    .event-pill { font-size: 9.5px; padding: 1px 3px; }
+    .event-more { font-size: 9px; }
+    .major-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 980px) {
+    .cal-cell { min-height: 88px; }
+    .event-pill { font-size: 10px; }
+    .tabbar { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .tabbar-inner { width: min(100%, 560px); padding: 6px; }
+    .tab-btn { min-height: 50px; }
+    .tab-btn svg { width: 20px; height: 20px; }
+    .tab-btn span { font-size: 11.5px; }
+    .letter-notify { padding: 14px 16px; }
+  }
+  @media (min-width: 1080px) {
+    .cal-body { display: grid; grid-template-columns: minmax(0, 1fr) 216px; gap: 14px; align-items: start; }
+    .day-detail { margin-top: 0; padding-top: 0; padding-left: 14px; border-top: 0; border-left: 1px solid var(--site-border); min-height: 380px; max-height: 560px; overflow: auto; }
+    .cal-main .cal-legend { margin-top: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<style>
+  /* ===== 今日更新站内弹窗 ===== */
+  body.notice-open { overflow: hidden; }
+  .notice-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(34, 37, 42, 0.38);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  .notice-overlay[hidden] { display: none; }
+  .notice-dialog {
+    width: min(88vw, 400px);
+    max-height: 82vh;
+    overflow: auto;
+    padding: 18px 18px 16px;
+    border: 1px solid var(--site-border);
+    border-radius: 18px;
+    background: var(--site-surface);
+    box-shadow: 0 18px 50px rgba(34, 37, 42, 0.22), inset 0 1px 0 #ffffff;
+  }
+  .notice-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .notice-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--site-muted);
+  }
+  .notice-kicker::before {
+    content: "";
+    width: 16px;
+    height: 1px;
+    background: var(--site-accent);
+  }
+  .notice-close {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--site-border);
+    border-radius: 9px;
+    background: #f8f9fa;
+    color: var(--site-muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+  }
+  .notice-close:hover { color: var(--site-fg); border-color: #b7bec8; }
+  .notice-close:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .notice-title { margin: 9px 0 0; font-size: 20px; font-weight: 600; line-height: 1.35; }
+  .notice-desc { margin: 3px 0 0; font-size: 11.5px; color: var(--site-muted); line-height: 1.6; }
+  .notice-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .notice-item {
+    padding: 10px 11px;
+    border: 1px solid var(--site-border);
+    border-radius: 11px;
+    background: #fafbfc;
+  }
+  .notice-item-title { margin: 0; font-size: 13px; font-weight: 500; line-height: 1.45; }
+  .notice-item-meta { margin: 2px 0 0; font-size: 10.5px; color: var(--site-muted); line-height: 1.55; }
+  .notice-item-link { display: inline-block; margin-top: 5px; font-size: 10.5px; color: var(--pink-ink); text-decoration: none; border-bottom: 1px solid #f0cdd6; }
+  .notice-item-link:hover { border-bottom-color: var(--pink); }
+  .notice-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .notice-actions .btn { min-width: 112px; }
+  .notice-note { margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--site-border); }
+  @media (min-width: 620px) {
+    .notice-dialog { padding: 20px 20px 18px; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">满月 · 记录站</span>
+    <h1><span>满月陪耀文</span><span>做你想做的</span></h1>
+    <p class="lede">行程、来信、打卡与外务，按日历慢慢整理。示例数据都标了「示例」，真实数据标日期与来源。</p>
+  </header>
+
+  <main class="views">
+
+    <!-- ==================== 行程 ==================== -->
+    <section class="view" id="view-calendar" data-view="calendar" role="tabpanel" aria-labelledby="tab-calendar">
+      <section class="calendar-section" id="calendar" aria-labelledby="cal-title">
+        <div class="section-head">
+          <div>
+            <h2 id="cal-title">行程日历</h2>
+            <p class="section-sub">月视图 · 格内直接看条目 · 点日期展开当天</p>
+          </div>
+          <span class="tag tag-sample" id="calTag">示例日程</span>
+        </div>
+
+        <div class="card cal-card">
+          <div class="cal-toolbar">
+            <div class="cal-month">
+              <button class="icon-btn" id="calPrev" type="button" aria-label="上一个月">‹</button>
+              <strong id="calMonthLabel">2026 年 12 月</strong>
+              <button class="icon-btn" id="calNext" type="button" aria-label="下一个月">›</button>
+            </div>
+            <button class="today-btn" id="calToday" type="button">今天</button>
+          </div>
+
+          <div class="cal-filters" role="group" aria-label="按类型筛选">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter-chip" type="button" data-filter="schedule" aria-pressed="false">行程</button>
+            <button class="filter-chip" type="button" data-filter="variety" aria-pressed="false">综艺</button>
+            <button class="filter-chip" type="button" data-filter="sale" aria-pressed="false">周边</button>
+            <button class="filter-chip" type="button" data-filter="birthday" aria-pressed="false">生日</button>
+          </div>
+
+          <div class="cal-body">
+            <div class="cal-main">
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+              </div>
+              <div class="cal-grid" id="calGrid" role="grid" aria-label="行程月历"></div>
+
+              <div class="cal-legend" aria-hidden="true">
+                <span><i class="dot dot-schedule"></i>行程 · 待确认</span>
+                <span><i class="dot dot-variety"></i>综艺</span>
+                <span><i class="dot dot-live"></i>直播</span>
+                <span><i class="dot dot-offline"></i>线下</span>
+                <span><i class="dot dot-sale"></i>周边</span>
+                <span><i class="dot dot-birthday"></i>生日</span>
+                <span><i class="major-mark">◆</i>本月大事</span>
+              </div>
+            </div>
+
+            <div class="day-detail" id="dayDetail" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 月亮来信通知条 -->
+      <section class="letter-notify card" id="letters" aria-labelledby="letters-title">
+        <div class="notify-row">
+          <div class="notify-main">
+            <span class="notify-label" id="letters-title">月亮来信</span>
+            <p class="notify-text" id="letterNotifyText">刘耀文本人 · 2 小时前：发微博了</p>
+            <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span> · 手动刷新 · 本地已读 · 示例动态</p>
+          </div>
+          <div class="notify-actions">
+            <button class="mini-btn" id="lettersToggle" type="button" aria-expanded="false" aria-controls="lettersPanel">查看来信</button>
+          </div>
+        </div>
+
+        <div class="letters-panel" id="lettersPanel" hidden>
+          <div class="letters-meta">
+            <span id="lettersRefresh" aria-live="polite">上次刷新：未手动刷新</span>
+            <button class="mini-btn" id="lettersRefreshBtn" type="button">手动刷新</button>
+          </div>
+
+          <ul class="letter-list" id="letterList">
+            <li class="letter" data-letter="liuyaowen">
+              <div class="letter-main">
+                <span class="letter-source">刘耀文本人</span><span class="letter-time">2 小时前</span>
+                <p class="letter-text">发微博了</p>
+              </div>
+              <div class="letter-actions">
+                <a class="letter-go" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
+                <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
+              </div>
+            </li>
+            <li class="letter" data-letter="main">
+              <div class="letter-main">
+                <span class="letter-source">官组大号</span><span class="letter-time">5 小时前</span>
+                <p class="letter-text">发微博了</p>
+              </div>
+              <div class="letter-actions">
+                <a class="letter-go" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
+                <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
+              </div>
+            </li>
+            <li class="letter" data-letter="promo">
+              <div class="letter-main">
+                <span class="letter-source">网宣号</span><span class="letter-time">昨天 22:10</span>
+                <p class="letter-text">更新了数据帖</p>
+              </div>
+              <div class="letter-actions">
+                <a class="letter-go" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
+                <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
+              </div>
+            </li>
+            <li class="letter" data-letter="comment">
+              <div class="letter-main">
+                <span class="letter-source">空瓶号</span><span class="letter-time">昨天 20:45</span>
+                <p class="letter-text">发了控评任务</p>
+              </div>
+              <div class="letter-actions">
+                <a class="letter-go" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
+                <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
+              </div>
+            </li>
+            <li class="letter" data-letter="report">
+              <div class="letter-main">
+                <span class="letter-source">咔黑号</span><span class="letter-time">12-08 21:00</span>
+                <p class="letter-text">汇总了一条咔黑记录</p>
+              </div>
+              <div class="letter-actions">
+                <a class="letter-go" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
+                <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
+              </div>
+            </li>
+          </ul>
+
+          <p class="fine letter-note">自动检测需登录态，当前为手动刷新 / 手动标记；以上时间与内容为示例，不是实时同步。</p>
+        </div>
+      </section>
+
+      <div class="major-block">
+        <div class="major-head">
+          <h3>本月大事</h3>
+          <span>已并入行程页</span>
+        </div>
+        <div class="major-grid" id="majorGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 任务 ==================== -->
+    <section class="view" id="view-tasks" data-view="tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+      <div class="narrow">
+        <div class="section-head">
+          <div>
+            <h2>任务打卡</h2>
+            <p class="section-sub">每天一点点 · 勾选与打卡保存在本机</p>
+          </div>
+          <span class="tag tag-local">本机保存</span>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="任务类型">
+          <button type="button" role="tab" id="task-tab-daily" aria-controls="task-panel-daily" aria-selected="true" data-panel-key="daily">日常任务</button>
+          <button type="button" role="tab" id="task-tab-accounts" aria-controls="task-panel-accounts" aria-selected="false" data-panel-key="accounts">官组账号</button>
+        </div>
+
+        <div class="tab-panel" id="task-panel-daily" role="tabpanel" aria-labelledby="task-tab-daily">
+          <div class="card task-card">
+            <div class="checkin">
+              <div class="streak-block">
+                <div class="streak-line">
+                  <span class="streak-num" id="streakNum">0</span>
+                  <span class="streak-unit">天连续</span>
+                </div>
+                <p class="checkin-hint" id="checkinHint" aria-live="polite">点击右侧按钮，开始今天的陪伴。</p>
+              </div>
+              <button class="btn btn-primary" id="checkinBtn" type="button">今日打卡</button>
+            </div>
+
+            <ul class="task-list" id="taskList">
+              <li><label><input type="checkbox" data-task="sign" /> <span class="task-text">超话签到</span></label></li>
+              <li><label><input type="checkbox" data-task="engage" /> <span class="task-text">转评赞今日物料</span></label></li>
+              <li><label><input type="checkbox" data-task="listen" /> <span class="task-text">听一首歌，收进歌单</span></label></li>
+              <li><label><input type="checkbox" data-task="support" /> <span class="task-text">完成一次控评或反黑转发</span></label></li>
+            </ul>
+            <div class="task-foot">
+              <span id="taskProgress">今日任务 0 / 4</span>
+              <span>勾选自动保存在本机</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="task-panel-accounts" role="tabpanel" aria-labelledby="task-tab-accounts" hidden>
+          <div class="account-list">
+            <div class="account-mini">
+              <h3>官组大号</h3>
+              <p class="account-desc">资讯、公告与统一口径</p>
+              <div class="account-actions">
+                <a class="btn btn-ghost" href="https://weibo.com" target="_blank" rel="noopener">去微博</a>
+                <button class="btn btn-ghost mark-btn" type="button" data-account="main">手动标记</button>
+              </div>
+              <p class="mark-status" data-status="main">今日未标记</p>
+            </div>
+            <div class="account-mini">
+              <h3>网宣号</h3>
+              <p class="account-desc">数据维护与物料发布</p>
+              <div class="account-actions">
+                <a class="btn btn-ghost" href="https://weibo.com" target="_blank" rel="noopener">去微博</a>
+                <button class="btn btn-ghost mark-btn" type="button" data-account="promo">手动标记</button>
+              </div>
+              <p class="mark-status" data-status="promo">今日未标记</p>
+            </div>
+            <div class="account-mini">
+              <h3>空瓶号</h3>
+              <p class="account-desc">控评与反黑转发任务</p>
+              <div class="account-actions">
+                <a class="btn btn-ghost" href="https://weibo.com" target="_blank" rel="noopener">去微博</a>
+                <button class="btn btn-ghost mark-btn" type="button" data-account="comment">手动标记</button>
+              </div>
+              <p class="mark-status" data-status="comment">今日未标记</p>
+            </div>
+            <div class="account-mini">
+              <h3>咔黑号</h3>
+              <p class="account-desc">咔黑与取证汇总</p>
+              <div class="account-actions">
+                <a class="btn btn-ghost" href="https://weibo.com" target="_blank" rel="noopener">去微博</a>
+                <button class="btn btn-ghost mark-btn" type="button" data-account="report">手动标记</button>
+              </div>
+              <p class="mark-status" data-status="report">今日未标记</p>
+            </div>
+          </div>
+          <p class="fine account-note">自动检测账号更新需要登录态，暂未接入；手动标记只存在本机。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 外务数据 ==================== -->
+    <section class="view" id="view-outbound" data-view="outbound" role="tabpanel" aria-labelledby="tab-outbound" hidden>
+      <section class="section" id="outbound" aria-labelledby="outbound-title">
+        <div class="section-head">
+          <div>
+            <h2 id="outbound-title">外务数据</h2>
+            <p class="section-sub" id="outboundSub">14 个源状态看板 · 2 项已接入</p>
+          </div>
+          <span class="tag tag-real">部分真实</span>
+        </div>
+
+        <div class="program-grid">
+          <article class="card program-card" data-program="yushan2">
+            <div class="program-top">
+              <div>
+                <h3 class="program-name">宇宙闪烁请注意2</h3>
+                <p class="program-sub">爱奇艺 · 综艺</p>
+              </div>
+              <span class="tag tag-sample program-tag">示例排期</span>
+            </div>
+            <p class="program-value" hidden></p>
+            <p class="program-note">公开榜单前 10 未收录（2026-12-09 核对）；站内热度等指标暂未接入。</p>
+            <div class="program-actions">
+              <a class="btn btn-ghost program-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去爱奇艺</a>
+              <span class="fine-inline">平台首页占位</span>
+            </div>
+            <p class="program-updated">更新于 2026-12-09 · 来源：官宣待确认</p>
+          </article>
+
+          <article class="card program-card" data-program="shengsheng">
+            <div class="program-top">
+              <div>
+                <h3 class="program-name">声生不息 · 天涯共此时</h3>
+                <p class="program-sub">芒果TV / 湖南卫视 · 上星</p>
+              </div>
+              <span class="tag tag-real program-tag">真实数据</span>
+            </div>
+            <p class="program-value">蓝鹰 2026-12-08：83.98 · 第 8</p>
+            <p class="program-note">其余指标暂未接入。</p>
+            <div class="program-actions">
+              <a class="btn btn-ghost program-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去芒果</a>
+              <span class="fine-inline">平台首页占位</span>
+            </div>
+            <p class="program-updated">更新于 2026-12-08 · 来源：<a href="https://bigdata.cmmrmedia.com" target="_blank" rel="noopener">蓝鹰 · 美兰德</a></p>
+          </article>
+        </div>
+
+        <div class="source-groups">
+          <article class="card source-group">
+            <div class="source-group-head">
+              <h3>平台热度</h3>
+              <span>6 个源</span>
+            </div>
+            <ul class="source-list">
+              <li class="source-item" data-source-key="iqiyi_heat">
+                <div class="source-top"><span class="source-name">爱奇艺站内热度</span><span class="badge badge-login">需登录</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：爱奇艺</span></div>
+              </li>
+              <li class="source-item" data-source-key="maoyan_heat">
+                <div class="source-top"><span class="source-name">猫眼热度</span><span class="badge badge-none">未接入</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：猫眼专业版</span></div>
+              </li>
+              <li class="source-item" data-source-key="lighthouse_share">
+                <div class="source-top"><span class="source-name">灯塔播放市占</span><span class="badge badge-none">未接入</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：灯塔专业版</span></div>
+              </li>
+              <li class="source-item" data-source-key="yunhe_share">
+                <div class="source-top"><span class="source-name">云合播放市占</span><span class="badge badge-none">未接入</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
+              </li>
+              <li class="source-item" data-source-key="yushan_yunhe">
+                <div class="source-top"><span class="source-name">宇闪云合个页</span><span class="badge badge-none">未接入</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
+              </li>
+              <li class="source-item" data-source-key="shengsheng_yunhe">
+                <div class="source-top"><span class="source-name">声生不息云合个页</span><span class="badge badge-none">未接入</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card source-group">
+            <div class="source-group-head">
+              <h3>社交话题</h3>
+              <span>5 个源</span>
+            </div>
+            <ul class="source-list">
+              <li class="source-item" data-source-key="weibo_topic_index">
+                <div class="source-top"><span class="source-name">微博综艺热度指数</span><span class="badge badge-login">需登录</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：微博</span></div>
+              </li>
+              <li class="source-item" data-source-key="douyin_heat">
+                <div class="source-top"><span class="source-name">抖音综艺热度</span><span class="badge badge-none">未接入</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：抖音</span></div>
+              </li>
+              <li class="source-item" data-source-key="douyin_topic_views">
+                <div class="source-top"><span class="source-name">抖音话题播放量</span><span class="badge badge-none">未接入</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：抖音</span></div>
+              </li>
+              <li class="source-item" data-source-key="xhs_yushan">
+                <div class="source-top"><span class="source-name">小红书宇闪话题</span><span class="badge badge-login">需登录</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：小红书</span></div>
+              </li>
+              <li class="source-item" data-source-key="xhs_shengsheng">
+                <div class="source-top"><span class="source-name">小红书声生不息话题</span><span class="badge badge-login">需登录</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：小红书</span></div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card source-group">
+            <div class="source-group-head">
+              <h3>榜单指数</h3>
+              <span>3 个源</span>
+            </div>
+            <ul class="source-list">
+              <li class="source-item" data-source-key="vlinkage">
+                <div class="source-top"><span class="source-name">Vlinkage</span><span class="badge badge-ok">已接入</span></div>
+                <div class="source-meta"><span class="source-value is-real">52.04 · 第 1</span><span class="source-update">更新于 2026-12-08</span><span class="source-from">来源：<a href="https://www.vlinkage.com" target="_blank" rel="noopener">Vlinkage ·《奔跑吧 · 大湾区篇》</a></span></div>
+              </li>
+              <li class="source-item" data-source-key="blue_eagle">
+                <div class="source-top"><span class="source-name">美兰德（蓝鹰）</span><span class="badge badge-ok">已接入</span></div>
+                <div class="source-meta"><span class="source-value is-real">83.98 · 第 8</span><span class="source-update">更新于 2026-12-08</span><span class="source-from">来源：<a href="https://bigdata.cmmrmedia.com" target="_blank" rel="noopener">蓝鹰 ·《声生不息》</a></span></div>
+              </li>
+              <li class="source-item" data-source-key="baidu_index">
+                <div class="source-top"><span class="source-name">百度指数</span><span class="badge badge-none">未接入</span></div>
+                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：百度指数</span></div>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="other-records">
+          <div class="other-head">
+            <h3>音源与小红书日榜</h3>
+            <span>示例 · 不计入 14 个源</span>
+          </div>
+          <div class="other-grid">
+            <article class="card mini-record">
+              <div class="mini-record-head">
+                <h4>音源平台</h4>
+                <span class="tag tag-sample">示例</span>
+              </div>
+              <ul class="record-list">
+                <li><span class="record-name">QQ音乐</span><span class="record-value">示例 · 未接入</span></li>
+                <li><span class="record-name">网易云音乐</span><span class="record-value">示例 · 未接入</span></li>
+                <li><span class="record-name">酷狗音乐</span><span class="record-value">示例 · 未接入</span></li>
+              </ul>
+              <p class="fine">保留三平台入口，暂不抓取音源数据。</p>
+            </article>
+            <article class="card mini-record">
+              <div class="mini-record-head">
+                <h4>小红书日榜</h4>
+                <span class="tag tag-sample">示例</span>
+              </div>
+              <ul class="record-list">
+                <li><span class="record-name">宇宙闪烁请注意2 话题</span><span class="record-value">示例 · 未接入</span></li>
+                <li><span class="record-name">声生不息 话题</span><span class="record-value">示例 · 未接入</span></li>
+              </ul>
+              <p class="fine">日榜需登录，暂不抓取；仅保留栏目。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="data-foot">
+          <p id="dataStatus">数据源：内置示例</p>
+          <p>状态说明：已接入 = 有公开值；需登录 = 需登录后查看；未接入 = 暂不抓取。未接入不代表 0，本页不编造数值。</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 综艺日历 ==================== -->
+    <section class="view" id="view-variety" data-view="variety" role="tabpanel" aria-labelledby="tab-variety" hidden>
+      <div class="narrow">
+        <div class="section-head">
+          <div>
+            <h2>综艺更新日历</h2>
+            <p class="section-sub">未来 4 周 · 每期带节目、平台、期数与跳转 · 当前手动维护</p>
+          </div>
+          <span class="tag tag-sample">示例排期</span>
+        </div>
+
+        <div class="card variety-card">
+          <ul class="variety-list">
+            <li class="variety-row">
+              <div class="variety-date"><strong>12.12</strong><span>周六</span></div>
+              <div class="variety-info">
+                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
+                <span class="variety-meta">第 6 期 · 爱奇艺</span>
+              </div>
+              <span class="variety-flag">待确认</span>
+              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
+            </li>
+            <li class="variety-row">
+              <div class="variety-date"><strong>12.13</strong><span>周日</span></div>
+              <div class="variety-info">
+                <a class="variety-title" href="https://www.mgtv.com" target="_blank" rel="noopener">声生不息 · 天涯共此时</a>
+                <span class="variety-meta">第 4 期 · 芒果TV / 湖南卫视</span>
+              </div>
+              <span class="variety-flag">待确认</span>
+              <a class="variety-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去看</a>
+            </li>
+            <li class="variety-row">
+              <div class="variety-date"><strong>12.19</strong><span>周六</span></div>
+              <div class="variety-info">
+                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
+                <span class="variety-meta">第 7 期 · 爱奇艺</span>
+              </div>
+              <span class="variety-flag">待确认</span>
+              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
+            </li>
+            <li class="variety-row">
+              <div class="variety-date"><strong>12.20</strong><span>周日</span></div>
+              <div class="variety-info">
+                <a class="variety-title" href="https://www.mgtv.com" target="_blank" rel="noopener">声生不息 · 天涯共此时</a>
+                <span class="variety-meta">第 5 期 · 芒果TV / 湖南卫视</span>
+              </div>
+              <span class="variety-flag">待确认</span>
+              <a class="variety-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去看</a>
+            </li>
+            <li class="variety-row">
+              <div class="variety-date"><strong>12.26</strong><span>周六</span></div>
+              <div class="variety-info">
+                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
+                <span class="variety-meta">第 8 期 · 爱奇艺</span>
+              </div>
+              <span class="variety-flag">待确认</span>
+              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
+            </li>
+            <li class="variety-row">
+              <div class="variety-date"><strong>12.27</strong><span>周日</span></div>
+              <div class="variety-info">
+                <a class="variety-title" href="https://www.mgtv.com" target="_blank" rel="noopener">声生不息 · 天涯共此时</a>
+                <span class="variety-meta">第 6 期 · 芒果TV / 湖南卫视</span>
+              </div>
+              <span class="variety-flag">待确认</span>
+              <a class="variety-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去看</a>
+            </li>
+          </ul>
+        </div>
+
+        <p class="fine variety-note">排期待确认 / 示例，以官方排期为准；当前为手动维护，每周更新一次。</p>
+      </div>
+    </section>
+
+    <!-- ==================== 我的记录 ==================== -->
+    <section class="view" id="view-records" data-view="records" role="tabpanel" aria-labelledby="tab-records" hidden>
+      <div class="narrow">
+        <div class="section-head">
+          <div>
+            <h2>我的记录</h2>
+            <p class="section-sub">打卡、勾选、已读与手动标记，全部来自本机 localStorage</p>
+          </div>
+          <span class="tag tag-local">本机数据</span>
+        </div>
+
+        <div class="record-summary-grid">
+          <article class="card stat-card">
+            <span class="stat-label">连续打卡</span>
+            <strong class="stat-value" id="recStreak">0 天</strong>
+            <p class="stat-note" id="recLast">最近：暂无记录</p>
+          </article>
+          <article class="card stat-card">
+            <span class="stat-label">累计打卡</span>
+            <strong class="stat-value" id="recTotal">0 天</strong>
+            <p class="stat-note">按本机打卡次数统计</p>
+          </article>
+          <article class="card stat-card">
+            <span class="stat-label">今日任务</span>
+            <strong class="stat-value" id="recTaskToday">0 / 4</strong>
+            <p class="stat-note" id="recTaskDays">有勾选记录 0 天</p>
+          </article>
+          <article class="card stat-card">
+            <span class="stat-label">来信已读</span>
+            <strong class="stat-value" id="recLettersRead">0 / 5</strong>
+            <p class="stat-note" id="recMarksToday">今日官组标记 0 / 4</p>
+          </article>
+        </div>
+
+        <article class="card records-card">
+          <h3>最近记录</h3>
+          <ul class="record-history" id="recordHistory">
+            <li><span class="rh-label">暂无记录</span><span class="rh-value">勾选或打卡后会出现在这里</span></li>
+          </ul>
+        </article>
+
+        <article class="card records-card">
+          <h3>官组账号标记</h3>
+          <ul class="record-history" id="recordMarks">
+            <li><span class="rh-label">暂无记录</span><span class="rh-value">手动标记后会出现在这里</span></li>
+          </ul>
+        </article>
+
+        <p class="fine">以上均为本机记录，不上传服务器；清理浏览器数据或换设备后不会保留。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>满月陪耀文 · 个人记录站，与官方无关。</p>
+    <p>示例数据仅作占位；真实数据标注日期与来源。自动抓取受登录态、反爬与平台限制，暂未接入。</p>
+  </footer>
+</div>
+
+<nav class="tabbar" aria-label="页面切换">
+  <div class="tabbar-inner" role="tablist" aria-label="页面">
+    <button class="tab-btn" type="button" role="tab" id="tab-calendar" data-view-target="calendar" aria-controls="view-calendar" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.8" width="17" height="15.7" rx="2.4"/><path d="M3.5 9.2h17M8 2.8v3.8M16 2.8v3.8"/><path d="M7.5 13h2M12 13h2M16.5 13h.1M7.5 16.5h2M12 16.5h2M16.5 16.5h.1"/></svg>
+      <span>行程</span>
+    </button>
+    <button class="tab-btn" type="button" role="tab" id="tab-tasks" data-view-target="tasks" aria-controls="view-tasks" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="m8.2 9.2 1.5 1.5 2.4-2.4M8.2 15.2l1.5 1.5 2.4-2.4M14 10h2.2M14 16h2.2"/></svg>
+      <span>任务</span>
+    </button>
+    <button class="tab-btn" type="button" role="tab" id="tab-outbound" data-view-target="outbound" aria-controls="view-outbound" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5M4 19.5h16"/><path d="M8 16v-4.2M12.5 16V7.8M17 16v-6.5"/></svg>
+      <span>外务数据</span>
+    </button>
+    <button class="tab-btn" type="button" role="tab" id="tab-variety" data-view-target="variety" aria-controls="view-variety" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="13.6" rx="2.4"/><path d="m10.2 9 4.6 2.8-4.6 2.8z"/></svg>
+      <span>综艺日历</span>
+    </button>
+    <button class="tab-btn" type="button" role="tab" id="tab-records" data-view-target="records" aria-controls="view-records" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 4.2h8.3l3.3 3.3v12.3H6.2z"/><path d="M14.2 4.5v3.4h3.4M9.2 10.4h5.6M9.2 13.4h5.6M9.2 16.4h3.6"/></svg>
+      <span>我的记录</span>
+    </button>
+  </div>
+</nav>
+
+<!-- 今日更新：仅由 data.json 中今天的综艺条目触发 -->
+<div class="notice-overlay" id="updateNotice" hidden>
+  <div class="notice-dialog" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeDesc">
+    <div class="notice-head">
+      <span class="notice-kicker">月亮来信</span>
+      <button class="notice-close" id="noticeClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <h3 class="notice-title" id="noticeTitle">今天有更新</h3>
+    <p class="notice-desc" id="noticeDesc">今天有综艺更新，别忘了看。</p>
+    <ul class="notice-list" id="noticeList"></ul>
+    <div class="notice-actions">
+      <a class="btn btn-primary" id="noticeGo" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
+      <button class="btn btn-ghost" id="noticeDismiss" type="button">今天不提醒</button>
+    </div>
+    <p class="fine notice-note">这只是打开网页时触发的站内提醒，关掉网页收不到。真推送需要 PWA + Web Push（Service Worker 与推送服务），属于后面的事。</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var keyOf = function (y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); };
+  var parseKey = function (key) {
+    var p = key.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  };
+  var today = new Date();
+  var todayKey = keyOf(today.getFullYear(), today.getMonth(), today.getDate());
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WEEK = '日一二三四五六';
+
+  /* ---------- Bottom tab views ---------- */
+  var VIEW_KEY = 'manyue.view.v1';
+  var TAB_NAMES = ['calendar', 'tasks', 'outbound', 'variety', 'records'];
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn[data-view-target]'));
+  var viewPanels = Array.prototype.slice.call(document.querySelectorAll('.view[data-view]'));
+  var activeView = 'calendar';
+
+  function savedView() {
+    try {
+      var value = sessionStorage.getItem(VIEW_KEY);
+      return TAB_NAMES.indexOf(value) >= 0 ? value : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function activateView(name, opts) {
+    if (TAB_NAMES.indexOf(name) < 0) name = 'calendar';
+    activeView = name;
+    tabButtons.forEach(function (button) {
+      var on = button.dataset.viewTarget === name;
+      button.setAttribute('aria-selected', on ? 'true' : 'false');
+      button.tabIndex = on ? 0 : -1;
+    });
+    viewPanels.forEach(function (panel) {
+      panel.hidden = panel.dataset.view !== name;
+    });
+    try { sessionStorage.setItem(VIEW_KEY, name); } catch (e) {}
+    if (!opts || !opts.keepScroll) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+    if (name === 'records' && typeof renderRecords === 'function') renderRecords();
+  }
+
+  tabButtons.forEach(function (button, index) {
+    button.addEventListener('click', function () {
+      activateView(button.dataset.viewTarget);
+    });
+    button.addEventListener('keydown', function (event) {
+      var dir = event.key === 'ArrowRight' ? 1 : (event.key === 'ArrowLeft' ? -1 : 0);
+      if (!dir) return;
+      event.preventDefault();
+      var next = (index + dir + tabButtons.length) % tabButtons.length;
+      tabButtons[next].focus();
+      activateView(tabButtons[next].dataset.viewTarget);
+    });
+  });
+
+  /* ---------- Tasks ---------- */
+  var TASK_KEY = 'manyue.tasks.v1';
+  var TASK_HISTORY_KEY = 'manyue.tasks.history.v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#taskList input[type="checkbox"]'));
+  var progress = document.getElementById('taskProgress');
+
+  function loadTasks() {
+    try { return JSON.parse(localStorage.getItem(TASK_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function saveTasks(map) {
+    try { localStorage.setItem(TASK_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function loadTaskHistory() {
+    try {
+      var value = JSON.parse(localStorage.getItem(TASK_HISTORY_KEY) || '{}');
+      return value && typeof value === 'object' ? value : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function saveTaskHistory(history) {
+    try { localStorage.setItem(TASK_HISTORY_KEY, JSON.stringify(history)); } catch (e) {}
+  }
+  function renderProgress() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    progress.textContent = '今日任务 ' + done + ' / ' + boxes.length;
+  }
+  function snapshotTasks() {
+    var done = boxes.filter(function (b) { return b.checked; });
+    var history = loadTaskHistory();
+    if (done.length) {
+      history[todayKey] = {
+        done: done.length,
+        total: boxes.length,
+        tasks: done.map(function (b) {
+          var text = b.parentNode.querySelector('.task-text');
+          return text ? text.textContent : b.dataset.task;
+        })
+      };
+    } else {
+      delete history[todayKey];
+    }
+    saveTaskHistory(history);
+    if (typeof renderRecords === 'function') renderRecords();
+  }
+
+  var taskMap = loadTasks();
+  boxes.forEach(function (box) {
+    box.checked = !!taskMap[box.dataset.task];
+    box.addEventListener('change', function () {
+      taskMap[box.dataset.task] = box.checked;
+      saveTasks(taskMap);
+      renderProgress();
+      snapshotTasks();
+    });
+  });
+  renderProgress();
+
+  /* ---------- Daily check-in ---------- */
+  var CHECK_KEY = 'manyue.checkin.v1';
+  var streakNum = document.getElementById('streakNum');
+  var hint = document.getElementById('checkinHint');
+  var btn = document.getElementById('checkinBtn');
+
+  function loadCheckin() {
+    try {
+      var o = JSON.parse(localStorage.getItem(CHECK_KEY) || 'null');
+      if (o && typeof o.streak === 'number') return o;
+    } catch (e) {}
+    return { last: '', streak: 0, total: 0 };
+  }
+  function saveCheckin(o) {
+    try { localStorage.setItem(CHECK_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function renderCheckin() {
+    var state = loadCheckin();
+    streakNum.textContent = state.streak;
+    if (state.last === todayKey) {
+      btn.textContent = '今日已打卡';
+      btn.disabled = true;
+      hint.textContent = '今天已记录，明天再来。';
+    } else {
+      btn.textContent = '今日打卡';
+      btn.disabled = false;
+      hint.textContent = state.streak > 0
+        ? '上次打卡在 ' + state.last + '，别断在今天。'
+        : '点击右侧按钮，开始今天的陪伴。';
+    }
+  }
+  btn.addEventListener('click', function () {
+    var state = loadCheckin();
+    if (state.last === todayKey) return;
+    var y = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+    var isNext = state.last === keyOf(y.getFullYear(), y.getMonth(), y.getDate());
+    state.streak = isNext ? state.streak + 1 : 1;
+    state.total = (state.total || 0) + 1;
+    state.last = todayKey;
+    saveCheckin(state);
+    renderCheckin();
+    if (typeof renderRecords === 'function') renderRecords();
+  });
+  renderCheckin();
+
+  /* ---------- Official account marks ---------- */
+  var MARK_KEY = 'manyue.marks.v1';
+  function loadMarks() {
+    try { return JSON.parse(localStorage.getItem(MARK_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function saveMarks(map) {
+    try { localStorage.setItem(MARK_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function formatMark(iso) {
+    var d = new Date(iso);
+    return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function renderMarks() {
+    var marks = loadMarks();
+    document.querySelectorAll('.mark-btn').forEach(function (b) {
+      var id = b.dataset.account;
+      var status = document.querySelector('[data-status="' + id + '"]');
+      var iso = marks[id];
+      if (iso && iso.slice(0, 10) === todayKey) {
+        b.classList.add('is-marked');
+        b.textContent = '再标记';
+        if (status) {
+          status.textContent = '今天 ' + formatMark(iso).slice(6) + ' 已标记';
+          status.classList.add('has-mark');
+        }
+      } else {
+        b.classList.remove('is-marked');
+        b.textContent = '手动标记';
+        if (status) {
+          status.textContent = iso ? ('上次标记 ' + formatMark(iso)) : '今日未标记';
+          status.classList.remove('has-mark');
+        }
+      }
+    });
+  }
+  document.querySelectorAll('.mark-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var marks = loadMarks();
+      marks[b.dataset.account] = new Date().toISOString();
+      saveMarks(marks);
+      renderMarks();
+      if (typeof renderRecords === 'function') renderRecords();
+    });
+  });
+  renderMarks();
+
+  /* ---------- Tabs ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.segmented'), function (group) {
+    var tabs = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+      });
+    });
+  });
+
+  /* ---------- Moon letters ---------- */
+  var LETTER_READ_KEY = 'manyue.letters.read.v1';
+  var LETTER_REFRESH_KEY = 'manyue.letters.refresh.v1';
+  var letterItems = Array.prototype.slice.call(document.querySelectorAll('.letter'));
+  var refreshLabel = document.getElementById('lettersRefresh');
+  var refreshBtn = document.getElementById('lettersRefreshBtn');
+  var lettersToggle = document.getElementById('lettersToggle');
+  var lettersPanel = document.getElementById('lettersPanel');
+  var letterNotifyText = document.getElementById('letterNotifyText');
+  var letterNotifyUnread = document.getElementById('letterNotifyUnread');
+
+  function loadLetterRead() {
+    try { return JSON.parse(localStorage.getItem(LETTER_READ_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function saveLetterRead(map) {
+    try { localStorage.setItem(LETTER_READ_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function renderLetterNotify() {
+    if (!letterNotifyText || !letterNotifyUnread) return;
+    var read = loadLetterRead();
+    var unread = letterItems.filter(function (item) { return !read[item.dataset.letter]; });
+    var latest = unread.length ? unread[0] : letterItems[0];
+    if (latest) {
+      var source = latest.querySelector('.letter-source');
+      var time = latest.querySelector('.letter-time');
+      var text = latest.querySelector('.letter-text');
+      letterNotifyText.textContent =
+        (source ? source.textContent : '月亮来信') +
+        (time ? ' · ' + time.textContent : '') +
+        (text ? '：' + text.textContent : '');
+    }
+    letterNotifyUnread.textContent = unread.length ? unread.length + ' 条未读' : '全部已读';
+  }
+  function renderLetters() {
+    var read = loadLetterRead();
+    letterItems.forEach(function (item) {
+      var id = item.dataset.letter;
+      var isRead = !!read[id];
+      item.classList.toggle('is-read', isRead);
+      var button = item.querySelector('.letter-read');
+      if (button) {
+        button.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+        button.textContent = isRead ? '已读' : '标为已读';
+      }
+    });
+    renderLetterNotify();
+  }
+  letterItems.forEach(function (item) {
+    var button = item.querySelector('.letter-read');
+    if (!button) return;
+    button.addEventListener('click', function () {
+      var read = loadLetterRead();
+      var id = item.dataset.letter;
+      read[id] = !read[id];
+      saveLetterRead(read);
+      renderLetters();
+      if (typeof renderRecords === 'function') renderRecords();
+    });
+  });
+  if (lettersToggle && lettersPanel) {
+    lettersToggle.addEventListener('click', function () {
+      var open = lettersPanel.hidden;
+      lettersPanel.hidden = !open;
+      lettersToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      lettersToggle.textContent = open ? '收起来信' : '查看来信';
+    });
+  }
+  function renderRefresh() {
+    var iso = '';
+    try { iso = localStorage.getItem(LETTER_REFRESH_KEY) || ''; } catch (e) {}
+    if (iso) {
+      var d = new Date(iso);
+      refreshLabel.textContent = '上次手动刷新：' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    } else {
+      refreshLabel.textContent = '上次刷新：未手动刷新';
+    }
+  }
+  refreshBtn.addEventListener('click', function () {
+    try { localStorage.setItem(LETTER_REFRESH_KEY, new Date().toISOString()); } catch (e) {}
+    renderRefresh();
+  });
+  renderLetters();
+  renderRefresh();
+
+  /* ---------- My records ---------- */
+  function renderRecords() {
+    var streakEl = document.getElementById('recStreak');
+    if (!streakEl) return;
+    var check = loadCheckin();
+    var totalEl = document.getElementById('recTotal');
+    var lastEl = document.getElementById('recLast');
+    var taskTodayEl = document.getElementById('recTaskToday');
+    var taskDaysEl = document.getElementById('recTaskDays');
+    var lettersEl = document.getElementById('recLettersRead');
+    var marksTodayEl = document.getElementById('recMarksToday');
+    var historyEl = document.getElementById('recordHistory');
+    var marksEl = document.getElementById('recordMarks');
+
+    var done = boxes.filter(function (box) { return box.checked; });
+    var taskHistory = loadTaskHistory();
+    var taskDays = Object.keys(taskHistory).sort().reverse();
+    var read = loadLetterRead();
+    var readCount = letterItems.filter(function (item) { return !!read[item.dataset.letter]; }).length;
+    var marks = loadMarks();
+    var todayMarks = Object.keys(marks).filter(function (key) {
+      return marks[key] && String(marks[key]).slice(0, 10) === todayKey;
+    }).length;
+
+    streakEl.textContent = check.streak + ' 天';
+    totalEl.textContent = (check.total || 0) + ' 天';
+    lastEl.textContent = check.last ? '最近：' + check.last : '最近：暂无记录';
+    taskTodayEl.textContent = done.length + ' / ' + boxes.length;
+    taskDaysEl.textContent = '有勾选记录 ' + taskDays.length + ' 天';
+    lettersEl.textContent = readCount + ' / ' + letterItems.length;
+    marksTodayEl.textContent = '今日官组标记 ' + todayMarks + ' / 4';
+
+    var rows = [];
+    rows.push({
+      label: '最近打卡',
+      value: check.last ? check.last + ' · 连续 ' + check.streak + ' 天' : '暂无记录',
+      strong: !!check.last
+    });
+    rows.push({
+      label: '今日勾选',
+      value: done.length
+        ? done.map(function (box) {
+            var text = box.parentNode.querySelector('.task-text');
+            return text ? text.textContent : box.dataset.task;
+          }).join('、')
+        : '尚未勾选',
+      strong: done.length > 0
+    });
+    taskDays.slice(0, 3).forEach(function (dateKey) {
+      var item = taskHistory[dateKey];
+      rows.push({
+        label: '勾选记录',
+        value: dateKey + ' · ' + item.done + ' / ' + item.total,
+        strong: false
+      });
+    });
+    rows.push({
+      label: '来信已读',
+      value: readCount + ' / ' + letterItems.length,
+      strong: readCount > 0
+    });
+    rows.push({
+      label: '今日官组标记',
+      value: todayMarks + ' / 4',
+      strong: todayMarks > 0
+    });
+    historyEl.innerHTML = rows.map(function (row) {
+      return '<li><span class="rh-label">' + row.label + '</span><span class="rh-value' +
+        (row.strong ? ' is-strong' : '') + '">' + row.value + '</span></li>';
+    }).join('');
+
+    var accounts = [
+      { id: 'main', name: '官组大号' },
+      { id: 'promo', name: '网宣号' },
+      { id: 'comment', name: '空瓶号' },
+      { id: 'report', name: '咔黑号' }
+    ];
+    marksEl.innerHTML = accounts.map(function (account) {
+      var iso = marks[account.id];
+      var text = iso ? formatMark(iso) : '未标记';
+      return '<li><span class="rh-label">' + account.name + '</span><span class="rh-value' +
+        (iso ? ' is-strong' : '') + '">' + text + '</span></li>';
+    }).join('');
+  }
+
+
+  /* ---------- Calendar ---------- */
+  var EVENTS = [
+    { date: '2026-09-23', time: '00:00', type: 'birthday', title: '刘耀文生日', short: '耀文生日', place: '纪念日', note: '示例生日记录。', link: '' },
+    { date: '2026-11-28', time: '20:10', type: 'variety', title: '声生不息 · 天涯共此时 第 2 期', short: '声生不息', place: '芒果TV / 湖南卫视', note: '示例排期，以官方为准。', link: 'https://www.mgtv.com', linkLabel: '去芒果' },
+    { date: '2026-12-06', time: '20:10', type: 'variety', title: '声生不息 · 天涯共此时 第 3 期', short: '声生不息', place: '芒果TV / 湖南卫视', note: '示例排期，以官方为准。', link: 'https://www.mgtv.com', linkLabel: '去芒果' },
+    { date: '2026-12-09', time: '10:30', type: 'schedule', title: '刘耀文发博', short: '发博', place: '微博', note: '示例动态。', link: 'https://weibo.com', linkLabel: '微博看看' },
+    { date: '2026-12-12', time: '20:00', type: 'variety', title: '宇宙闪烁请注意2 第 6 期', short: '宇闪2', place: '爱奇艺', note: '示例排期，以官宣为准。', link: 'https://www.iqiyi.com', linkLabel: '去爱奇艺', major: true },
+    { date: '2026-12-13', time: '20:10', type: 'variety', title: '声生不息 · 天涯共此时 第 4 期', short: '声生不息', place: '芒果TV / 湖南卫视', note: '示例排期，以官方为准。', link: 'https://www.mgtv.com', linkLabel: '去芒果' },
+    { date: '2026-12-19', time: '20:00', type: 'variety', title: '宇宙闪烁请注意2 第 7 期', short: '宇闪2', place: '爱奇艺', note: '示例排期，以官宣为准。', link: 'https://www.iqiyi.com', linkLabel: '去爱奇艺' },
+    { date: '2026-12-20', time: '20:10', type: 'variety', title: '声生不息 · 天涯共此时 第 5 期', short: '声生不息', place: '芒果TV / 湖南卫视', note: '示例排期，以官方为准。', link: 'https://www.mgtv.com', linkLabel: '去芒果' },
+    { date: '2026-12-22', time: '19:00', type: 'schedule', title: '公开舞台', short: '公开舞台', place: '北京 · 场馆待定', note: '示例行程，以官宣为准。', link: 'https://weibo.com', linkLabel: '微博看看' },
+    { date: '2026-12-24', time: '20:00', type: 'sale', title: '生日限定周边开售', short: '周边开售', place: '线上', note: '示例周边，非真实商品链接。', link: 'https://weibo.com', linkLabel: '微博看看' },
+    { date: '2026-12-26', time: '12:00', type: 'birthday', title: '生日应援物料发放', short: '生日应援', place: '线下 · 城市待定', note: '示例应援，以官组通知为准。', link: 'https://weibo.com', linkLabel: '微博看看', major: true },
+    { date: '2026-12-26', time: '20:00', type: 'variety', title: '宇宙闪烁请注意2 第 8 期', short: '宇闪2', place: '爱奇艺', note: '示例排期，以官宣为准。', link: 'https://www.iqiyi.com', linkLabel: '去爱奇艺' },
+    { date: '2026-12-26', time: '21:00', type: 'schedule', title: '生日直播', short: '生日直播', place: '线上 · 平台待定', note: '示例行程，以官宣为准。', link: 'https://weibo.com', linkLabel: '微博看看' },
+    { date: '2026-12-27', time: '20:10', type: 'variety', title: '声生不息 · 天涯共此时 第 6 期', short: '声生不息', place: '芒果TV / 湖南卫视', note: '示例排期，以官方为准。', link: 'https://www.mgtv.com', linkLabel: '去芒果' },
+    { date: '2026-12-31', time: '19:30', type: 'schedule', title: '跨年舞台', short: '跨年舞台', place: '城市待官宣', note: '示例行程，以官宣为准。', link: 'https://weibo.com', linkLabel: '微博看看', major: true },
+    { date: '2027-01-02', time: '19:00', type: 'schedule', title: '新年公开活动', short: '新年活动', place: '城市待定', note: '示例行程，以官宣为准。', link: 'https://weibo.com', linkLabel: '微博看看' },
+    { date: '2027-01-09', time: '20:00', type: 'variety', title: '宇宙闪烁请注意2 第 9 期', short: '宇闪2', place: '爱奇艺', note: '示例排期，以官宣为准。', link: 'https://www.iqiyi.com', linkLabel: '去爱奇艺' }
+  ];
+  var TYPE_LABEL = { schedule: '行程', variety: '综艺', live: '直播', offline: '线下', sale: '周边', birthday: '生日' };
+  var TYPE_ORDER = ['schedule', 'variety', 'live', 'offline', 'sale', 'birthday'];
+  var TYPE_ALIASES = {
+    '行程': 'schedule', '综艺': 'variety', '直播': 'live', '线下': 'offline',
+    '周边': 'sale', '售卖': 'sale', '生日': 'birthday',
+    '节日': 'festival', '节气': 'festival', 'festival': 'festival', 'holiday': 'festival'
+  };
+  var calendarIsSample = true;
+  var state = {
+    viewYear: today.getFullYear(),
+    viewMonth: today.getMonth(),
+    selected: todayKey,
+    filter: 'all',
+    focusedEvent: null
+  };
+  var calGrid = document.getElementById('calGrid');
+  var calMonthLabel = document.getElementById('calMonthLabel');
+  var calTag = document.getElementById('calTag');
+  var dayDetail = document.getElementById('dayDetail');
+  var majorGrid = document.getElementById('majorGrid');
+  var wideCalendar = window.matchMedia('(min-width: 620px)');
+  var sideDetail = window.matchMedia('(min-width: 1080px)');
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function safeUrl(value) {
+    var url = String(value == null ? '' : value).trim();
+    return /^https?:\/\//i.test(url) ? url : '';
+  }
+  function assignEventIds() {
+    var seen = {};
+    EVENTS.forEach(function (event, index) {
+      var base = String(event.id || (event.date + '-' + index)).replace(/[^A-Za-z0-9_-]/g, '-');
+      var id = base;
+      var n = 2;
+      while (seen[id]) id = base + '-' + n++;
+      seen[id] = true;
+      event.id = id;
+    });
+  }
+  function maxVisibleLabels() {
+    return wideCalendar.matches ? 3 : 2;
+  }
+  function eventsOn(dateKey) {
+    return EVENTS.filter(function (event) {
+      return event.date === dateKey && (state.filter === 'all' || event.type === state.filter);
+    }).sort(function (a, b) {
+      return String(a.time || '00:00').localeCompare(String(b.time || '00:00'));
+    });
+  }
+  function monthEventDates() {
+    var prefix = state.viewYear + '-' + pad(state.viewMonth + 1) + '-';
+    var dates = {};
+    EVENTS.forEach(function (event) {
+      if (event.date.indexOf(prefix) === 0 && (state.filter === 'all' || event.type === state.filter)) {
+        dates[event.date] = true;
+      }
+    });
+    return Object.keys(dates).sort();
+  }
+  function revealDetail(focusEntry) {
+    if (!sideDetail.matches) {
+      dayDetail.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'nearest'
+      });
+    }
+    if (focusEntry) {
+      var focused = dayDetail.querySelector('.entry.is-focused');
+      if (focused) focused.focus({ preventScroll: true });
+    }
+  }
+  function selectDate(dateKey, eventId) {
+    state.selected = dateKey;
+    state.focusedEvent = eventId || null;
+    renderCalendar();
+    renderDetail();
+    revealDetail(!!eventId);
+  }
+  function renderCalendar() {
+    calMonthLabel.textContent = state.viewYear + ' 年 ' + (state.viewMonth + 1) + ' 月';
+    calGrid.innerHTML = '';
+    var firstDay = new Date(state.viewYear, state.viewMonth, 1).getDay();
+    var daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+    var i;
+    for (i = 0; i < firstDay; i++) {
+      var empty = document.createElement('div');
+      empty.className = 'cal-cell is-empty';
+      empty.setAttribute('aria-hidden', 'true');
+      calGrid.appendChild(empty);
+    }
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dateStr = keyOf(state.viewYear, state.viewMonth, d);
+      var evs = eventsOn(dateStr);
+      var isToday = dateStr === todayKey;
+      var isPast = dateStr < todayKey;
+      var isSelected = dateStr === state.selected;
+      var dim = state.filter !== 'all' && evs.length === 0;
+      var hasMajor = evs.some(function (event) { return event.major; });
+      var max = maxVisibleLabels();
+      var cell = document.createElement('div');
+      cell.className = 'cal-cell' +
+        (evs.length ? ' has-events' : '') +
+        (isToday ? ' is-today' : '') +
+        (isPast ? ' is-past' : '') +
+        (isSelected ? ' is-selected' : '') +
+        (dim ? ' is-dim' : '');
+      cell.setAttribute('role', 'gridcell');
+      cell.setAttribute('tabindex', '0');
+      cell.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      cell.dataset.date = dateStr;
+      cell.setAttribute('aria-label',
+        (state.viewMonth + 1) + '月' + d + '日' +
+        (evs.length ? '，' + evs.map(function (event) { return event.title; }).join('，') : '，无安排') +
+        (hasMajor ? '，本月大事' : '')
+      );
+
+      var labels = evs.slice(0, max).map(function (event) {
+        var focused = event.id === state.focusedEvent ? ' is-focused' : '';
+        return '<button type="button" class="event-pill type-' + esc(event.type) + focused + '"' +
+          ' data-event-id="' + esc(event.id) + '" title="' + esc(event.title) + '">' +
+          esc(event.short || event.title) + '</button>';
+      }).join('');
+      var more = evs.length > max
+        ? '<span class="event-more" title="还有 ' + (evs.length - max) + ' 条，点日期查看">+' + (evs.length - max) + '</span>'
+        : '';
+      cell.innerHTML =
+        '<span class="day-top"><span class="day-num">' + d + '</span>' +
+        (hasMajor ? '<span class="cal-major" aria-hidden="true">大事</span>' : '') +
+        '</span>' +
+        '<span class="event-stack">' + labels + more + '</span>';
+
+      cell.addEventListener('click', (function (dateKey) {
+        return function () { selectDate(dateKey, null); };
+      })(dateStr));
+      cell.addEventListener('keydown', (function (dateKey) {
+        return function (event) {
+          if (event.target !== cell) return;
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            selectDate(dateKey, null);
+          }
+        };
+      })(dateStr));
+
+      Array.prototype.forEach.call(cell.querySelectorAll('.event-pill'), function (pill) {
+        pill.addEventListener('click', function (event) {
+          event.stopPropagation();
+          selectDate(dateStr, pill.dataset.eventId);
+        });
+      });
+      calGrid.appendChild(cell);
+    }
+  }
+  function renderDetail() {
+    if (!state.selected) {
+      dayDetail.innerHTML = '<p class="detail-empty">点选日期查看当天条目。</p>';
+      return;
+    }
+    var date = parseKey(state.selected);
+    var evs = eventsOn(state.selected);
+    var isToday = state.selected === todayKey;
+    var head = (date.getMonth() + 1) + ' 月 ' + date.getDate() + ' 日 · 周' + WEEK.charAt(date.getDay()) + (isToday ? ' · 今天' : '');
+    if (!evs.length) {
+      var msg = state.filter === 'all'
+        ? (calendarIsSample ? '这一天暂无公开安排（示例数据）。' : '这一天暂无公开安排。')
+        : '当前筛选下没有条目。';
+      dayDetail.innerHTML =
+        '<div class="detail-head"><span class="detail-date">' + head + '</span><span class="detail-count">0 条</span></div>' +
+        '<p class="detail-empty">' + msg + '</p>';
+      return;
+    }
+    var items = evs.map(function (event) {
+      var linkUrl = safeUrl(event.link);
+      var link = linkUrl
+        ? '<a class="entry-link" href="' + esc(linkUrl) + '" target="_blank" rel="noopener">' + esc(event.linkLabel || '去看看') + '</a>'
+        : '';
+      var focused = event.id === state.focusedEvent ? ' is-focused' : '';
+      var timeText = event.time || '时间待定';
+      return '<li class="entry' + focused + '" id="event-' + esc(event.id) + '" tabindex="-1">' +
+        '<div class="entry-top"><span class="entry-time">' + esc(timeText) + '</span>' +
+        '<span class="type-chip type-' + esc(event.type) + '">' + TYPE_LABEL[event.type] + '</span>' +
+        (event.type === 'schedule' ? '<span class="entry-pending">待确认</span>' : '') +
+        (calendarIsSample ? '<span class="entry-sample">示例</span>' : '') + link + '</div>' +
+        '<p class="entry-title">' + esc(event.title) + '</p>' +
+        (event.place ? '<p class="entry-place">' + esc(event.place) + '</p>' : '') +
+        (event.note ? '<p class="entry-note">' + esc(event.note) + '</p>' : '') +
+        '</li>';
+    }).join('');
+    dayDetail.innerHTML =
+      '<div class="detail-head"><span class="detail-date">' + head + '</span><span class="detail-count">' +
+      evs.length + ' 条' + (calendarIsSample ? ' · 示例' : '') + '</span></div>' +
+      '<ul class="entry-list">' + items + '</ul>';
+  }
+  function renderMajors() {
+    var prefix = state.viewYear + '-' + pad(state.viewMonth + 1) + '-';
+    var majors = EVENTS.filter(function (event) {
+      return event.major && event.date.indexOf(prefix) === 0;
+    }).slice(0, 3);
+    if (!majors.length) {
+      majorGrid.innerHTML = '<p class="major-empty">本月暂无大事记录。</p>';
+      return;
+    }
+    majorGrid.innerHTML = majors.map(function (event) {
+      var d = parseKey(event.date);
+      return '<button type="button" class="major-card" data-date="' + esc(event.date) + '">' +
+        '<span class="major-date">' + (d.getMonth() + 1) + '.' + d.getDate() + ' · 周' + WEEK.charAt(d.getDay()) + '</span>' +
+        '<span class="major-title">' + esc(event.title) + '</span>' +
+        '<span class="major-tag">' + TYPE_LABEL[event.type] + (calendarIsSample ? ' · 示例' : '') + '</span>' +
+        '</button>';
+    }).join('');
+    Array.prototype.forEach.call(majorGrid.querySelectorAll('.major-card'), function (card) {
+      card.addEventListener('click', function () {
+        selectDate(card.dataset.date, null);
+      });
+    });
+  }
+  function renderAll() {
+    renderCalendar();
+    renderDetail();
+    renderMajors();
+  }
+  function firstEventOfMonth() {
+    var dates = monthEventDates();
+    return dates.length ? dates[0] : null;
+  }
+  function shiftMonth(delta) {
+    var d = new Date(state.viewYear, state.viewMonth + delta, 1);
+    state.viewYear = d.getFullYear();
+    state.viewMonth = d.getMonth();
+    state.selected = firstEventOfMonth();
+    state.focusedEvent = null;
+    renderAll();
+  }
+  function setCalendarEvents(list, isSample) {
+    if (!Array.isArray(list)) return;
+    var normalized = [];
+    list.forEach(function (item, index) {
+      if (!item || !/^\d{4}-\d{2}-\d{2}$/.test(String(item.date || ''))) return;
+      var type = TYPE_ALIASES[item.type] || item.type;
+      if (type === 'festival' || type === 'holiday') return;
+      if (!TYPE_LABEL[type]) type = 'schedule';
+      normalized.push({
+        id: item.id || ('ext-' + item.date + '-' + index),
+        date: String(item.date),
+        time: item.time ? String(item.time) : '',
+        type: type,
+        title: item.title ? String(item.title) : '未命名条目',
+        short: item.short ? String(item.short) : '',
+        place: item.location ? String(item.location) : (item.place ? String(item.place) : ''),
+        note: item.note ? String(item.note) : '',
+        link: safeUrl(item.link),
+        linkLabel: item.link_text ? String(item.link_text) : '去看看',
+        major: !!item.major
+      });
+    });
+    if (!normalized.length && list.length) return;
+    EVENTS.length = 0;
+    Array.prototype.push.apply(EVENTS, normalized);
+    assignEventIds();
+    calendarIsSample = isSample === true;
+    if (calTag) {
+      calTag.textContent = calendarIsSample ? '示例日程' : 'data.json 日程';
+      calTag.className = calendarIsSample ? 'tag tag-sample' : 'tag';
+    }
+    state.focusedEvent = null;
+    renderAll();
+  }
+  function setTypeFilter(type) {
+    state.filter = type;
+    state.focusedEvent = null;
+    Array.prototype.forEach.call(document.querySelectorAll('.filter-chip'), function (chip) {
+      var on = chip.dataset.filter === type;
+      chip.classList.toggle('is-active', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderAll();
+  }
+  document.getElementById('calPrev').addEventListener('click', function () { shiftMonth(-1); });
+  document.getElementById('calNext').addEventListener('click', function () { shiftMonth(1); });
+  document.getElementById('calToday').addEventListener('click', function () {
+    state.viewYear = today.getFullYear();
+    state.viewMonth = today.getMonth();
+    state.selected = todayKey;
+    state.focusedEvent = null;
+    setTypeFilter('all');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.filter-chip'), function (chip) {
+    chip.addEventListener('click', function () {
+      setTypeFilter(chip.dataset.filter);
+    });
+  });
+  assignEventIds();
+  if (wideCalendar.addEventListener) {
+    wideCalendar.addEventListener('change', renderCalendar);
+  }
+  renderAll();
+
+
+  /* ---------- Optional external data: ./data.json ---------- */
+  var DATA_URL = './data.json';
+  var dataStatus = document.getElementById('dataStatus');
+  var outboundSub = document.getElementById('outboundSub');
+  var BADGE_META = {
+    connected: { label: '已接入', cls: 'badge-ok' },
+    login_required: { label: '需登录', cls: 'badge-login' },
+    not_connected: { label: '未接入', cls: 'badge-none' }
+  };
+  var PROGRAM_META = {
+    connected: { label: '真实数据', cls: 'tag tag-real' },
+    sample_schedule: { label: '示例排期', cls: 'tag tag-sample' },
+    not_connected: { label: '未接入', cls: 'tag' }
+  };
+
+  function fmtUpdated(value) {
+    if (!value) return '';
+    var s = String(value);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+    return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function badgeMeta(status) {
+    return BADGE_META[status] || BADGE_META.not_connected;
+  }
+  function programMeta(status) {
+    return PROGRAM_META[status] || PROGRAM_META.not_connected;
+  }
+  function setSource(el, source, url) {
+    if (!el) return;
+    el.textContent = '来源：';
+    if (!source) {
+      el.appendChild(document.createTextNode('未标注'));
+      return;
+    }
+    if (url) {
+      var link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = source;
+      el.appendChild(link);
+    } else {
+      el.appendChild(document.createTextNode(source));
+    }
+  }
+  function displayValue(item) {
+    if (item.status !== 'connected') return '未接入';
+    var v = item.value;
+    if (v === null || v === undefined || String(v).trim() === '') return '未接入';
+    return String(v);
+  }
+  function updateSource(item) {
+    if (!item || !item.key) return;
+    var row = document.querySelector('.source-item[data-source-key="' + item.key + '"]');
+    if (!row) return;
+    var name = item.name || item.topic;
+    if (name) {
+      var nameEl = row.querySelector('.source-name');
+      if (nameEl) nameEl.textContent = name;
+    }
+    var info = badgeMeta(item.status);
+    var badge = row.querySelector('.badge');
+    if (badge) {
+      badge.className = 'badge ' + info.cls;
+      badge.textContent = info.label;
+    }
+    var valueEl = row.querySelector('.source-value');
+    if (valueEl) {
+      var text = displayValue(item);
+      valueEl.textContent = text;
+      valueEl.classList.toggle('is-real', text !== '未接入');
+    }
+    var updateEl = row.querySelector('.source-update');
+    if (updateEl) updateEl.textContent = item.updated_at ? ('更新于 ' + fmtUpdated(item.updated_at)) : '更新 —';
+    setSource(row.querySelector('.source-from'), item.source, item.source_url);
+  }
+  function updateProgram(item) {
+    if (!item || !item.id) return;
+    var card = document.querySelector('.program-card[data-program="' + item.id + '"]');
+    if (!card) return;
+    var nameEl = card.querySelector('.program-name');
+    var subEl = card.querySelector('.program-sub');
+    var tagEl = card.querySelector('.program-tag');
+    var valueEl = card.querySelector('.program-value');
+    var noteEl = card.querySelector('.program-note');
+    var linkEl = card.querySelector('.program-link');
+    var updatedEl = card.querySelector('.program-updated');
+    if (nameEl && item.name) nameEl.textContent = item.name;
+    if (subEl && item.platform) subEl.textContent = item.platform;
+    if (tagEl) {
+      var info = programMeta(item.status);
+      tagEl.className = info.cls + ' program-tag';
+      tagEl.textContent = item.status_label || info.label;
+    }
+    if (valueEl) {
+      if (item.value) {
+        valueEl.textContent = item.value;
+        valueEl.hidden = false;
+      } else {
+        valueEl.textContent = '';
+        valueEl.hidden = true;
+      }
+    }
+    if (noteEl && item.note) noteEl.textContent = item.note;
+    if (linkEl) {
+      if (item.link) linkEl.href = item.link;
+      if (item.link_text) linkEl.textContent = item.link_text;
+    }
+    if (updatedEl) {
+      var sourceSpan = document.createElement('span');
+      setSource(sourceSpan, item.source, item.source_url);
+      updatedEl.textContent = (item.updated_at ? '更新于 ' + fmtUpdated(item.updated_at) : '更新 —') + ' · ';
+      updatedEl.appendChild(sourceSpan);
+    }
+  }
+  function updateLetter(item) {
+    if (!item || !item.id) return;
+    var row = document.querySelector('.letter[data-letter="' + item.id + '"]');
+    if (!row) return;
+    var sourceEl = row.querySelector('.letter-source');
+    var timeEl = row.querySelector('.letter-time');
+    var textEl = row.querySelector('.letter-text');
+    var linkEl = row.querySelector('.letter-go');
+    if (sourceEl && item.source) sourceEl.textContent = item.source;
+    if (timeEl) timeEl.textContent = item.updated_at ? ('更新于 ' + fmtUpdated(item.updated_at)) : (item.time || '时间未标注');
+    if (textEl) textEl.textContent = item.text || (item.has_update === false ? '暂无更新' : '');
+    if (linkEl && item.link) linkEl.href = item.link;
+    row.classList.toggle('is-stale', item.has_update === false);
+  }
+  /* ---------- Today's variety notice (in-page only) ---------- */
+  function noticeDismissKey() {
+    return 'notice_dismissed_' + todayKey;
+  }
+  function noticeNorm(item, meta, assumeVariety) {
+    if (!item || typeof item !== 'object') return null;
+    if (String(item.date || '') !== todayKey) return null;
+    var type = String(item.type || '').toLowerCase();
+    if (!assumeVariety && type !== 'variety' && type !== '综艺') return null;
+    var title = String(item.title || '').trim();
+    if (!title) {
+      var program = String(item.program || item.show || '').trim();
+      var episode = String(item.episode || item.episode_no || '').trim();
+      title = program + (episode ? ' ' + episode : '');
+    }
+    if (!title) title = '综艺更新';
+    var time = String(item.time || item.update_time || '').trim();
+    var place = String(item.location || item.platform || item.place || '').trim();
+    var link = safeUrl(item.link);
+    var updated = meta && meta.updated_at ? '更新于 ' + fmtUpdated(meta.updated_at) : '日期 ' + todayKey;
+    return {
+      title: title,
+      time: time,
+      place: place,
+      link: link,
+      updated: updated
+    };
+  }
+  function collectTodayVariety(data) {
+    var meta = data && data.meta && typeof data.meta === 'object' ? data.meta : {};
+    var items = [];
+    if (data && Array.isArray(data.events)) {
+      data.events.forEach(function (event) {
+        var item = noticeNorm(event, meta, false);
+        if (item) items.push(item);
+      });
+    }
+    if (data && Array.isArray(data.variety_calendar)) {
+      data.variety_calendar.forEach(function (event) {
+        var item = noticeNorm(event, meta, true);
+        if (item) items.push(item);
+      });
+    }
+    var seen = {};
+    items = items.filter(function (item) {
+      var key = item.title + '|' + item.time + '|' + item.place + '|' + item.link;
+      if (seen[key]) return false;
+      seen[key] = true;
+      return true;
+    });
+    items.sort(function (a, b) {
+      return String(a.time || '00:00').localeCompare(String(b.time || '00:00'));
+    });
+    return items;
+  }
+  function closeUpdateNotice(markDismissed) {
+    var overlay = document.getElementById('updateNotice');
+    if (!overlay || overlay.hidden) return;
+    if (markDismissed) {
+      try { localStorage.setItem(noticeDismissKey(), '1'); } catch (e) {}
+    }
+    overlay.hidden = true;
+    document.body.classList.remove('notice-open');
+    if (noticeLastFocus && typeof noticeLastFocus.focus === 'function') {
+      noticeLastFocus.focus({ preventScroll: true });
+    }
+  }
+  var noticeLastFocus = null;
+  var noticeOverlay = document.getElementById('updateNotice');
+  if (noticeOverlay) {
+    var noticeCloseBtn = document.getElementById('noticeClose');
+    var noticeDismissBtn = document.getElementById('noticeDismiss');
+    var noticeGoBtn = document.getElementById('noticeGo');
+    if (noticeCloseBtn) noticeCloseBtn.addEventListener('click', function () { closeUpdateNotice(true); });
+    if (noticeDismissBtn) noticeDismissBtn.addEventListener('click', function () { closeUpdateNotice(true); });
+    if (noticeGoBtn) noticeGoBtn.addEventListener('click', function () { closeUpdateNotice(true); });
+    noticeOverlay.addEventListener('click', function (event) {
+      if (event.target === noticeOverlay) closeUpdateNotice(true);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (!noticeOverlay.hidden && event.key === 'Escape') closeUpdateNotice(true);
+    });
+  }
+  function maybeShowUpdateNotice(data) {
+    var overlay = document.getElementById('updateNotice');
+    if (!overlay) return;
+    try {
+      if (localStorage.getItem(noticeDismissKey()) === '1') return;
+    } catch (e) {}
+    var items = collectTodayVariety(data);
+    if (!items.length) return;
+    var list = document.getElementById('noticeList');
+    var go = document.getElementById('noticeGo');
+    list.innerHTML = '';
+    items.forEach(function (item) {
+      var li = document.createElement('li');
+      li.className = 'notice-item';
+      var title = document.createElement('p');
+      title.className = 'notice-item-title';
+      title.textContent = item.title;
+      li.appendChild(title);
+      var metaLine = document.createElement('p');
+      metaLine.className = 'notice-item-meta';
+      metaLine.textContent = [item.time || '时间待定', item.place || '平台未标注', item.updated].join(' · ');
+      li.appendChild(metaLine);
+      if (item.link) {
+        var link = document.createElement('a');
+        link.className = 'notice-item-link';
+        link.href = item.link;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = '单独打开';
+        li.appendChild(link);
+      }
+      list.appendChild(li);
+    });
+    var firstLink = items.filter(function (item) { return item.link; })[0];
+    if (go) {
+      if (firstLink) {
+        go.href = firstLink.link;
+        go.hidden = false;
+      } else {
+        go.hidden = true;
+      }
+    }
+    noticeLastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.classList.add('notice-open');
+    var focusTarget = firstLink ? go : document.getElementById('noticeDismiss');
+    if (focusTarget && typeof focusTarget.focus === 'function') {
+      focusTarget.focus({ preventScroll: true });
+    }
+  }
+
+  function applyExternalData(data) {
+    if (!data || typeof data !== 'object') return;
+    var sources = [];
+    ['platform_heat', 'social_topics', 'indices'].forEach(function (group) {
+      if (Array.isArray(data[group])) sources = sources.concat(data[group]);
+    });
+    sources.forEach(updateSource);
+    if (Array.isArray(data.programs)) data.programs.forEach(updateProgram);
+    if (Array.isArray(data.letters)) {
+      data.letters.forEach(updateLetter);
+      renderLetterNotify();
+    }
+    if (Array.isArray(data.events)) {
+      setCalendarEvents(data.events, !!(data.meta && data.meta.sample));
+    }
+    maybeShowUpdateNotice(data);
+
+    var connected = sources.filter(function (s) { return s && s.status === 'connected'; }).length;
+    outboundSub.textContent = '14 个源状态看板 · ' + connected + ' 项已接入';
+
+    var meta = data.meta && typeof data.meta === 'object' ? data.meta : {};
+    var statusText = '数据源：data.json';
+    if (meta.updated_at) statusText += ' · 更新于 ' + fmtUpdated(meta.updated_at);
+    if (Array.isArray(meta.sources) && meta.sources.length) {
+      statusText += ' · 来源：' + meta.sources.join(' / ');
+    }
+    dataStatus.textContent = statusText;
+  }
+  function loadExternalData() {
+    if (!window.fetch || location.protocol === 'file:') return;
+    fetch(DATA_URL, { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('data.json unavailable');
+        return response.json();
+      })
+      .then(function (data) {
+        if (data && typeof data === 'object') applyExternalData(data);
+      })
+      .catch(function () {
+        /* Keep the built-in sample silently. */
+      });
+  }
+  snapshotTasks();
+  renderRecords();
+  activateView(savedView() || 'calendar', { keepScroll: true });
+  loadExternalData();
+
+})();
+</script>
+</body>
+</html>
