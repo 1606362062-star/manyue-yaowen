@@ -2957,14 +2957,38 @@
   body.theme-b .anti-form-status.is-err { color: #8a4a46; }
   body.theme-b .account-pending { color: #b9bcc1; font-size: 11px; }
   body.theme-b .account-note { margin-top: 10px; }
-  body.theme-b .account-list { grid-template-columns: 1fr 1fr; gap: 6px; }
-  body.theme-b .account-mini { padding: 8px 10px; border-radius: 12px; box-shadow: 0 8px 20px rgba(76, 78, 82, .08), inset 0 1px 0 #fff; }
-  body.theme-b .account-mini:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  body.theme-b .account-mini h3 { font-size: 11.5px; }
-  body.theme-b .account-desc { margin: 1px 0 0; font-size: 9px; }
-  body.theme-b .account-actions { margin-top: 5px; }
-  body.theme-b .account-actions .btn-ghost { min-height: 24px; padding: 3px 9px; font-size: 9.5px; border-radius: 999px; }
-  body.theme-b .account-pending { font-size: 9.5px; }
+  body.theme-b .account-list { display: grid; grid-template-columns: 1fr; gap: 5px; }
+  body.theme-b .acct-row {
+    display: flex; align-items: center; gap: 9px;
+    padding: 7px 10px;
+    border: 1px solid rgba(198, 200, 204, .55);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .72);
+    box-shadow: 0 6px 16px rgba(76, 78, 82, .06), inset 0 1px 0 #fff;
+    color: inherit; text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body.theme-b a.acct-row:active { background: rgba(242, 243, 245, .92); }
+  body.theme-b .acct-row.is-pending { background: rgba(255, 255, 255, .5); box-shadow: none; }
+  body.theme-b .acct-badge {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 10px; font-weight: 600; color: #5d6064;
+    background: linear-gradient(160deg, #f6f7f8, #e8eaed);
+    border: 1px solid rgba(198, 200, 204, .6);
+  }
+  body.theme-b .acct-main { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 7px; }
+  body.theme-b .acct-name { font-size: 11px; font-weight: 600; color: #2f3236; white-space: nowrap; }
+  body.theme-b .acct-desc { font-size: 8.5px; color: #9a9da2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.theme-b .acct-cta {
+    flex: none; display: inline-flex; align-items: center; gap: 2px;
+    padding: 2px 7px; border-radius: 999px;
+    font-size: 9px; color: #3f4347;
+    background: rgba(141, 150, 162, .10);
+    border: 1px solid rgba(198, 200, 204, .55);
+  }
+  body.theme-b .acct-cta i { font-style: normal; font-size: 8px; color: #8d96a2; }
+  body.theme-b .acct-cta.is-muted { color: #b9bcc1; background: transparent; border-color: rgba(198, 200, 204, .4); }
 
   /* 重点任务 · 阶梯目标 */
   body.theme-b .goals { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(198, 200, 204, .45); }
@@ -3010,7 +3034,7 @@
   body.theme-b .goal-bar-head .goal-pct { flex: none; min-width: 36px; margin-left: 2px; font-size: 11px; }
   body.theme-b .goal-track { position: relative; height: 8px; border-radius: 999px; background: rgba(34, 36, 39, .1); }
   body.theme-b .goal-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4a4e54, #26282c); transition: width .45s ease; }
-  body.theme-b .goal-thumb { position: absolute; top: 50%; width: 24px; height: 24px; margin-top: -12px; margin-left: -12px; border: 2px solid #fff; border-radius: 50%; background: #eef0f2; box-shadow: 0 2px 7px rgba(40, 42, 46, .24); object-fit: cover; pointer-events: none; }
+  body.theme-b .goal-thumb { position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px; margin-left: -9px; border: 2px solid #fff; border-radius: 50%; background: #eef0f2; box-shadow: 0 1px 5px rgba(40, 42, 46, .22); object-fit: cover; pointer-events: none; }
   body.theme-b .goal-hint, body.theme-b .goal-total { margin: 6px 0 0; color: #8b8e93; font-size: 9px; line-height: 1.55; }
   body.theme-b .goal-total { color: #9a9da2; }
   /* 本期任务：正片直达 + 每日清单 */
@@ -3185,7 +3209,7 @@
   body.theme-b .record-foot { margin: 7px 6px 2px; text-align: right; }
   body.theme-b .record-foot a { color: #6f7277; font-size: 9px; text-decoration: none; border-bottom: 1px dashed rgba(122, 125, 130, .45); }
   .data-note-line { margin: 10px 0 0; padding: 8px 10px; border: 1px dashed rgba(198, 200, 204, .85); border-radius: 10px; color: #8b8e93; font-size: 9px; line-height: 1.65; }
-  body.theme-b .accounts-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(198, 200, 204, .45); }
+  body.theme-b .accounts-section { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(198, 200, 204, .45); }
 
   /* 实时热点补充 */
   body.theme-b .hotrise-plat { padding: 0 5px; border: 1px solid rgba(34, 36, 39, .28); border-radius: 999px; color: #4a4c50; font-size: 8px; line-height: 1.5; }
@@ -3446,43 +3470,34 @@
           <div class="section-head section-head-sm">
             <div>
               <h3 id="accountsTitle">官组账号</h3>
+              <p class="section-sub">点击直达对应微博官号</p>
             </div>
           </div>
           <div class="account-list">
-            <div class="account-mini">
-              <h3>文后控评组</h3>
-              <p class="account-desc">控评 / 反黑转发</p>
-              <div class="account-actions">
-                <a class="btn btn-ghost" href="https://m.weibo.cn/u/7195335657" target="_blank" rel="noopener">去微博</a>
-              </div>
-            </div>
-            <div class="account-mini">
-              <h3>文后数据组</h3>
-              <p class="account-desc">数据 / 轮博</p>
-              <div class="account-actions">
-                <a class="btn btn-ghost" href="https://m.weibo.cn/u/3579419321" target="_blank" rel="noopener">去微博</a>
-              </div>
-            </div>
-            <div class="account-mini">
-              <h3>文后网宣组</h3>
-              <p class="account-desc">宣传 / 澄清</p>
-              <div class="account-actions">
-                <a class="btn btn-ghost" href="https://m.weibo.cn/u/6755959233" target="_blank" rel="noopener">去微博</a>
-              </div>
-            </div>
-            <div class="account-mini">
-              <h3>文后音源组</h3>
-              <p class="account-desc">音源 / 打投</p>
-              <div class="account-actions">
-                <a class="btn btn-ghost" href="https://m.weibo.cn/u/3157145971" target="_blank" rel="noopener">去微博</a>
-              </div>
-            </div>
-            <div class="account-mini is-pending">
-              <h3>反黑专项账号</h3>
-              <p class="account-desc">待补充</p>
-              <div class="account-actions">
-                <span class="account-pending">-</span>
-              </div>
+            <a class="acct-row" href="https://m.weibo.cn/u/7195335657" target="_blank" rel="noopener" aria-label="打开文后控评组微博官号">
+              <span class="acct-badge" aria-hidden="true">控</span>
+              <span class="acct-main"><span class="acct-name">文后控评组</span><span class="acct-desc">控评 / 反黑转发</span></span>
+              <span class="acct-cta">微博官号 <i>↗</i></span>
+            </a>
+            <a class="acct-row" href="https://m.weibo.cn/u/3579419321" target="_blank" rel="noopener" aria-label="打开文后数据组微博官号">
+              <span class="acct-badge" aria-hidden="true">数</span>
+              <span class="acct-main"><span class="acct-name">文后数据组</span><span class="acct-desc">数据 / 轮博</span></span>
+              <span class="acct-cta">微博官号 <i>↗</i></span>
+            </a>
+            <a class="acct-row" href="https://m.weibo.cn/u/6755959233" target="_blank" rel="noopener" aria-label="打开文后网宣组微博官号">
+              <span class="acct-badge" aria-hidden="true">宣</span>
+              <span class="acct-main"><span class="acct-name">文后网宣组</span><span class="acct-desc">宣传 / 澄清</span></span>
+              <span class="acct-cta">微博官号 <i>↗</i></span>
+            </a>
+            <a class="acct-row" href="https://m.weibo.cn/u/3157145971" target="_blank" rel="noopener" aria-label="打开文后音源组微博官号">
+              <span class="acct-badge" aria-hidden="true">音</span>
+              <span class="acct-main"><span class="acct-name">文后音源组</span><span class="acct-desc">音源 / 打投</span></span>
+              <span class="acct-cta">微博官号 <i>↗</i></span>
+            </a>
+            <div class="acct-row is-pending">
+              <span class="acct-badge" aria-hidden="true">反</span>
+              <span class="acct-main"><span class="acct-name">反黑专项账号</span><span class="acct-desc">待补充</span></span>
+              <span class="acct-cta is-muted">暂未开通</span>
             </div>
           </div>
         </section>
@@ -4409,8 +4424,9 @@
     if (!bar || !bar.key) return '';
     var label = bar.label || bar.key;
     var target = state.next ? goalFormat(state.next) + unit : '—';
-    var left = 'clamp(12px, ' + state.pct.toFixed(1) + '%, calc(100% - 12px))';
+    var left = 'clamp(9px, ' + state.pct.toFixed(1) + '%, calc(100% - 9px))';
     var thumb = /^\.?\/?[\w./-]+\.(png|jpe?g|webp|svg)$/i.test(String(bar.thumb || '')) ? String(bar.thumb) : '';
+    if (!state.hasCurrent || state.pct <= 0) thumb = '';
     return '<div class="goal-bar-row">' +
       '<div class="goal-bar-head"><span class="goal-bar-label">' + esc(label) + '</span>' +
       '<span class="goal-bar-num"><b>' + (state.hasCurrent ? goalFormat(state.current) : '-') + '</b>' +
