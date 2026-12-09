@@ -3830,6 +3830,7 @@
     return isFinite(n) && n > 0 ? n : 0;
   }
   function goalFormat(value) {
+    if (value === 0 || value === '0') return '0';
     var n = goalNumber(value);
     if (!n) return '-';
     if (n >= 1e8) return (n / 1e8).toFixed(n % 1e8 === 0 ? 0 : 2).replace(/\.0+$/, '') + '亿';
