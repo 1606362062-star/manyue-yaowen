@@ -1,0 +1,43 @@
+name: Blue Eagle snapshot
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 03:00 UTC = 11:00 Asia/Shanghai
+    - cron: '0 3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch public Blue Eagle daily ranking
+        run: node scripts/blue-eagle-snapshot.mjs
+
+      - name: Commit snapshot if changed
+        run: |
+          if git diff --quiet -- blue-eagle.json; then
+            echo "No content change; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blue-eagle.json
+          git commit -m "Update Blue Eagle snapshot [skip ci]"
+          git pull --rebase origin main
+          git push

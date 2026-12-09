@@ -1278,7 +1278,7 @@
           <div class="notify-main">
             <span class="notify-label" id="letters-title">月亮来信</span>
             <p class="notify-text" id="letterNotifyText">刘耀文本人 · 2 小时前：发微博了</p>
-            <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span> · 手动刷新 · 本地已读 · 示例动态</p>
+            <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span><span id="letterNotifyMeta"> · 自动检测未接入 · 本地已读 · 示例动态</span></p>
           </div>
           <div class="notify-actions">
             <button class="mini-btn" id="lettersToggle" type="button" aria-expanded="false" aria-controls="lettersPanel">查看来信</button>
@@ -1298,53 +1298,53 @@
                 <p class="letter-text">发微博了</p>
               </div>
               <div class="letter-actions">
-                <a class="letter-go" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
+                <a class="letter-go" href="https://m.weibo.cn/u/6177367279" target="_blank" rel="noopener">去看看</a>
                 <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
               </div>
             </li>
             <li class="letter" data-letter="main">
               <div class="letter-main">
-                <span class="letter-source">官组大号</span><span class="letter-time">5 小时前</span>
+                <span class="letter-source">文后数据组</span><span class="letter-time">5 小时前</span>
                 <p class="letter-text">发微博了</p>
               </div>
               <div class="letter-actions">
-                <a class="letter-go" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
+                <a class="letter-go" href="https://m.weibo.cn/u/3579419321" target="_blank" rel="noopener">去看看</a>
                 <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
               </div>
             </li>
             <li class="letter" data-letter="promo">
               <div class="letter-main">
-                <span class="letter-source">网宣号</span><span class="letter-time">昨天 22:10</span>
+                <span class="letter-source">文后网宣组</span><span class="letter-time">昨天 22:10</span>
                 <p class="letter-text">更新了数据帖</p>
               </div>
               <div class="letter-actions">
-                <a class="letter-go" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
+                <a class="letter-go" href="https://m.weibo.cn/u/6755959233" target="_blank" rel="noopener">去看看</a>
                 <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
               </div>
             </li>
             <li class="letter" data-letter="comment">
               <div class="letter-main">
-                <span class="letter-source">空瓶号</span><span class="letter-time">昨天 20:45</span>
+                <span class="letter-source">文后控评组</span><span class="letter-time">昨天 20:45</span>
                 <p class="letter-text">发了控评任务</p>
               </div>
               <div class="letter-actions">
-                <a class="letter-go" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
+                <a class="letter-go" href="https://m.weibo.cn/u/7195335657" target="_blank" rel="noopener">去看看</a>
                 <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
               </div>
             </li>
             <li class="letter" data-letter="report">
               <div class="letter-main">
-                <span class="letter-source">咔黑号</span><span class="letter-time">12-08 21:00</span>
-                <p class="letter-text">汇总了一条咔黑记录</p>
+                <span class="letter-source">文后音源组</span><span class="letter-time">12-08 21:00</span>
+                <p class="letter-text">汇总了一条音源任务</p>
               </div>
               <div class="letter-actions">
-                <a class="letter-go" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
+                <a class="letter-go" href="https://m.weibo.cn/u/3157145971" target="_blank" rel="noopener">去看看</a>
                 <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
               </div>
             </li>
           </ul>
 
-          <p class="fine letter-note">自动检测需登录态，当前为手动刷新 / 手动标记；以上时间与内容为示例，不是实时同步。</p>
+          <p class="fine letter-note" id="letterLiveNote">自动检测：每 10 分钟读取一次微博公开访客页；未加载到快照时显示示例，登录与本地已读仍由你控制。</p>
         </div>
       </section>
 
@@ -1572,6 +1572,7 @@
                 <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：百度指数</span></div>
               </li>
             </ul>
+            <p class="fine" id="blueEagleNote">蓝鹰日榜每天 11:00 自动抓取一次；T+1 更新，失败保留上次快照。</p>
           </article>
         </div>
 
@@ -2031,6 +2032,9 @@
   var lettersPanel = document.getElementById('lettersPanel');
   var letterNotifyText = document.getElementById('letterNotifyText');
   var letterNotifyUnread = document.getElementById('letterNotifyUnread');
+  var letterNotifyMeta = document.getElementById('letterNotifyMeta');
+  var letterLiveNote = document.getElementById('letterLiveNote');
+  var liveWeibo = null;
 
   function loadLetterRead() {
     try { return JSON.parse(localStorage.getItem(LETTER_READ_KEY) || '{}') || {}; }
@@ -2039,15 +2043,43 @@
   function saveLetterRead(map) {
     try { localStorage.setItem(LETTER_READ_KEY, JSON.stringify(map)); } catch (e) {}
   }
+  function fmtPostTime(value) {
+    var s = String(value || '');
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s);
+    if (!m) return s || '时间未标注';
+    var day = m[1] + '-' + m[2] + '-' + m[3];
+    if (day === todayKey) return '今天 ' + m[4] + ':' + m[5];
+    return m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5];
+  }
+  function shortText(value, max) {
+    var s = String(value || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '发微博了';
+    return s.length > max ? s.slice(0, max) + '…' : s;
+  }
   function renderLetterNotify() {
     if (!letterNotifyText || !letterNotifyUnread) return;
     var read = loadLetterRead();
+    var live = (liveWeibo || []).filter(function (item) {
+      return item && item.status === 'ok' && item.latest;
+    });
+    if (live.length) {
+      live.sort(function (a, b) {
+        return String(b.latest.published_iso || b.latest.published_at)
+          .localeCompare(String(a.latest.published_iso || a.latest.published_at));
+      });
+      var unreadLive = live.filter(function (item) { return !read[item.id]; });
+      var latest = unreadLive.length ? unreadLive[0] : live[0];
+      letterNotifyText.textContent = latest.name + ' · ' + fmtPostTime(latest.latest.published_at) +
+        '：' + shortText(latest.latest.text, 52);
+      letterNotifyUnread.textContent = unreadLive.length ? unreadLive.length + ' 条未读' : '全部已读';
+      return;
+    }
     var unread = letterItems.filter(function (item) { return !read[item.dataset.letter]; });
-    var latest = unread.length ? unread[0] : letterItems[0];
-    if (latest) {
-      var source = latest.querySelector('.letter-source');
-      var time = latest.querySelector('.letter-time');
-      var text = latest.querySelector('.letter-text');
+    var fallback = unread.length ? unread[0] : letterItems[0];
+    if (fallback) {
+      var source = fallback.querySelector('.letter-source');
+      var time = fallback.querySelector('.letter-time');
+      var text = fallback.querySelector('.letter-text');
       letterNotifyText.textContent =
         (source ? source.textContent : '月亮来信') +
         (time ? ' · ' + time.textContent : '') +
@@ -2779,6 +2811,112 @@
     }
   }
 
+  function applyWeiboSnapshot(data) {
+    if (!data || !Array.isArray(data.accounts)) return;
+    var byId = {};
+    data.accounts.forEach(function (account) {
+      if (account && account.id) byId[account.id] = account;
+    });
+    var failed = [];
+    var ordered = [];
+    letterItems.forEach(function (row) {
+      var account = byId[row.dataset.letter];
+      if (!account) return;
+      ordered.push(account);
+      var sourceEl = row.querySelector('.letter-source');
+      var timeEl = row.querySelector('.letter-time');
+      var textEl = row.querySelector('.letter-text');
+      var linkEl = row.querySelector('.letter-go');
+      var name = account.name || (sourceEl ? sourceEl.textContent : '');
+      if (sourceEl) sourceEl.textContent = name;
+      if (account.status === 'ok' && account.latest) {
+        if (timeEl) timeEl.textContent = fmtPostTime(account.latest.published_at);
+        if (textEl) {
+          textEl.textContent = shortText(account.latest.text, 90);
+          textEl.title = String(account.latest.text || '');
+        }
+        if (linkEl && account.latest.url) linkEl.href = account.latest.url;
+        row.classList.remove('is-stale');
+      } else if (account.latest) {
+        if (timeEl) timeEl.textContent = '暂时无法读取 · 上次 ' + fmtPostTime(account.latest.published_at);
+        if (textEl) {
+          textEl.textContent = shortText(account.latest.text, 90);
+          textEl.title = String(account.latest.text || '');
+        }
+        if (linkEl && account.latest.url) linkEl.href = account.latest.url;
+        row.classList.add('is-stale');
+        failed.push(name);
+      } else {
+        if (timeEl) timeEl.textContent = '暂时无法读取';
+        if (textEl) {
+          textEl.textContent = '暂时无法读取时间线';
+          textEl.title = '';
+        }
+        if (linkEl) linkEl.href = 'https://m.weibo.cn/u/' + (account.uid || '');
+        row.classList.add('is-stale');
+        failed.push(name);
+      }
+    });
+    if (!ordered.length) return;
+    liveWeibo = ordered;
+    if (letterNotifyMeta) {
+      letterNotifyMeta.textContent = ' · 每 10 分钟自动检测 · 本地已读 · 微博公开访客页';
+    }
+    if (letterLiveNote) {
+      var note = '自动检测：每 10 分钟读取微博公开访客页，仅解析公开时间线，不登录';
+      var meta = data.meta || {};
+      if (meta.updated_at) note += '；快照 ' + fmtUpdated(meta.updated_at);
+      if (failed.length) note += '；' + failed.join('、') + ' 暂时无法读取';
+      else note += '；5 个号均已接入';
+      letterLiveNote.textContent = note + '。';
+    }
+    renderLetters();
+    renderLetterNotify();
+  }
+  function applyBlueEagleSnapshot(data) {
+    if (!data || !data.program) return;
+    var program = data.program;
+    var meta = data.meta || {};
+    var value = '未上榜（前 20）';
+    if (program.listed && program.index !== null && program.index !== undefined) {
+      value = program.index + ' · 第 ' + program.rank;
+    }
+    updateSource({
+      key: 'blue_eagle',
+      name: '蓝鹰 · 美兰德综艺指数',
+      status: 'connected',
+      value: value,
+      source: meta.source || '蓝鹰·美兰德（公开综艺日榜）',
+      source_url: meta.source_url || 'http://bigdata.cmmrmedia.com/tops/',
+      updated_at: meta.updated_at
+    });
+    var note = document.getElementById('blueEagleNote');
+    if (note) {
+      note.textContent = (data.date ? '蓝鹰日榜 ' + data.date + ' · ' : '蓝鹰日榜 · ') +
+        (program.listed ? '《' + program.title + '》指数 ' + program.index + '，第 ' + program.rank + ' 位' : '《' + program.title + '》暂未进入前 20') +
+        '；每天 11:00 自动抓取，T+1 更新，失败保留上次快照。';
+    }
+  }
+  function fetchLiveJson(url, apply) {
+    return fetch(url, { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error(url + ' unavailable');
+        return response.json();
+      })
+      .then(function (data) {
+        if (data && typeof data === 'object') apply(data);
+      })
+      .catch(function () {
+        /* Missing or malformed snapshot: keep the current view. */
+      });
+  }
+  function loadLiveData() {
+    if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
+    return Promise.all([
+      fetchLiveJson('./weibo.json', applyWeiboSnapshot),
+      fetchLiveJson('./blue-eagle.json', applyBlueEagleSnapshot)
+    ]);
+  }
   function applyExternalData(data) {
     if (!data || typeof data !== 'object') return;
     var sources = [];
@@ -2808,8 +2946,8 @@
     dataStatus.textContent = statusText;
   }
   function loadExternalData() {
-    if (!window.fetch || location.protocol === 'file:') return;
-    fetch(DATA_URL, { cache: 'no-store' })
+    if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
+    return fetch(DATA_URL, { cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('data.json unavailable');
         return response.json();
@@ -2824,7 +2962,7 @@
   snapshotTasks();
   renderRecords();
   activateView(savedView() || 'calendar', { keepScroll: true });
-  loadExternalData();
+  loadExternalData().then(loadLiveData, loadLiveData);
 
 })();
 </script>
