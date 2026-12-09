@@ -2879,6 +2879,33 @@
   .goal-heat-empty { margin: 4px 0 0; color: #9a9da2; font-size: 9px; line-height: 1.6; }
   .goal-heat-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin-top: 1px; color: #9a9da2; font-size: 8.5px; line-height: 1.6; }
   .goal-heat-foot b { color: #3c3f43; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* 数据页 · 综艺：站内榜 / 第三方指数 */
+  .rank-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .rank-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .rank-head h4 { margin: 0; color: #2a2c30; font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+  .rank-sub { margin: 2px 0 0; color: #8b8e93; font-size: 9.5px; line-height: 1.5; }
+  .rank-tag { flex: none; padding: 1px 7px; border-radius: 999px; background: rgba(34, 36, 39, .08); color: #5d6064; font-size: 8.5px; line-height: 1.6; }
+  .rank-tag.is-muted { background: rgba(141, 150, 162, .14); color: #9a9da2; }
+  .rank-list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .rank-list li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid rgba(198, 200, 204, .4); font-size: 11px; line-height: 1.5; }
+  .rank-list li:last-child { border-bottom: 0; }
+  .rank-no { flex: none; width: 22px; color: #9a9da2; font-size: 10px; font-variant-numeric: tabular-nums; }
+  .rank-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #3c3f43; }
+  .rank-list li.is-self .rank-no { color: #2a2c30; font-weight: 600; }
+  .rank-list li.is-self .rank-name { color: #2a2c30; font-weight: 600; }
+  .rank-list li.rank-gap { padding: 0 0 4px; color: #b6b9be; font-size: 10px; letter-spacing: 2px; }
+  .rank-empty { padding: 8px 0 2px; color: #9a9da2; font-size: 10px; line-height: 1.6; }
+  .index-program { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: #2a2c30; font-size: 12px; font-weight: 600; }
+  .index-program i { color: #8b8e93; font-size: 9px; font-style: normal; font-weight: 400; }
+  .index-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-top: 8px; }
+  .index-item { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 5px 8px; border-radius: 8px; background: rgba(141, 150, 162, .08); }
+  .index-item span { color: #8b8e93; font-size: 9px; }
+  .index-item b { color: #3c3f43; font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .data-note-line { margin: 10px 0 0; padding: 8px 10px; border: 1px dashed rgba(198, 200, 204, .85); border-radius: 10px; color: #8b8e93; font-size: 9px; line-height: 1.65; }
+  @media (min-width: 640px) {
+    .rank-grid { grid-template-columns: 1fr 1fr; }
+  }
   body.theme-b .accounts-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(198, 200, 204, .45); }
 
   /* 实时热点补充 */
@@ -3276,174 +3303,61 @@
         </div>
 
         <div class="data-panel" data-data-panel="variety">
-          <div class="data-section-label"><h3>综艺榜单</h3><span>节目、平台热度与榜单指数</span></div>
-          <div class="program-grid">
-          <article class="card program-card" data-program="yushan2">
-            <div class="program-top">
-              <div>
-                <h3 class="program-name">宇宙闪烁请注意2</h3>
-                <p class="program-sub">爱奇艺 · 综艺</p>
+          <div class="data-section-label"><h3>站内榜</h3><span>平台自己的排行 · 名次直接可查</span></div>
+          <div class="rank-grid">
+            <article class="card rank-card">
+              <div class="rank-head">
+                <div>
+                  <h4>爱奇艺风云榜 · 综艺热播榜</h4>
+                  <p class="rank-sub">按实时热度排序 · 前 10 名</p>
+                </div>
+                <span class="rank-tag" id="iqiyiRankTag">读取中</span>
               </div>
-              <span class="tag tag-est program-tag">推算排播</span>
-            </div>
-            <p class="program-value">-</p>
-            <p class="program-note">公开榜单仅列前 20 名，本节目不在其中；站内热度等指标未接入。排期来自公开追综日历整理：12-12 起每周六 12:00 正片上集、周日 12:00 正片下集，周一至周五衍生 / 花絮 / 游戏 / 抢先看，实际以官方上线为准。</p>
-            <div class="program-actions">
-              <a class="btn btn-ghost program-link" href="https://www.iqiyi.com/a_1qa82m2hda9.html" target="_blank" rel="noopener">去爱奇艺节目页</a>
-              <span class="fine-inline">官方节目页</span>
-            </div>
-            <p class="program-updated">更新于 2026-12-09 · 来源：公开榜单核对 / 公开追综日历整理</p>
-          </article>
+              <ol class="rank-list" id="iqiyiRankList"><li class="rank-empty">读取中…</li></ol>
+              <p class="fine" id="iqiyiRankFoot">来源：<a href="https://www.iqiyi.com/ranks1PCA/6/0" target="_blank" rel="noopener">爱奇艺风云榜</a> · 每 30 分钟核对</p>
+            </article>
 
-          <article class="card program-card" data-program="shengsheng">
-            <div class="program-top">
-              <div>
-                <h3 class="program-name">声生不息 · 天涯共此时</h3>
-                <p class="program-sub">芒果TV / 湖南卫视 · 上星</p>
+            <article class="card rank-card">
+              <div class="rank-head">
+                <div>
+                  <h4>芒果榜单 · 综艺热播榜</h4>
+                  <p class="rank-sub">热播 / 飙升 / 经典</p>
+                </div>
+                <span class="rank-tag is-muted">待接入</span>
               </div>
-              <span class="tag tag-real program-tag">真实数据</span>
-            </div>
-            <p class="program-value">蓝鹰 2026-12-08：83.98 · 第 8；Vlinkage 2026-12-04：68.96 · 第 1；猫眼 2026-12-07：第 5</p>
-            <p class="program-note">三个公开榜单独有日期与来源；猫眼只公布名次，因此只写名次。</p>
-            <div class="program-actions">
-              <a class="btn btn-ghost program-link" href="https://www.mgtv.com/h/918293.html" target="_blank" rel="noopener">去芒果节目页</a>
-              <span class="fine-inline">官方节目页</span>
-            </div>
-            <p class="program-updated">更新于 2026-12-08 · 来源：<a href="https://bigdata.cmmrmedia.com" target="_blank" rel="noopener">蓝鹰 · 美兰德</a> / <a href="https://weibo.com/u/2041291667" target="_blank" rel="noopener">Vlinkage</a> / <a href="https://weibo.com/u/5585973943" target="_blank" rel="noopener">猫眼专业版</a></p>
-          </article>
-        </div>
-
-        <article class="card lyw-programs" aria-labelledby="lywProgramTitle">
-          <div class="lyw-subhead"><h4 id="lywProgramTitle">节目榜单</h4><span>蓝鹰 / 骨朵 / 云合</span></div>
-          <div class="lyw-table" role="table" aria-label="刘耀文相关节目榜单">
-            <div class="lyw-table-row lyw-table-head" role="row">
-              <span class="lyw-program-name" role="columnheader">节目</span>
-              <span role="columnheader">蓝鹰</span>
-              <span role="columnheader">骨朵 GDI</span>
-              <span role="columnheader">云合市占</span>
-            </div>
-            <div class="lyw-table-row" role="row">
-              <span class="lyw-program-name" role="rowheader">声生不息</span>
-              <span class="lyw-cell" data-lyw-cell="program_shengsheng_lanying">-</span>
-              <span class="lyw-cell" data-lyw-cell="program_shengsheng_guduo">-</span>
-              <span class="lyw-cell" data-lyw-cell="program_shengsheng_yunhe">-</span>
-            </div>
-            <div class="lyw-table-row" role="row">
-              <span class="lyw-program-name" role="rowheader">宇闪2</span>
-              <span class="lyw-cell" data-lyw-cell="program_yushan2_lanying">-</span>
-              <span class="lyw-cell" data-lyw-cell="program_yushan2_guduo">-</span>
-              <span class="lyw-cell" data-lyw-cell="program_yushan2_yunhe">-</span>
-            </div>
-          </div>
-          <p class="fine" id="lywProgramNote">榜单日期读取中…</p>
-        </article>
-
-        <div class="source-groups">
-          <article class="card source-group">
-            <div class="source-group-head">
-              <h3>平台热度</h3>
-              <span>6 个源</span>
-            </div>
-            <ul class="source-list">
-              <li class="source-item" data-source-key="iqiyi_heat">
-                <div class="source-top"><span class="source-name">爱奇艺站内热度</span><span class="badge badge-login">需登录</span></div>
-                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：爱奇艺</span></div>
-              </li>
-              <li class="source-item" data-source-key="maoyan_heat">
-                <div class="source-top"><span class="source-name">猫眼热度</span><span class="badge badge-ok">已接入</span></div>
-                <div class="source-meta"><span class="source-value is-real">第 5</span><span class="source-update">更新于 2026-12-07</span><span class="source-from">来源：<a href="https://weibo.com/u/5585973943" target="_blank" rel="noopener">猫眼专业版 ·《声生不息》</a></span></div>
-              </li>
-              <li class="source-item" data-source-key="lighthouse_share">
-                <div class="source-top"><span class="source-name">灯塔播放市占</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：灯塔专业版</span></div>
-              </li>
-              <li class="source-item" data-source-key="yunhe_share">
-                <div class="source-top"><span class="source-name">云合播放市占</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
-              </li>
-              <li class="source-item" data-source-key="yushan_yunhe">
-                <div class="source-top"><span class="source-name">宇闪云合个页</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
-              </li>
-              <li class="source-item" data-source-key="shengsheng_yunhe">
-                <div class="source-top"><span class="source-name">声生不息云合个页</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：云合数据</span></div>
-              </li>
-            </ul>
-          </article>
-
-          <article class="card source-group">
-            <div class="source-group-head">
-              <h3>社交话题</h3>
-              <span>5 个源</span>
-            </div>
-            <ul class="source-list">
-              <li class="source-item" data-source-key="weibo_topic_index">
-                <div class="source-top"><span class="source-name">微博综艺热度指数</span><span class="badge badge-login">需登录</span></div>
-                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：微博</span></div>
-              </li>
-              <li class="source-item" data-source-key="douyin_heat">
-                <div class="source-top"><span class="source-name">抖音综艺热度</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：抖音</span></div>
-              </li>
-              <li class="source-item" data-source-key="douyin_topic_views">
-                <div class="source-top"><span class="source-name">抖音话题播放量</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：抖音</span></div>
-              </li>
-              <li class="source-item" data-source-key="xhs_yushan">
-                <div class="source-top"><span class="source-name">小红书宇闪话题</span><span class="badge badge-login">需登录</span></div>
-                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：小红书</span></div>
-              </li>
-              <li class="source-item" data-source-key="xhs_shengsheng">
-                <div class="source-top"><span class="source-name">小红书声生不息话题</span><span class="badge badge-login">需登录</span></div>
-                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：小红书</span></div>
-              </li>
-            </ul>
-          </article>
-
-          <article class="card source-group">
-            <div class="source-group-head">
-              <h3>榜单指数</h3>
-              <span>3 个源</span>
-            </div>
-            <ul class="source-list">
-              <li class="source-item" data-source-key="vlinkage">
-                <div class="source-top"><span class="source-name">Vlinkage</span><span class="badge badge-ok">已接入</span></div>
-                <div class="source-meta"><span class="source-value is-real">68.96 · 第 1</span><span class="source-update">更新于 2026-12-04</span><span class="source-from">来源：<a href="https://weibo.com/u/2041291667" target="_blank" rel="noopener">Vlinkage 综艺播放指数 ·《声生不息》</a></span></div>
-              </li>
-              <li class="source-item" data-source-key="blue_eagle">
-                <div class="source-top"><span class="source-name">美兰德（蓝鹰）</span><span class="badge badge-ok">已接入</span></div>
-                <div class="source-meta"><span class="source-value is-real">83.98 · 第 8</span><span class="source-update">更新于 2026-12-08</span><span class="source-from">来源：<a href="https://bigdata.cmmrmedia.com" target="_blank" rel="noopener">蓝鹰 ·《声生不息》</a></span></div>
-              </li>
-              <li class="source-item" data-source-key="baidu_index">
-                <div class="source-top"><span class="source-name">百度指数</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：百度指数</span></div>
-              </li>
-            </ul>
-            <p class="fine" id="blueEagleNote">蓝鹰日榜每天上午更新一次；T+1 数据，更新不及时时保留上次内容。</p>
-          </article>
-        </div>
-
-        <div class="other-records">
-          <div class="other-head">
-            <h3>小红书日榜</h3>
-            <span>未接入 · 不计入 14 个源</span>
-          </div>
-          <div class="other-grid">
-            <article class="card mini-record">
-              <div class="mini-record-head">
-                <h4>小红书日榜</h4>
-                <span class="tag">未接入</span>
-              </div>
-              <ul class="record-list">
-                <li><span class="record-name">宇宙闪烁请注意2 话题</span><span class="record-value">-</span></li>
-                <li><span class="record-name">声生不息 话题</span><span class="record-value">-</span></li>
-              </ul>
-              <p class="fine">日榜需登录，暂不抓取；仅保留栏目。</p>
+              <p class="rank-empty">官方榜单接口参数尚未调通，先留空位；不估算、不补数。</p>
+              <p class="fine">来源：芒果榜单（top.bz.mgtv.com）</p>
             </article>
           </div>
+
+          <div class="data-section-label"><h3>第三方指数</h3><span>行业常用口径 · 拿不到显示「-」</span></div>
+          <article class="card index-card">
+            <div class="index-program"><span>宇宙闪烁请注意2</span><i>爱奇艺</i></div>
+            <div class="index-grid">
+              <div class="index-item"><span>云合市占</span><b data-index-cell="yushan2:yunhe">-</b></div>
+              <div class="index-item"><span>骨朵 GDI</span><b data-index-cell="yushan2:guduo">-</b></div>
+              <div class="index-item"><span>猫眼热度</span><b data-index-cell="yushan2:maoyan">-</b></div>
+              <div class="index-item"><span>Vlinkage</span><b data-index-cell="yushan2:vlinkage">-</b></div>
+              <div class="index-item"><span>蓝鹰</span><b data-index-cell="yushan2:lanying">-</b></div>
+            </div>
+            <p class="fine">公开节目页：<a href="https://www.iqiyi.com/a_1qa82m2hda9.html" target="_blank" rel="noopener">去爱奇艺节目页</a></p>
+          </article>
+
+          <article class="card index-card">
+            <div class="index-program"><span>声生不息 · 天涯共此时</span><i>芒果TV</i></div>
+            <div class="index-grid">
+              <div class="index-item"><span>云合市占</span><b data-index-cell="shengsheng:yunhe">-</b></div>
+              <div class="index-item"><span>骨朵 GDI</span><b data-index-cell="shengsheng:guduo">-</b></div>
+              <div class="index-item"><span>猫眼热度</span><b data-index-cell="shengsheng:maoyan">-</b></div>
+              <div class="index-item"><span>Vlinkage</span><b data-index-cell="shengsheng:vlinkage">-</b></div>
+              <div class="index-item"><span>蓝鹰</span><b data-index-cell="shengsheng:lanying">-</b></div>
+            </div>
+            <p class="fine">公开节目页：<a href="https://www.mgtv.com/h/918293.html" target="_blank" rel="noopener">去芒果节目页</a></p>
+          </article>
+          <p class="fine" id="indexTableFoot">数值按各榜公开口径，带日期的是最近一次公开值；未接入的显示「-」，不估算、不补数。</p>
+
+          <p class="data-note-line">已接入：爱奇艺站内热度 / 风云榜名次 · 猫眼（名次）· Vlinkage · 蓝鹰 ｜ 待接入：云合市占 · 骨朵 GDI · 芒果榜单</p>
         </div>
-        </div><!-- /数据 · 综艺 -->
 
         <div class="data-panel" data-data-panel="music" hidden>
           <section class="lyw-music" aria-labelledby="lywMusicTitle">
@@ -5124,6 +5038,7 @@
       if (Array.isArray(data[group])) sources = sources.concat(data[group]);
     });
     sources.forEach(updateSource);
+    renderIndexTable(data);
     if (Array.isArray(data.programs)) data.programs.forEach(updateProgram);
     if (Array.isArray(data.letters)) {
       data.letters.forEach(updateLetter);
@@ -5135,7 +5050,7 @@
     maybeShowUpdateNotice(data);
 
     var connected = sources.filter(function (s) { return s && s.status === 'connected'; }).length;
-    outboundSub.textContent = '综艺与音乐分区 · 14 个源 · ' + connected + ' 项已接入';
+    outboundSub.textContent = '站内榜 + 第三方指数 · ' + connected + ' 项已接入';
 
     var meta = data.meta && typeof data.meta === 'object' ? data.meta : {};
     var statusText = '公开数据整理';
@@ -5145,6 +5060,90 @@
     }
     dataStatus.textContent = statusText;
   }
+  /* ---------- 综艺：第三方指数 ---------- */
+  var INDEX_CELL_MAP = {
+    'yushan2:yunhe': 'yushan_yunhe',
+    'yushan2:maoyan': '',
+    'yushan2:vlinkage': '',
+    'yushan2:lanying': '',
+    'shengsheng:yunhe': 'shengsheng_yunhe',
+    'shengsheng:maoyan': 'maoyan_heat',
+    'shengsheng:vlinkage': 'vlinkage',
+    'shengsheng:lanying': 'blue_eagle'
+  };
+  function renderIndexTable(data) {
+    var pool = {};
+    ['platform_heat', 'social_topics', 'indices'].forEach(function (group) {
+      if (!Array.isArray(data[group])) return;
+      data[group].forEach(function (item) {
+        if (item && item.key) pool[item.key] = item;
+      });
+    });
+    Object.keys(INDEX_CELL_MAP).forEach(function (slot) {
+      var cell = document.querySelector('[data-index-cell="' + slot + '"]');
+      if (!cell) return;
+      var item = pool[INDEX_CELL_MAP[slot]];
+      var text = item ? displayValue(item) : '-';
+      cell.textContent = text && text !== '' ? text : '-';
+      cell.title = item && item.updated_at ? '更新于 ' + fmtUpdated(item.updated_at) : '';
+    });
+  }
+
+  /* ---------- 综艺：爱奇艺风云榜 ---------- */
+  var IQIYI_RANK_URL = './iqiyi-rank.json';
+  function rankHm(iso) {
+    var t = Date.parse(iso || '');
+    if (!isFinite(t)) return '';
+    var d = new Date(t + 8 * 3600 * 1000);
+    var h = d.getUTCHours();
+    var m = d.getUTCMinutes();
+    return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
+  }
+  function renderIqiyiRank(data) {
+    var list = document.getElementById('iqiyiRankList');
+    var tag = document.getElementById('iqiyiRankTag');
+    if (!list) return;
+    var all = data && Array.isArray(data.items) ? data.items : [];
+    var items = all.slice(0, 10);
+    if (!items.length) {
+      list.innerHTML = '<li class="rank-empty">暂时没拿到榜单；保留空位，不补数。</li>';
+      if (tag) {
+        tag.className = 'rank-tag is-muted';
+        tag.textContent = '暂不可用';
+      }
+      return;
+    }
+    function rankLi(item) {
+      var self = /宇宙闪烁请注意/.test(item.title || '');
+      return '<li' + (self ? ' class="is-self"' : '') + '>' +
+        '<span class="rank-no">' + (Number(item.rank) || '-') + '</span>' +
+        '<span class="rank-name" title="' + esc(item.title) + '">' + esc(item.title) + '</span>' +
+        '</li>';
+    }
+    var html = items.map(rankLi).join('');
+    for (var i = 10; i < all.length; i++) {
+      if (/宇宙闪烁请注意/.test(all[i].title || '')) {
+        html += '<li class="rank-gap">⋯</li>' + rankLi(all[i]);
+        break;
+      }
+    }
+    list.innerHTML = html;
+    if (tag) {
+      tag.className = 'rank-tag';
+      tag.textContent = data.updatedAt ? '更新 ' + rankHm(data.updatedAt) : '已更新';
+    }
+  }
+  function loadIqiyiRank() {
+    if (!window.fetch) return Promise.resolve();
+    return fetch(IQIYI_RANK_URL, { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('rank ' + response.status);
+        return response.json();
+      })
+      .then(renderIqiyiRank)
+      .catch(function () { renderIqiyiRank(null); });
+  }
+
   function loadExternalData() {
     if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
     return fetch(DATA_URL, { cache: 'no-store' })
@@ -5900,6 +5899,7 @@
   loadExternalData().then(loadLiveData, loadLiveData);
   loadLywMetrics();
   loadHotrise();
+  loadIqiyiRank();
 
 })();
 </script>
