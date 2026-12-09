@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * 爱奇艺公开数据整理：弹幕量与评论量。
+ * 爱奇艺公开数据整理：弹幕量、评论量与站内热度。
  *
  * 只读取公开页面与公开接口，不登录、不带账号信息。
  * 频率约束：
  *   - 评论：同一内容最多每 25 分钟一次；访问受限后至少 6 小时内不重试；
  *   - 弹幕：同一内容 6 小时内最多一次；
+ *   - 热度：每 25 分钟最多采一次，历史保留 30 天，用于页面曲线；
  *   - 所有请求串行，间隔 2.5–4 秒；403 / 风控一律视为“没有拿到数据”，
  *     保留上一次的真实数值，不估算、不补数。
  *
@@ -26,6 +27,9 @@ const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
 const DANMAKU_TTL = 6 * 60 * 60 * 1000;
 const COMMENT_TTL = 25 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
+const HEAT_TTL = 25 * 60 * 1000;
+const HEAT_KEEP_MS = 30 * 24 * 60 * 60 * 1000;
+const HEAT_MAX_POINTS = 2880;
 const MAX_DANMAKU_PAGES = 24;
 const MAX_ITEMS = 4;
 const args = new Set(process.argv.slice(2));
@@ -378,6 +382,36 @@ async function fetchComments(tvId) {
   return asNumber(data && data.data && data.data.totalCount);
 }
 
+/* ---------- 站内热度：节目页公开值 ---------- */
+function parseHeat(html) {
+  const text = String(html || '');
+  let m = text.match(/album-hot[\s\S]{0,160}?热度\s*([0-9][0-9,]*(?:\.[0-9]+)?\s*万?)/);
+  if (!m) m = text.match(/热度\s*([0-9][0-9,]*(?:\.[0-9]+)?\s*万?)/);
+  if (!m) return null;
+  let raw = m[1].replace(/[,\s]/g, '');
+  let scale = 1;
+  if (/万$/.test(raw)) {
+    raw = raw.replace(/万$/, '');
+    scale = 10000;
+  }
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= 0 ? Math.round(n * scale) : null;
+}
+async function fetchHeat() {
+  const res = await get(ALBUM_URL, { headers: { referer: 'https://www.iqiyi.com/' } });
+  if (!res.ok) throw new Error('heat HTTP ' + res.status);
+  const value = parseHeat(await res.text());
+  if (value === null) throw new Error('heat not found');
+  return value;
+}
+function trimHeat(list) {
+  const cutoff = Date.now() - HEAT_KEEP_MS;
+  return list
+    .filter((p) => p && Number.isFinite(Date.parse(p.t)) && Number.isFinite(Number(p.v)) && Date.parse(p.t) >= cutoff)
+    .sort((a, b) => Date.parse(a.t) - Date.parse(b.t))
+    .slice(-HEAT_MAX_POINTS);
+}
+
 /* ---------- 单项采集 ---------- */
 function previousFor(prevItem, tvId) {
   if (!prevItem) return null;
@@ -546,6 +580,27 @@ async function main() {
   ys2.commentsTotal = commentsAgg.total;
   ys2.danmakuCovered = danmakuAgg.covered;
   ys2.commentsCovered = commentsAgg.covered;
+
+  const prevHeat = trimHeat(Array.isArray(prevYs2 && prevYs2.heatHistory) ? prevYs2.heatHistory : []);
+  let heatHistory = prevHeat;
+  const lastHeat = heatHistory.length ? heatHistory[heatHistory.length - 1] : null;
+  if (lastHeat && Date.now() - Date.parse(lastHeat.t) < HEAT_TTL) {
+    ys2.heat = Number(lastHeat.v);
+    ys2.heatCapturedAt = lastHeat.t;
+    log('热度在 ' + Math.round(HEAT_TTL / 60000) + ' 分钟窗口内，跳过');
+  } else {
+    try {
+      const value = await fetchHeat();
+      heatHistory = trimHeat(heatHistory.concat([{ t: nowIso(), v: value }]));
+      ys2.heat = value;
+      ys2.heatCapturedAt = heatHistory[heatHistory.length - 1].t;
+    } catch (e) {
+      ys2.heat = lastHeat ? Number(lastHeat.v) : (prevYs2 && typeof prevYs2.heat === 'number' ? prevYs2.heat : null);
+      ys2.heatCapturedAt = lastHeat ? lastHeat.t : (prevYs2 && prevYs2.heatCapturedAt) || null;
+      log('热度失败：' + e.message);
+    }
+  }
+  ys2.heatHistory = heatHistory;
 
   const payload = {
     updatedAt: nowIso(),

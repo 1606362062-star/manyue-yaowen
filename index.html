@@ -2862,6 +2862,23 @@
   body.theme-b .goal-episode select { flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 3px 7px; border: 1px solid rgba(198, 200, 204, .8); border-radius: 8px; background: rgba(255, 255, 255, .78); color: #3c3f43; font-size: 10px; }
   body.theme-b .goal-hint, body.theme-b .goal-total { margin: 6px 0 0; color: #8b8e93; font-size: 9px; line-height: 1.55; }
   body.theme-b .goal-total { color: #9a9da2; }
+  /* 爱奇艺热度曲线 */
+  .goal-heat { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(198, 200, 204, .7); }
+  .goal-heat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .goal-heat-title { color: var(--site-muted, #8b8e93); font-size: 9.5px; letter-spacing: .04em; }
+  .goal-heat-tabs { display: flex; gap: 4px; }
+  .goal-heat-tabs button {
+    min-height: 24px; padding: 2px 10px;
+    border: 1px solid rgba(198, 200, 204, .9); border-radius: 999px;
+    background: rgba(255, 255, 255, .7); color: #6d7075;
+    font-size: 9.5px; line-height: 1.5; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+  }
+  .goal-heat-tabs button.is-on { background: rgba(34, 36, 39, .08); border-color: transparent; color: #2a2c30; font-weight: 600; }
+  .goal-heat svg { display: block; width: 100%; height: auto; margin-top: 2px; }
+  .goal-heat-empty { margin: 4px 0 0; color: #9a9da2; font-size: 9px; line-height: 1.6; }
+  .goal-heat-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin-top: 1px; color: #9a9da2; font-size: 8.5px; line-height: 1.6; }
+  .goal-heat-foot b { color: #3c3f43; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
   body.theme-b .accounts-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(198, 200, 204, .45); }
 
   /* 实时热点补充 */
@@ -3114,7 +3131,7 @@
               </div>
               <span class="tag" id="goalsTag">读取中</span>
             </div>
-            <p class="goal-freshness"><span>更新频率</span>评论约 30 分钟 · 弹幕约 6 小时 · 节目列表每 30 分钟检查</p>
+            <p class="goal-freshness"><span>更新频率</span>评论 / 热度约 30 分钟 · 弹幕约 6 小时 · 节目列表每 30 分钟检查</p>
             <div class="goal-list" id="goalList">
               <p class="goal-empty">读取中…</p>
             </div>
@@ -3874,6 +3891,7 @@
   var goalMetrics = null;
   var goalsCache = null;
   var goalSelection = {};
+  var goalHeatRange = {};
 
   function goalNumber(value) {
     var n = Number(value);
@@ -3940,6 +3958,99 @@
     return '<label class="goal-episode"><span>' + esc(label) + '</span>' +
       '<select data-goal-episode="' + esc(goal.metric) + '">' + options + '</select></label>';
   }
+  /* ---------- 站内热度曲线 ---------- */
+  function heatBj(ms) { return new Date(ms + 8 * 3600 * 1000); }
+  function heatPad(n) { return n < 10 ? '0' + n : String(n); }
+  function heatClock(ms, withDate) {
+    var d = heatBj(ms);
+    var hm = heatPad(d.getUTCHours()) + ':' + heatPad(d.getUTCMinutes());
+    if (!withDate) return hm;
+    return heatPad(d.getUTCMonth() + 1) + '-' + heatPad(d.getUTCDate()) + ' ' + hm;
+  }
+  function heatCutoff(range) {
+    if (range === '7d') return Date.now() - 7 * 24 * 3600 * 1000;
+    var bj = heatBj(Date.now());
+    return Date.UTC(bj.getUTCFullYear(), bj.getUTCMonth(), bj.getUTCDate()) - 8 * 3600 * 1000;
+  }
+  function heatSeries(metric, range) {
+    var list = metric && Array.isArray(metric.heatHistory) ? metric.heatHistory : [];
+    var cutoff = heatCutoff(range);
+    var out = [];
+    list.forEach(function (p) {
+      var t = Date.parse(p && p.t);
+      var v = Number(p && p.v);
+      if (isFinite(t) && isFinite(v) && t >= cutoff) out.push({ t: t, v: v });
+    });
+    out.sort(function (a, b) { return a.t - b.t; });
+    return out;
+  }
+  function heatSvg(pts) {
+    var W = 320, H = 104, L = 32, R = 8, T = 8, B = 18;
+    var iw = W - L - R, ih = H - T - B;
+    var min = pts[0].v, max = pts[0].v, i;
+    for (i = 1; i < pts.length; i++) {
+      if (pts[i].v < min) min = pts[i].v;
+      if (pts[i].v > max) max = pts[i].v;
+    }
+    var pad = Math.max(2, Math.round((max - min) * 0.15));
+    var lo = min - pad, hi = max + pad;
+    if (hi - lo < 2) hi = lo + 2;
+    var t0 = pts[0].t, t1 = pts[pts.length - 1].t;
+    if (t1 - t0 < 60000) t0 = t1 - 60000;
+    function X(t) { return L + (t - t0) / (t1 - t0) * iw; }
+    function Y(v) { return T + ih - (v - lo) / (hi - lo) * ih; }
+    var line = [];
+    var area = ['M' + X(pts[0].t).toFixed(1) + ' ' + Y(pts[0].v).toFixed(1)];
+    for (i = 0; i < pts.length; i++) {
+      var px = X(pts[i].t).toFixed(1), py = Y(pts[i].v).toFixed(1);
+      line.push(px + ',' + py);
+      if (i > 0) area.push('L' + px + ' ' + py);
+    }
+    var baseY = (T + ih).toFixed(1);
+    area.push('L' + X(pts[pts.length - 1].t).toFixed(1) + ' ' + baseY);
+    area.push('L' + X(pts[0].t).toFixed(1) + ' ' + baseY + 'Z');
+    var grid = '';
+    for (i = 0; i < 3; i++) {
+      var val = lo + (hi - lo) * i / 2;
+      var gy = Y(val).toFixed(1);
+      grid += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="rgba(141,150,162,.22)" stroke-width="0.8" />';
+      grid += '<text x="' + (L - 4) + '" y="' + (Number(gy) + 2.6).toFixed(1) + '" text-anchor="end" font-size="7.5" fill="#9a9da2">' + Math.round(val) + '</text>';
+    }
+    var multiDay = t1 - t0 > 20 * 3600 * 1000;
+    var labels = '<text x="' + L + '" y="' + (H - 4) + '" font-size="7.5" fill="#9a9da2">' + heatClock(t0, multiDay) + '</text>' +
+      '<text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end" font-size="7.5" fill="#9a9da2">' + heatClock(t1, multiDay) + '</text>';
+    var last = pts[pts.length - 1];
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="爱奇艺站内热度曲线">' +
+      grid +
+      '<path d="' + area.join(' ') + '" fill="rgba(58,61,65,.10)" stroke="none" />' +
+      '<polyline points="' + line.join(' ') + '" fill="none" stroke="#3a3d41" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />' +
+      '<circle cx="' + X(last.t).toFixed(1) + '" cy="' + Y(last.v).toFixed(1) + '" r="2.3" fill="#3a3d41" />' +
+      labels +
+      '</svg>';
+  }
+  function goalHeatBlock(goal, metric) {
+    if (!metric || !Array.isArray(metric.heatHistory) || !metric.heatHistory.length) return '';
+    var key = goal.metric || '';
+    var range = goalHeatRange[key] === '7d' ? '7d' : 'today';
+    var pts = heatSeries(metric, range);
+    var latest = pts.length ? pts[pts.length - 1] : null;
+    var html = '<div class="goal-heat" data-goal-heat="' + esc(key) + '">' +
+      '<div class="goal-heat-head"><span class="goal-heat-title">爱奇艺站内热度曲线</span>' +
+      '<div class="goal-heat-tabs">' +
+      '<button type="button" data-heat-goal="' + esc(key) + '" data-heat-range="today"' + (range === 'today' ? ' class="is-on"' : '') + '>今日</button>' +
+      '<button type="button" data-heat-goal="' + esc(key) + '" data-heat-range="7d"' + (range === '7d' ? ' class="is-on"' : '') + '>近7天</button>' +
+      '</div></div>';
+    if (pts.length < 2) {
+      html += '<p class="goal-heat-empty">曲线正在积累：已记录 ' + pts.length + ' 个点，每 30 分钟补一个，几个小时后自动成线。</p>';
+    } else {
+      html += heatSvg(pts);
+    }
+    html += '<div class="goal-heat-foot"><span>最新 <b>' + (latest ? goalFormat(latest.v) : '-') + '</b></span><span>' +
+      (latest ? esc(heatClock(latest.t, true)) : '等待首个采样') + ' · 每 30 分钟采集</span></div>';
+    html += '</div>';
+    return html;
+  }
+
   function renderGoals(data) {
     var tag = document.getElementById('goalsTag');
     var list = document.getElementById('goalList');
@@ -4015,6 +4126,7 @@
       var totalLine = episodes.length > 1 && totalParts.length
         ? '<p class="goal-total">已接入 ' + episodes.length + ' 项合计：' + totalParts.join(' · ') + '</p>'
         : '';
+      var heatBlock = goalHeatBlock(goal, metric);
       return '<article class="card goal-card">' +
         '<div class="goal-top"><h4 class="goal-name">' + esc(goal.name) + '</h4>' +
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
@@ -4029,11 +4141,19 @@
         hint +
         '<div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
         '<div class="goal-meta"><span>' + ladder + '</span>' + link + '</div>' +
+        heatBlock +
         '</article>';
     }).join('');
     Array.prototype.forEach.call(list.querySelectorAll('select[data-goal-episode]'), function (select) {
       select.addEventListener('change', function () {
         goalSelection[select.getAttribute('data-goal-episode')] = select.value;
+        renderGoals(goalsCache);
+      });
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('button[data-heat-range]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-heat-goal') || '';
+        goalHeatRange[key] = btn.getAttribute('data-heat-range') === '7d' ? '7d' : 'today';
         renderGoals(goalsCache);
       });
     });
