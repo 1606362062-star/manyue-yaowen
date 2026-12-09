@@ -3254,12 +3254,12 @@
               <span class="tag tag-est program-tag">推算排播</span>
             </div>
             <p class="program-value">-</p>
-            <p class="program-note">公开榜单仅列前 20 名，本节目不在其中；站内热度等指标未接入。排播按图 2 追综日历推算：12-12 起每周六 12:00 正片上集、周日 12:00 正片下集，周一至周五衍生 / 花絮 / 游戏 / 抢先看。</p>
+            <p class="program-note">公开榜单仅列前 20 名，本节目不在其中；站内热度等指标未接入。排期来自公开追综日历整理：12-12 起每周六 12:00 正片上集、周日 12:00 正片下集，周一至周五衍生 / 花絮 / 游戏 / 抢先看，实际以官方上线为准。</p>
             <div class="program-actions">
               <a class="btn btn-ghost program-link" href="https://www.iqiyi.com/a_1qa82m2hda9.html" target="_blank" rel="noopener">去爱奇艺节目页</a>
               <span class="fine-inline">官方节目页</span>
             </div>
-            <p class="program-updated">更新于 2026-12-09 · 来源：公开榜单核对 / 图 2 追综日历推算</p>
+            <p class="program-updated">更新于 2026-12-09 · 来源：公开榜单核对 / 公开追综日历整理</p>
           </article>
 
           <article class="card program-card" data-program="shengsheng">
@@ -3937,10 +3937,11 @@
         ? '<a href="' + esc(String(goal.link)) + '" target="_blank" rel="noopener">去' + esc(goal.platform || '平台') + '</a>'
         : '<span>链接待补充</span>';
       var episode = metric && metric.episodeTitle ? '<p class="goal-sub">' + esc(metric.episodeTitle) + '</p>' : '';
-      var metricsRow = metric
-        ? '<div class="goal-metrics"><span>弹幕量 <b>' + metricValue(metric.danmaku) + '</b></span>' +
-          '<span>评论量 <b>' + metricValue(metric.comments) + '</b></span>' +
-          (goalCaptured(metric.capturedAt) ? '<span class="goal-captured">' + esc(goalCaptured(metric.capturedAt)) + '</span>' : '') +
+      var captured = metric ? goalCaptured(metric.capturedAt) : '';
+      var metricsRow = goal.metric
+        ? '<div class="goal-metrics"><span>弹幕量 <b>' + metricValue(metric ? metric.danmaku : null) + '</b></span>' +
+          '<span>评论量 <b>' + metricValue(metric ? metric.comments : null) + '</b></span>' +
+          '<span class="goal-captured">' + (captured ? esc(captured) : '数据接入中') + '</span>' +
           '</div>'
         : '';
       return '<article class="card goal-card">' +
@@ -4180,7 +4181,7 @@
 
 
   /* ---------- Calendar ---------- */
-  var YS2_NOTE = '按图 2 追综日历推算，实际以官宣为准。';
+  var YS2_NOTE = '排期来自公开追综日历整理，实际以官方上线为准。';
   var YS2_LINK = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
   var SSBX_LINK = 'https://www.mgtv.com/h/918293.html';
   function ys2(date, time, label, short) {
@@ -4369,7 +4370,8 @@
       Array.prototype.forEach.call(cell.querySelectorAll('.event-pill'), function (pill) {
         pill.addEventListener('click', function (event) {
           event.stopPropagation();
-          selectDate(dateStr, pill.dataset.eventId);
+          var pillCell = pill.closest('.cal-cell');
+          selectDate(pillCell ? pillCell.dataset.date : dateStr, pill.dataset.eventId);
         });
       });
       calGrid.appendChild(cell);
