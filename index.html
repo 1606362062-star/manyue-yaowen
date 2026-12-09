@@ -687,6 +687,28 @@
     color: var(--site-muted);
   }
   .fine-inline { font-size: 10.5px; color: var(--site-muted); }
+  .goal-freshness {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 2px 0 12px;
+    padding: 6px 10px;
+    border: 1px solid var(--site-border);
+    border-radius: 10px;
+    background: var(--site-surface);
+    color: var(--site-muted);
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .goal-freshness span {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(141, 150, 162, .14);
+    color: var(--site-fg);
+    font-size: 9px;
+    letter-spacing: .04em;
+  }
 
   /* ---------- Outbound ---------- */
   .program-grid {
@@ -3092,6 +3114,7 @@
               </div>
               <span class="tag" id="goalsTag">读取中</span>
             </div>
+            <p class="goal-freshness"><span>更新频率</span>评论约 30 分钟 · 弹幕约 6 小时 · 节目列表每 30 分钟检查</p>
             <div class="goal-list" id="goalList">
               <p class="goal-empty">读取中…</p>
             </div>
