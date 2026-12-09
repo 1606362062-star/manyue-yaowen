@@ -2846,6 +2846,10 @@
   body.theme-b .goal-metrics { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 8px 0 2px; color: #5d6064; font-size: 10px; line-height: 1.6; }
   body.theme-b .goal-metrics b { color: #2a2c30; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
   body.theme-b .goal-captured { margin-left: auto; color: #9a9da2; font-size: 8.5px; }
+  body.theme-b .goal-episode { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; color: #8b8e93; font-size: 9.5px; line-height: 1.5; }
+  body.theme-b .goal-episode select { flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 3px 7px; border: 1px solid rgba(198, 200, 204, .8); border-radius: 8px; background: rgba(255, 255, 255, .78); color: #3c3f43; font-size: 10px; }
+  body.theme-b .goal-hint, body.theme-b .goal-total { margin: 6px 0 0; color: #8b8e93; font-size: 9px; line-height: 1.55; }
+  body.theme-b .goal-total { color: #9a9da2; }
   body.theme-b .accounts-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(198, 200, 204, .45); }
 
   /* 实时热点补充 */
@@ -3855,6 +3859,8 @@
   var GOALS_URL = './goals.json';
   var IQIYI_METRICS_URL = './iqiyi-metrics.json';
   var goalMetrics = null;
+  var goalsCache = null;
+  var goalSelection = {};
 
   function goalNumber(value) {
     var n = Number(value);
@@ -3887,10 +3893,45 @@
   function metricValue(value) {
     return typeof value === 'number' && isFinite(value) && value >= 0 ? goalFormat(value) : '-';
   }
+  function metricEpisodes(metric) {
+    if (!metric) return [];
+    if (Array.isArray(metric.episodes) && metric.episodes.length) {
+      return metric.episodes.filter(function (ep) {
+        return ep && (ep.tvId || typeof ep.danmaku === 'number' || typeof ep.comments === 'number');
+      });
+    }
+    if (metric.tvId || typeof metric.danmaku === 'number' || typeof metric.comments === 'number') return [metric];
+    return [];
+  }
+  function episodeKey(ep, index) {
+    return String((ep && (ep.key || ep.tvId)) || ('ep-' + index));
+  }
+  function pickEpisode(goal, metric) {
+    var eps = metricEpisodes(metric);
+    if (!eps.length) return null;
+    var wanted = goal && goal.metric ? goalSelection[goal.metric] : '';
+    var i;
+    for (i = 0; i < eps.length; i++) {
+      if (episodeKey(eps[i], i) === wanted) return { ep: eps[i], index: i };
+    }
+    return { ep: eps[0], index: 0 };
+  }
+  function goalEpisodeSelect(goal, metric, eps, selectedIndex) {
+    if (!goal || !goal.metric || eps.length < 2) return '';
+    var options = eps.map(function (ep, index) {
+      var text = ep.label || ep.title || ('第 ' + (index + 1) + ' 期');
+      return '<option value="' + esc(episodeKey(ep, index)) + '"' +
+        (index === selectedIndex ? ' selected' : '') + '>' + esc(text) + '</option>';
+    }).join('');
+    var label = metric && metric.selectorLabel ? metric.selectorLabel : '期数';
+    return '<label class="goal-episode"><span>' + esc(label) + '</span>' +
+      '<select data-goal-episode="' + esc(goal.metric) + '">' + options + '</select></label>';
+  }
   function renderGoals(data) {
     var tag = document.getElementById('goalsTag');
     var list = document.getElementById('goalList');
     if (!tag || !list) return;
+    goalsCache = data;
     var goals = data && Array.isArray(data.goals) ? data.goals.filter(function (g) { return g && g.name; }) : [];
     if (!goals.length) {
       tag.className = 'tag';
@@ -3902,10 +3943,14 @@
     tag.textContent = goals.length + ' 项';
     list.innerHTML = goals.map(function (goal) {
       var metric = goalMetric(goal);
+      var episodes = metricEpisodes(metric);
+      var picked = pickEpisode(goal, metric);
+      var selected = picked ? picked.ep : null;
+      var selectedIndex = picked ? picked.index : -1;
       var steps = goalSteps(goal);
       var rawCurrent = goal.current;
-      if ((rawCurrent === null || rawCurrent === '' || typeof rawCurrent === 'undefined') && metric && typeof metric.danmaku === 'number') {
-        rawCurrent = metric.danmaku;
+      if ((rawCurrent === null || rawCurrent === '' || typeof rawCurrent === 'undefined') && selected && typeof selected.danmaku === 'number') {
+        rawCurrent = selected.danmaku;
       }
       var current = Number(rawCurrent);
       var hasCurrent = rawCurrent !== null && rawCurrent !== '' && typeof rawCurrent !== 'undefined' && isFinite(current) && current >= 0;
@@ -3936,27 +3981,49 @@
       var link = /^https?:\/\//i.test(String(goal.link || ''))
         ? '<a href="' + esc(String(goal.link)) + '" target="_blank" rel="noopener">去' + esc(goal.platform || '平台') + '</a>'
         : '<span>链接待补充</span>';
-      var episode = metric && metric.episodeTitle ? '<p class="goal-sub">' + esc(metric.episodeTitle) + '</p>' : '';
-      var captured = metric ? goalCaptured(metric.capturedAt) : '';
+      var episode = selected && selected.title ? '<p class="goal-sub">' + esc(selected.title) + '</p>' : '';
+      var captured = selected ? goalCaptured(selected.capturedAt) : '';
       var metricsRow = goal.metric
-        ? '<div class="goal-metrics"><span>弹幕量 <b>' + metricValue(metric ? metric.danmaku : null) + '</b></span>' +
-          '<span>评论量 <b>' + metricValue(metric ? metric.comments : null) + '</b></span>' +
+        ? '<div class="goal-metrics"><span>弹幕量 <b>' + metricValue(selected ? selected.danmaku : null) + '</b></span>' +
+          '<span>评论量 <b>' + metricValue(selected ? selected.comments : null) + '</b></span>' +
           '<span class="goal-captured">' + (captured ? esc(captured) : '数据接入中') + '</span>' +
           '</div>'
+        : '';
+      var selector = goalEpisodeSelect(goal, metric, episodes, selectedIndex);
+      var hintParts = [];
+      if (metric && metric.note) hintParts.push(metric.note);
+      if (selected && selected.note) hintParts.push(selected.note);
+      var hint = hintParts.length
+        ? '<p class="goal-hint">' + esc(hintParts.filter(function (text, index, all) { return all.indexOf(text) === index; }).join(' ')) + '</p>'
+        : '';
+      var totalParts = [];
+      if (metric && typeof metric.danmakuTotal === 'number') totalParts.push('弹幕 ' + metricValue(metric.danmakuTotal));
+      if (metric && typeof metric.commentsTotal === 'number') totalParts.push('评论 ' + metricValue(metric.commentsTotal));
+      var totalLine = episodes.length > 1 && totalParts.length
+        ? '<p class="goal-total">已接入 ' + episodes.length + ' 项合计：' + totalParts.join(' · ') + '</p>'
         : '';
       return '<article class="card goal-card">' +
         '<div class="goal-top"><h4 class="goal-name">' + esc(goal.name) + '</h4>' +
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
+        selector +
         episode +
         '<div class="goal-values"><span class="goal-current' + (hasCurrent ? '' : ' is-empty') + '">' +
         (hasCurrent ? goalFormat(current) : '-') + '</span>' +
         (unit ? '<span class="goal-unit">' + esc(unit) + '</span>' : '') +
         '<span class="goal-target">' + target + '</span></div>' +
         metricsRow +
+        totalLine +
+        hint +
         '<div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
         '<div class="goal-meta"><span>' + ladder + '</span>' + link + '</div>' +
         '</article>';
     }).join('');
+    Array.prototype.forEach.call(list.querySelectorAll('select[data-goal-episode]'), function (select) {
+      select.addEventListener('change', function () {
+        goalSelection[select.getAttribute('data-goal-episode')] = select.value;
+        renderGoals(goalsCache);
+      });
+    });
   }
   function loadGoals() {
     var tag = document.getElementById('goalsTag');

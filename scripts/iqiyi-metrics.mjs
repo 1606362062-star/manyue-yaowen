@@ -1,0 +1,577 @@
+#!/usr/bin/env node
+/**
+ * 爱奇艺公开数据整理：弹幕量与评论量。
+ *
+ * 只读取公开页面与公开接口，不登录、不带账号信息。
+ * 频率约束：
+ *   - 评论：同一内容最多每 45 分钟一次；访问受限后至少 6 小时内不重试；
+ *   - 弹幕：同一内容 12 小时内最多一次；
+ *   - 所有请求串行，间隔 2.5–4 秒；403 / 风控一律视为“没有拿到数据”，
+ *     保留上一次的真实数值，不估算、不补数。
+ *
+ * 用法：
+ *   node scripts/iqiyi-metrics.mjs --dry-run --verbose
+ *   node scripts/iqiyi-metrics.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import zlib from 'node:zlib';
+
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const OUT = path.resolve(process.cwd(), 'iqiyi-metrics.json');
+const SEARCH_KEY = '宇宙闪烁请注意第2季';
+const ALBUM_ID = '6206056351576301';
+const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
+const DANMAKU_TTL = 12 * 60 * 60 * 1000;
+const COMMENT_TTL = 45 * 60 * 1000;
+const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
+const MAX_DANMAKU_PAGES = 24;
+const MAX_ITEMS = 4;
+const args = new Set(process.argv.slice(2));
+const DRY = args.has('--dry-run');
+const VERBOSE = args.has('--verbose') || DRY;
+const nowIso = () => new Date().toISOString();
+
+function log(...parts) {
+  if (VERBOSE) console.log(...parts);
+}
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+let lastRequestAt = 0;
+async function pace() {
+  const wait = lastRequestAt + 2500 + Math.random() * 1500 - Date.now();
+  if (wait > 0) await sleep(wait);
+  lastRequestAt = Date.now();
+}
+function md5Upper(text) {
+  return crypto.createHash('md5').update(text).digest('hex').toUpperCase();
+}
+function md5Hex(text) {
+  return crypto.createHash('md5').update(text).digest('hex');
+}
+function readExisting() {
+  try {
+    return JSON.parse(fs.readFileSync(OUT, 'utf8'));
+  } catch (e) {
+    return null;
+  }
+}
+function asNumber(value) {
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+function maxIso(a, b) {
+  if (!a) return b || null;
+  if (!b) return a;
+  return Date.parse(a) >= Date.parse(b) ? a : b;
+}
+function recent(iso, ttl) {
+  const t = Date.parse(iso || '');
+  return Number.isFinite(t) && Date.now() - t < ttl;
+}
+
+async function get(url, { timeout = 20000, headers = {} } = {}) {
+  await pace();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    return await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        'user-agent': UA,
+        accept: '*/*',
+        'accept-language': 'zh-CN,zh;q=0.9',
+        ...headers
+      }
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ---------- 搜索：找到节目 ---------- */
+function searchUrl(key) {
+  const params = {
+    key,
+    current_page: '1',
+    mode: '1',
+    source: 'input',
+    suggest: '',
+    pcv: '13.074.22699',
+    version: '13.074.22699',
+    pageNum: '1',
+    pageSize: '25',
+    pu: '',
+    u: 'f6440fc5d919dca1aea12b6aff56e1c7',
+    scale: '200',
+    token: '',
+    userVip: '0',
+    conduit: '',
+    vipType: '-1',
+    os: '',
+    osShortName: 'win10',
+    dataType: '',
+    appMode: '',
+    ad: JSON.stringify({ lm: 3, azd: 1000000000951, azt: 733, position: 'feed' }),
+    adExt: JSON.stringify({ r: '2.1.5-ares6-pure' })
+  };
+  return 'https://mesh.if.iqiyi.com/portal/lw/search/homePageV3?' +
+    Object.keys(params).map((k) => k + '=' + encodeURIComponent(params[k])).join('&');
+}
+
+async function findAlbum() {
+  const res = await get(searchUrl(SEARCH_KEY), {
+    headers: { origin: 'https://www.iqiyi.com', referer: 'https://www.iqiyi.com/' }
+  });
+  if (!res.ok) throw new Error('search HTTP ' + res.status);
+  const data = await res.json();
+  const templates = (data && data.data && data.data.templates) || [];
+  for (const tpl of templates) {
+    const album = tpl && tpl.albumInfo;
+    if (!album) continue;
+    if (String(album.qipuId) !== ALBUM_ID && !/宇宙闪烁请注意/.test(album.title || '')) continue;
+    return album;
+  }
+  throw new Error('album not found in search');
+}
+
+/* ---------- 节目信息与分集 ---------- */
+function xorOperation(num) {
+  const XOR_KEY = 0x75706971676c;
+  const n = num.toString(2).split('').reverse();
+  const k = XOR_KEY.toString(2).split('').reverse();
+  const out = [];
+  for (let i = 0; i < Math.max(n.length, k.length); i++) {
+    const a = n[i] || '0';
+    const b = k[i] || '0';
+    out.push(a === '1' && b === '1' ? '0' : (a === '1' || b === '1' ? '1' : '0'));
+  }
+  const bin = out.reverse().join('');
+  return bin ? parseInt(bin, 2) : 0;
+}
+function videoIdToEntity(videoId) {
+  const decoded = parseInt(videoId, 36);
+  if (!Number.isFinite(decoded)) return '';
+  const x = xorOperation(decoded);
+  return String(x < 900000 ? 100 * (x + 900000) : x);
+}
+function createSign(params) {
+  const clean = Object.keys(params).filter((k) => k !== 'sign').sort();
+  const text = clean.map((k) => k + '=' + (params[k] === null || params[k] === undefined ? '' : params[k])).join('&');
+  return md5Upper(text + '&secret_key=howcuteitis');
+}
+async function baseInfo(entityId) {
+  const params = {
+    entity_id: String(entityId),
+    device_id: 'qd5fwuaj4hunxxdgzwkcqmefeb3ww5hx',
+    auth_cookie: '',
+    user_id: '0',
+    vip_type: '-1',
+    vip_status: '0',
+    conduit_id: '',
+    pcv: '13.082.22866',
+    app_version: '13.082.22866',
+    ext: '',
+    app_mode: 'standard',
+    scale: '100',
+    timestamp: String(Date.now()),
+    src: 'pca_tvg',
+    os: '',
+    ad_ext: '{"r":"2.2.0-ares6-pure"}'
+  };
+  params.sign = createSign(params);
+  const url = 'https://www.iqiyi.com/prelw/tvg/v2/lw/base_info?' +
+    Object.keys(params).map((k) => k + '=' + encodeURIComponent(params[k])).join('&');
+  const res = await get(url, { headers: { referer: 'https://www.iqiyi.com/' } });
+  if (!res.ok) throw new Error('base_info HTTP ' + res.status);
+  return res.json();
+}
+function collectEpisodes(data) {
+  const rows = [];
+  const tabs = (data && data.data && data.data.template && data.data.template.tabs) || [];
+  for (const tab of tabs) {
+    for (const block of tab.blocks || []) {
+      const groups = block.data && block.data.data;
+      if (!Array.isArray(groups)) continue;
+      for (const group of groups) {
+        for (const videoGroup of group.videos || []) {
+          for (const ep of videoGroup.data || []) {
+            const tvid = ((ep.play_url || '').match(/tvid=(\d+)/) || [])[1];
+            if (!tvid) continue;
+            rows.push({
+              tvid,
+              title: ep.short_display_name || ep.title || '',
+              order: Number(ep.album_order) || 0,
+              contentType: Number(ep.content_type)
+            });
+          }
+        }
+      }
+    }
+  }
+  return rows;
+}
+function prevuesOf(album) {
+  return (album.prevues || []).map((p) => {
+    const title = String(p.title || '').trim();
+    const tvid = ((p.playUrl || '').match(/tvid=(\d+)/) || [])[1] || '';
+    return { tvid, title };
+  }).filter((p) => p.tvid);
+}
+function clipLabel(title) {
+  const text = String(title || '');
+  const ep = text.match(/^第\s*\d+\s*期预告/);
+  if (ep) return ep[0].replace(/\s+/g, '');
+  if (/^抢先看/.test(text)) return '抢先看';
+  if (/^(高能回顾|高光回顾)/.test(text)) return '高能回顾';
+  if (/^宣传片/.test(text)) return '宣传片';
+  if (/^路透/.test(text)) return '路透';
+  if (/^侧拍/.test(text)) return '侧拍';
+  if (/^MV/.test(text)) return 'MV';
+  return '节目物料';
+}
+function buildCandidates(album, baseRows) {
+  const actual = baseRows.filter((row) => row.contentType === 1);
+  if (actual.length) {
+    actual.sort((a, b) => (a.order || 0) - (b.order || 0));
+    return actual.slice(-MAX_ITEMS).reverse().map((row, index) => {
+      const match = String(row.title || '').match(/第\s*(\d+)\s*期/);
+      const label = match ? '第' + match[1] + '期' : '正片 ' + (index + 1);
+      return { tvid: row.tvid, kind: 'episode', label, title: row.title, pageUrl: ALBUM_URL };
+    });
+  }
+
+  const prevues = prevuesOf(album);
+  const auto = album.autoPlayVideo || {};
+  const autoTv = ((auto.playUrl || '').match(/tvid=(\d+)/) || [])[1] || '';
+  const autoMatch = prevues.find((p) => p.tvid === autoTv);
+  const picks = [];
+  const seen = new Set();
+  function add(tvid, title) {
+    if (!tvid || seen.has(tvid) || picks.length >= MAX_ITEMS) return;
+    seen.add(tvid);
+    picks.push({
+      tvid,
+      kind: 'clip',
+      label: clipLabel(title),
+      title: title || '节目物料',
+      pageUrl: autoTv === tvid && auto.pageUrl ? auto.pageUrl : ALBUM_URL
+    });
+  }
+
+  add(autoTv, (autoMatch && autoMatch.title) || auto.name || '');
+  const ep1 = prevues.find((p) => /^第\s*1\s*期预告/.test(p.title));
+  if (ep1) add(ep1.tvid, ep1.title);
+  const review = prevues.find((p) => /^(高能回顾|高光回顾)/.test(p.title));
+  if (review) add(review.tvid, review.title);
+  const promo = prevues.find((p) => /^宣传片/.test(p.title));
+  if (promo) add(promo.tvid, promo.title);
+  return picks;
+}
+
+/* ---------- 弹幕：分片累计值 ---------- */
+function readVarint(bytes, offset) {
+  let value = 0n;
+  let shift = 0n;
+  let pos = offset;
+  while (pos < bytes.length) {
+    const byte = bytes[pos++];
+    value |= BigInt(byte & 0x7f) << shift;
+    if ((byte & 0x80) === 0) return { value, offset: pos };
+    shift += 7n;
+  }
+  return { value, offset: pos };
+}
+function parseProtoFields(bytes) {
+  const fields = [];
+  let offset = 0;
+  while (offset < bytes.length && fields.length < 500) {
+    const key = readVarint(bytes, offset);
+    offset = key.offset;
+    const number = Number(key.value >> 3n);
+    const wireType = Number(key.value & 7n);
+    if (!number) break;
+    if (wireType === 0) {
+      const v = readVarint(bytes, offset);
+      fields.push({ number, value: v.value.toString() });
+      offset = v.offset;
+    } else if (wireType === 2) {
+      const len = readVarint(bytes, offset);
+      const length = Number(len.value);
+      offset = len.offset;
+      const end = offset + length;
+      if (end > bytes.length) break;
+      fields.push({ number, bytes: bytes.subarray(offset, end) });
+      offset = end;
+    } else if (wireType === 1) {
+      offset += 8;
+    } else if (wireType === 5) {
+      offset += 4;
+    } else {
+      break;
+    }
+  }
+  return fields;
+}
+async function fetchDanmaku(tvId) {
+  let sum = 0;
+  let valid = 0;
+  let items = 0;
+  let pages = 0;
+  let truncated = false;
+  for (let page = 1; page <= MAX_DANMAKU_PAGES; page++) {
+    const padded = '0000' + tvId;
+    const bulletPath = padded.slice(-4, -2) + '/' + padded.slice(-2);
+    const sign = md5Hex(`${tvId}_60_${page}cbzuw1259a`).slice(-8);
+    const url = `https://cmts.iqiyi.com/bullet/${bulletPath}/${tvId}_60_${page}_${sign}.br`;
+    const res = await get(url, { headers: { referer: 'https://www.iqiyi.com/', 'accept-encoding': 'br' } });
+    if (res.status === 404) break;
+    if (!res.ok) throw new Error('danmaku HTTP ' + res.status);
+    const compressed = Buffer.from(await res.arrayBuffer());
+    if (!compressed.length) break;
+    let payload;
+    try {
+      payload = zlib.brotliDecompressSync(compressed);
+    } catch (e) {
+      payload = compressed;
+    }
+    const fields = parseProtoFields(payload);
+    const code = fields.find((f) => f.number === 1 && f.bytes);
+    if (code && code.bytes.toString('utf8') !== 'A00000') {
+      throw new Error('danmaku code ' + code.bytes.toString('utf8'));
+    }
+    const sumField = fields.find((f) => f.number === 2 && f.bytes);
+    const validField = fields.find((f) => f.number === 3 && f.bytes);
+    const pageSum = sumField ? parseInt(sumField.bytes.toString('utf8'), 10) : null;
+    const pageValid = validField ? parseInt(validField.bytes.toString('utf8'), 10) : null;
+    const pageItems = fields.filter((f) => f.number === 6).length;
+    if (Number.isFinite(pageSum)) sum += pageSum;
+    if (Number.isFinite(pageValid)) valid += pageValid;
+    items += pageItems;
+    pages += 1;
+    if (page === MAX_DANMAKU_PAGES) truncated = true;
+  }
+  if (!pages) return null;
+  const total = Math.max(sum, valid);
+  return { total, sum, valid, items, pages, truncated };
+}
+
+/* ---------- 评论：第一页 totalCount ---------- */
+async function fetchComments(tvId) {
+  const url = 'https://sns-comment.iqiyi.com/v3/comment/get_comments.action?business_type=17&agent_type=1&content_id=' +
+    encodeURIComponent(tvId) + '&page_size=10&page=1';
+  const res = await get(url, {
+    headers: {
+      origin: 'https://www.iqiyi.com',
+      referer: 'https://www.iqiyi.com/',
+      accept: 'application/json, text/plain, */*'
+    }
+  });
+  if (!res.ok) {
+    const error = new Error('comments HTTP ' + res.status);
+    error.status = res.status;
+    throw error;
+  }
+  const data = await res.json();
+  return asNumber(data && data.data && data.data.totalCount);
+}
+
+/* ---------- 单项采集 ---------- */
+function previousFor(prevItem, tvId) {
+  if (!prevItem) return null;
+  if (Array.isArray(prevItem.episodes)) {
+    const found = prevItem.episodes.find((ep) => ep && ep.tvId === tvId);
+    if (found) return found;
+  }
+  if (prevItem.tvId === tvId) return prevItem;
+  return null;
+}
+async function collectCandidate(candidate, prevItem) {
+  const prev = previousFor(prevItem, candidate.tvid);
+  const key = candidate.tvid;
+  const item = {
+    key,
+    tvId: candidate.tvid,
+    kind: candidate.kind,
+    label: candidate.label,
+    title: candidate.title,
+    pageUrl: candidate.pageUrl,
+    danmaku: prev ? asNumber(prev.danmaku) : null,
+    comments: prev ? asNumber(prev.comments) : null,
+    capturedAt: prev ? prev.capturedAt || null : null,
+    danmakuCapturedAt: prev ? prev.danmakuCapturedAt || null : null,
+    commentCapturedAt: prev ? prev.commentCapturedAt || null : null,
+    commentCheckedAt: prev ? prev.commentCheckedAt || null : null,
+    commentBlockedUntil: prev ? prev.commentBlockedUntil || null : null,
+    note: ''
+  };
+  const notes = [];
+
+  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, DANMAKU_TTL);
+  if (danmakuFresh) {
+    log(key, '弹幕量仍在 12 小时窗口内，跳过');
+  } else {
+    try {
+      const result = await fetchDanmaku(key);
+      if (result !== null) {
+        item.danmaku = result.total;
+        item.danmakuCapturedAt = nowIso();
+        item.danmakuPages = result.pages;
+        if (result.truncated) notes.push('弹幕分片较多，已统计前 ' + result.pages + ' 个分片');
+      }
+    } catch (e) {
+      notes.push('弹幕量暂未获取');
+      log(key, '弹幕失败：' + e.message);
+    }
+  }
+
+  const commentBlocked = item.commentBlockedUntil && Date.parse(item.commentBlockedUntil) > Date.now();
+  const commentFresh = item.comments !== null && recent(item.commentCapturedAt, COMMENT_TTL);
+  const commentCheckedRecently = recent(item.commentCheckedAt, COMMENT_TTL);
+  if (commentBlocked || commentFresh || commentCheckedRecently) {
+    log(key, '评论量在退避/节流窗口内，跳过');
+  } else {
+    try {
+      const total = await fetchComments(key);
+      if (total !== null) {
+        item.comments = total;
+        item.commentCapturedAt = nowIso();
+        item.commentBlockedUntil = null;
+      }
+      item.commentCheckedAt = nowIso();
+    } catch (e) {
+      item.commentCheckedAt = nowIso();
+      if (e.status === 403) {
+        item.commentBlockedUntil = new Date(Date.now() + COMMENT_BLOCK_TTL).toISOString();
+      }
+      notes.push('评论量暂未获取');
+      log(key, '评论失败：' + e.message);
+    }
+  }
+
+  if (!item.danmaku && item.danmaku !== 0) notes.push('弹幕量暂未获取');
+  if (!item.comments && item.comments !== 0) notes.push('评论量暂未获取');
+  item.note = Array.from(new Set(notes)).join('；');
+  item.capturedAt = maxIso(item.danmakuCapturedAt, item.commentCapturedAt);
+  return item;
+}
+
+function sumBy(list, field) {
+  let total = 0;
+  let covered = 0;
+  for (const item of list) {
+    if (item && typeof item[field] === 'number' && Number.isFinite(item[field])) {
+      total += item[field];
+      covered += 1;
+    }
+  }
+  return covered ? { total, covered } : { total: null, covered: 0 };
+}
+
+function emptySsBx() {
+  return {
+    program: '声生不息·天涯共此时',
+    platform: '芒果TV',
+    status: 'not_supported',
+    selectorLabel: '期数',
+    note: '节目在芒果TV播出，爱奇艺弹幕/评论接口不适用；暂未接入。',
+    episodes: [],
+    danmakuTotal: null,
+    commentsTotal: null,
+    danmakuCovered: 0,
+    commentsCovered: 0
+  };
+}
+
+async function main() {
+  const existing = readExisting();
+  const prevItems = (existing && existing.items) || {};
+  const prevYs2 = prevItems.ys2 || null;
+
+  const ys2 = {
+    program: '宇宙闪烁请注意2',
+    platform: '爱奇艺',
+    albumId: ALBUM_ID,
+    status: 'pending',
+    selectorLabel: '物料',
+    note: '',
+    episodes: []
+  };
+
+  try {
+    const album = await findAlbum();
+    let baseRows = [];
+    try {
+      const auto = album.autoPlayVideo || {};
+      const vid = ((auto.pageUrl || '').match(/v_([a-z0-9]+)\.html/i) || [])[1] || '';
+      if (vid) {
+        const base = await baseInfo(videoIdToEntity(vid));
+        baseRows = collectEpisodes(base);
+      }
+    } catch (e) {
+      log('分集信息获取失败，使用公开物料：' + e.message);
+    }
+    const candidates = buildCandidates(album, baseRows);
+    const hasEpisodes = candidates.some((c) => c.kind === 'episode');
+    ys2.status = hasEpisodes ? 'ok' : 'clips_only';
+    ys2.selectorLabel = hasEpisodes ? '期数' : '物料';
+    ys2.note = hasEpisodes
+      ? '按已上线正片整理；缺失项显示「-」，不估算。'
+      : '正片尚未上线；当前展示已公开物料，期数以官方为准。';
+    if (!candidates.length) {
+      ys2.status = 'error';
+      ys2.note = '暂未找到可采集的公开物料；数值保持「-」。';
+    }
+    for (const candidate of candidates) {
+      const item = await collectCandidate(candidate, prevYs2);
+      ys2.episodes.push(item);
+    }
+  } catch (e) {
+    ys2.status = 'error';
+    ys2.note = '暂时没能获取节目信息；数值保持「-」，稍后自动重试。';
+    if (prevYs2 && Array.isArray(prevYs2.episodes)) {
+      ys2.episodes = prevYs2.episodes;
+      ys2.status = prevYs2.status || 'error';
+      ys2.selectorLabel = prevYs2.selectorLabel || '物料';
+      ys2.note = prevYs2.note || ys2.note;
+    }
+    log('节目获取失败：' + e.message);
+  }
+
+  const danmakuAgg = sumBy(ys2.episodes, 'danmaku');
+  const commentsAgg = sumBy(ys2.episodes, 'comments');
+  ys2.danmakuTotal = danmakuAgg.total;
+  ys2.commentsTotal = commentsAgg.total;
+  ys2.danmakuCovered = danmakuAgg.covered;
+  ys2.commentsCovered = commentsAgg.covered;
+
+  const payload = {
+    updatedAt: nowIso(),
+    items: {
+      ys2,
+      ssbx: emptySsBx()
+    }
+  };
+  const content = JSON.stringify({ items: payload.items });
+  if (existing && JSON.stringify({ items: existing.items }) === content && existing.updatedAt) {
+    payload.updatedAt = existing.updatedAt;
+  }
+
+  if (DRY) {
+    console.log(JSON.stringify(payload, null, 2));
+    return;
+  }
+  if (existing && JSON.stringify(existing) === JSON.stringify(payload)) {
+    log('没有变化，不重写文件');
+    return;
+  }
+  fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n');
+  console.log('wrote ' + OUT);
+}
+
+main().catch((error) => {
+  console.error('iqiyi-metrics failed:', error && error.message ? error.message : error);
+  process.exitCode = 1;
+});

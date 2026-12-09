@@ -1,14 +1,99 @@
 {
-  "updatedAt": "",
+  "updatedAt": "2026-12-09T10:06:59.460Z",
   "items": {
     "ys2": {
       "program": "宇宙闪烁请注意2",
       "platform": "爱奇艺",
-      "episodeTitle": "",
-      "danmaku": null,
-      "comments": null,
-      "capturedAt": null,
-      "note": "数据接入中"
+      "albumId": "6206056351576301",
+      "status": "clips_only",
+      "selectorLabel": "物料",
+      "note": "正片尚未上线；当前展示已公开物料，期数以官方为准。",
+      "episodes": [
+        {
+          "key": "7421337614578600",
+          "tvId": "7421337614578600",
+          "kind": "clip",
+          "label": "抢先看",
+          "title": "抢先看：爆闪团海市蜃“言”假吐槽真破防 全员爆笑到掀翻棚顶",
+          "pageUrl": "http://www.iqiyi.com/v_20i277daif8.html",
+          "danmaku": 77,
+          "comments": null,
+          "capturedAt": "2026-12-09T10:05:57.855Z",
+          "danmakuCapturedAt": "2026-12-09T10:05:57.855Z",
+          "commentCapturedAt": null,
+          "commentCheckedAt": null,
+          "commentBlockedUntil": null,
+          "note": "评论量暂未获取",
+          "danmakuPages": 2
+        },
+        {
+          "key": "3988067786446500",
+          "tvId": "3988067786446500",
+          "kind": "clip",
+          "label": "第1期预告",
+          "title": "第1期预告：爆闪团新疆重启疯癫之旅 高能拉满快乐升级",
+          "pageUrl": "https://www.iqiyi.com/a_1qa82m2hda9.html",
+          "danmaku": 33,
+          "comments": null,
+          "capturedAt": "2026-12-09T10:06:10.976Z",
+          "danmakuCapturedAt": "2026-12-09T10:06:10.976Z",
+          "commentCapturedAt": null,
+          "commentCheckedAt": null,
+          "commentBlockedUntil": null,
+          "note": "评论量暂未获取",
+          "danmakuPages": 2
+        },
+        {
+          "key": "4798255292599100",
+          "tvId": "4798255292599100",
+          "kind": "clip",
+          "label": "高能回顾",
+          "title": "高能回顾：宇宙爆闪团催泪现场 笑着笑着就哭了",
+          "pageUrl": "https://www.iqiyi.com/a_1qa82m2hda9.html",
+          "danmaku": 41,
+          "comments": null,
+          "capturedAt": "2026-12-09T10:06:26.712Z",
+          "danmakuCapturedAt": "2026-12-09T10:06:26.712Z",
+          "commentCapturedAt": null,
+          "commentCheckedAt": null,
+          "commentBlockedUntil": null,
+          "note": "评论量暂未获取",
+          "danmakuPages": 3
+        },
+        {
+          "key": "3887797055440600",
+          "tvId": "3887797055440600",
+          "kind": "clip",
+          "label": "宣传片",
+          "title": "宣传片：爆闪团全员就位整装待发 请选择你的出战英雄",
+          "pageUrl": "https://www.iqiyi.com/a_1qa82m2hda9.html",
+          "danmaku": 1494,
+          "comments": null,
+          "capturedAt": "2026-12-09T10:06:56.765Z",
+          "danmakuCapturedAt": "2026-12-09T10:06:56.765Z",
+          "commentCapturedAt": null,
+          "commentCheckedAt": null,
+          "commentBlockedUntil": null,
+          "note": "评论量暂未获取",
+          "danmakuPages": 7
+        }
+      ],
+      "danmakuTotal": 1645,
+      "commentsTotal": null,
+      "danmakuCovered": 4,
+      "commentsCovered": 0
+    },
+    "ssbx": {
+      "program": "声生不息·天涯共此时",
+      "platform": "芒果TV",
+      "status": "not_supported",
+      "selectorLabel": "期数",
+      "note": "节目在芒果TV播出，爱奇艺弹幕/评论接口不适用；暂未接入。",
+      "episodes": [],
+      "danmakuTotal": null,
+      "commentsTotal": null,
+      "danmakuCovered": 0,
+      "commentsCovered": 0
     }
   }
 }
