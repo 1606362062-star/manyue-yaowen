@@ -1,7 +1,7 @@
 {
   "meta": {
     "updated_at": "",
-    "note": "重点任务的当前值需由用户提供后手动更新；弹幕、评论等数据站方不开放抓取，页面不估算、不补数。"
+    "note": "重点任务数值来自节目公开页面的定期采集；缺失时显示「-」，不估算、不补数。"
   },
   "goals": [
     {
@@ -9,6 +9,7 @@
       "name": "宇宙闪烁请注意2 · 弹幕",
       "platform": "爱奇艺",
       "link": "https://www.iqiyi.com/a_1qa82m2hda9.html",
+      "metric": "ys2",
       "current": null,
       "unit": "条",
       "steps": [10000, 20000, 50000]

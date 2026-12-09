@@ -2841,6 +2841,12 @@
   body.theme-b .goal-meta a { color: #4b4e52; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35); }
   body.theme-b .goal-empty { margin: 0; padding: 14px 0; color: #8b8e93; font-size: 10.5px; }
   body.theme-b .goal-note { margin-top: 9px; }
+  body.theme-b .goals-flat { margin-top: 0; padding-top: 0; border-top: 0; }
+  body.theme-b .goal-sub { margin: 4px 0 0; color: #8b8e93; font-size: 9.5px; line-height: 1.55; }
+  body.theme-b .goal-metrics { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 8px 0 2px; color: #5d6064; font-size: 10px; line-height: 1.6; }
+  body.theme-b .goal-metrics b { color: #2a2c30; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  body.theme-b .goal-captured { margin-left: auto; color: #9a9da2; font-size: 8.5px; }
+  body.theme-b .accounts-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(198, 200, 204, .45); }
 
   /* 实时热点补充 */
   body.theme-b .hotrise-plat { padding: 0 5px; border: 1px solid rgba(34, 36, 39, .28); border-radius: 999px; color: #4a4c50; font-size: 8px; line-height: 1.5; }
@@ -3062,7 +3068,7 @@
             </li>
           </ul>
 
-          <p class="fine letter-note" id="letterLiveNote">每 10 分钟读取一次微博公开访客页；快照读取失败时保留上一次内容，不显示报错。</p>
+          <p class="fine letter-note" id="letterLiveNote">每 10 分钟同步一次微博公开动态；同步不成功时保留上一次内容，不显示报错。</p>
         </div>
       </section>
     </section>
@@ -3078,12 +3084,28 @@
           <span class="tag tag-local">本机保存</span>
         </div>
 
-        <div class="segmented" role="tablist" aria-label="任务类型">
-          <button type="button" role="tab" id="task-tab-daily" aria-controls="task-panel-daily" aria-selected="true" data-panel-key="daily">日常任务</button>
-          <button type="button" role="tab" id="task-tab-accounts" aria-controls="task-panel-accounts" aria-selected="false" data-panel-key="accounts">官组账号</button>
+        <div class="segmented" role="tablist" aria-label="任务板块">
+          <button type="button" role="tab" id="task-tab-goals" aria-controls="task-panel-goals" aria-selected="true" data-panel-key="goals">重点任务</button>
+          <button type="button" role="tab" id="task-tab-daily" aria-controls="task-panel-daily" aria-selected="false" data-panel-key="daily">日常任务</button>
         </div>
 
-        <div class="tab-panel" id="task-panel-daily" role="tabpanel" aria-labelledby="task-tab-daily">
+        <div class="tab-panel" id="task-panel-goals" role="tabpanel" aria-labelledby="task-tab-goals">
+          <section class="goals goals-flat" aria-labelledby="goalsTitle">
+            <div class="section-head section-head-sm">
+              <div>
+                <h3 id="goalsTitle">重点任务</h3>
+                <p class="section-sub">阶梯目标 · 达标后自动推进下一档</p>
+              </div>
+              <span class="tag" id="goalsTag">读取中</span>
+            </div>
+            <div class="goal-list" id="goalList">
+              <p class="goal-empty">读取中…</p>
+            </div>
+            <p class="fine goal-note">数值来自节目公开页面的定期采集；暂时拿不到时显示「-」，不估算、不补数。</p>
+          </section>
+        </div>
+
+        <div class="tab-panel" id="task-panel-daily" role="tabpanel" aria-labelledby="task-tab-daily" hidden>
           <div class="card task-card">
             <div class="checkin">
               <div class="streak-block">
@@ -3097,19 +3119,24 @@
             </div>
 
             <ul class="task-list" id="taskList">
-              <li><label><input type="checkbox" data-task="sign" /> <span class="task-text">超话签到</span></label></li>
-              <li><label><input type="checkbox" data-task="engage" /> <span class="task-text">转评赞今日物料</span></label></li>
-              <li><label><input type="checkbox" data-task="listen" /> <span class="task-text">听一首歌，收进歌单</span></label></li>
-              <li><label><input type="checkbox" data-task="support" /> <span class="task-text">完成一次控评或反黑转发</span></label></li>
+              <li><label><input type="checkbox" data-task="superlike" /> <span class="task-text">完成超like</span></label></li>
+              <li><label><input type="checkbox" data-task="weibo-vote" /> <span class="task-text">微博金曲投票 · 每日9票</span></label></li>
+              <li><label><input type="checkbox" data-task="tv-vote" /> <span class="task-text">TV站内金曲投票 · 每日15票</span></label></li>
             </ul>
             <div class="task-foot">
-              <span id="taskProgress">今日任务 0 / 4</span>
+              <span id="taskProgress">今日任务 0 / 3</span>
               <span>勾选自动保存在本机</span>
             </div>
           </div>
         </div>
 
-        <div class="tab-panel" id="task-panel-accounts" role="tabpanel" aria-labelledby="task-tab-accounts" hidden>
+        <section class="accounts-section" aria-labelledby="accountsTitle">
+          <div class="section-head section-head-sm">
+            <div>
+              <h3 id="accountsTitle">官组账号</h3>
+              <p class="section-sub">直达各官组主页 · 未核实的保持「-」</p>
+            </div>
+          </div>
           <div class="account-list">
             <div class="account-mini">
               <h3>文后控评组</h3>
@@ -3148,20 +3175,6 @@
             </div>
           </div>
           <p class="fine account-note">「去微博」直达账号主页，主页本身带最新微博；未核实账号保持「-」，不指向首页或搜索页。</p>
-        </div>
-
-        <section class="goals" aria-labelledby="goalsTitle">
-          <div class="section-head section-head-sm">
-            <div>
-              <h3 id="goalsTitle">重点任务</h3>
-              <p class="section-sub">阶梯目标 · 达标后自动推进下一档</p>
-            </div>
-            <span class="tag" id="goalsTag">读取中</span>
-          </div>
-          <div class="goal-list" id="goalList">
-            <p class="goal-empty">读取中…</p>
-          </div>
-          <p class="fine goal-note">弹幕、评论等数据站方不开放抓取；当前值需由你提供后更新 goals.json，页面不估算、不补数。</p>
         </section>
       </div>
     </section>
@@ -3203,7 +3216,7 @@
             <div class="lyw-subhead"><h4>微博动态</h4><span>5 个官组 / 本人账号最新发博</span></div>
             <ul class="lyw-weibo-list" id="lywWeiboList"><li class="lyw-weibo-row">读取中…</li></ul>
           </article>
-          <p class="fine" id="lywMetricsNote">数据源：liuyaowen-metrics.json；读取失败时保留「-」，不影响其他板块。</p>
+          <p class="fine" id="lywMetricsNote">来自公开页面的定期整理；暂时拿不到时保留「-」，不影响其他板块。</p>
         </section>
 
         <section class="hotrise" id="hotrise" aria-labelledby="hotriseTitle" hidden>
@@ -3217,7 +3230,7 @@
           <article class="card hotrise-card">
             <div class="hotrise-meta">
               <span id="hotriseTime">更新时间 —</span>
-              <span>数据来源：微博热搜 / 抖音热搜 · 热度为官方热度值，非阅读量</span>
+              <span>整理自微博 / 抖音公开榜单 · 热度为官方热度值，非阅读量</span>
             </div>
             <ol class="hotrise-list" id="hotriseList"></ol>
             <p class="fine hotrise-foot" id="hotriseFoot">每 5 分钟自动更新；没有命中条目时整块隐藏，不显示空壳。</p>
@@ -3374,7 +3387,7 @@
                 <div class="source-meta"><span class="source-value">-</span><span class="source-update">更新 —</span><span class="source-from">来源：百度指数</span></div>
               </li>
             </ul>
-            <p class="fine" id="blueEagleNote">蓝鹰日榜每天 11:00 自动抓取一次；T+1 更新，失败保留上次快照。</p>
+            <p class="fine" id="blueEagleNote">蓝鹰日榜每天上午更新一次；T+1 数据，更新不及时时保留上次内容。</p>
           </article>
         </div>
 
@@ -3406,7 +3419,7 @@
                 <h3 id="lywMusicTitle">音乐与话题</h3>
                 <p class="section-sub">抖音话题公开播放量；抓取失败显示「-」，不补数</p>
               </div>
-              <span class="tag">公开接口</span>
+              <span class="tag">公开榜单</span>
             </div>
             <div class="lyw-topic-grid">
               <article class="card lyw-card lyw-topic-card" data-lyw-card="douyin_topic_liuyaowen">
@@ -3447,7 +3460,7 @@
         </div><!-- /数据 · 音乐 -->
 
         <div class="data-foot">
-          <p id="dataStatus">数据源：data.json</p>
+          <p id="dataStatus">公开数据整理中</p>
           <p>状态说明：已接入 = 有公开值；需登录 = 需登录后查看；未接入 = 暂不抓取。未接入不代表 0，本页不编造数值。</p>
         </div>
       </section>
@@ -3475,7 +3488,7 @@
           <span class="anti-admin-go">进入 →</span>
         </button>
 
-        <p class="anti-notice anti-setup-note" id="antiPublicConfigNote" hidden><strong>未配置 Supabase</strong><span>当前列表读取 antiblack.json；管理员通道暂不可用。站长在 supabase-config.js 填入 URL 与 anon key 后自动切换。</span></p>
+        <p class="anti-notice anti-setup-note" id="antiPublicConfigNote" hidden><strong>社区线索暂未开启在线发布</strong><span>当前只展示已发布的条目；管理员通道恢复后自动开启。</span></p>
 
         <section class="anti-list-wrap" aria-labelledby="antiListTitle">
           <div class="anti-list-head">
@@ -3486,7 +3499,7 @@
             <p class="anti-empty">读取中…</p>
           </div>
         </section>
-        <p class="fine anti-foot" id="antiFoot">列表优先读取 Supabase；未配置或读取失败时回退 antiblack.json。未核实前保持「-」。</p>
+        <p class="fine anti-foot" id="antiFoot">列表来自管理员发布的社区线索；未核实的不会展示。</p>
       </div>
 
       <div class="narrow" id="antiAdminView" hidden>
@@ -3496,8 +3509,8 @@
         </div>
         <div class="card anti-panel">
           <h2>管理员通道</h2>
-          <p class="anti-panel-sub">使用 Supabase Auth 邮箱密码登录；管理员账号由站长在 Supabase 后台创建，页面没有注册入口。</p>
-          <p class="anti-config-note" id="antiConfigNote" hidden>未配置 Supabase：请先在 supabase-config.js 填入 URL 和 anon key。当前列表只读本地 JSON，无法登录或上传。</p>
+          <p class="anti-panel-sub">管理员用邮箱和密码登录后发布线索；账号由站长开通，页面不提供注册。</p>
+          <p class="anti-config-note" id="antiConfigNote" hidden>管理通道暂未开启，当前只能查看已发布内容。</p>
 
           <form class="anti-form" id="antiLoginForm" hidden>
             <label>邮箱<input type="email" id="antiEmail" autocomplete="username" required /></label>
@@ -3573,7 +3586,7 @@
 
   <footer>
     <p>满月陪耀文 · 个人记录站，与官方无关。</p>
-    <p>日历区分事实与推算，未上榜数据统一显示「-」；真实数据标注日期与来源。自动抓取仅覆盖微博公开访客页与公开榜单，受登录态与平台限制。</p>
+    <p>日历区分事实与推算，未上榜数据统一显示「-」；真实数据标注日期与来源。自动更新仅覆盖微博公开动态与公开榜单，受登录态与平台限制。</p>
     <p class="site-address">本站地址：<a href="https://1606362062-star.github.io/manyue-yaowen/" target="_blank" rel="noopener">1606362062-star.github.io/manyue-yaowen/</a> · 建议收藏此地址</p>
   </footer>
 </div>
@@ -3838,8 +3851,10 @@
   });
   renderCheckin();
 
-  /* ---------- 重点任务：阶梯目标（goals.json） ---------- */
+  /* ---------- 重点任务：阶梯目标 ---------- */
   var GOALS_URL = './goals.json';
+  var IQIYI_METRICS_URL = './iqiyi-metrics.json';
+  var goalMetrics = null;
 
   function goalNumber(value) {
     var n = Number(value);
@@ -3859,6 +3874,19 @@
       .filter(function (n) { return isFinite(n) && n > 0; })
       .sort(function (a, b) { return a - b; });
   }
+  function goalMetric(goal) {
+    if (!goal || !goal.metric || !goalMetrics || !goalMetrics.items) return null;
+    return goalMetrics.items[goal.metric] || null;
+  }
+  function goalCaptured(value) {
+    if (!value) return '';
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return '';
+    return '采集于 ' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function metricValue(value) {
+    return typeof value === 'number' && isFinite(value) && value >= 0 ? goalFormat(value) : '-';
+  }
   function renderGoals(data) {
     var tag = document.getElementById('goalsTag');
     var list = document.getElementById('goalList');
@@ -3867,15 +3895,20 @@
     if (!goals.length) {
       tag.className = 'tag';
       tag.textContent = '待补充';
-      list.innerHTML = '<p class="goal-empty">还没有重点任务；在 goals.json 填好 name / platform / link / current / steps 后显示。</p>';
+      list.innerHTML = '<p class="goal-empty">暂时没有重点任务；补充后会自动显示。</p>';
       return;
     }
     tag.className = 'tag';
     tag.textContent = goals.length + ' 项';
     list.innerHTML = goals.map(function (goal) {
+      var metric = goalMetric(goal);
       var steps = goalSteps(goal);
-      var current = Number(goal.current);
-      var hasCurrent = goal.current !== null && goal.current !== '' && isFinite(current) && current >= 0;
+      var rawCurrent = goal.current;
+      if ((rawCurrent === null || rawCurrent === '' || typeof rawCurrent === 'undefined') && metric && typeof metric.danmaku === 'number') {
+        rawCurrent = metric.danmaku;
+      }
+      var current = Number(rawCurrent);
+      var hasCurrent = rawCurrent !== null && rawCurrent !== '' && typeof rawCurrent !== 'undefined' && isFinite(current) && current >= 0;
       var next = null;
       var prev = 0;
       var reached = false;
@@ -3903,13 +3936,22 @@
       var link = /^https?:\/\//i.test(String(goal.link || ''))
         ? '<a href="' + esc(String(goal.link)) + '" target="_blank" rel="noopener">去' + esc(goal.platform || '平台') + '</a>'
         : '<span>链接待补充</span>';
+      var episode = metric && metric.episodeTitle ? '<p class="goal-sub">' + esc(metric.episodeTitle) + '</p>' : '';
+      var metricsRow = metric
+        ? '<div class="goal-metrics"><span>弹幕量 <b>' + metricValue(metric.danmaku) + '</b></span>' +
+          '<span>评论量 <b>' + metricValue(metric.comments) + '</b></span>' +
+          (goalCaptured(metric.capturedAt) ? '<span class="goal-captured">' + esc(goalCaptured(metric.capturedAt)) + '</span>' : '') +
+          '</div>'
+        : '';
       return '<article class="card goal-card">' +
         '<div class="goal-top"><h4 class="goal-name">' + esc(goal.name) + '</h4>' +
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
+        episode +
         '<div class="goal-values"><span class="goal-current' + (hasCurrent ? '' : ' is-empty') + '">' +
         (hasCurrent ? goalFormat(current) : '-') + '</span>' +
         (unit ? '<span class="goal-unit">' + esc(unit) + '</span>' : '') +
         '<span class="goal-target">' + target + '</span></div>' +
+        metricsRow +
         '<div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
         '<div class="goal-meta"><span>' + ladder + '</span>' + link + '</div>' +
         '</article>';
@@ -3919,19 +3961,27 @@
     var tag = document.getElementById('goalsTag');
     var list = document.getElementById('goalList');
     if (!window.fetch || location.protocol === 'file:') {
-      if (tag) tag.textContent = '待读取';
-      if (list) list.innerHTML = '<p class="goal-empty">本地打开时无法读取 goals.json；部署后自动加载，当前值保持「-」。</p>';
+      if (tag) { tag.className = 'tag'; tag.textContent = '待读取'; }
+      if (list) list.innerHTML = '<p class="goal-empty">本地预览时暂不加载数据；部署后自动显示，数值先保持「-」。</p>';
       return Promise.resolve();
     }
-    return fetch(GOALS_URL, { cache: 'no-store' })
-      .then(function (response) {
-        if (!response.ok) throw new Error('goals unavailable');
+    function readJson(url) {
+      return fetch(url, { cache: 'no-store' }).then(function (response) {
+        if (!response.ok) throw new Error('unavailable');
         return response.json();
+      });
+    }
+    return Promise.all([
+      readJson(GOALS_URL),
+      readJson(IQIYI_METRICS_URL).catch(function () { return null; })
+    ])
+      .then(function (results) {
+        goalMetrics = results[1];
+        renderGoals(results[0]);
       })
-      .then(renderGoals)
       .catch(function () {
-        if (tag) { tag.className = 'tag'; tag.textContent = '读取失败'; }
-        if (list) list.innerHTML = '<p class="goal-empty">goals.json 读取失败；不猜测数值，当前保持「-」。</p>';
+        if (tag) { tag.className = 'tag'; tag.textContent = '暂未获取'; }
+        if (list) list.innerHTML = '<p class="goal-empty">暂时没能获取内容；数值先保持「-」，稍后会自动重试。</p>';
       });
   }
   loadGoals();
@@ -4799,14 +4849,14 @@
     if (!ordered.length) return;
     liveWeibo = ordered;
     if (letterNotifyMeta) {
-      letterNotifyMeta.textContent = ' · 每 10 分钟自动检测 · 本地已读 · 微博公开访客页';
+      letterNotifyMeta.textContent = ' · 每 10 分钟自动同步 · 本地已读 · 微博公开动态';
     }
     if (letterLiveNote) {
-      var note = '自动检测：每 10 分钟读取微博公开访客页，仅解析公开时间线，不登录';
+      var note = '自动同步：每 10 分钟整理一次微博公开动态，不需要登录';
       var meta = data.meta || {};
-      if (meta.updated_at) note += '；快照 ' + fmtUpdated(meta.updated_at);
-      if (failed.length) note += '；' + failed.join('、') + ' 暂时无法读取';
-      else note += '；5 个号均已接入';
+      if (meta.updated_at) note += '；更新于 ' + fmtUpdated(meta.updated_at);
+      if (failed.length) note += '；' + failed.join('、') + ' 暂时无法同步';
+      else note += '；5 个号均已同步';
       letterLiveNote.textContent = note + '。';
     }
     renderLetters();
@@ -4834,7 +4884,7 @@
     if (note) {
       note.textContent = (data.date ? '蓝鹰日榜 ' + data.date + ' · ' : '蓝鹰日榜 · ') +
         (program.listed ? '《' + program.title + '》指数 ' + program.index + '，第 ' + program.rank + ' 位' : '《' + program.title + '》未进入公开前 20') +
-        '；每天 11:00 自动抓取，T+1 更新，失败保留上次快照。';
+        '；每天上午更新，T+1 数据，更新不及时时保留上次内容。';
     }
   }
   function fetchLiveJson(url, apply) {
@@ -4878,7 +4928,7 @@
     outboundSub.textContent = '综艺与音乐分区 · 14 个源 · ' + connected + ' 项已接入';
 
     var meta = data.meta && typeof data.meta === 'object' ? data.meta : {};
-    var statusText = '数据源：data.json';
+    var statusText = '公开数据整理';
     if (meta.updated_at) statusText += ' · 更新于 ' + fmtUpdated(meta.updated_at);
     if (Array.isArray(meta.sources) && meta.sources.length) {
       statusText += ' · 来源：' + meta.sources.join(' / ');
@@ -5077,14 +5127,14 @@
     var tag = document.getElementById('lywMetricsTag');
     if (tag) {
       tag.className = 'tag tag-real';
-      tag.textContent = '自动抓取';
+      tag.textContent = '自动更新';
     }
     var note = document.getElementById('lywMetricsNote');
     if (note) {
       var meta = data.meta || {};
-      note.textContent = '数据源：liuyaowen-metrics.json' +
+      note.textContent = '整理自公开页面' +
         (meta.generated_at ? ' · 更新于 ' + fmtUpdated(meta.generated_at) : '') +
-        '；热搜只保留命中词条，空态与失败态显示「-」。';
+        '；热搜只保留命中词条，暂时拿不到时显示「-」。';
     }
   }
 
@@ -5403,8 +5453,8 @@
       login.hidden = true;
       box.hidden = true;
       upload.hidden = true;
-      if (tag) { tag.className = 'tag'; tag.textContent = '未配置'; }
-      antiStatus('未配置 Supabase：反黑列表回退 antiblack.json，无法登录或上传。');
+      if (tag) { tag.className = 'tag'; tag.textContent = '未开启'; }
+      antiStatus('管理通道暂未开启，暂时只能查看已发布内容。');
       return;
     }
     note.hidden = true;
@@ -5450,7 +5500,7 @@
     if (tag) { tag.className = 'tag'; tag.textContent = sourceLabel; }
     if (count) count.textContent = items.length + ' 条';
     if (!items.length) {
-      list.innerHTML = '<p class="anti-empty">暂无可核实的反黑条目；管理员登录后可发布，未核实前保持空列表。</p>';
+      list.innerHTML = '<p class="anti-empty">暂时没有可核实的线索；管理员登录后可发布，未核实前保持空列表。</p>';
     } else {
       list.innerHTML = items.map(function (item) {
         return '<article class="anti-item">' +
@@ -5462,11 +5512,11 @@
           '</article>';
       }).join('');
     }
-    if (foot) foot.textContent = footNote || '列表优先读取 Supabase；未配置或读取失败时回退 antiblack.json。未核实前保持「-」。';
+    if (foot) foot.textContent = footNote || '列表来自管理员发布的社区线索；未核实的不会展示。';
   }
   function loadAntiJson(label, footNote) {
     if (!window.fetch || location.protocol === 'file:') {
-      renderAntiList([], label, '本地打开无法读取 antiblack.json；部署后自动加载。');
+      renderAntiList([], label, '本地预览时暂不加载内容；部署后自动显示。');
       return Promise.resolve();
     }
     return fetch(ANTI_FALLBACK_URL, { cache: 'no-store' })
@@ -5478,13 +5528,13 @@
         renderAntiList(data && Array.isArray(data.items) ? data.items : [], label, footNote);
       })
       .catch(function () {
-        renderAntiList([], '读取失败', 'antiblack.json 读取失败；未核实前保持空列表，不补数。');
+        renderAntiList([], '暂未获取', '暂时没能获取内容；未核实前保持空列表，不补数。');
       });
   }
   function loadAntiList() {
     if (!antiConfigured()) {
       if (antiEl('antiPublicConfigNote')) antiEl('antiPublicConfigNote').hidden = false;
-      return loadAntiJson('未配置 Supabase', '未配置 Supabase：当前显示 antiblack.json；管理员通道暂不可用。');
+      return loadAntiJson('读取中', '内容读取中；管理员通道暂未开启。');
     }
     if (antiEl('antiPublicConfigNote')) antiEl('antiPublicConfigNote').hidden = true;
     return fetch(ANTI_TABLE_URL + '?select=id,title,platform,url,note,created_at&order=created_at.desc&limit=100', {
@@ -5497,10 +5547,10 @@
       })
       .then(function (rows) {
         if (!Array.isArray(rows)) throw new Error('malformed');
-        renderAntiList(rows, 'Supabase 实时', '数据来源：Supabase antiblack_tasks；管理员发布后刷新列表。');
+        renderAntiList(rows, '已同步', '管理员发布后会自动出现在这里。');
       })
       .catch(function () {
-        loadAntiJson('本地 JSON · 读取失败', 'Supabase 读取失败，已回退 antiblack.json；未写入的内容不会显示。');
+        loadAntiJson('内容读取中', '暂时没能获取最新内容，先显示上次保留的条目。');
       });
   }
   function antiShowAdmin(show) {
@@ -5531,7 +5581,7 @@
     if (loginForm) {
       loginForm.addEventListener('submit', function (event) {
         event.preventDefault();
-        if (!antiConfigured()) { antiStatus('未配置 Supabase，无法登录。', 'err'); return; }
+        if (!antiConfigured()) { antiStatus('管理通道暂未开启，暂时无法登录。', 'err'); return; }
         var email = antiEl('antiEmail').value.trim();
         var password = antiEl('antiPassword').value;
         var btn = antiEl('antiLoginBtn');
@@ -5553,9 +5603,9 @@
             var data = result.data || {};
             if (!result.response.ok || !data.access_token) {
               var message = result.response.status === 400
-                ? '邮箱或密码不正确；管理员账号需先在 Supabase Auth 中创建。'
-                : '登录失败（HTTP ' + result.response.status + '）。';
-              if (data.error_description) message += ' ' + data.error_description;
+                ? '邮箱或密码不正确；账号由站长开通，确认后再试。'
+                : '暂时没能登录，请稍后再试。';
+              if (data.error_description) message = '暂时没能登录：邮箱或密码不正确，或账号尚未开通；确认后再试。';
               antiStatus(message, 'err');
               return;
             }
@@ -5597,7 +5647,7 @@
     if (uploadForm) {
       uploadForm.addEventListener('submit', function (event) {
         event.preventDefault();
-        if (!antiConfigured()) { antiStatus('未配置 Supabase，无法上传。', 'err'); return; }
+        if (!antiConfigured()) { antiStatus('管理通道暂未开启，暂时无法发布。', 'err'); return; }
         if (!antiSession) { antiStatus('请先登录管理员账号。', 'err'); return; }
         var title = antiEl('antiTitle').value.trim();
         if (!title) { antiStatus('标题不能为空。', 'err'); return; }
@@ -5616,7 +5666,7 @@
         var btn = antiEl('antiSubmitBtn');
         btn.disabled = true;
         btn.textContent = '发布中…';
-        antiStatus('正在写入 Supabase…');
+        antiStatus('正在发布…');
         fetch(ANTI_TABLE_URL, {
           method: 'POST',
           headers: {
@@ -5646,15 +5696,10 @@
               return;
             }
             if (status === 403) {
-              antiStatus('当前账号没有写入权限：请确认 Supabase RLS 策略允许已登录管理员写入。', 'err');
+              antiStatus('当前账号没有发布权限，请联系站长开通。', 'err');
               return;
             }
-            var detail = '';
-            try {
-              var body = JSON.parse(result.text);
-              detail = (body && (body.message || body.hint || body.details)) || '';
-            } catch (e) {}
-            antiStatus('发布失败（HTTP ' + status + '）' + (detail ? '：' + detail : '') + '；未写入任何内容。', 'err');
+            antiStatus('这次没有发布成功，未写入任何内容；请稍后再试。', 'err');
           })
           .catch(function () {
             antiStatus('网络连接失败，未写入任何内容；请稍后再试。', 'err');
