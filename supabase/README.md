@@ -26,3 +26,4 @@
 - 上传成功后列表会重新从 Supabase 拉取；失败会显示对应 HTTP 错误，不写本地假数据。
 - 时间字段写入表的 `created_at`；表单留空时使用数据库默认时间 `now()`。
 - `schema.sql` 是幂等的，可重复执行（每条策略都先 `drop policy if exists` 再创建）。若在 SQL Editor 遇到 `42710: policy "public read" for table "antiblack_tasks" already exists`，说明表和策略此前已建过、属于重复执行，可忽略，或改用本目录的幂等版重跑。
+- 若页面显示「读取失败」且接口返回 `42501 permission denied for table antiblack_tasks`，说明表级权限未授予：执行 `schema.sql` 末尾的两条 `grant`（或重跑幂等版 `schema.sql`）即可；RLS 策略只控制行访问，不授予表权限。

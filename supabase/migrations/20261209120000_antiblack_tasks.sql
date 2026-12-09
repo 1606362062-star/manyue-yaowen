@@ -47,3 +47,7 @@ create policy "antiblack admin delete"
   for delete
   to authenticated
   using (auth.role() = 'authenticated');
+
+-- 表级权限：RLS 只控制行访问，表权限需要显式授予；本段可重复执行
+grant select on table public.antiblack_tasks to anon, authenticated;
+grant insert, update, delete on table public.antiblack_tasks to authenticated;
