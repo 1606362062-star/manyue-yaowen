@@ -3968,6 +3968,7 @@
     return heatPad(d.getUTCMonth() + 1) + '-' + heatPad(d.getUTCDate()) + ' ' + hm;
   }
   function heatCutoff(range) {
+    if (range === '30d') return Date.now() - 30 * 24 * 3600 * 1000;
     if (range === '7d') return Date.now() - 7 * 24 * 3600 * 1000;
     var bj = heatBj(Date.now());
     return Date.UTC(bj.getUTCFullYear(), bj.getUTCMonth(), bj.getUTCDate()) - 8 * 3600 * 1000;
@@ -4031,14 +4032,16 @@
   function goalHeatBlock(goal, metric) {
     if (!metric || !Array.isArray(metric.heatHistory) || !metric.heatHistory.length) return '';
     var key = goal.metric || '';
-    var range = goalHeatRange[key] === '7d' ? '7d' : 'today';
+    var range = goalHeatRange[key];
+    if (range !== '7d' && range !== '30d') range = 'today';
     var pts = heatSeries(metric, range);
     var latest = pts.length ? pts[pts.length - 1] : null;
     var html = '<div class="goal-heat" data-goal-heat="' + esc(key) + '">' +
       '<div class="goal-heat-head"><span class="goal-heat-title">爱奇艺站内热度曲线</span>' +
       '<div class="goal-heat-tabs">' +
       '<button type="button" data-heat-goal="' + esc(key) + '" data-heat-range="today"' + (range === 'today' ? ' class="is-on"' : '') + '>今日</button>' +
-      '<button type="button" data-heat-goal="' + esc(key) + '" data-heat-range="7d"' + (range === '7d' ? ' class="is-on"' : '') + '>近7天</button>' +
+      '<button type="button" data-heat-goal="' + esc(key) + '" data-heat-range="7d"' + (range === '7d' ? ' class="is-on"' : '') + '>7天</button>' +
+      '<button type="button" data-heat-goal="' + esc(key) + '" data-heat-range="30d"' + (range === '30d' ? ' class="is-on"' : '') + '>30天</button>' +
       '</div></div>';
     if (pts.length < 2) {
       html += '<p class="goal-heat-empty">曲线正在积累：已记录 ' + pts.length + ' 个点，每 30 分钟补一个，几个小时后自动成线。</p>';
@@ -4046,7 +4049,8 @@
       html += heatSvg(pts);
     }
     html += '<div class="goal-heat-foot"><span>最新 <b>' + (latest ? goalFormat(latest.v) : '-') + '</b></span><span>' +
-      (latest ? esc(heatClock(latest.t, true)) : '等待首个采样') + ' · 每 30 分钟采集</span></div>';
+      (latest ? esc(heatClock(latest.t, true)) : '等待首个采样') +
+      (pts.length > 1 ? ' · 共 ' + pts.length + ' 点' : '') + '</span></div>';
     html += '</div>';
     return html;
   }
@@ -4153,7 +4157,8 @@
     Array.prototype.forEach.call(list.querySelectorAll('button[data-heat-range]'), function (btn) {
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-heat-goal') || '';
-        goalHeatRange[key] = btn.getAttribute('data-heat-range') === '7d' ? '7d' : 'today';
+        var range = btn.getAttribute('data-heat-range');
+        goalHeatRange[key] = range === '7d' || range === '30d' ? range : 'today';
         renderGoals(goalsCache);
       });
     });

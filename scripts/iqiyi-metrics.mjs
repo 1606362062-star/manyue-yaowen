@@ -28,8 +28,10 @@ const DANMAKU_TTL = 6 * 60 * 60 * 1000;
 const COMMENT_TTL = 25 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const HEAT_TTL = 25 * 60 * 1000;
-const HEAT_KEEP_MS = 30 * 24 * 60 * 60 * 1000;
-const HEAT_MAX_POINTS = 2880;
+const HEAT_FULL_MS = 7 * 24 * 60 * 60 * 1000;
+const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
+const HEAT_KEEP_MS = 3 * 365 * 24 * 60 * 60 * 1000;
+const HEAT_MAX_POINTS = 6000;
 const MAX_DANMAKU_PAGES = 24;
 const MAX_ITEMS = 4;
 const args = new Set(process.argv.slice(2));
@@ -404,10 +406,31 @@ async function fetchHeat() {
   if (value === null) throw new Error('heat not found');
   return value;
 }
+/* 热度历史压缩：近 7 天保留原始点；7–90 天降到 3 小时一个点；更早降到每天一个点。
+   只压缩、不丢时间轴，保证几个月后打开仍能看到完整曲线。 */
 function trimHeat(list) {
-  const cutoff = Date.now() - HEAT_KEEP_MS;
-  return list
-    .filter((p) => p && Number.isFinite(Date.parse(p.t)) && Number.isFinite(Number(p.v)) && Date.parse(p.t) >= cutoff)
+  const now = Date.now();
+  const HOUR = 60 * 60 * 1000;
+  const DAY = 24 * HOUR;
+  const sorted = list
+    .filter((p) => p && Number.isFinite(Date.parse(p.t)) && Number.isFinite(Number(p.v)))
+    .map((p) => ({ t: p.t, v: Number(p.v) }))
+    .sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
+  const recent = [];
+  const fine = new Map();
+  const coarse = new Map();
+  for (const p of sorted) {
+    const time = Date.parse(p.t);
+    const age = now - time;
+    if (age <= HEAT_FULL_MS) {
+      recent.push(p);
+    } else if (age <= HEAT_FINE_MS) {
+      fine.set(Math.floor(time / (3 * HOUR)), p);
+    } else if (age <= HEAT_KEEP_MS) {
+      coarse.set(Math.floor(time / DAY), p);
+    }
+  }
+  return recent.concat(Array.from(fine.values()), Array.from(coarse.values()))
     .sort((a, b) => Date.parse(a.t) - Date.parse(b.t))
     .slice(-HEAT_MAX_POINTS);
 }
