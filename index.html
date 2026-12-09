@@ -2880,32 +2880,50 @@
   .goal-heat-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin-top: 1px; color: #9a9da2; font-size: 8.5px; line-height: 1.6; }
   .goal-heat-foot b { color: #3c3f43; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-  /* 数据页 · 综艺：站内榜 / 第三方指数 */
-  .rank-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .rank-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .rank-head h4 { margin: 0; color: #2a2c30; font-size: 12.5px; font-weight: 600; line-height: 1.45; }
-  .rank-sub { margin: 2px 0 0; color: #8b8e93; font-size: 9.5px; line-height: 1.5; }
-  .rank-tag { flex: none; padding: 1px 7px; border-radius: 999px; background: rgba(34, 36, 39, .08); color: #5d6064; font-size: 8.5px; line-height: 1.6; }
-  .rank-tag.is-muted { background: rgba(141, 150, 162, .14); color: #9a9da2; }
-  .rank-list { list-style: none; margin: 8px 0 0; padding: 0; }
-  .rank-list li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid rgba(198, 200, 204, .4); font-size: 11px; line-height: 1.5; }
-  .rank-list li:last-child { border-bottom: 0; }
-  .rank-no { flex: none; width: 22px; color: #9a9da2; font-size: 10px; font-variant-numeric: tabular-nums; }
-  .rank-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #3c3f43; }
-  .rank-list li.is-self .rank-no { color: #2a2c30; font-weight: 600; }
-  .rank-list li.is-self .rank-name { color: #2a2c30; font-weight: 600; }
-  .rank-list li.rank-gap { padding: 0 0 4px; color: #b6b9be; font-size: 10px; letter-spacing: 2px; }
-  .rank-empty { padding: 8px 0 2px; color: #9a9da2; font-size: 10px; line-height: 1.6; }
-  .index-program { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: #2a2c30; font-size: 12px; font-weight: 600; }
-  .index-program i { color: #8b8e93; font-size: 9px; font-style: normal; font-weight: 400; }
-  .index-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-top: 8px; }
-  .index-item { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 5px 8px; border-radius: 8px; background: rgba(141, 150, 162, .08); }
-  .index-item span { color: #8b8e93; font-size: 9px; }
-  .index-item b { color: #3c3f43; font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .data-note-line { margin: 10px 0 0; padding: 8px 10px; border: 1px dashed rgba(198, 200, 204, .85); border-radius: 10px; color: #8b8e93; font-size: 9px; line-height: 1.65; }
-  @media (min-width: 640px) {
-    .rank-grid { grid-template-columns: 1fr 1fr; }
+  /* 数据页 · 综艺：节目切换 / 站内榜 / 第三方指数 */
+  .pg-tabs { display: flex; gap: 4px; margin: 0 0 14px; padding: 4px; border-radius: 14px; background: rgba(141, 150, 162, .10); }
+  .pg-tab {
+    flex: 1 1 0; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    padding: 7px 8px;
+    border: 0; border-radius: 11px;
+    background: transparent; color: #7c7f84;
+    font-family: inherit; font-size: 11px; line-height: 1.35;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    cursor: pointer; -webkit-appearance: none; appearance: none;
   }
+  .pg-tab i { font-style: normal; font-size: 8.5px; color: #a2a5aa; }
+  .pg-tab.is-active { background: #fff; color: #2a2c30; font-weight: 600; box-shadow: 0 2px 8px rgba(76, 78, 82, .10); }
+  .pg-tab.is-active i { color: #8b8e93; }
+  .pg-panel[hidden] { display: none; }
+
+  .board-card,
+  .index-card { padding: 12px 13px; border-radius: 15px; background: rgba(255, 255, 255, .66); border: 1px solid rgba(255, 255, 255, .92); }
+  .board-card + .data-section-label,
+  .index-card + .data-section-label { margin-top: 16px; }
+  .board-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .board-head h4 { margin: 0; color: #2a2c30; font-size: 12px; font-weight: 600; line-height: 1.45; }
+  .board-sub { margin: 2px 0 0; color: #9a9da2; font-size: 9px; line-height: 1.5; }
+  .board-tag { flex: none; color: #8b8e93; font-size: 8.5px; line-height: 1.7; font-variant-numeric: tabular-nums; }
+  .board-tag.is-muted { color: #b0b3b8; }
+  .board-list { margin-top: 4px; }
+  .board-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(198, 200, 204, .4); }
+  .board-row:first-child { border-top: 0; }
+  .board-name { flex: 1 1 auto; min-width: 0; color: #3c3f43; font-size: 11px; line-height: 1.5; }
+  .board-name i { display: block; margin-top: 1px; color: #a2a5aa; font-size: 8.5px; font-style: normal; }
+  .board-rank { flex: none; display: inline-flex; align-items: baseline; gap: 1px; color: #2a2c30; font-variant-numeric: tabular-nums; }
+  .board-rank b { font-size: 15px; font-weight: 600; line-height: 1; }
+  .board-rank span { font-size: 8.5px; color: #9a9da2; }
+  .board-rank.is-top b { color: #b3543f; }
+  .board-empty { margin: 8px 0 2px; color: #9a9da2; font-size: 10px; line-height: 1.6; }
+  .index-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .index-item { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 7px 0; border-top: 1px solid rgba(198, 200, 204, .4); }
+  .index-item:nth-child(-n+2) { border-top: 0; }
+  .index-grid.is-rows { grid-template-columns: 1fr; }
+  .index-grid.is-rows .index-item:nth-child(2) { border-top: 1px solid rgba(198, 200, 204, .4); }
+  .index-item span { color: #8b8e93; font-size: 9px; }
+  .index-item b { color: #2a2c30; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .data-note-line { margin: 10px 0 0; padding: 8px 10px; border: 1px dashed rgba(198, 200, 204, .85); border-radius: 10px; color: #8b8e93; font-size: 9px; line-height: 1.65; }
   body.theme-b .accounts-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(198, 200, 204, .45); }
 
   /* 实时热点补充 */
@@ -3303,60 +3321,85 @@
         </div>
 
         <div class="data-panel" data-data-panel="variety">
-          <div class="data-section-label"><h3>站内榜</h3><span>平台自己的排行 · 名次直接可查</span></div>
-          <div class="rank-grid">
-            <article class="card rank-card">
-              <div class="rank-head">
+          <div class="pg-tabs" role="tablist" aria-label="节目切换">
+            <button type="button" class="pg-tab is-active" data-program-tab="yushan" role="tab" aria-selected="true">宇宙闪烁请注意2<i>爱奇艺</i></button>
+            <button type="button" class="pg-tab" data-program-tab="shengsheng" role="tab" aria-selected="false">声生不息 · 天涯共此时<i>芒果TV · 湖南卫视</i></button>
+          </div>
+
+          <div class="pg-panel" data-program-panel="yushan">
+            <div class="data-section-label"><h3>站内榜</h3><span>只显示已上榜的榜单</span></div>
+            <article class="board-card">
+              <div class="board-head">
                 <div>
-                  <h4>爱奇艺风云榜 · 综艺热播榜</h4>
-                  <p class="rank-sub">按实时热度排序 · 前 10 名</p>
+                  <h4>爱奇艺风云榜</h4>
+                  <p class="board-sub">综艺体系各子榜 + 热搜，逐条核对</p>
                 </div>
-                <span class="rank-tag" id="iqiyiRankTag">读取中</span>
+                <span class="board-tag" id="yushanBoardTag">读取中</span>
               </div>
-              <ol class="rank-list" id="iqiyiRankList"><li class="rank-empty">读取中…</li></ol>
-              <p class="fine" id="iqiyiRankFoot">来源：<a href="https://www.iqiyi.com/ranks1PCA/6/0" target="_blank" rel="noopener">爱奇艺风云榜</a> · 每 30 分钟核对</p>
+              <div class="board-list" id="yushanBoardList"><p class="board-empty">读取中…</p></div>
+              <p class="fine">来源：<a href="https://www.iqiyi.com/ranks1PCA/6/0" target="_blank" rel="noopener">爱奇艺风云榜</a> · 未上榜不显示 · 每 30 分钟核对</p>
             </article>
 
-            <article class="card rank-card">
-              <div class="rank-head">
-                <div>
-                  <h4>芒果榜单 · 综艺热播榜</h4>
-                  <p class="rank-sub">热播 / 飙升 / 经典</p>
-                </div>
-                <span class="rank-tag is-muted">待接入</span>
+            <div class="data-section-label"><h3>第三方指数</h3><span>行业常用口径 · 拿不到显示「-」</span></div>
+            <article class="index-card">
+              <div class="index-grid">
+                <div class="index-item"><span>云合市占</span><b data-index-cell="yushan2:yunhe">-</b></div>
+                <div class="index-item"><span>骨朵 GDI</span><b data-index-cell="yushan2:guduo">-</b></div>
+                <div class="index-item"><span>猫眼热度</span><b data-index-cell="yushan2:maoyan">-</b></div>
+                <div class="index-item"><span>Vlinkage</span><b data-index-cell="yushan2:vlinkage">-</b></div>
+                <div class="index-item"><span>蓝鹰</span><b data-index-cell="yushan2:lanying">-</b></div>
               </div>
-              <p class="rank-empty">官方榜单接口参数尚未调通，先留空位；不估算、不补数。</p>
-              <p class="fine">来源：芒果榜单（top.bz.mgtv.com）</p>
+              <p class="fine">公开节目页：<a href="https://www.iqiyi.com/a_1qa82m2hda9.html" target="_blank" rel="noopener">去爱奇艺节目页</a></p>
             </article>
           </div>
 
-          <div class="data-section-label"><h3>第三方指数</h3><span>行业常用口径 · 拿不到显示「-」</span></div>
-          <article class="card index-card">
-            <div class="index-program"><span>宇宙闪烁请注意2</span><i>爱奇艺</i></div>
-            <div class="index-grid">
-              <div class="index-item"><span>云合市占</span><b data-index-cell="yushan2:yunhe">-</b></div>
-              <div class="index-item"><span>骨朵 GDI</span><b data-index-cell="yushan2:guduo">-</b></div>
-              <div class="index-item"><span>猫眼热度</span><b data-index-cell="yushan2:maoyan">-</b></div>
-              <div class="index-item"><span>Vlinkage</span><b data-index-cell="yushan2:vlinkage">-</b></div>
-              <div class="index-item"><span>蓝鹰</span><b data-index-cell="yushan2:lanying">-</b></div>
-            </div>
-            <p class="fine">公开节目页：<a href="https://www.iqiyi.com/a_1qa82m2hda9.html" target="_blank" rel="noopener">去爱奇艺节目页</a></p>
-          </article>
+          <div class="pg-panel" data-program-panel="shengsheng" hidden>
+            <div class="data-section-label"><h3>站内榜</h3><span>芒果TV 站内榜单</span></div>
+            <article class="board-card">
+              <div class="board-head">
+                <div>
+                  <h4>芒果榜单</h4>
+                  <p class="board-sub">热播 / 飙升 / 经典</p>
+                </div>
+                <span class="board-tag is-muted">待接入</span>
+              </div>
+              <p class="board-empty">官方接口未公开参数，先留空位；不估算、不补数。</p>
+              <p class="fine">来源：<a href="https://top.bz.mgtv.com/client/getRuleInfo" target="_blank" rel="noopener">芒果榜单</a></p>
+            </article>
 
-          <article class="card index-card">
-            <div class="index-program"><span>声生不息 · 天涯共此时</span><i>芒果TV</i></div>
-            <div class="index-grid">
-              <div class="index-item"><span>云合市占</span><b data-index-cell="shengsheng:yunhe">-</b></div>
-              <div class="index-item"><span>骨朵 GDI</span><b data-index-cell="shengsheng:guduo">-</b></div>
-              <div class="index-item"><span>猫眼热度</span><b data-index-cell="shengsheng:maoyan">-</b></div>
-              <div class="index-item"><span>Vlinkage</span><b data-index-cell="shengsheng:vlinkage">-</b></div>
-              <div class="index-item"><span>蓝鹰</span><b data-index-cell="shengsheng:lanying">-</b></div>
-            </div>
-            <p class="fine">公开节目页：<a href="https://www.mgtv.com/h/918293.html" target="_blank" rel="noopener">去芒果节目页</a></p>
-          </article>
+            <div class="data-section-label"><h3>上星收视</h3><span>湖南卫视播出 · 收视类口径</span></div>
+            <article class="board-card">
+              <div class="board-head">
+                <div>
+                  <h4>电视端收视</h4>
+                  <p class="board-sub">上星综艺常看的三个口径</p>
+                </div>
+                <span class="board-tag is-muted">待接入</span>
+              </div>
+              <div class="index-grid is-rows">
+                <div class="index-item"><span>CVB 视听大数据</span><b>-</b></div>
+                <div class="index-item"><span>酷云 EYE 关注度</span><b>-</b></div>
+                <div class="index-item"><span>CSM 全国网</span><b>-</b></div>
+              </div>
+              <p class="fine">收视数据官方未逐期公开，拿到才写；拿不到保留「-」。</p>
+            </article>
+
+            <div class="data-section-label"><h3>第三方指数</h3><span>行业常用口径 · 拿不到显示「-」</span></div>
+            <article class="index-card">
+              <div class="index-grid">
+                <div class="index-item"><span>云合市占</span><b data-index-cell="shengsheng:yunhe">-</b></div>
+                <div class="index-item"><span>骨朵 GDI</span><b data-index-cell="shengsheng:guduo">-</b></div>
+                <div class="index-item"><span>猫眼热度</span><b data-index-cell="shengsheng:maoyan">-</b></div>
+                <div class="index-item"><span>Vlinkage</span><b data-index-cell="shengsheng:vlinkage">-</b></div>
+                <div class="index-item"><span>蓝鹰</span><b data-index-cell="shengsheng:lanying">-</b></div>
+              </div>
+              <p class="fine">公开节目页：<a href="https://www.mgtv.com/h/918293.html" target="_blank" rel="noopener">去芒果节目页</a></p>
+            </article>
+          </div>
+
           <p class="fine" id="indexTableFoot">数值按各榜公开口径，带日期的是最近一次公开值；未接入的显示「-」，不估算、不补数。</p>
 
-          <p class="data-note-line">已接入：爱奇艺站内热度 / 风云榜名次 · 猫眼（名次）· Vlinkage · 蓝鹰 ｜ 待接入：云合市占 · 骨朵 GDI · 芒果榜单</p>
+          <p class="data-note-line">已接入：爱奇艺站内热度 / 风云榜名次 · 猫眼（名次）· Vlinkage · 蓝鹰 ｜ 待接入：云合市占 · 骨朵 GDI · 芒果榜单 · 上星收视</p>
         </div>
 
         <div class="data-panel" data-data-panel="music" hidden>
@@ -5089,6 +5132,30 @@
     });
   }
 
+  /* ---------- 综艺：节目切换 ---------- */
+  var PROGRAM_TAB_KEY = 'yqProgramTab';
+  function selectProgramTab(key) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-program-tab]'), function (btn) {
+      var on = btn.getAttribute('data-program-tab') === key;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-program-panel]'), function (panel) {
+      panel.hidden = panel.getAttribute('data-program-panel') !== key;
+    });
+    try { localStorage.setItem(PROGRAM_TAB_KEY, key); } catch (e) {}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-program-tab]'), function (btn) {
+    btn.addEventListener('click', function () {
+      selectProgramTab(btn.getAttribute('data-program-tab'));
+    });
+  });
+  (function () {
+    var saved = '';
+    try { saved = localStorage.getItem(PROGRAM_TAB_KEY) || ''; } catch (e) {}
+    if (saved && document.querySelector('[data-program-tab="' + saved + '"]')) selectProgramTab(saved);
+  })();
+
   /* ---------- 综艺：爱奇艺风云榜 ---------- */
   var IQIYI_RANK_URL = './iqiyi-rank.json';
   function rankHm(iso) {
@@ -5099,37 +5166,40 @@
     var m = d.getUTCMinutes();
     return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
   }
-  function renderIqiyiRank(data) {
-    var list = document.getElementById('iqiyiRankList');
-    var tag = document.getElementById('iqiyiRankTag');
+  function renderIqiyiBoards(data) {
+    var list = document.getElementById('yushanBoardList');
+    var tag = document.getElementById('yushanBoardTag');
     if (!list) return;
-    var all = data && Array.isArray(data.items) ? data.items : [];
-    var items = all.slice(0, 10);
-    if (!items.length) {
-      list.innerHTML = '<li class="rank-empty">暂时没拿到榜单；保留空位，不补数。</li>';
+    var boards = data && Array.isArray(data.boards) ? data.boards : null;
+    if (!boards) {
+      list.innerHTML = '<p class="board-empty">暂时没拿到榜单；保留空位，不补数。</p>';
       if (tag) {
-        tag.className = 'rank-tag is-muted';
+        tag.className = 'board-tag is-muted';
         tag.textContent = '暂不可用';
       }
       return;
     }
-    function rankLi(item) {
-      var self = /宇宙闪烁请注意/.test(item.title || '');
-      return '<li' + (self ? ' class="is-self"' : '') + '>' +
-        '<span class="rank-no">' + (Number(item.rank) || '-') + '</span>' +
-        '<span class="rank-name" title="' + esc(item.title) + '">' + esc(item.title) + '</span>' +
-        '</li>';
-    }
-    var html = items.map(rankLi).join('');
-    for (var i = 10; i < all.length; i++) {
-      if (/宇宙闪烁请注意/.test(all[i].title || '')) {
-        html += '<li class="rank-gap">⋯</li>' + rankLi(all[i]);
-        break;
+    if (!boards.length) {
+      list.innerHTML = '<p class="board-empty">当前没有上榜的榜单。</p>';
+      if (tag) {
+        tag.className = 'board-tag is-muted';
+        tag.textContent = data.updatedAt ? '更新 ' + rankHm(data.updatedAt) : '';
       }
+      return;
     }
-    list.innerHTML = html;
+    list.innerHTML = boards.map(function (board) {
+      var rank = Number(board.rank) || 0;
+      var total = Number(board.total) || 0;
+      return '<div class="board-row">' +
+        '<span class="board-name">' + esc(board.name || '') + '</span>' +
+        '<span class="board-rank' + (rank > 0 && rank <= 3 ? ' is-top' : '') + '">' +
+          '<b>' + (rank || '-') + '</b>' +
+          (total ? '<span>/ ' + total + '</span>' : '') +
+        '</span>' +
+      '</div>';
+    }).join('');
     if (tag) {
-      tag.className = 'rank-tag';
+      tag.className = 'board-tag';
       tag.textContent = data.updatedAt ? '更新 ' + rankHm(data.updatedAt) : '已更新';
     }
   }
@@ -5140,8 +5210,8 @@
         if (!response.ok) throw new Error('rank ' + response.status);
         return response.json();
       })
-      .then(renderIqiyiRank)
-      .catch(function () { renderIqiyiRank(null); });
+      .then(renderIqiyiBoards)
+      .catch(function () { renderIqiyiBoards(null); });
   }
 
   function loadExternalData() {
