@@ -38,11 +38,16 @@
       "link_text": "去芒果",
       "status": "connected",
       "status_label": "真实数据",
-      "value": "蓝鹰 2026-12-08：83.98 · 第 8",
-      "note": "其余指标暂未接入。",
+      "value": "蓝鹰 2026-12-08：83.98 · 第 8；Vlinkage 2026-12-04：68.96 · 第 1；猫眼 2026-12-07：第 5",
+      "note": "三个公开榜单独有日期与来源；猫眼只公布名次，因此只写名次。",
       "updated_at": "2026-12-08",
       "source": "蓝鹰 · 美兰德",
-      "source_url": "https://bigdata.cmmrmedia.com"
+      "source_url": "https://bigdata.cmmrmedia.com",
+      "sources": [
+        { "name": "蓝鹰 · 美兰德", "url": "https://bigdata.cmmrmedia.com" },
+        { "name": "Vlinkage", "url": "https://weibo.com/u/2041291667" },
+        { "name": "猫眼专业版", "url": "https://weibo.com/u/5585973943" }
+      ]
     }
   ],
   "platform_heat": [
@@ -58,11 +63,11 @@
     {
       "key": "maoyan_heat",
       "name": "猫眼热度",
-      "status": "not_connected",
-      "value": "",
-      "updated_at": "",
-      "source": "猫眼专业版",
-      "source_url": ""
+      "status": "connected",
+      "value": "第 5",
+      "updated_at": "2026-12-07",
+      "source": "猫眼专业版 ·《声生不息·天涯共此时》",
+      "source_url": "https://weibo.com/u/5585973943"
     },
     {
       "key": "lighthouse_share",
@@ -163,10 +168,10 @@
       "key": "vlinkage",
       "name": "Vlinkage",
       "status": "connected",
-      "value": "52.04 · 第 1",
-      "updated_at": "2026-12-08",
-      "source": "Vlinkage ·《奔跑吧 · 大湾区篇》",
-      "source_url": "https://www.vlinkage.com"
+      "value": "68.96 · 第 1",
+      "updated_at": "2026-12-04",
+      "source": "Vlinkage 综艺播放指数 ·《声生不息·天涯共此时》",
+      "source_url": "https://weibo.com/u/2041291667"
     },
     {
       "key": "blue_eagle",

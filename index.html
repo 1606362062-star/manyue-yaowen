@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>满月陪耀文 · 日历记录站</title>
 <meta name="description" content="满月陪耀文，做你想做的。刘耀文的行程日历、月亮来信、任务打卡、外务数据与综艺更新记录。" />
-<meta name="theme-color" content="#f4f5f7" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23eef0f3'/%3E%3Ccircle cx='32' cy='25' r='12' fill='%23f3b8c6'/%3E%3Cpath d='M13 51a19 19 0 0 1 38 0z' fill='%238e97a3'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#fcfcfd" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fcfcfd'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23b9c0c8' stroke-width='2'/%3E%3Ccircle cx='26' cy='27' r='2.6' fill='%23d9dfe7'/%3E%3Ccircle cx='38' cy='36' r='2' fill='%23e2e7ee'/%3E%3C/svg%3E" />
 <style>
   :root {
     --site-bg: #f4f5f7;
@@ -1208,14 +1208,951 @@
   }
 </style>
 
+<style>
+  /* ============================================================
+     v8 · A「素银」上线主题
+     近无彩色；留白 + 极细线；粉色只保留今天日期的细圆环
+     ============================================================ */
+  :root {
+    --site-bg: #fcfcfd;
+    --site-fg: #2b2e33;
+    --site-accent: #b9c0c8;
+    --site-on-accent: #ffffff;
+    --site-surface: #fcfcfd;
+    --site-muted: #9aa0a8;
+    --site-border: #eceef1;
+    --site-radius: 0;
+    --pink: #8f959d;
+    --pink-soft: transparent;
+    --pink-ink: #3a3e44;
+  }
+
+  body.theme-a {
+    background: linear-gradient(180deg, #fdfdfe 0%, #fbfbfc 100%);
+    color: #2b2e33;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .theme-a .wrap {
+    width: min(100%, 430px);
+    margin: 0 auto;
+    padding: 30px 22px 112px;
+  }
+  .theme-a ::selection { background: #e7e9ec; color: #24272c; }
+
+  /* ---------- Hero ---------- */
+  .theme-a .hero { padding: 0; }
+  .theme-a .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .theme-a .hero-copy { min-width: 0; }
+  .theme-a .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 9.5px;
+    letter-spacing: .3em;
+    color: #9aa0a8;
+  }
+  .theme-a .eyebrow::before {
+    width: 18px;
+    height: 1px;
+    background: currentColor;
+    opacity: .55;
+  }
+  .theme-a h1 {
+    margin: 0;
+    font-size: 33px;
+    font-weight: 300;
+    line-height: 1.3;
+    letter-spacing: .14em;
+    color: #24272c;
+  }
+  .theme-a h1 span:first-child { display: block; }
+  .theme-a h1 span:last-child {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: .42em;
+    color: #9aa0a8;
+  }
+  .theme-a .moon-wrap {
+    width: 62px;
+    height: 62px;
+    flex: none;
+    margin-top: 4px;
+  }
+  .theme-a .moon-svg { display: block; width: 62px; height: 62px; overflow: visible; }
+  .theme-a .moon-disc { fill: none; stroke: #b9c0c8; stroke-width: 1.2; }
+  .theme-a .moon-crater { fill: none; stroke: #cbd1d8; stroke-width: .9; opacity: 1; }
+  .theme-a .lede {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .theme-a .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 30px;
+    padding: 14px 0 13px;
+    border-top: 1px solid #eceef1;
+    border-bottom: 1px solid #eceef1;
+  }
+  .theme-a .hero-stats .stat { min-width: 0; padding: 0 14px; }
+  .theme-a .hero-stats .stat:first-child { padding-left: 0; }
+  .theme-a .hero-stats .stat + .stat { border-left: 1px solid #eceef1; }
+  .theme-a .hero-stats .stat span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 8.5px;
+    letter-spacing: .18em;
+    color: #a4a9b0;
+  }
+  .theme-a .hero-stats .stat b {
+    display: block;
+    font-size: 21px;
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: .02em;
+    color: #24272c;
+    font-variant-numeric: tabular-nums;
+  }
+  .theme-a .hero-stats .stat b span { display: inline; margin: 0; font-size: inherit; letter-spacing: inherit; color: inherit; }
+  .theme-a .hero-stats .stat i {
+    margin-left: 3px;
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: .04em;
+    color: #9aa0a8;
+  }
+
+  /* ---------- Section heads ---------- */
+  .theme-a .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 26px 0 12px;
+  }
+  .theme-a .section-head h2 {
+    margin: 0;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .32em;
+    color: #3a3e44;
+  }
+  .theme-a .section-sub {
+    margin: 4px 0 0;
+    font-size: 9px;
+    letter-spacing: .06em;
+    line-height: 1.55;
+    color: #a4a9b0;
+  }
+  .theme-a .tag,
+  .theme-a .tag-sample,
+  .theme-a .tag-local,
+  .theme-a .tag-real {
+    padding: 1px 8px;
+    border: 1px solid #dcdfe4;
+    border-radius: 999px;
+    background: none;
+    color: #7c828a;
+    font-size: 8px;
+    letter-spacing: .08em;
+    line-height: 1.7;
+  }
+
+  /* ---------- Shared surfaces ---------- */
+  .theme-a .card {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .theme-a .fine { margin: 9px 0 0; font-size: 8.5px; line-height: 1.7; color: #a4a9b0; }
+  .theme-a .fine-inline { font-size: 8.5px; color: #a4a9b0; }
+
+  /* ---------- Calendar ---------- */
+  .theme-a .calendar-section { min-width: 0; }
+  .theme-a .cal-card { padding: 0 0 12px; }
+  .theme-a .cal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .theme-a .cal-month { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+  .theme-a .cal-month strong {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    color: #3a3e44;
+    font-variant-numeric: tabular-nums;
+  }
+  .theme-a .icon-btn {
+    width: 20px;
+    height: 20px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: #9aa0a8;
+    font-size: 14px;
+  }
+  .theme-a .icon-btn:hover { background: none; color: #3a3e44; }
+  .theme-a .today-btn {
+    border: 0;
+    border-bottom: 1px solid #c9ced6;
+    border-radius: 0;
+    padding: 0 0 2px;
+    background: none;
+    font-size: 9px;
+    letter-spacing: .1em;
+    color: #8b9199;
+  }
+  .theme-a .today-btn:hover { background: none; color: #3a3e44; }
+  .theme-a .cal-filters {
+    display: flex;
+    gap: 16px;
+    margin: 8px 0 0;
+    padding: 0 0 10px;
+    border-bottom: 1px solid #e7e9ec;
+    overflow-x: auto;
+  }
+  .theme-a .filter-chip {
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 0 0 4px;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+    background: none;
+    font-size: 9px;
+    letter-spacing: .14em;
+    line-height: 1.5;
+    color: #b3b8bf;
+  }
+  .theme-a .filter-chip.is-active {
+    border: 0;
+    border-bottom: 1px solid #2b2e33;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #2b2e33;
+    font-weight: 400;
+  }
+  .theme-a .cal-weekdays {
+    padding: 8px 0 6px;
+    border-bottom: 1px solid #eceef1;
+  }
+  .theme-a .cal-weekdays span {
+    font-size: 8px;
+    letter-spacing: .14em;
+    color: #b7bcc3;
+  }
+  .theme-a .cal-grid { gap: 0; }
+  .theme-a .cal-cell {
+    min-height: 56px;
+    padding: 5px 4px 4px;
+    border: 0;
+    border-right: 1px solid #f1f2f4;
+    border-bottom: 1px solid #f1f2f4;
+    border-radius: 0;
+    background: none;
+    gap: 3px;
+    align-items: stretch;
+    text-align: left;
+  }
+  .theme-a .cal-cell:nth-child(7n) { border-right: 0; }
+  .theme-a .cal-cell.has-events { background: none; }
+  .theme-a .cal-cell:hover { background: #fbfbfc; }
+  .theme-a .cal-cell.is-selected {
+    background: #fafafb;
+    border-color: #f1f2f4;
+    box-shadow: inset 0 0 0 1px #d9dde2;
+  }
+  .theme-a .cal-cell.is-past.has-events,
+  .theme-a .cal-cell.is-past.is-selected { background: none; }
+  .theme-a .cal-cell.is-past:hover { background: #fbfbfc; }
+  .theme-a .cal-cell.is-past.is-selected { box-shadow: inset 0 0 0 1px #e1e4e8; }
+  .theme-a .day-num {
+    width: auto;
+    height: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 10px;
+    line-height: 1.4;
+    color: #4b5058;
+    justify-content: flex-start;
+  }
+  .theme-a .cal-cell.is-past .day-num { color: #c6cad0; opacity: 1; }
+  .theme-a .cal-cell.is-today .day-num {
+    width: 19px;
+    height: 19px;
+    margin-bottom: 1px;
+    justify-content: center;
+    border: 1px solid #d59aab;
+    border-radius: 50%;
+    background: none;
+    color: #a8677a;
+    font-weight: 600;
+  }
+  .theme-a .cal-major { font-size: 6.5px; letter-spacing: .02em; color: #b3b8bf; }
+  .theme-a .event-stack { gap: 2px; }
+  .theme-a .event-pill {
+    position: relative;
+    width: 100%;
+    padding: 0 0 0 6px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 7.1px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: .01em;
+    color: #545a63;
+  }
+  .theme-a .event-pill::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 1px;
+    background: #c3c7cd;
+  }
+  .theme-a .event-pill.type-schedule,
+  .theme-a .event-pill.type-variety,
+  .theme-a .event-pill.type-live,
+  .theme-a .event-pill.type-offline,
+  .theme-a .event-pill.type-sale,
+  .theme-a .event-pill.type-festival {
+    background: none;
+    color: #545a63;
+  }
+  .theme-a .event-pill.type-birthday { background: none; color: #3a3e44; font-weight: 600; }
+  .theme-a .event-pill.type-festival { color: #8b9199; font-weight: 400; }
+  .theme-a .event-pill.is-focused { outline: 1px solid #8f959d; outline-offset: 1px; }
+  .theme-a .event-more { padding-right: 0; font-size: 6.5px; letter-spacing: .06em; color: #b3b8bf; }
+  .theme-a .cal-cell.is-past .event-stack { opacity: .55; filter: none; }
+  .theme-a .cal-legend {
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 8px;
+    letter-spacing: .08em;
+    color: #9aa0a8;
+  }
+  .theme-a .cal-legend span { gap: 5px; }
+  .theme-a .dot, .theme-a .legend .dot { width: 3px; height: 3px; border-radius: 50%; }
+  .theme-a .dot-schedule { background: #b0b5bc; }
+  .theme-a .dot-variety { background: #8f959d; }
+  .theme-a .dot-live { background: #a3a9b0; }
+  .theme-a .dot-offline { background: #b8b2a6; }
+  .theme-a .dot-sale { background: #c9c4b6; }
+  .theme-a .dot-birthday { background: #6f757e; }
+
+  .theme-a .day-detail {
+    margin-top: 12px;
+    padding: 12px 0 0;
+    border-top: 1px solid #e7e9ec;
+    border-left: 0;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+  }
+  .theme-a .detail-head { margin-bottom: 6px; }
+  .theme-a .detail-date { font-size: 11px; font-weight: 500; letter-spacing: .08em; color: #3a3e44; }
+  .theme-a .detail-count { font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .entry {
+    padding: 10px 0;
+    border: 0;
+    border-top: 1px solid #f1f2f4;
+    border-radius: 0;
+    background: none;
+  }
+  .theme-a .entry:first-child { border-top: 0; }
+  .theme-a .entry.is-focused { border-color: #f1f2f4; background: none; box-shadow: inset 2px 0 0 #b9c0c8; }
+  .theme-a .entry-top { font-size: 9px; color: #a4a9b0; }
+  .theme-a .entry-time { color: #3a3e44; font-weight: 500; }
+  .theme-a .entry-sample { font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .entry-title { margin-top: 3px; font-size: 11.5px; font-weight: 500; color: #2b2e33; }
+  .theme-a .entry-place { font-size: 9px; color: #9aa0a8; }
+  .theme-a .entry-note { font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .entry-link {
+    color: #6f757e;
+    font-size: 9px;
+    border-bottom: 1px solid #dcdfe4;
+  }
+  .theme-a .entry-link:hover { border-bottom-color: #8f959d; }
+  .theme-a .entry-pending { font-size: 8px; color: #b3b8bf; }
+  .theme-a .type-chip {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 8.5px;
+    letter-spacing: .06em;
+    color: #8b9199;
+  }
+  .theme-a .type-schedule,
+  .theme-a .type-variety,
+  .theme-a .type-live,
+  .theme-a .type-offline,
+  .theme-a .type-sale,
+  .theme-a .type-birthday {
+    border: 0;
+    background: none;
+    color: #8b9199;
+  }
+  .theme-a .type-birthday { color: #3a3e44; }
+
+  /* ---------- Major events ---------- */
+  .theme-a .major-block { margin-top: 6px; padding-top: 12px; border-top: 1px solid #e7e9ec; }
+  .theme-a .major-head { margin-bottom: 6px; }
+  .theme-a .major-head h3 {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: .24em;
+    color: #a4a9b0;
+  }
+  .theme-a .major-head span { display: none; }
+  .theme-a .major-grid { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .theme-a .major-card {
+    flex: 0 1 auto;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: #6f757e;
+  }
+  .theme-a .major-card:hover { background: none; color: #2b2e33; }
+  .theme-a .major-date { font-size: 8px; color: #a4a9b0; }
+  .theme-a .major-title { font-size: 9px; font-weight: 500; line-height: 1.5; }
+  .theme-a .major-tag { display: none; }
+  .theme-a .major-empty {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 8.5px;
+    color: #a4a9b0;
+    background: none;
+  }
+
+  /* ---------- Letters ---------- */
+  .theme-a .letter-notify {
+    margin-top: 22px;
+    padding: 14px 0 0;
+    border-top: 1px solid #e7e9ec;
+  }
+  .theme-a .notify-row { gap: 10px; }
+  .theme-a .notify-label {
+    gap: 7px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .3em;
+    color: #3a3e44;
+  }
+  .theme-a .notify-label::before {
+    width: 11px;
+    height: 11px;
+    border: 1px solid #cbd1d8;
+    border-radius: 50%;
+    background: none;
+  }
+  .theme-a .notify-text {
+    margin-top: 4px;
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #2b2e33;
+  }
+  .theme-a .notify-meta { margin-top: 2px; font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .notify-unread {
+    padding: 1px 8px;
+    border: 1px solid #dcdfe4;
+    border-radius: 999px;
+    color: #7c828a;
+    font-size: 8px;
+  }
+  .theme-a .mini-btn {
+    min-height: 0;
+    padding: 2px 8px;
+    border: 1px solid #dcdfe4;
+    border-radius: 999px;
+    background: none;
+    color: #7c828a;
+    font-size: 8px;
+    letter-spacing: .06em;
+  }
+  .theme-a .mini-btn:hover { border-color: #b9c0c8; background: none; color: #3a3e44; }
+  .theme-a .letters-panel { margin-top: 10px; padding-top: 0; border-top: 1px solid #f1f2f4; }
+  .theme-a .letters-panel .letters-meta { padding-top: 8px; border-bottom: 0; font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .letter { padding: 10px 0; gap: 10px; border-bottom: 1px solid #f1f2f4; }
+  .theme-a .letter-source { font-size: 11.5px; font-weight: 600; color: #2b2e33; }
+  .theme-a .letter-time { margin-left: 5px; font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .letter-text {
+    margin-top: 2px;
+    font-size: 9px;
+    line-height: 1.55;
+    color: #8b9199;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .theme-a .letter-actions { gap: 6px; }
+  .theme-a .letter-go {
+    font-size: 9px;
+    color: #6f757e;
+    border-bottom: 1px solid #dcdfe4;
+  }
+  .theme-a .letter-go:hover { border-bottom-color: #8f959d; }
+  .theme-a .letter-read {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: #a4a9b0;
+    font-size: 8.5px;
+    text-decoration: underline;
+    text-decoration-color: #dcdfe4;
+    text-underline-offset: 2px;
+  }
+  .theme-a .letter-read[aria-pressed="true"] {
+    background: none;
+    border: 0;
+    color: #3a3e44;
+    text-decoration-color: #b9c0c8;
+  }
+  .theme-a .letter.is-read { opacity: .48; }
+
+  /* ---------- Tasks ---------- */
+  .theme-a .narrow { width: 100%; max-width: none; margin: 0; }
+  .theme-a .segmented {
+    gap: 18px;
+    margin-bottom: 10px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid #e7e9ec;
+    border-radius: 0;
+    background: none;
+  }
+  .theme-a .segmented button {
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 0 0 6px;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: #b3b8bf;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: .14em;
+  }
+  .theme-a .segmented button[aria-selected="true"] {
+    border: 0;
+    border-bottom: 1px solid #2b2e33;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #2b2e33;
+    font-weight: 500;
+  }
+  .theme-a .task-card { padding: 14px 0 0; border-top: 1px solid #e7e9ec; }
+  .theme-a .checkin {
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f2f4;
+  }
+  .theme-a .streak-num {
+    font-size: 25px;
+    font-weight: 300;
+    color: #24272c;
+  }
+  .theme-a .streak-unit { font-size: 9px; color: #9aa0a8; }
+  .theme-a .checkin-hint { margin-top: 3px; font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .btn {
+    min-height: 34px;
+    padding: 9px 13px;
+    border-radius: 0;
+    font-size: 10px;
+    letter-spacing: .1em;
+  }
+  .theme-a .btn-primary { background: #2b2e33; color: #fff; }
+  .theme-a .btn-primary:hover { background: #3a3e44; }
+  .theme-a .btn-primary:disabled {
+    border: 1px solid #e7e9ec;
+    background: none;
+    color: #b3b8bf;
+  }
+  .theme-a .btn-ghost {
+    min-height: 30px;
+    padding: 7px 11px;
+    border: 1px solid #dcdfe4;
+    border-radius: 0;
+    background: none;
+    color: #4c5158;
+    font-size: 9px;
+  }
+  .theme-a .btn-ghost:hover { border-color: #8f959d; color: #2b2e33; }
+  .theme-a .task-list { margin-top: 4px; }
+  .theme-a .task-list li + li { border-top: 1px solid #f1f2f4; }
+  .theme-a .task-list label { padding: 9px 0; }
+  .theme-a .task-list input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    border: 1px solid #c9ced6;
+    border-radius: 0;
+    background: none;
+  }
+  .theme-a .task-list input[type="checkbox"]:checked { background: #3a3e44; border-color: #3a3e44; }
+  .theme-a .task-text { font-size: 11.5px; color: #3a3e44; }
+  .theme-a .task-list label:has(input:checked) .task-text { color: #b3b8bf; text-decoration-color: #dcdfe4; }
+  .theme-a .task-foot { font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .account-list { gap: 0; }
+  .theme-a .account-mini {
+    padding: 11px 0;
+    border: 0;
+    border-top: 1px solid #f1f2f4;
+    border-radius: 0;
+    background: none;
+  }
+  .theme-a .account-mini h3 { font-size: 10.5px; font-weight: 600; letter-spacing: .16em; color: #3a3e44; }
+  .theme-a .account-desc { margin-top: 2px; font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .account-actions { margin-top: 7px; gap: 6px; }
+  .theme-a .account-actions .btn-ghost { min-height: 28px; padding: 5px 9px; font-size: 8.5px; }
+  .theme-a .account-actions .btn-ghost.is-marked {
+    border-color: #b9c0c8;
+    background: none;
+    color: #3a3e44;
+  }
+  .theme-a .mark-status { font-size: 8px; color: #a4a9b0; }
+  .theme-a .mark-status.has-mark { color: #3a3e44; }
+
+  /* ---------- Outbound ---------- */
+  .theme-a .program-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 0;
+  }
+  .theme-a .program-card {
+    padding: 14px 0;
+    border-top: 1px solid #f1f2f4;
+  }
+  .theme-a .program-card:first-child { border-top: 1px solid #e7e9ec; }
+  .theme-a .program-top { gap: 10px; }
+  .theme-a .program-top h3 { font-size: 13px; font-weight: 500; color: #24272c; }
+  .theme-a .program-sub { margin-top: 2px; font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .program-note { margin-top: 8px; font-size: 9px; line-height: 1.65; color: #9aa0a8; }
+  .theme-a .program-value {
+    margin-top: 8px;
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #3a3e44;
+    font-variant-numeric: tabular-nums;
+  }
+  .theme-a .program-actions { margin-top: 9px; gap: 8px 10px; }
+  .theme-a .program-updated { margin: 8px 0 0; font-size: 8px; line-height: 1.6; color: #a4a9b0; }
+  .theme-a .program-note a,
+  .theme-a .program-updated a,
+  .theme-a .source-from a {
+    color: #7c828a;
+    text-decoration: none;
+    border-bottom: 1px solid #dcdfe4;
+  }
+  .theme-a .program-note a:hover,
+  .theme-a .program-updated a:hover,
+  .theme-a .source-from a:hover { color: #2b2e33; border-bottom-color: #8f959d; }
+  .theme-a .source-groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 18px;
+  }
+  .theme-a .source-group {
+    padding: 14px 0 0;
+    border-top: 1px solid #e7e9ec;
+  }
+  .theme-a .source-group-head { padding-bottom: 6px; border-bottom: 1px solid #f1f2f4; }
+  .theme-a .source-group-head h3 {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .3em;
+    color: #3a3e44;
+  }
+  .theme-a .source-group-head span { font-size: 8px; color: #b3b8bf; }
+  .theme-a .source-item { padding: 9px 0; border-bottom: 1px solid #f1f2f4; }
+  .theme-a .source-item:last-child { padding-bottom: 9px; border-bottom: 0; }
+  .theme-a .source-name { font-size: 10.5px; font-weight: 500; color: #3a3e44; }
+  .theme-a .badge,
+  .theme-a .badge-ok,
+  .theme-a .badge-login,
+  .theme-a .badge-mini,
+  .theme-a .badge-app,
+  .theme-a .badge-block,
+  .theme-a .badge-none {
+    padding: 0 6px;
+    border: 1px solid #dcdfe4;
+    border-radius: 999px;
+    background: none;
+    color: #9aa0a8;
+    font-size: 8px;
+    line-height: 1.7;
+    letter-spacing: .04em;
+  }
+  .theme-a .badge-ok { color: #3a3e44; border-color: #c9ced6; }
+  .theme-a .source-meta { gap: 2px 7px; margin-top: 2px; font-size: 8.5px; line-height: 1.55; color: #a4a9b0; }
+  .theme-a .source-meta > span + span::before { color: #d4d8dd; }
+  .theme-a .source-value { color: #a4a9b0; font-weight: 400; }
+  .theme-a .source-value.is-real { color: #2b2e33; font-weight: 500; }
+  .theme-a .data-foot { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e7e9ec; font-size: 8px; line-height: 1.8; color: #a4a9b0; }
+  .theme-a .other-records { margin-top: 18px; padding-top: 12px; border-top: 1px solid #e7e9ec; }
+  .theme-a .other-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .theme-a .other-head h3 { margin: 0; font-size: 10.5px; font-weight: 600; letter-spacing: .3em; color: #3a3e44; }
+  .theme-a .other-head span { font-size: 8px; color: #b3b8bf; }
+  .theme-a .other-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .theme-a .mini-record { padding: 12px 0 0; border-top: 1px solid #f1f2f4; }
+  .theme-a .other-grid .mini-record:first-child { border-top: 0; }
+  .theme-a .mini-record-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .theme-a .mini-record-head h4 { margin: 0; font-size: 9.5px; font-weight: 600; letter-spacing: .16em; color: #3a3e44; }
+  .theme-a .record-list { list-style: none; margin: 6px 0 0; padding: 0; }
+  .theme-a .record-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f5f6f8;
+    font-size: 8.5px;
+  }
+  .theme-a .record-name { color: #6f757e; }
+  .theme-a .record-value { color: #a4a9b0; text-align: right; }
+
+  /* ---------- Variety calendar ---------- */
+  .theme-a .variety-card { margin-top: 0; padding: 0; border-top: 1px solid #e7e9ec; }
+  .theme-a .variety-row {
+    grid-template-columns: 44px minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f2f4;
+  }
+  .theme-a .variety-date strong { font-size: 10.5px; font-weight: 500; color: #3a3e44; }
+  .theme-a .variety-date span { margin-top: 1px; font-size: 8px; color: #b3b8bf; }
+  .theme-a .variety-title { font-size: 10.5px; font-weight: 500; color: #3a3e44; }
+  .theme-a .variety-title:hover { color: #24272c; }
+  .theme-a .variety-meta { font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .variety-flag {
+    padding: 0 6px;
+    border: 1px solid #dcdfe4;
+    border-radius: 999px;
+    background: none;
+    color: #9aa0a8;
+    font-size: 8px;
+    line-height: 1.7;
+  }
+  .theme-a .variety-link {
+    font-size: 9px;
+    color: #7c828a;
+    border-bottom: 1px solid #dcdfe4;
+  }
+  .theme-a .variety-link:hover { border-bottom-color: #8f959d; }
+  .theme-a .variety-note { margin-top: 10px; }
+
+  /* ---------- Records ---------- */
+  .theme-a .record-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid #e7e9ec;
+    border-bottom: 1px solid #e7e9ec;
+  }
+  .theme-a .stat-card {
+    padding: 12px 10px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .theme-a .stat-card:nth-child(odd) { padding-left: 0; border-right: 1px solid #f1f2f4; }
+  .theme-a .stat-card:nth-child(even) { padding-right: 0; }
+  .theme-a .stat-card:nth-child(n+3) { border-top: 1px solid #f1f2f4; }
+  .theme-a .stat-label { font-size: 8.5px; letter-spacing: .12em; color: #a4a9b0; }
+  .theme-a .stat-value {
+    margin-top: 2px;
+    font-size: 20px;
+    font-weight: 300;
+    color: #24272c;
+    font-variant-numeric: tabular-nums;
+  }
+  .theme-a .stat-note { margin-top: 3px; font-size: 8px; color: #a4a9b0; }
+  .theme-a .records-card { padding: 14px 0 0; border-top: 1px solid #e7e9ec; border-radius: 0; background: none; }
+  .theme-a .records-card h3 { margin-bottom: 6px; font-size: 10.5px; font-weight: 600; letter-spacing: .24em; color: #3a3e44; }
+  .theme-a .record-history li { padding: 7px 0; border-bottom: 1px solid #f1f2f4; font-size: 9px; }
+  .theme-a .record-history .rh-label { color: #a4a9b0; }
+  .theme-a .record-history .rh-value { color: #6f757e; }
+  .theme-a .record-history .rh-value.is-strong { color: #2b2e33; font-weight: 500; }
+
+  /* ---------- Footer / tabbar ---------- */
+  .theme-a footer {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid #e7e9ec;
+    text-align: center;
+    font-size: 8px;
+    line-height: 1.8;
+    letter-spacing: .04em;
+    color: #b3b8bf;
+  }
+  .theme-a .tabbar {
+    padding: 5px 0 calc(5px + env(safe-area-inset-bottom));
+    background: rgba(252, 252, 253, .96);
+    border-top: 1px solid #e7e9ec;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .theme-a .tabbar-inner {
+    width: min(100%, 520px);
+    padding: 0;
+    gap: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .theme-a .tab-btn {
+    position: relative;
+    min-height: 52px;
+    padding: 5px 2px 4px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: #a8adb4;
+    font-size: 8px;
+    letter-spacing: .06em;
+  }
+  .theme-a .tab-btn svg { width: 17px; height: 17px; stroke-width: 1.4; }
+  .theme-a .tab-btn span { font-size: 8px; letter-spacing: .06em; }
+  .theme-a .tab-btn:hover { background: none; color: #4c5158; }
+  .theme-a .tab-btn[aria-selected="true"] {
+    background: none;
+    border: 0;
+    color: #24272c;
+    box-shadow: none;
+  }
+  .theme-a .tab-btn[aria-selected="true"]:hover { background: none; }
+  .theme-a .tab-btn[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 1px;
+    background: #24272c;
+  }
+
+  /* ---------- Notice dialog ---------- */
+  .theme-a .notice-overlay { background: rgba(30, 32, 36, .3); }
+  .theme-a .notice-dialog {
+    border: 1px solid #e7e9ec;
+    border-radius: 0;
+    background: #fdfdfe;
+    box-shadow: 0 24px 60px rgba(34, 37, 42, .18);
+  }
+  .theme-a .notice-kicker { font-size: 8.5px; letter-spacing: .24em; color: #a4a9b0; }
+  .theme-a .notice-close {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #dcdfe4;
+    border-radius: 0;
+    background: none;
+    color: #9aa0a8;
+  }
+  .theme-a .notice-title { margin-top: 10px; font-size: 19px; font-weight: 300; letter-spacing: .1em; }
+  .theme-a .notice-desc { font-size: 9px; color: #a4a9b0; }
+  .theme-a .notice-item {
+    padding: 9px 0;
+    border: 0;
+    border-top: 1px solid #f1f2f4;
+    border-radius: 0;
+    background: none;
+  }
+  .theme-a .notice-item-title { font-size: 11px; font-weight: 500; }
+  .theme-a .notice-item-meta { font-size: 8.5px; color: #a4a9b0; }
+  .theme-a .notice-item-link { color: #6f757e; border-bottom: 1px solid #dcdfe4; }
+  .theme-a .notice-note { border-top: 1px solid #f1f2f4; }
+
+  /* ---------- Desktop: keep the column readable, never stretched ---------- */
+  @media (min-width: 760px) {
+    .theme-a .wrap {
+      width: min(100% - 48px, 760px);
+      padding-top: 40px;
+    }
+    .theme-a .hero h1 { font-size: 36px; }
+    .theme-a .cal-cell { min-height: 64px; }
+    .theme-a .event-pill { font-size: 8px; }
+    .theme-a .tabbar-inner { width: min(100%, 560px); }
+  }
+  @media (max-width: 359px) {
+    .theme-a .wrap { padding-left: 16px; padding-right: 16px; }
+    .theme-a .hero h1 { font-size: 29px; }
+    .theme-a .hero-stats .stat { padding: 0 9px; }
+    .theme-a .tab-btn span { font-size: 7.5px; }
+    .theme-a .variety-row { grid-template-columns: 40px minmax(0, 1fr) auto; }
+    .theme-a .variety-flag { display: none; }
+  }
+</style>
 </head>
-<body>
+<body class="theme-a">
 <div class="wrap">
 
   <header class="hero">
-    <span class="eyebrow">满月 · 记录站</span>
-    <h1><span>满月陪耀文</span><span>做你想做的</span></h1>
+    <div class="hero-top">
+      <div class="hero-copy">
+        <span class="eyebrow">满月 · 记录站</span>
+        <h1><span>满月陪耀文</span><span>做你想做的</span></h1>
+      </div>
+      <div class="moon-wrap" aria-hidden="true">
+        <svg class="moon-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="moonGrad" cx="35%" cy="30%" r="78%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="60%" stop-color="#eef1f5"/>
+              <stop offset="100%" stop-color="#d9dfe7"/>
+            </radialGradient>
+          </defs>
+          <circle class="moon-disc" cx="60" cy="60" r="34" fill="url(#moonGrad)"/>
+          <circle class="moon-crater" cx="49" cy="50" r="5" fill="#e2e7ee" opacity=".7"/>
+          <circle class="moon-crater" cx="68" cy="44" r="3" fill="#e6ebf1" opacity=".7"/>
+          <circle class="moon-crater" cx="71" cy="68" r="4.2" fill="#dfe5ec" opacity=".6"/>
+          <circle class="moon-crater" cx="54" cy="72" r="2.4" fill="#e7ecf2" opacity=".6"/>
+        </svg>
+      </div>
+    </div>
     <p class="lede">行程、来信、打卡与外务，按日历慢慢整理。示例数据都标了「示例」，真实数据标日期与来源。</p>
+    <div class="stats hero-stats" aria-label="今日概览">
+      <div class="stat"><span>今日任务</span><b><span id="heroTaskDone">0</span><i>/ <span id="heroTaskTotal">4</span></i></b></div>
+      <div class="stat"><span>连续打卡</span><b><span id="heroStreak">0</span><i>天</i></b></div>
+      <div class="stat"><span>本月安排</span><b><span id="heroMonth">0</span><i>条</i></b></div>
+    </div>
   </header>
 
   <main class="views">
@@ -1271,6 +2208,14 @@
           </div>
         </div>
       </section>
+
+      <div class="major-block">
+        <div class="major-head">
+          <h3>本月大事</h3>
+          <span>已并入行程页</span>
+        </div>
+        <div class="major-grid" id="majorGrid"></div>
+      </div>
 
       <!-- 月亮来信通知条 -->
       <section class="letter-notify card" id="letters" aria-labelledby="letters-title">
@@ -1347,14 +2292,6 @@
           <p class="fine letter-note" id="letterLiveNote">自动检测：每 10 分钟读取一次微博公开访客页；未加载到快照时显示示例，登录与本地已读仍由你控制。</p>
         </div>
       </section>
-
-      <div class="major-block">
-        <div class="major-head">
-          <h3>本月大事</h3>
-          <span>已并入行程页</span>
-        </div>
-        <div class="major-grid" id="majorGrid"></div>
-      </div>
     </section>
 
     <!-- ==================== 任务 ==================== -->
@@ -1480,13 +2417,13 @@
               </div>
               <span class="tag tag-real program-tag">真实数据</span>
             </div>
-            <p class="program-value">蓝鹰 2026-12-08：83.98 · 第 8</p>
-            <p class="program-note">其余指标暂未接入。</p>
+            <p class="program-value">蓝鹰 2026-12-08：83.98 · 第 8；Vlinkage 2026-12-04：68.96 · 第 1；猫眼 2026-12-07：第 5</p>
+            <p class="program-note">三个公开榜单独有日期与来源；猫眼只公布名次，因此只写名次。</p>
             <div class="program-actions">
               <a class="btn btn-ghost program-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去芒果</a>
               <span class="fine-inline">平台首页占位</span>
             </div>
-            <p class="program-updated">更新于 2026-12-08 · 来源：<a href="https://bigdata.cmmrmedia.com" target="_blank" rel="noopener">蓝鹰 · 美兰德</a></p>
+            <p class="program-updated">更新于 2026-12-08 · 来源：<a href="https://bigdata.cmmrmedia.com" target="_blank" rel="noopener">蓝鹰 · 美兰德</a> / <a href="https://weibo.com/u/2041291667" target="_blank" rel="noopener">Vlinkage</a> / <a href="https://weibo.com/u/5585973943" target="_blank" rel="noopener">猫眼专业版</a></p>
           </article>
         </div>
 
@@ -1502,8 +2439,8 @@
                 <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：爱奇艺</span></div>
               </li>
               <li class="source-item" data-source-key="maoyan_heat">
-                <div class="source-top"><span class="source-name">猫眼热度</span><span class="badge badge-none">未接入</span></div>
-                <div class="source-meta"><span class="source-value">未接入</span><span class="source-update">更新 —</span><span class="source-from">来源：猫眼专业版</span></div>
+                <div class="source-top"><span class="source-name">猫眼热度</span><span class="badge badge-ok">已接入</span></div>
+                <div class="source-meta"><span class="source-value is-real">第 5</span><span class="source-update">更新于 2026-12-07</span><span class="source-from">来源：<a href="https://weibo.com/u/5585973943" target="_blank" rel="noopener">猫眼专业版 ·《声生不息》</a></span></div>
               </li>
               <li class="source-item" data-source-key="lighthouse_share">
                 <div class="source-top"><span class="source-name">灯塔播放市占</span><span class="badge badge-none">未接入</span></div>
@@ -1561,7 +2498,7 @@
             <ul class="source-list">
               <li class="source-item" data-source-key="vlinkage">
                 <div class="source-top"><span class="source-name">Vlinkage</span><span class="badge badge-ok">已接入</span></div>
-                <div class="source-meta"><span class="source-value is-real">52.04 · 第 1</span><span class="source-update">更新于 2026-12-08</span><span class="source-from">来源：<a href="https://www.vlinkage.com" target="_blank" rel="noopener">Vlinkage ·《奔跑吧 · 大湾区篇》</a></span></div>
+                <div class="source-meta"><span class="source-value is-real">68.96 · 第 1</span><span class="source-update">更新于 2026-12-04</span><span class="source-from">来源：<a href="https://weibo.com/u/2041291667" target="_blank" rel="noopener">Vlinkage 综艺播放指数 ·《声生不息》</a></span></div>
               </li>
               <li class="source-item" data-source-key="blue_eagle">
                 <div class="source-top"><span class="source-name">美兰德（蓝鹰）</span><span class="badge badge-ok">已接入</span></div>
@@ -1879,9 +2816,29 @@
   function saveTaskHistory(history) {
     try { localStorage.setItem(TASK_HISTORY_KEY, JSON.stringify(history)); } catch (e) {}
   }
+  function updateHeroStats() {
+    var heroTaskDone = document.getElementById('heroTaskDone');
+    var heroTaskTotal = document.getElementById('heroTaskTotal');
+    var heroStreak = document.getElementById('heroStreak');
+    var heroMonth = document.getElementById('heroMonth');
+    if (heroTaskDone && boxes) {
+      heroTaskDone.textContent = boxes.filter(function (b) { return b.checked; }).length;
+    }
+    if (heroTaskTotal && boxes) heroTaskTotal.textContent = boxes.length;
+    if (heroStreak && streakNum) heroStreak.textContent = streakNum.textContent;
+    if (heroMonth && typeof state !== 'undefined' && state && typeof EVENTS !== 'undefined' && EVENTS) {
+      var prefix = state.viewYear + '-' + pad(state.viewMonth + 1) + '-';
+      var count = 0;
+      EVENTS.forEach(function (event) {
+        if (String(event.date || '').indexOf(prefix) === 0) count += 1;
+      });
+      heroMonth.textContent = count;
+    }
+  }
   function renderProgress() {
     var done = boxes.filter(function (b) { return b.checked; }).length;
     progress.textContent = '今日任务 ' + done + ' / ' + boxes.length;
+    updateHeroStats();
   }
   function snapshotTasks() {
     var done = boxes.filter(function (b) { return b.checked; });
@@ -1944,6 +2901,7 @@
         ? '上次打卡在 ' + state.last + '，别断在今天。'
         : '点击右侧按钮，开始今天的陪伴。';
     }
+    updateHeroStats();
   }
   btn.addEventListener('click', function () {
     var state = loadCheckin();
@@ -2400,6 +3358,7 @@
       });
       calGrid.appendChild(cell);
     }
+    updateHeroStats();
   }
   function renderDetail() {
     if (!state.selected) {
@@ -2657,10 +3616,25 @@
       if (item.link_text) linkEl.textContent = item.link_text;
     }
     if (updatedEl) {
-      var sourceSpan = document.createElement('span');
-      setSource(sourceSpan, item.source, item.source_url);
       updatedEl.textContent = (item.updated_at ? '更新于 ' + fmtUpdated(item.updated_at) : '更新 —') + ' · ';
-      updatedEl.appendChild(sourceSpan);
+      if (item.sources && item.sources.length) {
+        updatedEl.appendChild(document.createTextNode('来源：'));
+        item.sources.forEach(function (src, index) {
+          if (index) updatedEl.appendChild(document.createTextNode(' / '));
+          var link = document.createElement('a');
+          link.textContent = src.name || '未标注';
+          if (src.url) {
+            link.href = src.url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+          }
+          updatedEl.appendChild(link);
+        });
+      } else {
+        var sourceSpan = document.createElement('span');
+        setSource(sourceSpan, item.source, item.source_url);
+        updatedEl.appendChild(sourceSpan);
+      }
     }
   }
   function updateLetter(item) {
@@ -2888,7 +3862,8 @@
       value: value,
       source: meta.source || '蓝鹰·美兰德（公开综艺日榜）',
       source_url: meta.source_url || 'http://bigdata.cmmrmedia.com/tops/',
-      updated_at: meta.updated_at
+      /* 榜单日期优先：这是“哪一天的榜”，比抓取时间更有意义 */
+      updated_at: data.date || meta.date || meta.updated_at
     });
     var note = document.getElementById('blueEagleNote');
     if (note) {
