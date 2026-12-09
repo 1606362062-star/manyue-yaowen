@@ -575,8 +575,8 @@ async function main() {
     ys2.status = hasEpisodes ? 'ok' : 'clips_only';
     ys2.selectorLabel = hasEpisodes ? '期数' : '物料';
     ys2.note = hasEpisodes
-      ? '按已上线正片整理；缺失项显示「-」，不估算。'
-      : '正片尚未上线；当前展示已公开物料，期数以官方为准。';
+      ? ''
+      : '正片未上线，展示已公开物料';
     if (!candidates.length) {
       ys2.status = 'error';
       ys2.note = '暂未找到可采集的公开物料；数值保持「-」。';

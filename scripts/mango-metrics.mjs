@@ -327,7 +327,7 @@ async function main() {
     const episodes = await collectEpisodes();
     ssbx.status = episodes.length ? 'ok' : 'error';
     ssbx.note = episodes.length
-      ? '按已上线正片整理；缺失项显示「-」，不估算。'
+      ? ''
       : '暂未找到可采集的正片；数值保持「-」。';
     for (const ep of episodes) {
       ssbx.episodes.push(await collectEpisode(ep, prevSsBx));

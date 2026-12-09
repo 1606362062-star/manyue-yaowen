@@ -3005,7 +3005,7 @@
         <div class="hero-moon-img"><img src="./assets/moon.jpg" alt="" /></div>
       </div>
     </div>
-    <p class="lede">行程、来信、打卡与外务，按日历慢慢整理。事实与推算分开标注，真实数据标日期与来源。</p>
+    <p class="lede">行程、来信、打卡与外务，按日历整理。</p>
     <div class="stats hero-stats" aria-label="今日概览">
       <div class="stat"><span>今日任务</span><b><span id="heroTaskDone">0</span><i>/ <span id="heroTaskTotal">4</span></i></b></div>
       <div class="stat"><span>连续打卡</span><b><span id="heroStreak">0</span><i>天</i></b></div>
@@ -3021,9 +3021,8 @@
         <div class="section-head">
           <div>
             <h2 id="cal-title">行程日历</h2>
-            <p class="section-sub">月视图 · 格内直接看条目 · 点日期展开当天</p>
+            <p class="section-sub">点日期展开当天</p>
           </div>
-          <span class="tag tag-real" id="calTag">事实 + 推算</span>
         </div>
 
         <div class="card cal-card">
@@ -3069,7 +3068,6 @@
       <div class="major-block">
         <div class="major-head">
           <h3>本月大事</h3>
-          <span>已并入行程页</span>
         </div>
         <div class="major-grid" id="majorGrid"></div>
       </div>
@@ -3080,7 +3078,7 @@
           <div class="notify-main">
             <span class="notify-label" id="letters-title">月亮来信</span>
             <p class="notify-text" id="letterNotifyText">刘耀文本人 · 2 小时前：发微博了</p>
-            <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span><span id="letterNotifyMeta"> · 每 10 分钟自动检测 · 本地已读 · 微博公开访客页</span></p>
+            <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span><span id="letterNotifyMeta"> · 每 10 分钟同步</span></p>
           </div>
           <div class="notify-actions">
             <button class="mini-btn" id="lettersToggle" type="button" aria-expanded="false" aria-controls="lettersPanel">查看来信</button>
@@ -3146,7 +3144,7 @@
             </li>
           </ul>
 
-          <p class="fine letter-note" id="letterLiveNote">每 10 分钟同步一次微博公开动态；同步不成功时保留上一次内容，不显示报错。</p>
+          <p class="fine letter-note" id="letterLiveNote">每 10 分钟同步微博公开动态。</p>
         </div>
       </section>
     </section>
@@ -3157,9 +3155,8 @@
         <div class="section-head">
           <div>
             <h2>任务打卡</h2>
-            <p class="section-sub">每天一点点 · 勾选与打卡保存在本机</p>
+            <p class="section-sub">勾选与打卡保存在本机</p>
           </div>
-          <span class="tag tag-local">本机保存</span>
         </div>
 
         <div class="segmented" role="tablist" aria-label="任务板块">
@@ -3172,15 +3169,13 @@
             <div class="section-head section-head-sm">
               <div>
                 <h3 id="goalsTitle">重点任务</h3>
-                <p class="section-sub">阶梯目标 · 达标后自动推进下一档</p>
               </div>
               <span class="tag" id="goalsTag">读取中</span>
             </div>
-            <p class="goal-freshness"><span>更新频率</span>评论 / 热度约 30 分钟 · 弹幕约 6 小时 · 节目列表每 30 分钟检查</p>
+            <p class="goal-freshness"><span>更新频率</span>评论 / 热度 30 分钟 · 弹幕 6 小时</p>
             <div class="goal-list" id="goalList">
               <p class="goal-empty">读取中…</p>
             </div>
-            <p class="fine goal-note">数值来自节目公开页面的定期采集；暂时拿不到时显示「-」，不估算、不补数。</p>
           </section>
         </div>
 
@@ -3204,7 +3199,6 @@
             </ul>
             <div class="task-foot">
               <span id="taskProgress">今日任务 0 / 3</span>
-              <span>勾选自动保存在本机</span>
             </div>
           </div>
         </div>
@@ -3213,7 +3207,6 @@
           <div class="section-head section-head-sm">
             <div>
               <h3 id="accountsTitle">官组账号</h3>
-              <p class="section-sub">直达各官组主页 · 未核实的保持「-」</p>
             </div>
           </div>
           <div class="account-list">
@@ -3247,13 +3240,12 @@
             </div>
             <div class="account-mini is-pending">
               <h3>反黑专项账号</h3>
-              <p class="account-desc">待补充 · 未拿到可核验主页前不填写</p>
+              <p class="account-desc">待补充</p>
               <div class="account-actions">
                 <span class="account-pending">-</span>
               </div>
             </div>
           </div>
-          <p class="fine account-note">「去微博」直达账号主页，主页本身带最新微博；未核实账号保持「-」，不指向首页或搜索页。</p>
         </section>
       </div>
     </section>
@@ -3264,16 +3256,14 @@
         <div class="section-head">
           <div>
             <h2 id="outbound-title">数据</h2>
-            <p class="section-sub" id="outboundSub">综艺与音乐分区 · 14 个源状态看板</p>
           </div>
-          <span class="tag tag-real">部分真实</span>
         </div>
 
         <section class="lyw-today" id="lywToday" aria-labelledby="lywTodayTitle" hidden>
           <div class="section-head section-head-sm">
             <div>
               <h3 id="lywTodayTitle">刘耀文 · 今日关注</h3>
-              <p class="section-sub">公开热搜只保留命中「刘耀文 / 耀文」的词条；没有命中的榜单直接隐藏</p>
+              <p class="section-sub">只保留命中「刘耀文」的词条</p>
             </div>
             <span class="tag" id="lywMetricsTag">读取中</span>
           </div>
@@ -3291,27 +3281,25 @@
               <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hot" target="_blank" rel="noopener">抖音热搜总榜 ↗</a>
             </article>
           </div>
-          <p class="fine" id="lywMetricsNote">来自公开页面的定期整理；暂时拿不到时保留「-」，不影响其他板块。</p>
         </section>
 
         <section class="hotrise" id="hotrise" aria-labelledby="hotriseTitle" hidden>
           <div class="section-head section-head-sm">
             <div>
               <h3 id="hotriseTitle">实时上升热点</h3>
-              <p class="section-sub">微博「实时上升热点」中命中「刘耀文 / 耀文」的条目</p>
+              <p class="section-sub">命中「刘耀文」的热点</p>
             </div>
             <span class="tag" id="hotriseTag">读取中</span>
           </div>
           <article class="card hotrise-card">
             <div class="hotrise-meta">
               <span id="hotriseTime">更新时间 —</span>
-              <span>有排名的命中条目见上方「在榜」卡片 · 热度为官方热度值，非阅读量</span>
             </div>
             <div class="hotrise-group" id="hotriseRisingGroup" hidden>
-              <div class="hotrise-group-head"><strong>实时上升</strong><span>微博实时热搜 · 公开榜单</span></div>
+              <div class="hotrise-group-head"><strong>实时上升</strong><span>微博热搜</span></div>
               <ol class="hotrise-list" id="hotriseRisingList"></ol>
             </div>
-            <p class="fine hotrise-foot" id="hotriseFoot">来源：微博实时热搜「实时上升热点」公开榜单；只保留命中关键词的词条；每 30 分钟更新，没有命中条目时整块隐藏。</p>
+            <p class="fine hotrise-foot" id="hotriseFoot">来源：微博实时热搜 · 每 30 分钟更新</p>
           </article>
         </section>
 
@@ -3327,20 +3315,19 @@
           </div>
 
           <div class="pg-panel" data-program-panel="yushan">
-            <div class="data-section-label"><h3>站内榜</h3><span>只显示已上榜的榜单</span></div>
+            <div class="data-section-label"><h3>站内榜</h3><span>30 分钟更新</span></div>
             <article class="board-card">
               <div class="board-head">
                 <div>
                   <h4>爱奇艺风云榜</h4>
-                  <p class="board-sub">综艺体系各子榜 + 热搜，逐条核对</p>
                 </div>
                 <span class="board-tag" id="yushanBoardTag">读取中</span>
               </div>
               <div class="board-list" id="yushanBoardList"><p class="board-empty">读取中…</p></div>
-              <p class="fine">来源：<a href="https://www.iqiyi.com/ranks1PCA/6/0" target="_blank" rel="noopener">爱奇艺风云榜</a> · 未上榜不显示 · 每 30 分钟核对</p>
+              <p class="fine">来源：<a href="https://www.iqiyi.com/ranks1PCA/6/0" target="_blank" rel="noopener">爱奇艺风云榜</a></p>
             </article>
 
-            <div class="data-section-label"><h3>第三方指数</h3><span>行业常用口径 · 拿不到显示「-」</span></div>
+            <div class="data-section-label"><h3>第三方指数</h3></div>
             <article class="index-card">
               <div class="index-grid">
                 <div class="index-item"><span>云合市占</span><b data-index-cell="yushan2:yunhe">-</b></div>
@@ -3363,16 +3350,15 @@
                 </div>
                 <span class="board-tag is-muted">待接入</span>
               </div>
-              <p class="board-empty">官方接口未公开参数，先留空位；不估算、不补数。</p>
+              <p class="board-empty">暂无公开数据</p>
               <p class="fine">来源：<a href="https://top.bz.mgtv.com/client/getRuleInfo" target="_blank" rel="noopener">芒果榜单</a></p>
             </article>
 
-            <div class="data-section-label"><h3>上星收视</h3><span>湖南卫视播出 · 收视类口径</span></div>
+            <div class="data-section-label"><h3>上星收视</h3><span>湖南卫视</span></div>
             <article class="board-card">
               <div class="board-head">
                 <div>
                   <h4>电视端收视</h4>
-                  <p class="board-sub">上星综艺常看的三个口径</p>
                 </div>
                 <span class="board-tag is-muted">待接入</span>
               </div>
@@ -3381,10 +3367,9 @@
                 <div class="index-item"><span>酷云 EYE 关注度</span><b>-</b></div>
                 <div class="index-item"><span>CSM 全国网</span><b>-</b></div>
               </div>
-              <p class="fine">收视数据官方未逐期公开，拿到才写；拿不到保留「-」。</p>
             </article>
 
-            <div class="data-section-label"><h3>第三方指数</h3><span>行业常用口径 · 拿不到显示「-」</span></div>
+            <div class="data-section-label"><h3>第三方指数</h3></div>
             <article class="index-card">
               <div class="index-grid">
                 <div class="index-item"><span>云合市占</span><b data-index-cell="shengsheng:yunhe">-</b></div>
@@ -3397,9 +3382,6 @@
             </article>
           </div>
 
-          <p class="fine" id="indexTableFoot">数值按各榜公开口径，带日期的是最近一次公开值；未接入的显示「-」，不估算、不补数。</p>
-
-          <p class="data-note-line">已接入：爱奇艺站内热度 / 风云榜名次 · 猫眼（名次）· Vlinkage · 蓝鹰 ｜ 待接入：云合市占 · 骨朵 GDI · 芒果榜单 · 上星收视</p>
         </div>
 
         <div class="data-panel" data-data-panel="music" hidden>
@@ -3407,7 +3389,7 @@
             <div class="section-head section-head-sm">
               <div>
                 <h3 id="lywMusicTitle">音乐与话题</h3>
-                <p class="section-sub">抖音话题公开播放量；抓取失败显示「-」，不补数</p>
+                <p class="section-sub">抖音话题播放量</p>
               </div>
               <span class="tag">公开榜单</span>
             </div>
@@ -3430,7 +3412,6 @@
           <div class="other-records">
             <div class="other-head">
               <h3>音源平台</h3>
-              <span>未接入 · 不计入 14 个源</span>
             </div>
             <div class="other-grid">
               <article class="card mini-record">
@@ -3443,16 +3424,11 @@
                   <li><span class="record-name">网易云音乐</span><span class="record-value">-</span></li>
                   <li><span class="record-name">酷狗音乐</span><span class="record-value">-</span></li>
                 </ul>
-                <p class="fine">保留三平台入口，暂不抓取音源数据。</p>
               </article>
             </div>
           </div>
         </div><!-- /数据 · 音乐 -->
 
-        <div class="data-foot">
-          <p id="dataStatus">公开数据整理中</p>
-          <p>状态说明：已接入 = 有公开值；需登录 = 需登录后查看；未接入 = 暂不抓取。未接入不代表 0，本页不编造数值。</p>
-        </div>
       </section>
     </section>
 
@@ -3462,7 +3438,6 @@
         <div class="section-head">
           <div>
             <h2>反黑</h2>
-            <p class="section-sub">管理员发布的反黑条目 · 未核实不列出</p>
           </div>
           <span class="tag" id="antiSourceTag">读取中</span>
         </div>
@@ -3473,12 +3448,12 @@
           </span>
           <span class="anti-admin-main">
             <strong>管理员通道</strong>
-            <small>邮箱密码登录后发布 / 更新反黑条目</small>
+            <small>管理员登录</small>
           </span>
           <span class="anti-admin-go">进入 →</span>
         </button>
 
-        <p class="anti-notice anti-setup-note" id="antiPublicConfigNote" hidden><strong>社区线索暂未开启在线发布</strong><span>当前只展示已发布的条目；管理员通道恢复后自动开启。</span></p>
+        <p class="anti-notice anti-setup-note" id="antiPublicConfigNote" hidden><strong>社区线索暂未开放</strong></p>
 
         <section class="anti-list-wrap" aria-labelledby="antiListTitle">
           <div class="anti-list-head">
@@ -3489,7 +3464,7 @@
             <p class="anti-empty">读取中…</p>
           </div>
         </section>
-        <p class="fine anti-foot" id="antiFoot">列表来自管理员发布的社区线索；未核实的不会展示。</p>
+        
       </div>
 
       <div class="narrow" id="antiAdminView" hidden>
@@ -3499,7 +3474,7 @@
         </div>
         <div class="card anti-panel">
           <h2>管理员通道</h2>
-          <p class="anti-panel-sub">管理员用邮箱和密码登录后发布线索；账号由站长开通，页面不提供注册。</p>
+          <p class="anti-panel-sub">账号由站长开通。</p>
           <p class="anti-config-note" id="antiConfigNote" hidden>管理通道暂未开启，当前只能查看已发布内容。</p>
 
           <form class="anti-form" id="antiLoginForm" hidden>
@@ -3533,7 +3508,6 @@
         <div class="section-head">
           <div>
             <h2>我的记录</h2>
-            <p class="section-sub">打卡、勾选与来信已读，全部来自本机 localStorage</p>
           </div>
           <span class="tag tag-local">本机数据</span>
         </div>
@@ -3547,7 +3521,6 @@
           <article class="card stat-card">
             <span class="stat-label">累计打卡</span>
             <strong class="stat-value" id="recTotal">0 天</strong>
-            <p class="stat-note">按本机打卡次数统计</p>
           </article>
           <article class="card stat-card">
             <span class="stat-label">今日任务</span>
@@ -3557,7 +3530,6 @@
           <article class="card stat-card">
             <span class="stat-label">来信已读</span>
             <strong class="stat-value" id="recLettersRead">0 / 5</strong>
-            <p class="stat-note">来自月亮来信的已读记录</p>
           </article>
         </div>
 
@@ -3568,7 +3540,6 @@
           </ul>
         </article>
 
-        <p class="fine">以上均为本机记录，不上传服务器；清理浏览器数据或换设备后不会保留。</p>
       </div>
     </section>
 
@@ -3576,8 +3547,7 @@
 
   <footer>
     <p>满月陪耀文 · 个人记录站，与官方无关。</p>
-    <p>日历区分事实与推算，未上榜数据统一显示「-」；真实数据标注日期与来源。自动更新仅覆盖微博公开动态与公开榜单，受登录态与平台限制。</p>
-    <p class="site-address">本站地址：<a href="https://1606362062-star.github.io/manyue-yaowen/" target="_blank" rel="noopener">1606362062-star.github.io/manyue-yaowen/</a> · 建议收藏此地址</p>
+    <p class="site-address">本站地址：<a href="https://1606362062-star.github.io/manyue-yaowen/" target="_blank" rel="noopener">1606362062-star.github.io/manyue-yaowen/</a></p>
   </footer>
 </div>
 
@@ -3620,7 +3590,6 @@
       <a class="btn btn-primary" id="noticeGo" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
       <button class="btn btn-ghost" id="noticeDismiss" type="button">今天不提醒</button>
     </div>
-    <p class="fine notice-note">这只是打开网页时触发的站内提醒，关掉网页收不到。真推送需要 PWA + Web Push（Service Worker 与推送服务），属于后面的事。</p>
   </div>
 </div>
 
@@ -4001,7 +3970,7 @@
       '<button type="button" data-heat-goal="' + esc(key) + '" data-heat-range="30d"' + (range === '30d' ? ' class="is-on"' : '') + '>30天</button>' +
       '</div></div>';
     if (pts.length < 2) {
-      html += '<p class="goal-heat-empty">曲线正在积累：已记录 ' + pts.length + ' 个点，每 30 分钟补一个，几个小时后自动成线。</p>';
+      html += '<p class="goal-heat-empty">曲线积累中 · 每 30 分钟一个点，已记录 ' + pts.length + ' 个</p>';
     } else {
       html += heatSvg(pts);
     }
@@ -4085,7 +4054,7 @@
       if (metric && typeof metric.danmakuTotal === 'number') totalParts.push('弹幕 ' + metricValue(metric.danmakuTotal));
       if (metric && typeof metric.commentsTotal === 'number') totalParts.push('评论 ' + metricValue(metric.commentsTotal));
       var totalLine = episodes.length > 1 && totalParts.length
-        ? '<p class="goal-total">已接入 ' + episodes.length + ' 项合计：' + totalParts.join(' · ') + '</p>'
+        ? '<p class="goal-total">合计：' + totalParts.join(' · ') + '</p>'
         : '';
       var heatBlock = goalHeatBlock(goal, metric);
       return '<article class="card goal-card">' +
@@ -4125,7 +4094,7 @@
     var list = document.getElementById('goalList');
     if (!window.fetch || location.protocol === 'file:') {
       if (tag) { tag.className = 'tag'; tag.textContent = '待读取'; }
-      if (list) list.innerHTML = '<p class="goal-empty">本地预览时暂不加载数据；部署后自动显示，数值先保持「-」。</p>';
+      if (list) list.innerHTML = '<p class="goal-empty">暂无数据</p>';
       return Promise.resolve();
     }
     function readJson(url) {
@@ -4147,7 +4116,7 @@
       })
       .catch(function () {
         if (tag) { tag.className = 'tag'; tag.textContent = '暂未获取'; }
-        if (list) list.innerHTML = '<p class="goal-empty">暂时没能获取内容；数值先保持「-」，稍后会自动重试。</p>';
+        if (list) list.innerHTML = '<p class="goal-empty">暂无数据</p>';
       });
   }
   loadGoals();
@@ -4346,7 +4315,7 @@
 
 
   /* ---------- Calendar ---------- */
-  var YS2_NOTE = '排期来自公开追综日历整理，实际以官方上线为准。';
+  var YS2_NOTE = '以官方上线为准。';
   var YS2_LINK = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
   var SSBX_LINK = 'https://www.mgtv.com/h/918293.html';
   function ys2(date, time, label, short) {
@@ -4401,7 +4370,6 @@
   };
   var calGrid = document.getElementById('calGrid');
   var calMonthLabel = document.getElementById('calMonthLabel');
-  var calTag = document.getElementById('calTag');
   var dayDetail = document.getElementById('dayDetail');
   var majorGrid = document.getElementById('majorGrid');
   var wideCalendar = window.matchMedia('(min-width: 620px)');
@@ -4654,10 +4622,6 @@
     Array.prototype.push.apply(EVENTS, normalized);
     assignEventIds();
     calendarIsSample = isSample === true;
-    if (calTag) {
-      calTag.textContent = '事实 + 推算';
-      calTag.className = 'tag tag-real';
-    }
     state.focusedEvent = null;
     renderAll();
   }
@@ -4694,8 +4658,6 @@
 
   /* ---------- Optional external data: ./data.json ---------- */
   var DATA_URL = './data.json';
-  var dataStatus = document.getElementById('dataStatus');
-  var outboundSub = document.getElementById('outboundSub');
   var BADGE_META = {
     connected: { label: '已接入', cls: 'badge-ok' },
     login_required: { label: '需登录', cls: 'badge-login' },
@@ -5016,14 +4978,12 @@
     if (!ordered.length) return;
     liveWeibo = ordered;
     if (letterNotifyMeta) {
-      letterNotifyMeta.textContent = ' · 每 10 分钟自动同步 · 本地已读 · 微博公开动态';
+      letterNotifyMeta.textContent = ' · 每 10 分钟同步';
     }
     if (letterLiveNote) {
-      var note = '自动同步：每 10 分钟整理一次微博公开动态，不需要登录';
       var meta = data.meta || {};
-      if (meta.updated_at) note += '；更新于 ' + fmtUpdated(meta.updated_at);
-      if (failed.length) note += '；' + failed.join('、') + ' 暂时无法同步';
-      else note += '；5 个号均已同步';
+      var note = '每 10 分钟同步';
+      if (meta.updated_at) note = '更新于 ' + fmtUpdated(meta.updated_at) + ' · 每 10 分钟同步';
       letterLiveNote.textContent = note + '。';
     }
     renderLetters();
@@ -5051,7 +5011,7 @@
     if (note) {
       note.textContent = (data.date ? '蓝鹰日榜 ' + data.date + ' · ' : '蓝鹰日榜 · ') +
         (program.listed ? '《' + program.title + '》指数 ' + program.index + '，第 ' + program.rank + ' 位' : '《' + program.title + '》未进入公开前 20') +
-        '；每天上午更新，T+1 数据，更新不及时时保留上次内容。';
+        '；每天上午更新';
     }
   }
   function fetchLiveJson(url, apply) {
@@ -5092,16 +5052,7 @@
     }
     maybeShowUpdateNotice(data);
 
-    var connected = sources.filter(function (s) { return s && s.status === 'connected'; }).length;
-    outboundSub.textContent = '站内榜 + 第三方指数 · ' + connected + ' 项已接入';
 
-    var meta = data.meta && typeof data.meta === 'object' ? data.meta : {};
-    var statusText = '公开数据整理';
-    if (meta.updated_at) statusText += ' · 更新于 ' + fmtUpdated(meta.updated_at);
-    if (Array.isArray(meta.sources) && meta.sources.length) {
-      statusText += ' · 来源：' + meta.sources.join(' / ');
-    }
-    dataStatus.textContent = statusText;
   }
   /* ---------- 综艺：第三方指数 ---------- */
   var INDEX_CELL_MAP = {
@@ -5172,7 +5123,7 @@
     if (!list) return;
     var boards = data && Array.isArray(data.boards) ? data.boards : null;
     if (!boards) {
-      list.innerHTML = '<p class="board-empty">暂时没拿到榜单；保留空位，不补数。</p>';
+      list.innerHTML = '<p class="board-empty">暂无榜单数据</p>';
       if (tag) {
         tag.className = 'board-tag is-muted';
         tag.textContent = '暂不可用';
@@ -5315,7 +5266,6 @@
       var note = '话题播放量';
       if (metric.date) note += ' · 截至 ' + lywDate(metric.date);
       if (metric.status === 'stale') note += '（沿用上次）';
-      if (!usable && metric.status === 'error') note += ' · 抓取失败';
       detailEl.textContent = note;
     }
     if (sourceEl) {
@@ -5345,7 +5295,7 @@
       note.textContent = '蓝鹰 ' + lywDate(dates.program_shengsheng_lanying) +
         ' / 骨朵 ' + lywDate(dates.program_shengsheng_guduo) +
         ' / 云合 ' + lywDate(dates.program_shengsheng_yunhe) +
-        '；未进 TOP10 或未上榜显示「-」。';
+        '';
     }
   }
 
@@ -5361,10 +5311,6 @@
       tag.className = 'tag tag-real';
       tag.textContent = '自动更新';
     }
-    var note = document.getElementById('lywMetricsNote');
-    if (note) {
-      note.textContent = '热搜卡片按最近一次公开榜单筛选，只保留命中「刘耀文 / 耀文」的词条；没有命中的榜单会隐藏。';
-    }
   }
 
   function renderLywUnavailable() {
@@ -5373,8 +5319,6 @@
       tag.className = 'tag';
       tag.textContent = '暂不可用';
     }
-    var note = document.getElementById('lywMetricsNote');
-    if (note) note.textContent = '指标数据暂不可用；保留「-」，其他板块不受影响。';
   }
 
   function loadLywMetrics() {
@@ -5529,7 +5473,7 @@
       list.appendChild(hotriseNode(item));
     });
     if (foot) {
-      foot.textContent = '来源：微博实时热搜「实时上升热点」公开榜单；只保留命中「' + keywords.join(' / ') + '」的词条；每 30 分钟更新，没有命中条目时整块隐藏。';
+      foot.textContent = '来源：微博实时热搜 · 每 30 分钟更新';
     }
   }
 
@@ -5750,7 +5694,7 @@
     if (tag) { tag.className = 'tag'; tag.textContent = sourceLabel; }
     if (count) count.textContent = items.length + ' 条';
     if (!items.length) {
-      list.innerHTML = '<p class="anti-empty">暂时没有可核实的线索；管理员登录后可发布，未核实前保持空列表。</p>';
+      list.innerHTML = '<p class="anti-empty">暂无内容</p>';
     } else {
       list.innerHTML = items.map(function (item) {
         return '<article class="anti-item">' +
@@ -5762,11 +5706,11 @@
           '</article>';
       }).join('');
     }
-    if (foot) foot.textContent = footNote || '列表来自管理员发布的社区线索；未核实的不会展示。';
+    if (foot) foot.textContent = footNote || '';
   }
   function loadAntiJson(label, footNote) {
     if (!window.fetch || location.protocol === 'file:') {
-      renderAntiList([], label, '本地预览时暂不加载内容；部署后自动显示。');
+      renderAntiList([], label, '');
       return Promise.resolve();
     }
     return fetch(ANTI_FALLBACK_URL, { cache: 'no-store' })
@@ -5778,13 +5722,13 @@
         renderAntiList(data && Array.isArray(data.items) ? data.items : [], label, footNote);
       })
       .catch(function () {
-        renderAntiList([], '暂未获取', '暂时没能获取内容；未核实前保持空列表，不补数。');
+        renderAntiList([], '暂无内容', '');
       });
   }
   function loadAntiList() {
     if (!antiConfigured()) {
       if (antiEl('antiPublicConfigNote')) antiEl('antiPublicConfigNote').hidden = false;
-      return loadAntiJson('读取中', '内容读取中；管理员通道暂未开启。');
+      return loadAntiJson('读取中', '');
     }
     if (antiEl('antiPublicConfigNote')) antiEl('antiPublicConfigNote').hidden = true;
     return fetch(ANTI_TABLE_URL + '?select=id,title,platform,url,note,created_at&order=created_at.desc&limit=100', {
@@ -5797,10 +5741,10 @@
       })
       .then(function (rows) {
         if (!Array.isArray(rows)) throw new Error('malformed');
-        renderAntiList(rows, '已同步', '管理员发布后会自动出现在这里。');
+        renderAntiList(rows, '已同步', '');
       })
       .catch(function () {
-        loadAntiJson('内容读取中', '暂时没能获取最新内容，先显示上次保留的条目。');
+        loadAntiJson('读取中', '');
       });
   }
   function antiShowAdmin(show) {
