@@ -1,64 +1,75 @@
 {
   "meta": {
-    "checked_at": "2026-12-09T10:09:05.311Z",
+    "checked_at": "2026-12-09T10:23:02.694Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 20,
-    "previous_checked_at": "2026-12-09T08:44:52.307Z",
+    "previous_checked_at": "2026-12-09T10:09:05.311Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
       "word": "杨有林受贿22.14亿余元",
-      "hot": 2458815,
+      "hot": 2422694,
       "label": "新",
       "category": "国内时政",
       "onboard_time": 1796807900,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 0,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9D%A8%E6%9C%89%E6%9E%97%E5%8F%97%E8%B4%BF22.14%E4%BA%BF%E4%BD%99%E5%85%83%23"
     },
     {
       "rank": 2,
       "word": "字节内部全员信",
-      "hot": 1444299,
+      "hot": 1328573,
       "label": "",
       "category": "互联网",
       "onboard_time": 1796801061,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%AD%97%E8%8A%82%E5%86%85%E9%83%A8%E5%85%A8%E5%91%98%E4%BF%A1%23"
     },
     {
       "rank": 3,
       "word": "新模式新业态激发就业新机遇",
-      "hot": 785197,
+      "hot": 997221,
       "label": "",
       "category": "国内时政",
       "onboard_time": 1796801421,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 0,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%96%B0%E6%A8%A1%E5%BC%8F%E6%96%B0%E4%B8%9A%E6%80%81%E6%BF%80%E5%8F%91%E5%B0%B1%E4%B8%9A%E6%96%B0%E6%9C%BA%E9%81%87%23"
     },
     {
       "rank": 4,
       "word": "杨有林被执行死刑",
-      "hot": 643339,
+      "hot": 982410,
       "label": "新",
       "category": "国内时政",
       "onboard_time": 1796809100,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 0,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9D%A8%E6%9C%89%E6%9E%97%E8%A2%AB%E6%89%A7%E8%A1%8C%E6%AD%BB%E5%88%91%23"
     },
     {
       "rank": 5,
+      "word": "马航MH370可能坠落地",
+      "hot": 545264,
+      "label": "热",
+      "category": "民生新闻",
+      "onboard_time": 1796804240,
+      "rank_delta": 1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E8%88%AAMH370%E5%8F%AF%E8%83%BD%E5%9D%A0%E8%90%BD%E5%9C%B0%23"
+    },
+    {
+      "rank": 6,
       "word": "元旦可以请4休9",
-      "hot": 628624,
+      "hot": 514239,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796802261,
@@ -67,290 +78,279 @@
       "url": "https://s.weibo.com/weibo?q=%23%E5%85%83%E6%97%A6%E5%8F%AF%E4%BB%A5%E8%AF%B74%E4%BC%919%23"
     },
     {
-      "rank": 6,
-      "word": "马航MH370可能坠落地",
-      "hot": 502511,
-      "label": "热",
-      "category": "民生新闻",
-      "onboard_time": 1796804240,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E8%88%AAMH370%E5%8F%AF%E8%83%BD%E5%9D%A0%E8%90%BD%E5%9C%B0%23"
-    },
-    {
       "rank": 7,
       "word": "顺丰回应被曝明知骗局仍配合发货",
-      "hot": 502113,
+      "hot": 360838,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1796808561,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 0,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%A1%BA%E4%B8%B0%E5%9B%9E%E5%BA%94%E8%A2%AB%E6%9B%9D%E6%98%8E%E7%9F%A5%E9%AA%97%E5%B1%80%E4%BB%8D%E9%85%8D%E5%90%88%E5%8F%91%E8%B4%A7%23"
     },
     {
       "rank": 8,
-      "word": "小米汽车 特斯拉",
-      "hot": 499437,
-      "label": "新",
-      "category": "汽车",
-      "onboard_time": 1796805561,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E7%B1%B3%E6%B1%BD%E8%BD%A6%20%E7%89%B9%E6%96%AF%E6%8B%89%23"
-    },
-    {
-      "rank": 9,
-      "word": "白玉兰男女主角提名预测",
-      "hot": 498488,
-      "label": "新",
-      "category": "剧集",
-      "onboard_time": 1796810059,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E7%8E%89%E5%85%B0%E7%94%B7%E5%A5%B3%E4%B8%BB%E8%A7%92%E6%8F%90%E5%90%8D%E9%A2%84%E6%B5%8B%23"
-    },
-    {
-      "rank": 10,
       "word": "云初令开播",
-      "hot": 496262,
+      "hot": 359433,
       "label": "新",
       "category": "剧集",
       "onboard_time": 1796810000,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 2,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%E5%BC%80%E6%92%AD%23"
     },
     {
-      "rank": 11,
-      "word": "刘亦菲的三次发声",
-      "hot": 495581,
+      "rank": 9,
+      "word": "小米汽车 特斯拉",
+      "hot": 358346,
+      "label": "",
+      "category": "汽车",
+      "onboard_time": 1796805561,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E7%B1%B3%E6%B1%BD%E8%BD%A6%20%E7%89%B9%E6%96%AF%E6%8B%89%23"
+    },
+    {
+      "rank": 10,
+      "word": "白玉兰男女主角提名预测",
+      "hot": 357766,
       "label": "新",
-      "category": "艺人",
-      "onboard_time": 1796807301,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E4%BA%A6%E8%8F%B2%E7%9A%84%E4%B8%89%E6%AC%A1%E5%8F%91%E5%A3%B0%23"
+      "category": "剧集",
+      "onboard_time": 1796810059,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E7%8E%89%E5%85%B0%E7%94%B7%E5%A5%B3%E4%B8%BB%E8%A7%92%E6%8F%90%E5%90%8D%E9%A2%84%E6%B5%8B%23"
+    },
+    {
+      "rank": 11,
+      "word": "王楚钦孙颖莎vs邱党温特",
+      "hot": 357006,
+      "label": "新",
+      "category": "体育",
+      "onboard_time": 1796810600,
+      "rank_delta": 8,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%AD%99%E9%A2%96%E8%8E%8Evs%E9%82%B1%E5%85%9A%E6%B8%A9%E7%89%B9%23"
     },
     {
       "rank": 12,
-      "word": "薛仁雅入驻微博",
-      "hot": 494043,
+      "word": "刘亦菲的三次发声",
+      "hot": 356062,
       "label": "新",
       "category": "艺人",
-      "onboard_time": 1796807960,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%96%9B%E4%BB%81%E9%9B%85%E5%85%A5%E9%A9%BB%E5%BE%AE%E5%8D%9A%23"
+      "onboard_time": 1796807301,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E4%BA%A6%E8%8F%B2%E7%9A%84%E4%B8%89%E6%AC%A1%E5%8F%91%E5%A3%B0%23"
     },
     {
       "rank": 13,
-      "word": "梁杰财",
-      "hot": 491217,
+      "word": "薛仁雅入驻微博",
+      "hot": 354133,
       "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1796808920,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%A2%81%E6%9D%B0%E8%B4%A2%23"
+      "category": "艺人",
+      "onboard_time": 1796807960,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%96%9B%E4%BB%81%E9%9B%85%E5%85%A5%E9%A9%BB%E5%BE%AE%E5%8D%9A%23"
     },
     {
       "rank": 14,
-      "word": "虞书欣真瓜主来了",
-      "hot": 489284,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1796810421,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E7%9C%9F%E7%93%9C%E4%B8%BB%E6%9D%A5%E4%BA%86%23"
-    },
-    {
-      "rank": 15,
-      "word": "谢娜十年没联系张卫健",
-      "hot": 487739,
-      "label": "热",
-      "category": "艺人",
-      "onboard_time": 1796793920,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%B0%A2%E5%A8%9C%E5%8D%81%E5%B9%B4%E6%B2%A1%E8%81%94%E7%B3%BB%E5%BC%A0%E5%8D%AB%E5%81%A5%23"
-    },
-    {
-      "rank": 16,
       "word": "陶喆自述在美国经历过种族歧视",
-      "hot": 487537,
+      "hot": 353664,
       "label": "",
       "category": "艺人",
       "onboard_time": 1796804900,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 2,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%99%B6%E5%96%86%E8%87%AA%E8%BF%B0%E5%9C%A8%E7%BE%8E%E5%9B%BD%E7%BB%8F%E5%8E%86%E8%BF%87%E7%A7%8D%E6%97%8F%E6%AD%A7%E8%A7%86%23"
     },
     {
-      "rank": 17,
-      "word": "纽约地铁上基本看不到亚裔了",
-      "hot": 466174,
-      "label": "新",
-      "category": "海外新闻",
-      "onboard_time": 1796808081,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E4%B8%8A%E5%9F%BA%E6%9C%AC%E7%9C%8B%E4%B8%8D%E5%88%B0%E4%BA%9A%E8%A3%94%E4%BA%86%23"
-    },
-    {
-      "rank": 18,
+      "rank": 15,
       "word": "顺丰被曝明知骗局仍配合发货",
-      "hot": 458531,
+      "hot": 352470,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796792422,
-      "rank_delta": -16,
+      "rank_delta": 3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%A1%BA%E4%B8%B0%E8%A2%AB%E6%9B%9D%E6%98%8E%E7%9F%A5%E9%AA%97%E5%B1%80%E4%BB%8D%E9%85%8D%E5%90%88%E5%8F%91%E8%B4%A7%23"
     },
     {
-      "rank": 19,
-      "word": "王楚钦孙颖莎vs邱党温特",
-      "hot": 455892,
+      "rank": 16,
+      "word": "沈腾 长剧",
+      "hot": 351245,
       "label": "新",
-      "category": "体育",
-      "onboard_time": 1796810600,
+      "category": "艺人",
+      "onboard_time": 1796806820,
       "rank_delta": null,
       "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%AD%99%E9%A2%96%E8%8E%8Evs%E9%82%B1%E5%85%9A%E6%B8%A9%E7%89%B9%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B2%88%E8%85%BE%20%E9%95%BF%E5%89%A7%23"
     },
     {
-      "rank": 20,
+      "rank": 17,
+      "word": "纽约地铁上基本看不到亚裔了",
+      "hot": 349753,
+      "label": "新",
+      "category": "海外新闻",
+      "onboard_time": 1796808081,
+      "rank_delta": 0,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E4%B8%8A%E5%9F%BA%E6%9C%AC%E7%9C%8B%E4%B8%8D%E5%88%B0%E4%BA%9A%E8%A3%94%E4%BA%86%23"
+    },
+    {
+      "rank": 18,
       "word": "流浪地球 时间都去哪了",
-      "hot": 415810,
+      "hot": 349140,
       "label": "新",
       "category": "电影",
       "onboard_time": 1796806881,
+      "rank_delta": 2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83%20%E6%97%B6%E9%97%B4%E9%83%BD%E5%8E%BB%E5%93%AA%E4%BA%86%23"
+    },
+    {
+      "rank": 19,
+      "word": "大学城小吃街被烧毁商户发声",
+      "hot": 347849,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1796811200,
       "rank_delta": null,
       "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83%20%E6%97%B6%E9%97%B4%E9%83%BD%E5%8E%BB%E5%93%AA%E4%BA%86%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%A7%E5%AD%A6%E5%9F%8E%E5%B0%8F%E5%90%83%E8%A1%97%E8%A2%AB%E7%83%A7%E6%AF%81%E5%95%86%E6%88%B7%E5%8F%91%E5%A3%B0%23"
+    },
+    {
+      "rank": 20,
+      "word": "刘丁硕曾跟张继科爸爸训练",
+      "hot": 347041,
+      "label": "新",
+      "category": "体育",
+      "onboard_time": 1796811080,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E4%B8%81%E7%A1%95%E6%9B%BE%E8%B7%9F%E5%BC%A0%E7%BB%A7%E7%A7%91%E7%88%B8%E7%88%B8%E8%AE%AD%E7%BB%83%23"
     }
   ],
   "top": [
     {
       "rank": 1,
       "word": "杨有林受贿22.14亿余元",
-      "hot": 2458815,
+      "hot": 2422694,
       "label": "新"
     },
     {
       "rank": 2,
       "word": "字节内部全员信",
-      "hot": 1444299,
+      "hot": 1328573,
       "label": ""
     },
     {
       "rank": 3,
       "word": "新模式新业态激发就业新机遇",
-      "hot": 785197,
+      "hot": 997221,
       "label": ""
     },
     {
       "rank": 4,
       "word": "杨有林被执行死刑",
-      "hot": 643339,
+      "hot": 982410,
       "label": "新"
     },
     {
       "rank": 5,
-      "word": "元旦可以请4休9",
-      "hot": 628624,
-      "label": ""
+      "word": "马航MH370可能坠落地",
+      "hot": 545264,
+      "label": "热"
     },
     {
       "rank": 6,
-      "word": "马航MH370可能坠落地",
-      "hot": 502511,
-      "label": "热"
+      "word": "元旦可以请4休9",
+      "hot": 514239,
+      "label": ""
     },
     {
       "rank": 7,
       "word": "顺丰回应被曝明知骗局仍配合发货",
-      "hot": 502113,
+      "hot": 360838,
       "label": "新"
     },
     {
       "rank": 8,
-      "word": "小米汽车 特斯拉",
-      "hot": 499437,
+      "word": "云初令开播",
+      "hot": 359433,
       "label": "新"
     },
     {
       "rank": 9,
-      "word": "白玉兰男女主角提名预测",
-      "hot": 498488,
-      "label": "新"
+      "word": "小米汽车 特斯拉",
+      "hot": 358346,
+      "label": ""
     },
     {
       "rank": 10,
-      "word": "云初令开播",
-      "hot": 496262,
+      "word": "白玉兰男女主角提名预测",
+      "hot": 357766,
       "label": "新"
     },
     {
       "rank": 11,
-      "word": "刘亦菲的三次发声",
-      "hot": 495581,
+      "word": "王楚钦孙颖莎vs邱党温特",
+      "hot": 357006,
       "label": "新"
     },
     {
       "rank": 12,
-      "word": "薛仁雅入驻微博",
-      "hot": 494043,
+      "word": "刘亦菲的三次发声",
+      "hot": 356062,
       "label": "新"
     },
     {
       "rank": 13,
-      "word": "梁杰财",
-      "hot": 491217,
+      "word": "薛仁雅入驻微博",
+      "hot": 354133,
       "label": "新"
     },
     {
       "rank": 14,
-      "word": "虞书欣真瓜主来了",
-      "hot": 489284,
-      "label": "新"
+      "word": "陶喆自述在美国经历过种族歧视",
+      "hot": 353664,
+      "label": ""
     },
     {
       "rank": 15,
-      "word": "谢娜十年没联系张卫健",
-      "hot": 487739,
-      "label": "热"
+      "word": "顺丰被曝明知骗局仍配合发货",
+      "hot": 352470,
+      "label": ""
     },
     {
       "rank": 16,
-      "word": "陶喆自述在美国经历过种族歧视",
-      "hot": 487537,
-      "label": ""
+      "word": "沈腾 长剧",
+      "hot": 351245,
+      "label": "新"
     },
     {
       "rank": 17,
       "word": "纽约地铁上基本看不到亚裔了",
-      "hot": 466174,
+      "hot": 349753,
       "label": "新"
     },
     {
       "rank": 18,
-      "word": "顺丰被曝明知骗局仍配合发货",
-      "hot": 458531,
-      "label": ""
+      "word": "流浪地球 时间都去哪了",
+      "hot": 349140,
+      "label": "新"
     },
     {
       "rank": 19,
-      "word": "王楚钦孙颖莎vs邱党温特",
-      "hot": 455892,
+      "word": "大学城小吃街被烧毁商户发声",
+      "hot": 347849,
       "label": "新"
     },
     {
       "rank": 20,
-      "word": "流浪地球 时间都去哪了",
-      "hot": 415810,
+      "word": "刘丁硕曾跟张继科爸爸训练",
+      "hot": 347041,
       "label": "新"
     }
   ]
