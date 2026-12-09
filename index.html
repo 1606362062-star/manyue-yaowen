@@ -2412,6 +2412,20 @@
   body.theme-b .dot-sale { background: #c4c1bb; }
   body.theme-b .dot-birthday { background: #909399; }
   body.theme-b .dot-festival { background: #c3c5c8; }
+  body.theme-b .dot.kind-main { background: #d89aa9; }
+  body.theme-b .dot.kind-ss { background: #93acc9; }
+  body.theme-b .dot.kind-extra { background: #d3b273; }
+  body.theme-b .dot.kind-bts { background: #86b2a4; }
+  body.theme-b .dot.kind-game { background: #a696c2; }
+  body.theme-b .dot.kind-preview { background: #d99b79; }
+  body.theme-b .dot.kind-festival { background: #babcc0; }
+  body.theme-b .event-pill.kind-main { background: rgba(246, 223, 229, .96); color: #8d5563; }
+  body.theme-b .event-pill.kind-ss { background: rgba(222, 233, 246, .96); color: #4d6483; }
+  body.theme-b .event-pill.kind-extra { background: rgba(247, 235, 214, .96); color: #82683c; }
+  body.theme-b .event-pill.kind-bts { background: rgba(219, 238, 232, .96); color: #4b7268; }
+  body.theme-b .event-pill.kind-game { background: rgba(233, 225, 246, .96); color: #665689; }
+  body.theme-b .event-pill.kind-preview { background: rgba(250, 228, 217, .96); color: #8f5a3b; }
+  body.theme-b .event-pill.kind-festival { background: rgba(240, 240, 241, .9); color: #6f7175; }
   body.theme-b .major-mark { color: #8f9298; }
 
   body.theme-b .day-detail { border-top-color: rgba(198, 200, 204, .8); }
@@ -2426,6 +2440,13 @@
   body.theme-b .type-variety { color: #4f5257; border-color: #dfe1e4; background: #eceef0; }
   body.theme-b .type-festival { color: #6f7276; border-color: #e6e7e9; background: #f4f5f6; }
   body.theme-b .type-birthday { color: #55585d; border-color: #e2e3e6; background: #eef0f2; }
+  body.theme-b .type-chip.kind-main { color: #8d5563; border-color: #f0d7de; background: #fbeef1; }
+  body.theme-b .type-chip.kind-ss { color: #4d6483; border-color: #d9e4f1; background: #f0f5fb; }
+  body.theme-b .type-chip.kind-extra { color: #82683c; border-color: #f0e3c9; background: #fbf6ec; }
+  body.theme-b .type-chip.kind-bts { color: #4b7268; border-color: #d7ece6; background: #eff8f5; }
+  body.theme-b .type-chip.kind-game { color: #665689; border-color: #e3dcf1; background: #f5f1fb; }
+  body.theme-b .type-chip.kind-preview { color: #8f5a3b; border-color: #f4ddce; background: #fcf3ed; }
+  body.theme-b .type-chip.kind-festival { color: #6f7276; border-color: #e6e7e9; background: #f4f5f6; }
   body.theme-b .entry-link,
   body.theme-b .letter-go,
   body.theme-b .variety-link,
@@ -2889,6 +2910,18 @@
   .gh-item.is-empty { color: #b0b3b8; }
   .gh-item.is-empty b { color: #b0b3b8; font-weight: 400; }
   .goal-heat svg { display: block; width: 100%; height: auto; margin-top: 2px; }
+  .gh-chart { position: relative; }
+  .gh-hit { cursor: pointer; }
+  .gh-dot { pointer-events: none; }
+  .gh-tip {
+    position: absolute; z-index: 3; transform: translate(-50%, -125%);
+    padding: 2px 6px; border-radius: 7px; background: rgba(40, 42, 46, .92);
+    color: #fff; font-size: 8.5px; line-height: 1.6; white-space: nowrap;
+    pointer-events: none; box-shadow: 0 4px 10px rgba(0, 0, 0, .16);
+  }
+  .gh-tip b { font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .gh-tip-k { color: #cfd3d8; margin-right: 4px; }
+  .gh-tip-t { color: #cfd3d8; margin-left: 4px; }
   .goal-heat-empty { margin: 4px 0 0; color: #9a9da2; font-size: 9px; line-height: 1.6; }
   .goal-heat-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin-top: 1px; color: #9a9da2; font-size: 8.5px; line-height: 1.6; }
   .goal-heat-foot b { color: #3c3f43; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -3078,11 +3111,8 @@
 
           <div class="cal-filters" role="group" aria-label="按类型筛选">
             <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
-            <button class="filter-chip" type="button" data-filter="schedule" aria-pressed="false">行程</button>
             <button class="filter-chip" type="button" data-filter="variety" aria-pressed="false">综艺</button>
             <button class="filter-chip" type="button" data-filter="festival" aria-pressed="false">节日</button>
-            <button class="filter-chip" type="button" data-filter="sale" aria-pressed="false">周边</button>
-            <button class="filter-chip" type="button" data-filter="birthday" aria-pressed="false">生日</button>
           </div>
 
           <div class="cal-body">
@@ -3093,11 +3123,13 @@
               <div class="cal-grid" id="calGrid" role="grid" aria-label="行程月历"></div>
 
               <div class="cal-legend" aria-hidden="true">
-                <span><i class="dot dot-schedule"></i>行程</span>
-                <span><i class="dot dot-variety"></i>综艺</span>
-                <span><i class="dot dot-festival"></i>节日 · 节气</span>
-                <span><i class="dot dot-birthday"></i>生日</span>
-                <span><i class="major-mark">◆</i>本月大事</span>
+                <span><i class="dot kind-main"></i>正片</span>
+                <span><i class="dot kind-ss"></i>声生</span>
+                <span><i class="dot kind-extra"></i>衍生</span>
+                <span><i class="dot kind-bts"></i>花絮</span>
+                <span><i class="dot kind-game"></i>游戏</span>
+                <span><i class="dot kind-preview"></i>抢先看</span>
+                <span><i class="dot kind-festival"></i>节日</span>
               </div>
             </div>
 
@@ -3105,13 +3137,6 @@
           </div>
         </div>
       </section>
-
-      <div class="major-block">
-        <div class="major-head">
-          <h3>本月大事</h3>
-        </div>
-        <div class="major-grid" id="majorGrid"></div>
-      </div>
 
       <!-- 月亮来信通知条 -->
       <section class="letter-notify card" id="letters" aria-labelledby="letters-title">
@@ -3311,13 +3336,11 @@
             <article class="card lyw-card" data-lyw-card="weibo_hot" hidden>
               <div class="lyw-card-top"><span class="lyw-card-title">微博热搜 · 在榜</span><span class="lyw-card-date" data-role="date">—</span></div>
               <div class="lyw-hot-body" data-role="body"><span class="lyw-empty-value">-</span></div>
-              <p class="lyw-card-detail" data-role="detail">读取中…</p>
               <a class="lyw-card-source" data-role="source" href="https://s.weibo.com/top/summary" target="_blank" rel="noopener">微博实时热搜榜 ↗</a>
             </article>
             <article class="card lyw-card" data-lyw-card="douyin_hot" hidden>
               <div class="lyw-card-top"><span class="lyw-card-title">抖音热榜 · 在榜</span><span class="lyw-card-date" data-role="date">—</span></div>
               <div class="lyw-hot-body" data-role="body"><span class="lyw-empty-value">-</span></div>
-              <p class="lyw-card-detail" data-role="detail">读取中…</p>
               <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hot" target="_blank" rel="noopener">抖音热榜 ↗</a>
             </article>
           </div>
@@ -3382,19 +3405,6 @@
           </div>
 
           <div class="pg-panel" data-program-panel="shengsheng" hidden>
-            <div class="data-section-label"><h3>站内榜</h3><span>芒果TV 站内榜单</span></div>
-            <article class="board-card">
-              <div class="board-head">
-                <div>
-                  <h4>芒果榜单</h4>
-                  <p class="board-sub">热播 / 飙升 / 经典</p>
-                </div>
-                <span class="board-tag is-muted">待接入</span>
-              </div>
-              <p class="board-empty">暂无公开数据</p>
-              <p class="fine">来源：<a href="https://top.bz.mgtv.com/client/getRuleInfo" target="_blank" rel="noopener">芒果榜单</a></p>
-            </article>
-
             <div class="data-section-label"><h3>上星收视</h3><span>湖南卫视</span></div>
             <article class="board-card">
               <div class="board-head">
@@ -3986,6 +3996,7 @@
       xLabels += '<text x="' + x + '" y="' + (H - 4) + '" text-anchor="' + anchor + '" font-size="7" fill="#9a9da2">' + heatPad(hour) + ':00</text>';
     });
     var paths = '';
+    var dots = '';
     series.forEach(function (s) {
       var pts = s.pts;
       if (pts.length < 2) return;
@@ -4003,9 +4014,19 @@
       paths += '<polyline points="' + line.join(' ') + '" fill="none" stroke="' + s.color + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />';
       var last = pts[pts.length - 1];
       paths += '<circle cx="' + X(last.m).toFixed(1) + '" cy="' + Y(last.v).toFixed(1) + '" r="2.2" fill="' + s.color + '" />';
+      pts.forEach(function (p, index) {
+        var cx = X(p.m).toFixed(1);
+        var cy = Y(p.v).toFixed(1);
+        var text = s.label + ' ' + heatClock(p.t, true) + ' · ' + goalFormat(p.v);
+        dots += '<circle class="gh-dot" data-k="' + esc(s.key) + '" data-i="' + index + '" cx="' + cx + '" cy="' + cy + '" r="1.2" fill="' + s.color + '" />';
+        dots += '<circle class="gh-hit" cx="' + cx + '" cy="' + cy + '" r="6" fill="transparent"' +
+          ' data-k="' + esc(s.key) + '" data-i="' + index + '"' +
+          ' data-name="' + esc(s.label) + '" data-time="' + esc(heatClock(p.t, true)) + '"' +
+          ' data-v="' + esc(goalFormat(p.v)) + '"><title>' + esc(text) + '</title></circle>';
+      });
     });
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="爱奇艺站内热度曲线：今日、前一日、上周同一天">' +
-      grid + xLabels + paths + '</svg>';
+      grid + xLabels + paths + dots + '</svg>';
   }
   function goalHeatBlock(goal, metric) {
     if (!metric || !Array.isArray(metric.heatHistory) || !metric.heatHistory.length) return '';
@@ -4022,7 +4043,9 @@
       }).join('') + '</div>';
     var drawable = series.filter(function (s) { return s.pts.length >= 2; });
     if (drawable.length) {
-      html += heatSvg(drawable.map(function (s) { return { pts: s.pts, color: s.def.color, fill: s.def.fill }; }));
+      html += '<div class="gh-chart">' +
+        heatSvg(drawable.map(function (s) { return { pts: s.pts, color: s.def.color, fill: s.def.fill, key: s.def.key, label: s.def.label }; })) +
+        '<div class="gh-tip" role="status" hidden></div></div>';
     } else {
       html += '<p class="goal-heat-empty">曲线积累中 · 每 30 分钟一个点，今日已记录 ' + series[0].pts.length + ' 个</p>';
     }
@@ -4031,6 +4054,66 @@
       (todayLast ? esc(heatClock(todayLast.t, true)) : '等待首个采样') + '</span></div>';
     html += '</div>';
     return html;
+  }
+
+  /* 曲线节点：点按/悬停显示该点时间与热度 */
+  function bindHeatTips(scope) {
+    Array.prototype.forEach.call(scope.querySelectorAll('.gh-chart'), function (chart) {
+      var svg = chart.querySelector('svg');
+      var tip = chart.querySelector('.gh-tip');
+      if (!svg || !tip) return;
+      var activeDot = null;
+      var activeHit = null;
+      var pinned = false;
+      function clear() {
+        if (activeDot) activeDot.setAttribute('r', '1.2');
+        activeDot = null;
+        activeHit = null;
+        pinned = false;
+        tip.hidden = true;
+      }
+      function show(hit) {
+        if (!hit) return;
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        var W = vb && vb.width ? vb.width : 320;
+        var H = vb && vb.height ? vb.height : 112;
+        if (activeDot) activeDot.setAttribute('r', '1.2');
+        var dot = svg.querySelector('.gh-dot[data-k="' + hit.getAttribute('data-k') + '"][data-i="' + hit.getAttribute('data-i') + '"]');
+        if (dot) { dot.setAttribute('r', '3'); activeDot = dot; }
+        activeHit = hit;
+        tip.innerHTML = '<span class="gh-tip-k">' + esc(hit.getAttribute('data-name')) + '</span>' +
+          '<b>' + esc(hit.getAttribute('data-v')) + '</b>' +
+          '<span class="gh-tip-t">' + esc(hit.getAttribute('data-time')) + '</span>';
+        tip.style.left = Math.max(10, Math.min(90, Number(hit.getAttribute('cx')) / W * 100)) + '%';
+        tip.style.top = (Number(hit.getAttribute('cy')) / H * 100) + '%';
+        tip.hidden = false;
+      }
+      svg.addEventListener('click', function (event) {
+        var rect = svg.getBoundingClientRect();
+        if (!rect.width) return;
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        var W = vb && vb.width ? vb.width : 320;
+        var H = vb && vb.height ? vb.height : 112;
+        var x = (event.clientX - rect.left) / rect.width * W;
+        var y = (event.clientY - rect.top) / rect.height * H;
+        var best = null;
+        var bestD = Infinity;
+        Array.prototype.forEach.call(svg.querySelectorAll('.gh-hit'), function (hit) {
+          var dx = Number(hit.getAttribute('cx')) - x;
+          var dy = Number(hit.getAttribute('cy')) - y;
+          var d = dx * dx + dy * dy * 0.35;
+          if (d < bestD) { bestD = d; best = hit; }
+        });
+        if (!best || bestD > 1600) { clear(); return; }
+        if (best === activeHit && pinned) { clear(); return; }
+        show(best);
+        pinned = true;
+      });
+      chart.addEventListener('mouseleave', function () { if (!pinned) clear(); });
+      Array.prototype.forEach.call(svg.querySelectorAll('.gh-hit'), function (hit) {
+        hit.addEventListener('mouseenter', function () { if (!pinned) show(hit); });
+      });
+    });
   }
 
   function renderGoals(data) {
@@ -4144,6 +4227,7 @@
         renderGoals(goalsCache);
       });
     });
+    bindHeatTips(list);
   }
   function loadGoals() {
     var tag = document.getElementById('goalsTag');
@@ -4408,9 +4492,6 @@
     return { date: date, time: time, type: 'variety', title: '宇宙闪烁请注意2 · ' + label, short: short, place: '爱奇艺', note: YS2_NOTE, link: YS2_LINK, linkLabel: '去爱奇艺节目页' };
   }
   var EVENTS = [
-    { date: '2026-09-23', type: 'birthday', title: '刘耀文生日', short: '耀文生日', place: '生日纪念', note: '2005 年 9 月 23 日出生，生日纪念日。', link: '' },
-    { date: '2026-12-06', time: '10:00', type: 'schedule', title: '刘耀文发博 · 宇闪2 阵容官宣', short: '发博', place: '微博', note: '真实公开微博，点击查看原帖。', link: 'https://m.weibo.cn/status/5373066747578288', linkLabel: '去微博' },
-    { date: '2026-12-07', type: 'festival', title: '大雪', short: '大雪', place: '节气', note: '二十四节气 · 大雪。', link: '' },
     { date: '2026-12-11', type: 'variety', title: '声生不息·天涯共此时 第四期', short: '声生4', place: '芒果TV / 湖南卫视', note: '官方排播表：第四期正片 + 直拍。', link: SSBX_LINK, linkLabel: '去芒果节目页', major: true },
     ys2('2026-12-12', '12:00', '正片上集', '宇闪上'),
     ys2('2026-12-13', '12:00', '正片下集', '宇闪下'),
@@ -4424,7 +4505,6 @@
     ys2('2026-12-20', '12:00', '正片下集', '宇闪下'),
     ys2('2026-12-21', '', '衍生上线', '衍生'),
     ys2('2026-12-22', '', '超长花絮', '超花'),
-    { date: '2026-12-22', type: 'festival', title: '冬至', short: '冬至', place: '节气', note: '二十四节气 · 冬至。', link: '' },
     ys2('2026-12-23', '', '游戏纯享', '游戏'),
     ys2('2026-12-24', '', '花絮合集', '合集'),
     { date: '2026-12-24', type: 'festival', title: '平安夜', short: '平安夜', place: '节日', note: '12 月 24 日 · 平安夜。', link: '' },
@@ -4440,6 +4520,17 @@
     { date: '2027-01-01', type: 'festival', title: '元旦', short: '元旦', place: '节日', note: '1 月 1 日 · 元旦。', link: '' }
   ];
   var TYPE_LABEL = { schedule: '行程', variety: '综艺', live: '直播', offline: '线下', sale: '周边', birthday: '生日', festival: '节日' };
+  var KIND_LABEL = { main: '正片', ss: '声生', extra: '衍生', bts: '花絮', game: '游戏', preview: '抢先看', festival: '节日' };
+  function kindOf(event) {
+    if (event.type === 'festival') return 'festival';
+    var title = String(event.title || '');
+    if (title.indexOf('声生不息') >= 0) return 'ss';
+    if (title.indexOf('衍生') >= 0) return 'extra';
+    if (title.indexOf('花絮') >= 0) return 'bts';
+    if (title.indexOf('游戏') >= 0) return 'game';
+    if (title.indexOf('抢先') >= 0) return 'preview';
+    return 'main';
+  }
   var TYPE_ORDER = ['festival', 'schedule', 'variety', 'live', 'offline', 'sale', 'birthday'];
   var TYPE_ALIASES = {
     '行程': 'schedule', '综艺': 'variety', '直播': 'live', '线下': 'offline',
@@ -4457,7 +4548,6 @@
   var calGrid = document.getElementById('calGrid');
   var calMonthLabel = document.getElementById('calMonthLabel');
   var dayDetail = document.getElementById('dayDetail');
-  var majorGrid = document.getElementById('majorGrid');
   var wideCalendar = window.matchMedia('(min-width: 620px)');
   var sideDetail = window.matchMedia('(min-width: 1080px)');
 
@@ -4539,7 +4629,6 @@
       var isPast = dateStr < todayKey;
       var isSelected = dateStr === state.selected;
       var dim = state.filter !== 'all' && evs.length === 0;
-      var hasMajor = evs.some(function (event) { return event.major; });
       var max = maxVisibleLabels();
       var cell = document.createElement('div');
       cell.className = 'cal-cell' +
@@ -4554,13 +4643,12 @@
       cell.dataset.date = dateStr;
       cell.setAttribute('aria-label',
         (state.viewMonth + 1) + '月' + d + '日' +
-        (evs.length ? '，' + evs.map(function (event) { return event.title; }).join('，') : '，无安排') +
-        (hasMajor ? '，本月大事' : '')
+        (evs.length ? '，' + evs.map(function (event) { return event.title; }).join('，') : '，无安排')
       );
 
       var labels = evs.slice(0, max).map(function (event) {
         var focused = event.id === state.focusedEvent ? ' is-focused' : '';
-        return '<button type="button" class="event-pill type-' + esc(event.type) + focused + '"' +
+        return '<button type="button" class="event-pill kind-' + kindOf(event) + focused + '"' +
           ' data-event-id="' + esc(event.id) + '" title="' + esc(event.title) + '">' +
           esc(event.short || event.title) + '</button>';
       }).join('');
@@ -4568,9 +4656,7 @@
         ? '<span class="event-more" title="还有 ' + (evs.length - max) + ' 条，点日期查看">+' + (evs.length - max) + '</span>'
         : '';
       cell.innerHTML =
-        '<span class="day-top"><span class="day-num">' + d + '</span>' +
-        (hasMajor ? '<span class="cal-major" aria-hidden="true">大事</span>' : '') +
-        '</span>' +
+        '<span class="day-top"><span class="day-num">' + d + '</span></span>' +
         '<span class="event-stack">' + labels + more + '</span>';
 
       cell.addEventListener('click', (function (dateKey) {
@@ -4624,7 +4710,7 @@
       var timeText = event.time || '时间待定';
       return '<li class="entry' + focused + '" id="event-' + esc(event.id) + '" tabindex="-1">' +
         '<div class="entry-top"><span class="entry-time">' + esc(timeText) + '</span>' +
-        '<span class="type-chip type-' + esc(event.type) + '">' + TYPE_LABEL[event.type] + '</span>' +
+        '<span class="type-chip kind-' + kindOf(event) + '">' + KIND_LABEL[kindOf(event)] + '</span>' +
         link + '</div>' +
         '<p class="entry-title">' + esc(event.title) + '</p>' +
         (event.place ? '<p class="entry-place">' + esc(event.place) + '</p>' : '') +
@@ -4636,39 +4722,9 @@
       evs.length + ' 条' + '</span></div>' +
       '<ul class="entry-list">' + items + '</ul>';
   }
-  function renderMajors() {
-    var prefix = state.viewYear + '-' + pad(state.viewMonth + 1) + '-';
-    var majors = EVENTS.filter(function (event) {
-      return event.major && event.date.indexOf(prefix) === 0;
-    }).slice(0, 3);
-    if (!majors.length) {
-      majorGrid.innerHTML = '<p class="major-empty">本月暂无大事记录。</p>';
-      return;
-    }
-    majorGrid.innerHTML = majors.map(function (event) {
-      var d = parseKey(event.date);
-      var programUrl = event.type === 'variety' ? safeUrl(event.link) : '';
-      return '<button type="button" class="major-card" data-date="' + esc(event.date) + '"' +
-        (programUrl ? ' data-link="' + esc(programUrl) + '"' : '') + '>' +
-        '<span class="major-date">' + (d.getMonth() + 1) + '.' + d.getDate() + ' · 周' + WEEK.charAt(d.getDay()) + '</span>' +
-        '<span class="major-title">' + esc(event.title) + '</span>' +
-        '<span class="major-tag">' + TYPE_LABEL[event.type] + (programUrl ? ' · 去节目页 ↗' : '') + '</span>' +
-        '</button>';
-    }).join('');
-    Array.prototype.forEach.call(majorGrid.querySelectorAll('.major-card'), function (card) {
-      card.addEventListener('click', function () {
-        if (card.dataset.link) {
-          window.open(card.dataset.link, '_blank', 'noopener');
-          return;
-        }
-        selectDate(card.dataset.date, null);
-      });
-    });
-  }
   function renderAll() {
     renderCalendar();
     renderDetail();
-    renderMajors();
   }
   function firstEventOfMonth() {
     var dates = monthEventDates();
@@ -4689,6 +4745,8 @@
       if (!item || !/^\d{4}-\d{2}-\d{2}$/.test(String(item.date || ''))) return;
       var type = TYPE_ALIASES[item.type] || item.type;
       if (!TYPE_LABEL[type]) type = 'schedule';
+      if (type === 'schedule' || type === 'birthday') return;
+      if (String(item.location || item.place || '').indexOf('节气') >= 0) return;
       normalized.push({
         id: item.id || ('ext-' + item.date + '-' + index),
         date: String(item.date),
@@ -5220,16 +5278,21 @@
       { key: 'rank_mustsee', label: '必看' },
       { key: 'rank_hot', label: '热播' },
       { key: 'rank_score', label: '高分' },
-      { key: 'maoyan', label: '猫眼' },
+      { key: 'yunhe_share', label: '云合市占' },
+      { key: 'yunhe_rank', label: '云合排名' },
+      { key: 'maoyan', label: '猫眼热度' },
       { key: 'douyin', label: '抖音' },
       { key: 'weibo', label: '微博' }
     ],
     ssbx: [
       { key: 'lanying_index', label: '蓝鹰指数' },
       { key: 'lanying_rank', label: '蓝鹰排名' },
+      { key: 'yunhe_share', label: '云合市占' },
+      { key: 'yunhe_rank', label: '云合排名' },
+      { key: 'dengta_rank', label: '灯塔排名' },
       { key: 'danmaku', label: '弹幕' },
       { key: 'comments', label: '评论' },
-      { key: 'maoyan', label: '猫眼' },
+      { key: 'maoyan', label: '猫眼热度' },
       { key: 'douyin', label: '抖音' },
       { key: 'weibo', label: '微博' }
     ]
@@ -5402,7 +5465,6 @@
 
     var dateEl = card.querySelector('[data-role="date"]');
     var bodyEl = card.querySelector('[data-role="body"]');
-    var detailEl = card.querySelector('[data-role="detail"]');
     var sourceEl = card.querySelector('[data-role="source"]');
     if (dateEl) dateEl.textContent = lywDate(meta && meta.checked_at);
     if (bodyEl) {
@@ -5437,10 +5499,6 @@
         ul.appendChild(li);
       });
       bodyEl.appendChild(ul);
-    }
-    if (detailEl) {
-      var boardCount = meta && Array.isArray(meta.boards) ? meta.boards.filter(function (b) { return !b.status || b.status === 'ok'; }).length : 0;
-      detailEl.textContent = '命中 ' + rows.length + ' 条' + (boardCount ? ' · ' + boardCount + ' 个榜' : '') + (rows.length > 5 ? ' · 展示前 5' : '');
     }
     if (sourceEl) {
       if (sourceUrl) sourceEl.href = sourceUrl;

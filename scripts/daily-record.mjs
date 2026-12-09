@@ -10,8 +10,10 @@
  *   maoyan-heat.json     两台节目：猫眼综艺网播热度（未上榜记空）
  *   douyin-hot.json      两台节目：抖音热榜最好名次
  *   hotsearch.json       两台节目：微博热搜最好名次
+ *   manual-record.json   手动填报（云合市占/排名等没有公开接口的指标）
  *
- * 同一日期重复运行时按「非空覆盖」合并，不会产生重复行。
+ * 同一日期重复运行时按「非空覆盖」合并，不会产生重复行；
+ * manual-record.json 里的值优先于自动抓取，并可补录历史日期。
  * 由 .github/workflows/daily-record.yml 每天北京时间 03:00 触发。
  *
  * 用法：
@@ -40,7 +42,10 @@ const CSV_COLUMNS = [
   ['rank_score', '高分'],
   ['lanying_index', '蓝鹰指数'],
   ['lanying_rank', '蓝鹰排名'],
-  ['maoyan', '猫眼'],
+  ['yunhe_share', '云合市占'],
+  ['yunhe_rank', '云合排名'],
+  ['dengta_rank', '灯塔排名'],
+  ['maoyan', '猫眼热度'],
   ['douyin', '抖音'],
   ['weibo', '微博']
 ];
@@ -112,7 +117,9 @@ function buildValues(key, files) {
   };
 
   const my = maoyan && maoyan.programs ? maoyan.programs[key] : null;
-  if (my && my.listed) base.maoyan = num(my.heat);
+  if (my && my.listed && num(my.heat) !== null) {
+    base.maoyan = num(my.rank) ? num(my.heat) + ' · #' + num(my.rank) : num(my.heat);
+  }
 
   if (key === 'ys2') {
     const item = iqiyi && iqiyi.items ? iqiyi.items.ys2 : null;
@@ -172,6 +179,7 @@ function main() {
 
   let old = null;
   try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
+  const manual = readJson('manual-record.json');
 
   const programs = {};
   for (const key of Object.keys(PROGRAMS)) {
@@ -183,6 +191,13 @@ function main() {
       rows[idx] = { ...rows[idx], recorded_at: now.toISOString(), values: mergeValues(rows[idx].values, values) };
     } else {
       rows.push({ date, recorded_at: now.toISOString(), values });
+    }
+    const manualRows = manual && manual.programs && manual.programs[key] ? manual.programs[key] : {};
+    for (const [day, valuesObj] of Object.entries(manualRows)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !valuesObj || typeof valuesObj !== 'object') continue;
+      const j = rows.findIndex((r) => r && r.date === day);
+      if (j >= 0) rows[j] = { ...rows[j], values: mergeValues(rows[j].values, valuesObj) };
+      else rows.push({ date: day, recorded_at: now.toISOString(), values: mergeValues(null, valuesObj) });
     }
     rows.sort((a, b) => String(a.date).localeCompare(String(b.date)));
     programs[key] = {
