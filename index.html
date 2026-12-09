@@ -687,28 +687,6 @@
     color: var(--site-muted);
   }
   .fine-inline { font-size: 10.5px; color: var(--site-muted); }
-  .goal-freshness {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 8px;
-    margin: 2px 0 12px;
-    padding: 6px 10px;
-    border: 1px solid var(--site-border);
-    border-radius: 10px;
-    background: var(--site-surface);
-    color: var(--site-muted);
-    font-size: 10px;
-    line-height: 1.6;
-  }
-  .goal-freshness span {
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: rgba(141, 150, 162, .14);
-    color: var(--site-fg);
-    font-size: 9px;
-    letter-spacing: .04em;
-  }
 
   /* ---------- Outbound ---------- */
   .program-grid {
@@ -3035,6 +3013,53 @@
   body.theme-b .goal-thumb { position: absolute; top: 50%; width: 24px; height: 24px; margin-top: -12px; margin-left: -12px; border: 2px solid #fff; border-radius: 50%; background: #eef0f2; box-shadow: 0 2px 7px rgba(40, 42, 46, .24); object-fit: cover; pointer-events: none; }
   body.theme-b .goal-hint, body.theme-b .goal-total { margin: 6px 0 0; color: #8b8e93; font-size: 9px; line-height: 1.55; }
   body.theme-b .goal-total { color: #9a9da2; }
+  /* 本期任务：正片直达 + 每日清单 */
+  body.theme-b .goal-tasks { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(198, 200, 204, .65); }
+  body.theme-b .goal-tasks-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  body.theme-b .goal-tasks-head h5 { margin: 0; color: #26282c; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+  body.theme-b .goal-tasks-count { color: #9a9da2; font-size: 9px; font-variant-numeric: tabular-nums; }
+  body.theme-b .goal-watch {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px; padding: 9px 11px; border-radius: 11px;
+    background: #2a2c30; color: #fff;
+    font-size: 10.5px; font-weight: 500; line-height: 1.45;
+    text-decoration: none;
+  }
+  body.theme-b .goal-watch:hover { background: #3b3e42; }
+  body.theme-b .goal-watch-arrow { flex: none; color: #fff; font-size: 9px; opacity: .72; white-space: nowrap; }
+  body.theme-b .goal-task-list { list-style: none; margin: 0; padding: 0; }
+  body.theme-b .goal-task { padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .9); }
+  body.theme-b .goal-task:first-child { border-top: 0; padding-top: 2px; }
+  body.theme-b .goal-task-main { display: flex; align-items: center; gap: 8px; }
+  body.theme-b .goal-task-check { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  body.theme-b .goal-task-check input {
+    flex: none; width: 15px; height: 15px; margin: 0; position: relative;
+    border: 1px solid #c3c7cc; border-radius: 50%;
+    background: rgba(255, 255, 255, .8);
+    -webkit-appearance: none; appearance: none; cursor: pointer;
+  }
+  body.theme-b .goal-task-check input:checked { background: #2a2c30; border-color: #2a2c30; }
+  body.theme-b .goal-task-check input:checked::after {
+    content: ""; position: absolute; left: 4.5px; top: 1.5px;
+    width: 4px; height: 8px; border: solid #fff; border-width: 0 1.5px 1.5px 0;
+    transform: rotate(42deg);
+  }
+  body.theme-b .goal-task-check input:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
+  body.theme-b .goal-task-text { color: #3c3f43; font-size: 10.5px; line-height: 1.5; }
+  body.theme-b .goal-task-check input:checked + .goal-task-text { color: #b3b7bc; text-decoration: line-through; text-decoration-color: #dcdfe4; }
+  body.theme-b .goal-task-actions { flex: none; display: flex; align-items: center; gap: 7px; }
+  body.theme-b .goal-task-actions a,
+  body.theme-b .goal-task-actions button {
+    padding: 0; border: 0; background: none;
+    color: #6f7277; font-family: inherit; font-size: 9px; line-height: 1.6;
+    text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35);
+    cursor: pointer; -webkit-appearance: none; appearance: none;
+  }
+  body.theme-b .goal-task-actions a:hover,
+  body.theme-b .goal-task-actions button:hover { color: #2a2c30; border-bottom-color: #8b8e93; }
+  body.theme-b .goal-task-steps { margin: 7px 0 2px 23px; padding: 8px 10px; border-radius: 9px; background: rgba(141, 150, 162, .10); color: #5d6064; font-size: 9.5px; line-height: 1.65; }
+  body.theme-b .goal-task-steps[hidden] { display: none; }
+  body.theme-b .goal-task-steps ol { margin: 0; padding-left: 14px; }
   /* 爱奇艺热度曲线 */
   .goal-heat { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(198, 200, 204, .7); }
   .goal-heat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
@@ -3154,7 +3179,9 @@
   body.theme-b .hotrise-heatup { padding: 0 5px; border-radius: 999px; background: rgba(34, 36, 39, .08); color: #2f3135; font-size: 8px; font-weight: 600; line-height: 1.5; }
 
   /* 我的记录 · 分组间距 */
+  body.theme-b .records-stats { margin: 2px 0 16px; }
   body.theme-b .record-summary-grid { gap: 14px; margin-bottom: 24px; }
+  body.theme-b .record-summary-grid.is-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.theme-b .records-card { margin-top: 4px; margin-bottom: 18px; padding: 16px; }
   body.theme-b .record-history li { padding: 11px 0; }
   body.theme-b .records-card + .fine { margin-top: 0; }
@@ -3228,11 +3255,6 @@
       </div>
     </div>
     <p class="lede">行程、来信、打卡与外务，按日历整理。</p>
-    <div class="stats hero-stats" aria-label="今日概览">
-      <div class="stat"><span>今日任务</span><b><span id="heroTaskDone">0</span><i>/ <span id="heroTaskTotal">4</span></i></b></div>
-      <div class="stat"><span>连续打卡</span><b><span id="heroStreak">0</span><i>天</i></b></div>
-      <div class="stat"><span>本月安排</span><b><span id="heroMonth">0</span><i>条</i></b></div>
-    </div>
   </header>
 
   <main class="views">
@@ -3365,24 +3387,20 @@
         <div class="section-head">
           <div>
             <h2>任务打卡</h2>
-            <p class="section-sub">勾选与打卡保存在本机</p>
           </div>
         </div>
 
         <div class="segmented" role="tablist" aria-label="任务板块">
-          <button type="button" role="tab" id="task-tab-goals" aria-controls="task-panel-goals" aria-selected="true" data-panel-key="goals">重点任务</button>
-          <button type="button" role="tab" id="task-tab-daily" aria-controls="task-panel-daily" aria-selected="false" data-panel-key="daily">日常任务</button>
+          <button type="button" role="tab" id="task-tab-goals" aria-controls="task-panel-goals" aria-selected="true" data-panel-key="goals">外务任务</button>
+          <button type="button" role="tab" id="task-tab-daily" aria-controls="task-panel-daily" aria-selected="false" data-panel-key="daily">日常数据</button>
         </div>
 
         <div class="tab-panel" id="task-panel-goals" role="tabpanel" aria-labelledby="task-tab-goals">
-          <section class="goals goals-flat" aria-labelledby="goalsTitle">
-            <div class="section-head section-head-sm">
-              <div>
-                <h3 id="goalsTitle">重点任务</h3>
-              </div>
-              <span class="tag" id="goalsTag">读取中</span>
+          <section class="goals goals-flat" aria-label="外务任务">
+            <div class="pg-tabs" role="group" aria-label="节目切换">
+              <button type="button" class="pg-tab is-active" data-goal-tab="ys2" aria-pressed="true">宇宙闪烁请注意2</button>
+              <button type="button" class="pg-tab" data-goal-tab="ssbx" aria-pressed="false">声生不息</button>
             </div>
-            <p class="goal-freshness"><span>更新频率</span>评论 / 热度 30 分钟 · 弹幕 6 小时</p>
             <div class="goal-list" id="goalList">
               <p class="goal-empty">读取中…</p>
             </div>
@@ -3714,20 +3732,16 @@
           <span class="tag tag-local">本机数据</span>
         </div>
 
-        <div class="record-summary-grid">
-          <article class="card stat-card">
-            <span class="stat-label">连续打卡</span>
-            <strong class="stat-value" id="recStreak">0 天</strong>
-            <p class="stat-note" id="recLast">最近：暂无记录</p>
-          </article>
+        <div class="stats hero-stats records-stats" aria-label="今日概览">
+          <div class="stat"><span>今日任务</span><b><span id="heroTaskDone">0</span><i>/ <span id="heroTaskTotal">4</span></i></b></div>
+          <div class="stat"><span>连续打卡</span><b><span id="heroStreak">0</span><i>天</i></b></div>
+          <div class="stat"><span>本月安排</span><b><span id="heroMonth">0</span><i>条</i></b></div>
+        </div>
+
+        <div class="record-summary-grid is-compact">
           <article class="card stat-card">
             <span class="stat-label">累计打卡</span>
             <strong class="stat-value" id="recTotal">0 天</strong>
-          </article>
-          <article class="card stat-card">
-            <span class="stat-label">今日任务</span>
-            <strong class="stat-value" id="recTaskToday">0 / 4</strong>
-            <p class="stat-note" id="recTaskDays">有勾选记录 0 天</p>
           </article>
           <article class="card stat-card">
             <span class="stat-label">来信已读</span>
@@ -4019,6 +4033,7 @@
   var goalMetrics = null;
   var goalsCache = null;
   var goalSelection = {};
+  var goalTab = 'ys2';
 
   function goalNumber(value) {
     var n = Number(value);
@@ -4317,21 +4332,77 @@
       (thumb ? '<img class="goal-thumb" src="' + esc(thumb) + '" alt="" loading="lazy" style="left:' + left + '">' : '') +
       '</div></div>';
   }
+  var GOAL_TASK_KEY = 'manyue.goal.tasks.v1';
+  function loadGoalTasks() {
+    try { return JSON.parse(localStorage.getItem(GOAL_TASK_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function saveGoalTasks(map) {
+    try { localStorage.setItem(GOAL_TASK_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function goalTaskKey(goal, episode, taskId) {
+    var epKey = episode ? String(episode.key || episode.label || '') : '';
+    return (goal.id || '') + '|' + epKey + '|' + taskId;
+  }
+  function goalTaskHtml(goal, episode, episodeUrl, tasks) {
+    if (!tasks.length) return '';
+    var map = loadGoalTasks();
+    var done = 0;
+    var items = tasks.map(function (task) {
+      var key = goalTaskKey(goal, episode, task.id);
+      var checked = !!map[key];
+      if (checked) done++;
+      var actions = '';
+      if (/^https?:\/\//i.test(String(task.jump || ''))) {
+        actions += '<a href="' + esc(String(task.jump)) + '" target="_blank" rel="noopener">跳转</a>';
+      }
+      (Array.isArray(task.links) ? task.links : []).forEach(function (link) {
+        if (link && /^https?:\/\//i.test(String(link.url || ''))) {
+          actions += '<a href="' + esc(String(link.url)) + '" target="_blank" rel="noopener">' + esc(link.name || '跳转') + '</a>';
+        }
+      });
+      var steps = Array.isArray(task.steps) ? task.steps.filter(function (s) { return s; }) : [];
+      if (steps.length) {
+        actions += '<button type="button" class="goal-task-how" aria-expanded="false">教程</button>';
+      }
+      return '<li class="goal-task">' +
+        '<div class="goal-task-main">' +
+        '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '><span class="goal-task-text">' + esc(task.label) + '</span></label>' +
+        (actions ? '<span class="goal-task-actions">' + actions + '</span>' : '') +
+        '</div>' +
+        (steps.length ? '<div class="goal-task-steps" hidden><ol>' + steps.map(function (step) { return '<li>' + esc(step) + '</li>'; }).join('') + '</ol></div>' : '') +
+        '</li>';
+    }).join('');
+    var watchUrl = episodeUrl || (/^https?:\/\//i.test(String(goal.link || '')) ? String(goal.link) : '');
+    var epLabel = episode && episode.label ? String(episode.label) : '';
+    var watch = watchUrl
+      ? '<a class="goal-watch" href="' + esc(watchUrl) + '" target="_blank" rel="noopener"><span>' + esc((goal.platform || '') + epLabel + '正片完整观看直达') + '</span><span class="goal-watch-arrow">观看 ↗</span></a>'
+      : '';
+    return '<section class="goal-tasks" aria-label="本期任务">' +
+      '<div class="goal-tasks-head"><h5>本期任务</h5><span class="goal-tasks-count">' + done + ' / ' + tasks.length + '</span></div>' +
+      watch +
+      '<ul class="goal-task-list">' + items + '</ul>' +
+      '</section>';
+  }
   function renderGoals(data) {
-    var tag = document.getElementById('goalsTag');
     var list = document.getElementById('goalList');
-    if (!tag || !list) return;
+    if (!list) return;
     goalsCache = data;
     var goals = data && Array.isArray(data.goals) ? data.goals.filter(function (g) { return g && g.name; }) : [];
+    var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[data-goal-tab]'));
+    if (goals.length && !goals.some(function (g) { return g.id === goalTab; })) goalTab = goals[0].id;
+    tabButtons.forEach(function (btn) {
+      var on = btn.getAttribute('data-goal-tab') === goalTab;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     if (!goals.length) {
-      tag.className = 'tag';
-      tag.textContent = '待补充';
-      list.innerHTML = '<p class="goal-empty">暂时没有重点任务；补充后会自动显示。</p>';
+      list.innerHTML = '<p class="goal-empty">暂时没有外务任务；补充后会自动显示。</p>';
       return;
     }
-    tag.className = 'tag';
-    tag.textContent = goals.length + ' 项';
-    list.innerHTML = goals.map(function (goal) {
+    var activeGoals = goals.filter(function (g) { return g.id === goalTab; });
+    if (!activeGoals.length) activeGoals = goals.slice(0, 1);
+    list.innerHTML = activeGoals.map(function (goal) {
       var metric = goalMetric(goal);
       var episodes = metricEpisodes(metric);
       var picked = pickEpisode(goal, metric);
@@ -4355,45 +4426,71 @@
         : '';
       var captured = selected ? goalCaptured(selected.capturedAt) : '';
       var selector = goalEpisodeSelect(goal, metric, episodes, selectedIndex);
-      var hintParts = [];
-      if (metric && metric.note) hintParts.push(metric.note);
-      if (selected && selected.note) hintParts.push(selected.note);
-      var hint = hintParts.length
-        ? '<p class="goal-hint">' + esc(hintParts.filter(function (text, index, all) { return all.indexOf(text) === index; }).join(' ')) + '</p>'
-        : '';
       var totalParts = [];
       if (metric && typeof metric.danmakuTotal === 'number') totalParts.push('弹幕 ' + metricValue(metric.danmakuTotal));
       if (metric && typeof metric.commentsTotal === 'number') totalParts.push('评论 ' + metricValue(metric.commentsTotal));
       var totalLine = episodes.length > 1 && totalParts.length
         ? '<p class="goal-total">合计：' + totalParts.join(' · ') + '</p>'
         : '';
+      var tasks = Array.isArray(goal.tasks) ? goal.tasks.filter(function (task) { return task && task.id && task.label; }) : [];
+      var tasksHtml = goalTaskHtml(goal, selected, episodeUrl, tasks);
       var heatBlock = goalHeatBlock(goal, metric);
       return '<article class="card goal-card">' +
         '<div class="goal-top"><h4 class="goal-name">' + esc(goal.name) + '</h4>' +
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
         selector +
         episode +
+        tasksHtml +
         barsHtml +
         totalLine +
-        hint +
-        '<div class="goal-meta"><span>每达成一档目标 ×2</span>' +
+        '<div class="goal-meta">' +
         '<span>' + (captured ? esc(captured) : '数据接入中') + '</span>' + link + '</div>' +
         heatBlock +
         '</article>';
     }).join('');
+    tabButtons.forEach(function (btn) {
+      btn.onclick = function () {
+        goalTab = btn.getAttribute('data-goal-tab');
+        renderGoals(goalsCache);
+      };
+    });
     Array.prototype.forEach.call(list.querySelectorAll('select[data-goal-episode]'), function (select) {
       select.addEventListener('change', function () {
         goalSelection[select.getAttribute('data-goal-episode')] = select.value;
         renderGoals(goalsCache);
       });
     });
+    Array.prototype.forEach.call(list.querySelectorAll('.goal-task-check input[data-goal-key]'), function (box) {
+      box.addEventListener('change', function () {
+        var map = loadGoalTasks();
+        var key = box.getAttribute('data-goal-key');
+        if (box.checked) map[key] = 1;
+        else delete map[key];
+        saveGoalTasks(map);
+        var card = box.closest('.goal-card');
+        var count = card ? card.querySelector('.goal-tasks-count') : null;
+        if (count) {
+          var all = card.querySelectorAll('.goal-task-check input[data-goal-key]');
+          var done = Array.prototype.filter.call(all, function (item) { return item.checked; }).length;
+          count.textContent = done + ' / ' + all.length;
+        }
+      });
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('.goal-task-how'), function (btn) {
+      btn.addEventListener('click', function () {
+        var task = btn.closest('.goal-task');
+        var steps = task ? task.querySelector('.goal-task-steps') : null;
+        if (!steps) return;
+        var open = steps.hidden;
+        steps.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
     bindHeatTips(list);
   }
   function loadGoals() {
-    var tag = document.getElementById('goalsTag');
     var list = document.getElementById('goalList');
     if (!window.fetch || location.protocol === 'file:') {
-      if (tag) { tag.className = 'tag'; tag.textContent = '待读取'; }
       if (list) list.innerHTML = '<p class="goal-empty">暂无数据</p>';
       return Promise.resolve();
     }
@@ -4415,7 +4512,6 @@
         renderGoals(results[0]);
       })
       .catch(function () {
-        if (tag) { tag.className = 'tag'; tag.textContent = '暂未获取'; }
         if (list) list.innerHTML = '<p class="goal-empty">暂无数据</p>';
       });
   }
@@ -4585,13 +4681,10 @@
 
   /* ---------- My records ---------- */
   function renderRecords() {
-    var streakEl = document.getElementById('recStreak');
-    if (!streakEl) return;
-    var check = loadCheckin();
     var totalEl = document.getElementById('recTotal');
-    var lastEl = document.getElementById('recLast');
-    var taskTodayEl = document.getElementById('recTaskToday');
-    var taskDaysEl = document.getElementById('recTaskDays');
+    if (!totalEl) return;
+    updateHeroStats();
+    var check = loadCheckin();
     var lettersEl = document.getElementById('recLettersRead');
     var historyEl = document.getElementById('recordHistory');
 
@@ -4601,11 +4694,7 @@
     var read = loadLetterRead();
     var readCount = letterItems.filter(function (item) { return !!read[item.dataset.letter]; }).length;
 
-    streakEl.textContent = check.streak + ' 天';
     totalEl.textContent = (check.total || 0) + ' 天';
-    lastEl.textContent = check.last ? '最近：' + check.last : '最近：暂无记录';
-    taskTodayEl.textContent = done.length + ' / ' + boxes.length;
-    taskDaysEl.textContent = '有勾选记录 ' + taskDays.length + ' 天';
     lettersEl.textContent = readCount + ' / ' + letterItems.length;
 
     var rows = [];
