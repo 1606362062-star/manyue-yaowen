@@ -2123,6 +2123,7 @@
 
 <style id="theme-b-override">
   /* ===== B · 月霞：纯中性银灰玻璃视觉，无紫调、无粉色铺色 ===== */
+  html:has(body.theme-b) { overflow-x: clip; }
   body.theme-b {
     --site-bg: #ececed;
     --site-fg: #222427;
@@ -2141,6 +2142,7 @@
       radial-gradient(90% 55% at -16% 6%, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, 0) 58%),
       linear-gradient(165deg, #f4f4f5 0%, #e4e5e6 46%, #ececed 100%);
     background-attachment: fixed;
+    overflow-x: clip;
   }
   body.theme-b::before {
     content: "";
