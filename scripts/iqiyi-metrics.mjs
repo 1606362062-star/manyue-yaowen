@@ -4,8 +4,8 @@
  *
  * 只读取公开页面与公开接口，不登录、不带账号信息。
  * 频率约束：
- *   - 评论：同一内容最多每 45 分钟一次；访问受限后至少 6 小时内不重试；
- *   - 弹幕：同一内容 12 小时内最多一次；
+ *   - 评论：同一内容最多每 25 分钟一次；访问受限后至少 6 小时内不重试；
+ *   - 弹幕：同一内容 6 小时内最多一次；
  *   - 所有请求串行，间隔 2.5–4 秒；403 / 风控一律视为“没有拿到数据”，
  *     保留上一次的真实数值，不估算、不补数。
  *
@@ -23,8 +23,8 @@ const OUT = path.resolve(process.cwd(), 'iqiyi-metrics.json');
 const SEARCH_KEY = '宇宙闪烁请注意第2季';
 const ALBUM_ID = '6206056351576301';
 const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
-const DANMAKU_TTL = 12 * 60 * 60 * 1000;
-const COMMENT_TTL = 45 * 60 * 1000;
+const DANMAKU_TTL = 6 * 60 * 60 * 1000;
+const COMMENT_TTL = 25 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const MAX_DANMAKU_PAGES = 24;
 const MAX_ITEMS = 4;
@@ -411,7 +411,7 @@ async function collectCandidate(candidate, prevItem) {
 
   const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, DANMAKU_TTL);
   if (danmakuFresh) {
-    log(key, '弹幕量仍在 12 小时窗口内，跳过');
+    log(key, '弹幕量仍在 6 小时窗口内，跳过');
   } else {
     try {
       const result = await fetchDanmaku(key);

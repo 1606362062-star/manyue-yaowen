@@ -9,8 +9,8 @@
  *   - 评论量：节目视频页服务端渲染的 commentCount（公开页面展示值）
  *
  * 频率约束（与爱奇艺脚本一致，避免打扰对方）：
- *   - 弹幕：同一视频 12 小时内最多统计一次；
- *   - 评论：同一视频 6 小时内最多读取一次，访问受限后 6 小时内不重试；
+ *   - 弹幕：同一视频 6 小时内最多统计一次；
+ *   - 评论：同一视频 25 分钟内最多读取一次，访问受限后 6 小时内不重试；
  *   - 弹幕窗口请求并发 3，逐个之间留间隔；任一窗口重试仍失败则保留上一次真实值，
  *     不估算、不补数。
  *
@@ -30,8 +30,8 @@ const PROGRAM = '声生不息·天涯共此时';
 const PLATFORM = '芒果TV';
 const SEED_VID = process.env.MANGO_SEED_VID || '24850964';
 const MAX_ITEMS = 6;
-const DANMAKU_TTL = 12 * 60 * 60 * 1000;
-const COMMENT_TTL = 6 * 60 * 60 * 1000;
+const DANMAKU_TTL = 6 * 60 * 60 * 1000;
+const COMMENT_TTL = 25 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const WINDOW_MS = 60 * 1000;
 const MAX_WINDOWS = 300;
@@ -252,7 +252,7 @@ async function collectEpisode(ep, prevItem) {
 
   const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, DANMAKU_TTL);
   if (danmakuFresh) {
-    log(ep.tvId, '弹幕量仍在 12 小时窗口内，跳过');
+    log(ep.tvId, '弹幕量仍在 6 小时窗口内，跳过');
   } else {
     try {
       const result = await fetchDanmakuTotal(ep.tvId, ep.duration);
