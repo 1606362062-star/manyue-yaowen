@@ -1,0 +1,593 @@
+{
+  "meta": {
+    "updated_at": "2026-12-09T23:43:55.528+08:00",
+    "artist": "刘耀文",
+    "scope": "个人发行专辑 / 单曲（不含综艺 / 演唱会 Live 音频）：15 张专辑、21 首曲目（含伴奏）",
+    "note": "数据来自各平台公开页面与接口，仅展示实际可获取的评论数 / 收藏数；取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。",
+    "platforms": {
+      "qq": {
+        "name": "QQ音乐",
+        "metric": "评论",
+        "artistUrl": "https://y.qq.com/n/ryqq/singer/000mko8y2eLTEx"
+      },
+      "netease": {
+        "name": "网易云音乐",
+        "metric": "评论",
+        "artistUrl": "https://music.163.com/#/artist?id=31155501"
+      },
+      "kugou": {
+        "name": "酷狗音乐",
+        "metric": "收藏",
+        "artistUrl": "https://www.kugou.com/singer/777554.html"
+      }
+    },
+    "totals": {
+      "qq": {
+        "songs": 21,
+        "found": 20,
+        "total": 11975822,
+        "metric": "评论"
+      },
+      "netease": {
+        "songs": 21,
+        "found": 21,
+        "total": 46308,
+        "metric": "评论"
+      },
+      "kugou": {
+        "songs": 21,
+        "found": 20,
+        "total": 79352,
+        "metric": "收藏"
+      }
+    }
+  },
+  "songs": [
+    {
+      "key": "2many",
+      "name": "2 MANY",
+      "album": "2 MANY",
+      "release": "2026-04-17",
+      "duration": 176,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 1080919,
+          "mid": "0042TTEt2TH2ff",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/0042TTEt2TH2ff"
+        },
+        "netease": {
+          "comments": 1142,
+          "popularity": 90,
+          "id": "3370451047",
+          "url": "https://music.163.com/#/song?id=3370451047"
+        },
+        "kugou": {
+          "favorites": 2900,
+          "hash": "83d54f11b56370bbccec1ea506f44c43",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "universe",
+      "name": "宇宙爆闪天团",
+      "album": "宇宙爆闪天团",
+      "release": "2026-01-10",
+      "duration": 235,
+      "kind": "collab",
+      "platforms": {
+        "qq": {
+          "comments": 16797,
+          "mid": "000Xc51K2Fkcsh",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/000Xc51K2Fkcsh"
+        },
+        "netease": {
+          "comments": 2242,
+          "popularity": 65,
+          "id": "3337615956",
+          "url": "https://music.163.com/#/song?id=3337615956"
+        },
+        "kugou": {
+          "favorites": 1089,
+          "hash": "6573d052f44afb8eb46e88cef8e083af",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "universe-inst",
+      "name": "宇宙爆闪天团 (伴奏)",
+      "album": "宇宙爆闪天团",
+      "release": "2026-01-10",
+      "duration": 235,
+      "kind": "instrumental",
+      "platforms": {
+        "qq": {
+          "comments": null,
+          "mid": null,
+          "url": null
+        },
+        "netease": {
+          "comments": 253,
+          "popularity": 25,
+          "id": "3337616880",
+          "url": "https://music.163.com/#/song?id=3337616880"
+        },
+        "kugou": {
+          "favorites": 2,
+          "hash": "8e1f5924398a4d0fc2647c98b0396566",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "sauce",
+      "name": "SAUCE",
+      "album": "SAUCE",
+      "release": "2025-11-17",
+      "duration": 169,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 1220017,
+          "mid": "001aFRO5314ryP",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/001aFRO5314ryP"
+        },
+        "netease": {
+          "comments": 3386,
+          "popularity": 100,
+          "id": "3317928913",
+          "url": "https://music.163.com/#/song?id=3317928913"
+        },
+        "kugou": {
+          "favorites": 9795,
+          "hash": "4e7e4886f1108d1f10adf09befe0268e",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "killnight",
+      "name": "Kill Night 耀",
+      "album": "K·Night 耀",
+      "release": "2025-03-24",
+      "duration": 211,
+      "kind": "album",
+      "platforms": {
+        "qq": {
+          "comments": 1620412,
+          "mid": "003Sv5HE1pzy1H",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/003Sv5HE1pzy1H"
+        },
+        "netease": {
+          "comments": 1361,
+          "popularity": 90,
+          "id": "2686646977",
+          "url": "https://music.163.com/#/song?id=2686646977"
+        },
+        "kugou": {
+          "favorites": 5736,
+          "hash": "472f1e4d66cd1be7b066988765017dcd",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "nightynight",
+      "name": "Nighty Night 晚安",
+      "album": "K·Night 耀",
+      "release": "2025-03-24",
+      "duration": 171,
+      "kind": "album",
+      "platforms": {
+        "qq": {
+          "comments": 308969,
+          "mid": "000tdtnB13oNII",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/000tdtnB13oNII"
+        },
+        "netease": {
+          "comments": 718,
+          "popularity": 85,
+          "id": "2686646894",
+          "url": "https://music.163.com/#/song?id=2686646894"
+        },
+        "kugou": {
+          "favorites": 2121,
+          "hash": "c1df803bb67b230665dba6dc1cf31e1e",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "trauma",
+      "name": "Trauma 伤",
+      "album": "K·Night 耀",
+      "release": "2025-03-24",
+      "duration": 203,
+      "kind": "album",
+      "platforms": {
+        "qq": {
+          "comments": 403736,
+          "mid": "001YZtNu1uSUMy",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/001YZtNu1uSUMy"
+        },
+        "netease": {
+          "comments": 330,
+          "popularity": 80,
+          "id": "2686648426",
+          "url": "https://music.163.com/#/song?id=2686648426"
+        },
+        "kugou": {
+          "favorites": 2185,
+          "hash": "6f36d6a1bdc4e4e18ee5b2f420e41a38",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "intwo",
+      "name": "In Two 迷雾",
+      "album": "K·Night 耀",
+      "release": "2025-03-24",
+      "duration": 203,
+      "kind": "album",
+      "platforms": {
+        "qq": {
+          "comments": 403285,
+          "mid": "0046Q0hV2Cc1WE",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/0046Q0hV2Cc1WE"
+        },
+        "netease": {
+          "comments": 515,
+          "popularity": 90,
+          "id": "2686648435",
+          "url": "https://music.163.com/#/song?id=2686648435"
+        },
+        "kugou": {
+          "favorites": 3324,
+          "hash": "3afbc2416d36f2e2abec33f7c6c82435",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "flexxx",
+      "name": "FlexXX 炫",
+      "album": "K·Night 耀",
+      "release": "2025-03-24",
+      "duration": 187,
+      "kind": "album",
+      "platforms": {
+        "qq": {
+          "comments": 1004120,
+          "mid": "002Aq0Rk3Tjw5F",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/002Aq0Rk3Tjw5F"
+        },
+        "netease": {
+          "comments": 579,
+          "popularity": 85,
+          "id": "2686648423",
+          "url": "https://music.163.com/#/song?id=2686648423"
+        },
+        "kugou": {
+          "favorites": 3434,
+          "hash": "37146ffa8c4d7a91f3f24333c6c0171b",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "sugar",
+      "name": "SUGAR",
+      "album": "SUGAR",
+      "release": "2024-10-21",
+      "duration": 176,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 930998,
+          "mid": "001vjkZX0zsGqn",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/001vjkZX0zsGqn"
+        },
+        "netease": {
+          "comments": 1966,
+          "popularity": 95,
+          "id": "2643064212",
+          "url": "https://music.163.com/#/song?id=2643064212"
+        },
+        "kugou": {
+          "favorites": 4281,
+          "hash": "12f458e4ac039a27532869840743d6d5",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "onemore",
+      "name": "One More Night",
+      "album": "One More Night",
+      "release": "2024-07-08",
+      "duration": 194,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 329960,
+          "mid": "002aaKRV0WZN3B",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/002aaKRV0WZN3B"
+        },
+        "netease": {
+          "comments": 906,
+          "popularity": 90,
+          "id": "2605274015",
+          "url": "https://music.163.com/#/song?id=2605274015"
+        },
+        "kugou": {
+          "favorites": 2647,
+          "hash": "f733085396df6b4837b353dd5fd4857a",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "lastnight",
+      "name": "Last Night",
+      "album": "Last Night",
+      "release": "2024-05-01",
+      "duration": 209,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 385608,
+          "mid": "004EoMRr1PfCTs",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/004EoMRr1PfCTs"
+        },
+        "netease": {
+          "comments": 1411,
+          "popularity": 90,
+          "id": "2150757592",
+          "url": "https://music.163.com/#/song?id=2150757592"
+        },
+        "kugou": {
+          "favorites": 3525,
+          "hash": "43511083652f67aa8d63180aa9002a85",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "blue",
+      "name": "Blue",
+      "album": "Blue",
+      "release": "2023-09-23",
+      "duration": 163,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 320891,
+          "mid": "0048QaBQ3TYB2a",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/0048QaBQ3TYB2a"
+        },
+        "netease": {
+          "comments": 1705,
+          "popularity": 90,
+          "id": "2084314234",
+          "url": "https://music.163.com/#/song?id=2084314234"
+        },
+        "kugou": {
+          "favorites": 2678,
+          "hash": "bf40d949d216bf1d8543c0c9fc71e4f8",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "feelme",
+      "name": "FEEL ME",
+      "album": "FEEL ME",
+      "release": "2023-08-21",
+      "duration": 208,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 1156774,
+          "mid": "001oEZxz249TT3",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/001oEZxz249TT3"
+        },
+        "netease": {
+          "comments": 3353,
+          "popularity": 90,
+          "id": "2074785139",
+          "url": "https://music.163.com/#/song?id=2074785139"
+        },
+        "kugou": {
+          "favorites": 3039,
+          "hash": "1660d6684bde45a6369e08d4e52a2b3e",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "shining",
+      "name": "耀眼的你",
+      "album": "耀眼的你",
+      "release": "2023-04-04",
+      "duration": 186,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 998299,
+          "mid": "000WdYGe2cBtwp",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/000WdYGe2cBtwp"
+        },
+        "netease": {
+          "comments": 3724,
+          "popularity": 95,
+          "id": "2035973291",
+          "url": "https://music.163.com/#/song?id=2035973291"
+        },
+        "kugou": {
+          "favorites": 4379,
+          "hash": "58b62285848542d59676e1c4369c555a",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "nodozing",
+      "name": "不冬眠",
+      "album": "不冬眠",
+      "release": "2022-12-09",
+      "duration": 259,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 1259018,
+          "mid": "002rD7sS3WeoJn",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/002rD7sS3WeoJn"
+        },
+        "netease": {
+          "comments": 7806,
+          "popularity": 100,
+          "id": "2004938347",
+          "url": "https://music.163.com/#/song?id=2004938347"
+        },
+        "kugou": {
+          "favorites": 9547,
+          "hash": "d7bedf64ef8c7136e24c396d758aa763",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "yu",
+      "name": "瑜 (Yú)",
+      "album": "瑜 (Yú)",
+      "release": "2022-09-26",
+      "duration": 226,
+      "kind": "collab",
+      "platforms": {
+        "qq": {
+          "comments": 68034,
+          "mid": "003RNxS11yxsg2",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/003RNxS11yxsg2"
+        },
+        "netease": {
+          "comments": 2966,
+          "popularity": 85,
+          "id": "1983795299",
+          "url": "https://music.163.com/#/song?id=1983795299"
+        },
+        "kugou": {
+          "favorites": 3317,
+          "hash": "63b1c3218e29ded5056d6ccd6af92aae",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "fallingyou",
+      "name": "Falling You",
+      "album": "Falling You",
+      "release": "2022-05-20",
+      "duration": 177,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 257051,
+          "mid": "001EQ9tL2UeozQ",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/001EQ9tL2UeozQ"
+        },
+        "netease": {
+          "comments": 7763,
+          "popularity": 100,
+          "id": "1953864505",
+          "url": "https://music.163.com/#/song?id=1953864505"
+        },
+        "kugou": {
+          "favorites": 8080,
+          "hash": "580a95b728a4a3e6073a431e9a1321af",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "gotyou",
+      "name": "Got You",
+      "album": "Got You",
+      "release": "2021-09-23",
+      "duration": 195,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 205242,
+          "mid": "002wX7tM3FyWIk",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/002wX7tM3FyWIk"
+        },
+        "netease": {
+          "comments": 3901,
+          "popularity": 95,
+          "id": "1903128399",
+          "url": "https://music.163.com/#/song?id=1903128399"
+        },
+        "kugou": {
+          "favorites": 6806,
+          "hash": "742fe60f9ee5a4dce53c68623af66831",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "xiangzheni",
+      "name": "想着你",
+      "album": "想着你",
+      "release": "2021-08-11",
+      "duration": 136,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 35,
+          "mid": "001WTf6m2MxjrF",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/001WTf6m2MxjrF"
+        },
+        "netease": {
+          "comments": 187,
+          "popularity": 5,
+          "id": "1868388113",
+          "url": "https://music.163.com/#/song?id=1868388113"
+        },
+        "kugou": {
+          "favorites": 467,
+          "hash": "3ea36b8de39f8a364d2c73e33826f008",
+          "url": null
+        }
+      }
+    },
+    {
+      "key": "rangyirang",
+      "name": "让一让",
+      "album": "想着你",
+      "release": "2021-08-11",
+      "duration": 235,
+      "kind": "single",
+      "platforms": {
+        "qq": {
+          "comments": 5657,
+          "mid": "002K5u2B0av5I8",
+          "url": "https://y.qq.com/n/ryqq_v2/songDetail/002K5u2B0av5I8"
+        },
+        "netease": {
+          "comments": 94,
+          "popularity": 5,
+          "id": "1868388114",
+          "url": "https://music.163.com/#/song?id=1868388114"
+        },
+        "kugou": {
+          "favorites": null,
+          "hash": null,
+          "url": null
+        }
+      }
+    }
+  ]
+}

@@ -51,3 +51,48 @@ create policy "antiblack admin delete"
 -- 表级权限：RLS 只控制行访问，表权限需要显式授予；本段可重复执行
 grant select on table public.antiblack_tasks to anon, authenticated;
 grant insert, update, delete on table public.antiblack_tasks to authenticated;
+
+-- ===== 配图（与 migrations/20261209160000_antiblack_images.sql 一致）=====
+
+alter table public.antiblack_tasks add column if not exists image_url text;
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'antiblack-images',
+  'antiblack-images',
+  true,
+  5242880,
+  array['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+)
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "antiblack images public read" on storage.objects;
+create policy "antiblack images public read"
+  on storage.objects
+  for select
+  using (bucket_id = 'antiblack-images');
+
+drop policy if exists "antiblack images admin insert" on storage.objects;
+create policy "antiblack images admin insert"
+  on storage.objects
+  for insert
+  to authenticated
+  with check (bucket_id = 'antiblack-images');
+
+drop policy if exists "antiblack images admin update" on storage.objects;
+create policy "antiblack images admin update"
+  on storage.objects
+  for update
+  to authenticated
+  using (bucket_id = 'antiblack-images')
+  with check (bucket_id = 'antiblack-images');
+
+drop policy if exists "antiblack images admin delete" on storage.objects;
+create policy "antiblack images admin delete"
+  on storage.objects
+  for delete
+  to authenticated
+  using (bucket_id = 'antiblack-images');

@@ -2699,15 +2699,96 @@
   body.theme-b .lyw-cell { color: #8b8e93; font-variant-numeric: tabular-nums; }
   body.theme-b .lyw-cell.is-real { color: #2f3135; font-weight: 600; }
 
-  /* 音乐与话题 */
-  body.theme-b .lyw-topic-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-  body.theme-b .lyw-topic-card .lyw-topic-value { margin: 0; color: #2a2c30; font-size: 28px; font-weight: 300; line-height: 1.1; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
-  body.theme-b .lyw-topic-card.is-empty .lyw-topic-value { color: #b9bcc1; }
-  body.theme-b .lyw-topic-head { display: flex; align-items: baseline; justify-content: space-between; margin: 16px 2px 7px; }
+  /* 话题播放量 */
+  body.theme-b .lyw-topic-head { display: flex; align-items: baseline; justify-content: space-between; margin: 14px 2px 6px; }
   body.theme-b .lyw-topic-label { color: #2a2c30; font-size: 12px; font-weight: 600; }
   body.theme-b .lyw-topic-note { color: #9a9da2; font-size: 9px; letter-spacing: .02em; }
-  body.theme-b .lyw-topic-platform { margin-left: 6px; padding: 0 5px; border-radius: 999px; background: #f1f2f4; color: #8b8e93; font-size: 8.5px; line-height: 1.7; }
-  body.theme-b .lyw-topic-delta { margin: 4px 0 0; color: #3f7d5c; font-size: 10px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  body.theme-b .topic-board { margin-top: 2px; border: 1px solid rgba(198, 200, 204, .5); border-radius: 14px; background: rgba(255, 255, 255, .7); overflow: hidden; }
+  body.theme-b .topic-board-head,
+  body.theme-b .topic-row { display: grid; grid-template-columns: minmax(0, 1fr) 78px 92px; align-items: center; gap: 6px; padding: 0 12px; }
+  body.theme-b .topic-board-head { height: 24px; background: rgba(246, 247, 248, .8); color: #9a9da2; font-size: 8.5px; letter-spacing: .04em; }
+  body.theme-b .topic-board-head span:nth-child(2) { text-align: center; }
+  body.theme-b .topic-board-head span:nth-child(3) { text-align: right; }
+  body.theme-b .topic-row { padding-top: 6px; padding-bottom: 6px; border-top: 1px solid rgba(198, 200, 204, .35); }
+  body.theme-b .tb-name { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+  body.theme-b .tb-name strong { color: #26282c; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  body.theme-b .tb-sub { min-width: 0; color: #9a9da2; font-size: 8.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.theme-b .tb-link { flex: none; color: #a4a7ac; font-size: 9px; line-height: 1; text-decoration: none; }
+  body.theme-b .tb-value-cell { text-align: center; min-width: 0; }
+  body.theme-b .tb-value { margin: 0; color: #2a2c30; font-size: 13.5px; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  body.theme-b .tb-date { color: #a4a7ac; font-size: 8px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  body.theme-b .tb-delta { justify-self: end; margin: 0; padding: 2px 7px; border-radius: 6px; background: rgba(246, 122, 122, .16); color: #d05252; font-size: 10px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  body.theme-b .tb-delta.is-flat { padding: 0; background: transparent; color: #b0b3b8; font-weight: 400; }
+  body.theme-b .topic-row.is-empty .tb-value { color: #b9bcc1; }
+
+  /* 音源 · 三平台歌曲榜 */
+  body.theme-b .src-tabs { display: flex; gap: 6px; margin: 2px 0 10px; }
+  body.theme-b .src-tab {
+    flex: 1;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid rgba(198, 200, 204, .55);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .65);
+    color: #6f7277;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  body.theme-b .src-tab.is-active { background: #26282c; border-color: #26282c; color: #fff; }
+  body.theme-b .src-tab:focus-visible { outline: 2px solid #26282c; outline-offset: 2px; }
+  body.theme-b .src-panel[hidden] { display: none !important; }
+  body.theme-b .src-summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    margin-bottom: 6px;
+    border: 1px solid rgba(198, 200, 204, .4);
+    border-radius: 10px;
+    background: rgba(246, 247, 248, .8);
+    color: #8b8e93;
+    font-size: 9.5px;
+    line-height: 1.5;
+  }
+  body.theme-b .src-summary b { color: #26282c; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  body.theme-b .src-summary a { color: #8b8e93; text-decoration: none; }
+  body.theme-b .song-list {
+    border: 1px solid rgba(198, 200, 204, .5);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .7);
+    overflow: hidden;
+  }
+  body.theme-b .song-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 14px;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-top: 1px solid rgba(198, 200, 204, .32);
+  }
+  body.theme-b .song-row:first-child { border-top: 0; }
+  body.theme-b .song-title { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+  body.theme-b .song-title strong { min-width: 0; color: #26282c; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.theme-b .song-tag {
+    flex: none;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: rgba(38, 40, 44, .06);
+    color: #8b8e93;
+    font-size: 8px;
+    line-height: 14px;
+  }
+  body.theme-b .song-sub { margin-top: 2px; color: #9a9da2; font-size: 8.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.theme-b .song-metric { min-width: 52px; text-align: right; }
+  body.theme-b .song-metric b { display: block; color: #26282c; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.25; }
+  body.theme-b .song-metric i { display: block; color: #a2a5aa; font-size: 8px; font-style: normal; line-height: 1.2; }
+  body.theme-b .song-metric.is-empty b { color: #c2c4c8; font-weight: 400; }
+  body.theme-b .song-link { color: #b0b3b8; font-size: 10px; line-height: 1; text-align: center; text-decoration: none; }
+  body.theme-b .song-empty { margin: 0; padding: 18px 12px; text-align: center; color: #9a9da2; font-size: 10.5px; }
 
   /* 实时上升热点 */
   body.theme-b .hotrise { margin: 8px 0 2px; }
@@ -2771,6 +2852,7 @@
     line-height: 1.6;
   }
   body.theme-b .anti-setup-note strong { color: #34373b; font-size: 11px; letter-spacing: .03em; }
+  body.theme-b .anti-setup-note[hidden] { display: none !important; }
   body.theme-b .anti-admin-entry {
     display: flex;
     align-items: center;
@@ -2821,6 +2903,29 @@
   body.theme-b .anti-item h4 { margin: 0; color: #26282c; font-size: 13px; font-weight: 600; line-height: 1.45; }
   body.theme-b .anti-item p { margin: 0; color: #7a7d82; font-size: 10.5px; line-height: 1.6; }
   body.theme-b .anti-item a.anti-link { align-self: flex-start; margin-top: 2px; color: #4b4e52; font-size: 10px; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35); }
+  body.theme-b .anti-item-image { margin-top: 4px; }
+  body.theme-b .anti-item-image img { display: block; width: 100%; max-width: 320px; max-height: 260px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(198, 200, 204, .55); }
+  body.theme-b .anti-item-actions { display: flex; gap: 8px; margin-top: 4px; }
+  body.theme-b .anti-item-actions button {
+    padding: 4px 10px;
+    border: 1px solid rgba(198, 200, 204, .8);
+    border-radius: 999px;
+    background: #fff;
+    color: #4a4c50;
+    font-size: 10px;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  body.theme-b .anti-item-actions button:hover { border-color: #9a9da2; }
+  body.theme-b .anti-item-actions button[data-anti-del] { color: #8a4a46; border-color: rgba(138, 74, 70, .32); }
+  body.theme-b .anti-form input[type="file"] { padding: 7px 9px; font-size: 10px; }
+  body.theme-b .anti-image-preview { display: flex; align-items: center; gap: 10px; }
+  body.theme-b .anti-image-preview[hidden] { display: none; }
+  body.theme-b .anti-image-preview img { width: 88px; height: 66px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(198, 200, 204, .6); }
+  body.theme-b .anti-image-preview .btn { min-height: 28px; padding: 4px 10px; font-size: 10px; }
+  body.theme-b .anti-form-actions { display: flex; gap: 8px; }
+  body.theme-b .anti-form-actions .btn { flex: 1; }
+  body.theme-b .anti-form-actions .btn[hidden] { display: none !important; }
   body.theme-b .anti-empty { margin: 0; padding: 16px 0; color: #8b8e93; font-size: 10.5px; line-height: 1.6; }
   body.theme-b .anti-foot { margin-top: 10px; }
   body.theme-b .anti-admin-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
@@ -3030,7 +3135,6 @@
 
   @media (min-width: 620px) {
     body.theme-b .lyw-hot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    body.theme-b .lyw-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     body.theme-b .other-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     body.theme-b .hotrise-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
     body.theme-b .goal-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
@@ -3360,21 +3464,18 @@
             <span class="lyw-topic-label">话题播放量</span>
             <span class="lyw-topic-note">抖音 · 小红书</span>
           </div>
-          <div class="lyw-topic-grid" id="lywTopicGrid">
-            <article class="card lyw-card lyw-topic-card" data-lyw-topic="douyin_liuyaowen">
-              <div class="lyw-card-top"><span class="lyw-card-title">#刘耀文</span><span class="lyw-topic-platform">抖音</span><span class="lyw-card-date" data-role="date">—</span></div>
-              <p class="lyw-topic-value" data-role="value">-</p>
-              <p class="lyw-card-detail" data-role="detail">话题播放量 · 读取中…</p>
-              <p class="lyw-topic-delta" data-role="delta" hidden></p>
-              <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hashtag/1583093219756045" target="_blank" rel="noopener">抖音话题页 ↗</a>
-            </article>
-            <article class="card lyw-card lyw-topic-card" data-lyw-topic="xhs_liuyaowen">
-              <div class="lyw-card-top"><span class="lyw-card-title">#刘耀文</span><span class="lyw-topic-platform">小红书</span><span class="lyw-card-date" data-role="date">—</span></div>
-              <p class="lyw-topic-value" data-role="value">-</p>
-              <p class="lyw-card-detail" data-role="detail">话题浏览量 · 待补录</p>
-              <p class="lyw-topic-delta" data-role="delta" hidden></p>
-              <span class="lyw-card-source" data-role="source">小红书话题页</span>
-            </article>
+          <div class="topic-board" id="lywTopicGrid">
+            <div class="topic-board-head"><span>话题</span><span>总量</span><span>今日涨幅</span></div>
+            <div class="topic-row" data-lyw-topic="douyin_liuyaowen">
+              <div class="tb-name"><strong>#刘耀文</strong><span class="tb-sub">抖音 · 播放量</span><a class="tb-link" data-role="source" href="https://www.douyin.com/hashtag/1583093219756045" target="_blank" rel="noopener" title="抖音话题页">↗</a></div>
+              <div class="tb-value-cell"><p class="tb-value" data-role="value">-</p><span class="tb-date" data-role="date">—</span></div>
+              <p class="tb-delta is-flat" data-role="delta">—</p>
+            </div>
+            <div class="topic-row" data-lyw-topic="xhs_liuyaowen">
+              <div class="tb-name"><strong>#刘耀文</strong><span class="tb-sub">小红书 · 浏览量</span><a class="tb-link" data-role="source" href="https://www.xiaohongshu.com/topic/normal/5c5e64377d46b4000176cd6b" target="_blank" rel="noopener" title="小红书话题页">↗</a></div>
+              <div class="tb-value-cell"><p class="tb-value" data-role="value">-</p><span class="tb-date" data-role="date">—</span></div>
+              <p class="tb-delta is-flat" data-role="delta">—</p>
+            </div>
           </div>
         </section>
 
@@ -3400,7 +3501,7 @@
 
         <div class="data-switch" role="tablist" aria-label="数据类型">
           <button type="button" class="data-switch-btn is-active" data-data-panel="variety" role="tab" aria-selected="true">综艺</button>
-          <button type="button" class="data-switch-btn" data-data-panel="music" role="tab" aria-selected="false">音乐</button>
+          <button type="button" class="data-switch-btn" data-data-panel="music" role="tab" aria-selected="false">音源</button>
         </div>
 
         <div class="data-panel" data-data-panel="variety">
@@ -3469,25 +3570,35 @@
         </div>
 
         <div class="data-panel" data-data-panel="music" hidden>
-          <div class="data-section-label"><h3>平台话题数据</h3><span>刘耀文 · 仅展示可获取的平台</span></div>
-          <div class="lyw-topic-grid" id="musicTopicGrid">
-            <article class="card lyw-card lyw-topic-card" data-lyw-topic="douyin_liuyaowen">
-              <div class="lyw-card-top"><span class="lyw-card-title">#刘耀文</span><span class="lyw-topic-platform">抖音</span><span class="lyw-card-date" data-role="date">—</span></div>
-              <p class="lyw-topic-value" data-role="value">-</p>
-              <p class="lyw-card-detail" data-role="detail">话题播放量 · 读取中…</p>
-              <p class="lyw-topic-delta" data-role="delta" hidden></p>
-              <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hashtag/1583093219756045" target="_blank" rel="noopener">抖音话题页 ↗</a>
-            </article>
-            <article class="card lyw-card lyw-topic-card" data-lyw-topic="xhs_liuyaowen">
-              <div class="lyw-card-top"><span class="lyw-card-title">#刘耀文</span><span class="lyw-topic-platform">小红书</span><span class="lyw-card-date" data-role="date">—</span></div>
-              <p class="lyw-topic-value" data-role="value">-</p>
-              <p class="lyw-card-detail" data-role="detail">话题浏览量 · 待补录</p>
-              <p class="lyw-topic-delta" data-role="delta" hidden></p>
-              <a class="lyw-card-source" data-role="source" href="https://www.xiaohongshu.com/topic/normal/5c5e64377d46b4000176cd6b" target="_blank" rel="noopener">小红书话题页 ↗</a>
-            </article>
+          <div class="data-section-label"><h3>歌曲数据</h3><span id="srcMetaNote">15 张专辑 · 21 首曲目</span></div>
+          <div class="src-tabs" role="tablist" aria-label="音源平台">
+            <button type="button" class="src-tab is-active" data-src-tab="qq" role="tab" aria-selected="true">QQ音乐</button>
+            <button type="button" class="src-tab" data-src-tab="netease" role="tab" aria-selected="false">网易云</button>
+            <button type="button" class="src-tab" data-src-tab="kugou" role="tab" aria-selected="false">酷狗</button>
           </div>
-          <p class="fine">目前可稳定获取的平台数据：抖音话题播放量、小红书话题浏览量；其余音源平台暂无公开接口，不再占位展示。</p>
-        </div><!-- /数据 · 音乐 -->
+          <div class="src-panel" data-src-panel="qq">
+            <div class="src-summary" data-src-summary="qq">
+              <span data-role="found">读取中…</span>
+              <span><span data-role="metric">评论</span>合计 <b data-role="total">—</b></span>
+            </div>
+            <div class="song-list" data-src-list="qq"><p class="song-empty">读取中…</p></div>
+          </div>
+          <div class="src-panel" data-src-panel="netease" hidden>
+            <div class="src-summary" data-src-summary="netease">
+              <span data-role="found">读取中…</span>
+              <span><span data-role="metric">评论</span>合计 <b data-role="total">—</b></span>
+            </div>
+            <div class="song-list" data-src-list="netease"><p class="song-empty">读取中…</p></div>
+          </div>
+          <div class="src-panel" data-src-panel="kugou" hidden>
+            <div class="src-summary" data-src-summary="kugou">
+              <span data-role="found">读取中…</span>
+              <span><span data-role="metric">收藏</span>合计 <b data-role="total">—</b></span>
+            </div>
+            <div class="song-list" data-src-list="kugou"><p class="song-empty">读取中…</p></div>
+          </div>
+          <p class="fine" id="srcNote">统计范围：刘耀文个人发行专辑 / 单曲，不含综艺 / 演唱会 Live 音频；共 15 张专辑、21 首曲目（含伴奏）。只展示各平台公开页面实际可获取的评论数 / 收藏数；取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。数据来源：<a href="https://y.qq.com/n/ryqq/singer/000mko8y2eLTEx" target="_blank" rel="noopener">QQ音乐</a> · <a href="https://music.163.com/#/artist?id=31155501" target="_blank" rel="noopener">网易云音乐</a> · <a href="https://www.kugou.com/singer/777554.html" target="_blank" rel="noopener">酷狗音乐</a>。</p>
+        </div><!-- /数据 · 音源 -->
 
       </section>
     </section>
@@ -3554,7 +3665,15 @@
             <label>链接<input type="url" id="antiUrl" placeholder="https://" /></label>
             <label>说明<textarea id="antiNote" rows="3" maxlength="500"></textarea></label>
             <label>时间<input type="datetime-local" id="antiTime" /></label>
-            <button class="btn btn-primary" type="submit" id="antiSubmitBtn">发布条目</button>
+            <label>配图<input type="file" id="antiImage" accept="image/jpeg,image/png,image/webp,image/gif" /></label>
+            <div class="anti-image-preview" id="antiImagePreviewWrap" hidden>
+              <img id="antiImagePreview" alt="配图预览" />
+              <button type="button" class="btn btn-ghost" id="antiImageClearBtn">移除配图</button>
+            </div>
+            <div class="anti-form-actions">
+              <button class="btn btn-primary" type="submit" id="antiSubmitBtn">发布条目</button>
+              <button class="btn btn-ghost" type="button" id="antiCancelEditBtn" hidden>取消编辑</button>
+            </div>
           </form>
 
           <p class="anti-form-status" id="antiFormStatus" role="status"></p>
@@ -5613,10 +5732,10 @@
   var lywTopicCount = 0;
   function topicGapText(value) {
     var n = Math.abs(Number(value) || 0);
-    if (n >= 1e8) return (n / 1e8).toFixed(2) + '亿';
+    if (n >= 1e8) return (n / 1e8).toFixed(n >= 1e9 ? 1 : 2) + '亿';
     if (n >= 1e4) {
       var w = n / 1e4;
-      return (w >= 100 ? String(Math.round(w)) : w.toFixed(1)) + '万';
+      return (w >= 1000 ? String(Math.round(w)) : w.toFixed(1)) + '万';
     }
     return String(n);
   }
@@ -5624,61 +5743,63 @@
     var topics = data && data.topics ? data.topics : {};
     var shown = 0;
     ['douyin_liuyaowen', 'xhs_liuyaowen'].forEach(function (id) {
-      var cards = document.querySelectorAll('[data-lyw-topic="' + id + '"]');
-      if (!cards.length) return;
+      var rows = document.querySelectorAll('[data-lyw-topic="' + id + '"]');
+      if (!rows.length) return;
       var topic = topics[id] || {};
-      var isXhs = id.indexOf('xhs') === 0;
       var samples = (Array.isArray(topic.samples) ? topic.samples : []).filter(function (x) {
         return x && (x.display || isFinite(Number(x.value)));
       }).sort(function (a, b) {
         return String(a.t || a.date || '').localeCompare(String(b.t || b.date || ''));
       });
       var last = samples.length ? samples[samples.length - 1] : null;
-      var prev = samples.length > 1 ? samples[samples.length - 2] : null;
+      var lastDate = last ? String(last.date || '') : '';
+      var prevDay = null;
+      var firstToday = null;
+      for (var i = samples.length - 2; i >= 0; i--) {
+        var sample = samples[i];
+        if (!sample || sample.value == null) continue;
+        var sampleDate = String(sample.date || '');
+        if (lastDate && sampleDate && sampleDate < lastDate) { prevDay = sample; break; }
+        if (sampleDate && sampleDate === lastDate) firstToday = sample;
+      }
+      var base = prevDay || firstToday;
+      var lastVal = last && last.value != null ? Number(last.value) : NaN;
+      var baseVal = base && base.value != null ? Number(base.value) : NaN;
+      var diff = isFinite(lastVal) && isFinite(baseVal) ? lastVal - baseVal : 0;
       if (last) shown++;
-      Array.prototype.forEach.call(cards, function (card) {
-        var dateEl = card.querySelector('[data-role="date"]');
-        var valueEl = card.querySelector('[data-role="value"]');
-        var detailEl = card.querySelector('[data-role="detail"]');
-        var deltaEl = card.querySelector('[data-role="delta"]');
-        var sourceEl = card.querySelector('[data-role="source"]');
-        if (last) {
-          card.classList.remove('is-empty');
-          if (valueEl) valueEl.textContent = last.display ? String(last.display) : topicGapText(last.value);
-          if (dateEl) dateEl.textContent = String(last.date || '').slice(5) || '—';
-          if (detailEl) detailEl.textContent = (isXhs ? '话题浏览量' : '话题播放量') + (last.date ? ' · 截至 ' + String(last.date).slice(5) : '');
-        } else {
-          card.classList.add('is-empty');
-          if (valueEl) valueEl.textContent = '-';
-          if (dateEl) dateEl.textContent = '—';
-          if (detailEl) detailEl.textContent = (isXhs ? '话题浏览量' : '话题播放量') + ' · 待补录';
-        }
+      Array.prototype.forEach.call(rows, function (row) {
+        var dateEl = row.querySelector('[data-role="date"]');
+        var valueEl = row.querySelector('[data-role="value"]');
+        var detailEl = row.querySelector('[data-role="detail"]');
+        var deltaEl = row.querySelector('[data-role="delta"]');
+        var sourceEl = row.querySelector('[data-role="source"]');
+        row.classList.toggle('is-empty', !last);
+        if (valueEl) valueEl.textContent = last ? (last.display ? String(last.display) : topicGapText(last.value)) : '-';
+        if (dateEl) dateEl.textContent = last && last.date ? String(last.date).slice(5) : '—';
+        if (detailEl) detailEl.textContent = '';
         if (deltaEl) {
-          var lastVal = last && last.value != null ? Number(last.value) : NaN;
-          var prevVal = prev && prev.value != null ? Number(prev.value) : NaN;
-          var diff = isFinite(lastVal) && isFinite(prevVal) ? lastVal - prevVal : 0;
           if (diff > 0) {
-            var stamp = String(prev.date || '').slice(5);
-            if (String(prev.date || '') === String(last.date || '')) {
-              var hm = String(prev.t || '').match(/T(\d{2}:\d{2})/);
-              if (hm) stamp += ' ' + hm[1];
-            }
-            deltaEl.textContent = '较 ' + stamp + ' +' + topicGapText(diff);
-            deltaEl.hidden = false;
+            deltaEl.textContent = '+' + topicGapText(diff);
+            deltaEl.title = '今日涨幅：最新值 − 昨日值；暂无昨日数据时以今日首个采样为基准';
+            deltaEl.classList.remove('is-flat');
           } else {
-            deltaEl.hidden = true;
+            deltaEl.textContent = '—';
+            deltaEl.title = '暂无对比数据';
+            deltaEl.classList.add('is-flat');
           }
+          deltaEl.hidden = false;
         }
         if (sourceEl) {
           if (/^https?:\/\//i.test(String(topic.url || ''))) {
             sourceEl.setAttribute('href', String(topic.url));
             sourceEl.setAttribute('target', '_blank');
             sourceEl.setAttribute('rel', 'noopener');
-            sourceEl.textContent = (topic.platform || '话题') + '话题页 ↗';
+            sourceEl.textContent = '↗';
+            sourceEl.setAttribute('title', (topic.platform || '话题') + '话题页');
           } else {
             sourceEl.removeAttribute('href');
             sourceEl.removeAttribute('target');
-            sourceEl.textContent = (topic.platform || '') + '话题页';
+            sourceEl.textContent = '';
           }
         }
       });
@@ -5697,6 +5818,163 @@
       .then(renderTopics)
       .catch(function () {
         lywTopicCount = 0;
+      });
+  }
+
+  /* ---------- 数据页 · 音源（QQ音乐 / 网易云 / 酷狗） ---------- */
+  var MUSIC_PLATFORMS_URL = './music-platforms.json';
+  var MUSIC_PLATFORMS = ['qq', 'netease', 'kugou'];
+  var MUSIC_PLATFORM_META = {
+    qq: { name: 'QQ音乐', metric: '评论' },
+    netease: { name: '网易云音乐', metric: '评论' },
+    kugou: { name: '酷狗音乐', metric: '收藏' }
+  };
+  var MUSIC_KIND_LABEL = { single: '单曲', album: '专辑', collab: '合作', instrumental: '伴奏' };
+  var srcTabs = Array.prototype.slice.call(document.querySelectorAll('.src-tab[data-src-tab]'));
+  var srcPanels = Array.prototype.slice.call(document.querySelectorAll('.src-panel[data-src-panel]'));
+
+  function activateSrcTab(name) {
+    srcTabs.forEach(function (tab) {
+      var on = tab.dataset.srcTab === name;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    });
+    srcPanels.forEach(function (panel) {
+      panel.hidden = panel.dataset.srcPanel !== name;
+    });
+  }
+  srcTabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () { activateSrcTab(tab.dataset.srcTab); });
+    tab.addEventListener('keydown', function (event) {
+      var dir = event.key === 'ArrowRight' ? 1 : (event.key === 'ArrowLeft' ? -1 : 0);
+      if (!dir) return;
+      event.preventDefault();
+      var next = (index + dir + srcTabs.length) % srcTabs.length;
+      srcTabs[next].focus();
+      activateSrcTab(srcTabs[next].dataset.srcTab);
+    });
+  });
+
+  function srcNumber(value) {
+    var n = Number(value);
+    if (!isFinite(n)) return '—';
+    return n.toLocaleString('en-US');
+  }
+  function srcCompact(value) {
+    var n = Number(value);
+    if (!isFinite(n)) return '—';
+    if (n >= 1e8) return (n / 1e8).toFixed(2) + '亿';
+    if (n >= 1e4) {
+      var w = n / 1e4;
+      return (w >= 1000 ? srcNumber(Math.round(w)) : w.toFixed(1)) + '万';
+    }
+    return srcNumber(n);
+  }
+  function srcDuration(seconds) {
+    var n = Number(seconds);
+    if (!isFinite(n) || n <= 0) return '';
+    return Math.floor(n / 60) + ':' + (n % 60 < 10 ? '0' : '') + (n % 60);
+  }
+  function srcBuildRow(song, platform) {
+    var data = (song.platforms && song.platforms[platform]) || {};
+    var value = platform === 'kugou' ? data.favorites : data.comments;
+    var meta = MUSIC_PLATFORM_META[platform];
+    var row = document.createElement('div');
+    row.className = 'song-row';
+
+    var main = document.createElement('div');
+    var title = document.createElement('div');
+    title.className = 'song-title';
+    var strong = document.createElement('strong');
+    strong.textContent = song.name || '';
+    title.appendChild(strong);
+    var kind = MUSIC_KIND_LABEL[song.kind] || '';
+    if (kind) {
+      var tag = document.createElement('span');
+      tag.className = 'song-tag';
+      tag.textContent = kind;
+      title.appendChild(tag);
+    }
+    var sub = document.createElement('div');
+    sub.className = 'song-sub';
+    sub.textContent = [song.album, song.release, srcDuration(song.duration)].filter(Boolean).join(' · ');
+    main.appendChild(title);
+    main.appendChild(sub);
+
+    var metric = document.createElement('div');
+    metric.className = 'song-metric' + (value == null ? ' is-empty' : '');
+    var b = document.createElement('b');
+    b.textContent = value == null ? '—' : srcCompact(value);
+    var i = document.createElement('i');
+    i.textContent = meta.metric;
+    metric.appendChild(b);
+    metric.appendChild(i);
+
+    var link = document.createElement('a');
+    link.className = 'song-link';
+    if (/^https?:\/\//i.test(String(data.url || ''))) {
+      link.href = data.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = '↗';
+      link.title = '打开' + meta.name + '歌曲页';
+    }
+
+    row.appendChild(main);
+    row.appendChild(metric);
+    row.appendChild(link);
+    return row;
+  }
+  function renderMusic(data) {
+    var songs = data && Array.isArray(data.songs) ? data.songs : [];
+    if (!songs.length) throw new Error('empty songs');
+    var totals = (data.meta && data.meta.totals) || {};
+    MUSIC_PLATFORMS.forEach(function (platform) {
+      var list = document.querySelector('[data-src-list="' + platform + '"]');
+      var summary = document.querySelector('[data-src-summary="' + platform + '"]');
+      if (!list) return;
+      var meta = MUSIC_PLATFORM_META[platform];
+      var field = platform === 'kugou' ? 'favorites' : 'comments';
+      var found = 0;
+      var total = 0;
+      list.textContent = '';
+      songs.forEach(function (song) {
+        var value = song.platforms && song.platforms[platform] ? song.platforms[platform][field] : null;
+        if (value != null) { found++; total += Number(value) || 0; }
+        list.appendChild(srcBuildRow(song, platform));
+      });
+      var totalMeta = totals[platform] || {};
+      if (summary) {
+        var foundEl = summary.querySelector('[data-role="found"]');
+        var totalEl = summary.querySelector('[data-role="total"]');
+        var metricEl = summary.querySelector('[data-role="metric"]');
+        if (foundEl) foundEl.textContent = '已收录 ' + found + ' / ' + songs.length + ' 首';
+        if (totalEl) totalEl.textContent = found ? srcCompact(totalMeta.total != null ? totalMeta.total : total) : '—';
+        if (metricEl) metricEl.textContent = meta.metric;
+      }
+    });
+    var note = document.getElementById('srcMetaNote');
+    if (note) {
+      var stamp = String((data.meta && data.meta.updated_at) || '').slice(0, 16).replace('T', ' ');
+      note.textContent = '15 张专辑 · 21 首曲目' + (stamp ? ' · 更新 ' + stamp.slice(5) : '');
+    }
+  }
+  function loadMusic() {
+    if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
+    return fetch(bustUrl(MUSIC_PLATFORMS_URL), { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('music ' + response.status);
+        return response.json();
+      })
+      .then(renderMusic)
+      .catch(function () {
+        MUSIC_PLATFORMS.forEach(function (platform) {
+          var list = document.querySelector('[data-src-list="' + platform + '"]');
+          if (list && !list.querySelector('.song-row')) {
+            list.innerHTML = '<p class="song-empty">数据读取失败，请稍后刷新</p>';
+          }
+        });
       });
   }
 
@@ -6032,7 +6310,11 @@
   var ANTI_FALLBACK_URL = './antiblack.json';
   var ANTI_SESSION_KEY = 'manyue.anti.session.v1';
   var ANTI_TABLE_URL = ANTI_CONFIG.url + '/rest/v1/antiblack_tasks';
+  var ANTI_BUCKET = 'antiblack-images';
   var antiSession = null;
+  var antiRows = [];
+  var antiEditingId = '';
+  var antiEditingImage = '';
 
   function antiConfigured() {
     return !!(ANTI_CONFIG.url && ANTI_CONFIG.key);
@@ -6097,6 +6379,110 @@
       if (tag) { tag.className = 'tag'; tag.textContent = '未登录'; }
     }
   }
+  function antiLocalValue(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+      'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function antiSetPreview(url) {
+    var wrap = antiEl('antiImagePreviewWrap');
+    var img = antiEl('antiImagePreview');
+    if (!wrap || !img) return;
+    if (url) {
+      img.src = url;
+      wrap.hidden = false;
+    } else {
+      img.removeAttribute('src');
+      wrap.hidden = true;
+    }
+  }
+  function antiResetForm() {
+    var form = antiEl('antiUploadForm');
+    if (form) form.reset();
+    antiEditingId = '';
+    antiEditingImage = '';
+    antiSetPreview('');
+    var btn = antiEl('antiSubmitBtn');
+    if (btn) { btn.disabled = false; btn.textContent = '发布条目'; }
+    var cancel = antiEl('antiCancelEditBtn');
+    if (cancel) cancel.hidden = true;
+  }
+  function antiStartEdit(id) {
+    var item = antiRows.filter(function (row) { return row.id === id; })[0];
+    if (!item) return;
+    antiEditingId = id;
+    antiEditingImage = item.image_url || '';
+    if (antiEl('antiTitle')) antiEl('antiTitle').value = item.title || '';
+    if (antiEl('antiPlatform')) antiEl('antiPlatform').value = item.platform || '';
+    if (antiEl('antiUrl')) antiEl('antiUrl').value = item.url || '';
+    if (antiEl('antiNote')) antiEl('antiNote').value = item.note || '';
+    if (antiEl('antiTime')) antiEl('antiTime').value = antiLocalValue(item.created_at);
+    if (antiEl('antiImage')) antiEl('antiImage').value = '';
+    antiSetPreview(item.image_url || '');
+    var btn = antiEl('antiSubmitBtn');
+    if (btn) { btn.textContent = '保存修改'; btn.disabled = false; }
+    var cancel = antiEl('antiCancelEditBtn');
+    if (cancel) cancel.hidden = false;
+    antiStatus('正在编辑「' + item.title + '」，改完点保存。');
+    var form = antiEl('antiUploadForm');
+    if (form && form.scrollIntoView) form.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function antiUploadImage(file) {
+    var extMatch = String(file.name || '').match(/\.([a-z0-9]{2,5})$/i);
+    var ext = extMatch ? extMatch[1].toLowerCase() : 'jpg';
+    var objectPath = 'anti-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    return fetch(ANTI_CONFIG.url + '/storage/v1/object/' + ANTI_BUCKET + '/' + objectPath, {
+      method: 'POST',
+      headers: {
+        apikey: ANTI_CONFIG.key,
+        Authorization: 'Bearer ' + antiSession.access_token,
+        'Content-Type': file.type || 'application/octet-stream',
+        'x-upsert': 'false'
+      },
+      body: file
+    }).then(function (response) {
+      if (response.ok) {
+        return ANTI_CONFIG.url + '/storage/v1/object/public/' + ANTI_BUCKET + '/' + objectPath;
+      }
+      return response.text().then(function (text) {
+        var message = text;
+        try { message = JSON.parse(text).message || text; } catch (e) {}
+        if (/bucket not found/i.test(message)) {
+          throw new Error('图片存储未初始化：请先在 Supabase 执行 supabase/migrations 里的存储 SQL。');
+        }
+        if (response.status === 413) throw new Error('图片太大，请压缩到 5MB 以内再试。');
+        if (response.status === 401 || response.status === 403) throw new Error('登录已失效或没有上传权限，请重新登录。');
+        throw new Error('图片上传失败（HTTP ' + response.status + '）。');
+      });
+    });
+  }
+  function antiDelete(id) {
+    if (!id || !antiSession) return;
+    var item = antiRows.filter(function (row) { return row.id === id; })[0];
+    var label = item && item.title ? '「' + item.title + '」' : '这条内容';
+    if (!window.confirm('确定删除' + label + '？删除后无法恢复。')) return;
+    antiStatus('正在删除…');
+    fetch(ANTI_TABLE_URL + '?id=eq.' + encodeURIComponent(id), {
+      method: 'DELETE',
+      headers: {
+        apikey: ANTI_CONFIG.key,
+        Authorization: 'Bearer ' + antiSession.access_token,
+        Prefer: 'return=minimal'
+      }
+    }).then(function (response) {
+      if (!response.ok) {
+        if (response.status === 401) { antiSaveSession(null); throw new Error('登录已失效，请重新登录。'); }
+        throw new Error('删除失败（HTTP ' + response.status + '）。');
+      }
+      if (antiEditingId === id) antiResetForm();
+      antiStatus('已删除。', 'ok');
+      loadAntiList();
+    }).catch(function (error) {
+      antiStatus(error && error.message ? error.message : '删除失败，请稍后再试。', 'err');
+    });
+  }
   function antiTime(value) {
     if (!value) return '-';
     var d = new Date(value);
@@ -6111,6 +6497,7 @@
       platform: row.platform != null ? String(row.platform) : '',
       url: /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '',
       note: row.note != null ? String(row.note) : '',
+      image_url: /^https?:\/\//i.test(String(row.image_url || '')) ? String(row.image_url) : '',
       created_at: row.created_at != null ? String(row.created_at) : ''
     };
   }
@@ -6123,18 +6510,27 @@
     var items = (Array.isArray(rows) ? rows : []).map(antiNormalize).filter(function (item) {
       return item.title;
     });
+    antiRows = items;
+    if (antiEditingId && !items.some(function (item) { return item.id === antiEditingId; })) {
+      antiResetForm();
+    }
     if (tag) { tag.className = 'tag'; tag.textContent = sourceLabel; }
     if (count) count.textContent = items.length + ' 条';
     if (!items.length) {
       list.innerHTML = '<p class="anti-empty">暂无内容</p>';
     } else {
+      var admin = !!antiSession;
       list.innerHTML = items.map(function (item) {
-        return '<article class="anti-item">' +
+        return '<article class="anti-item" data-anti-id="' + esc(item.id) + '">' +
           '<div class="anti-item-top"><span class="anti-platform">' + esc(item.platform || '-') + '</span>' +
           '<span class="anti-item-time">' + antiTime(item.created_at) + '</span></div>' +
           '<h4>' + esc(item.title) + '</h4>' +
           (item.note ? '<p>' + esc(item.note) + '</p>' : '') +
+          (item.image_url ? '<div class="anti-item-image"><img src="' + esc(item.image_url) + '" alt="配图" loading="lazy" /></div>' : '') +
           (item.url ? '<a class="anti-link" href="' + esc(item.url) + '" target="_blank" rel="noopener">查看原文 ↗</a>' : '') +
+          (admin && item.id ? '<div class="anti-item-actions">' +
+            '<button type="button" data-anti-edit="' + esc(item.id) + '">编辑</button>' +
+            '<button type="button" data-anti-del="' + esc(item.id) + '">删除</button></div>' : '') +
           '</article>';
       }).join('');
     }
@@ -6163,10 +6559,28 @@
       return loadAntiJson('读取中', '');
     }
     if (antiEl('antiPublicConfigNote')) antiEl('antiPublicConfigNote').hidden = true;
-    return fetch(ANTI_TABLE_URL + '?select=id,title,platform,url,note,created_at&order=created_at.desc&limit=100', {
-      cache: 'no-store',
-      headers: { apikey: ANTI_CONFIG.key }
-    })
+    var withImage = ANTI_TABLE_URL + '?select=id,title,platform,url,note,image_url,created_at&order=created_at.desc&limit=100';
+    var base = ANTI_TABLE_URL + '?select=id,title,platform,url,note,created_at&order=created_at.desc&limit=100';
+    function request(url) {
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 5000) : null;
+      return fetch(url, {
+        cache: 'no-store',
+        headers: { apikey: ANTI_CONFIG.key },
+        signal: controller ? controller.signal : undefined
+      }).then(function (response) {
+        if (timer) clearTimeout(timer);
+        return response;
+      }, function (error) {
+        if (timer) clearTimeout(timer);
+        throw error;
+      });
+    }
+    return request(withImage)
+      .then(function (response) {
+        if (response.status === 400) return request(base);
+        return response;
+      })
       .then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         return response.json();
@@ -6176,7 +6590,7 @@
         renderAntiList(rows, '已同步', '');
       })
       .catch(function () {
-        loadAntiJson('读取中', '');
+        loadAntiJson('缓存副本', '');
       });
   }
   function antiShowAdmin(show) {
@@ -6264,8 +6678,61 @@
             headers: { apikey: ANTI_CONFIG.key, Authorization: 'Bearer ' + antiSession.access_token }
           }).catch(function () {});
         }
+        antiResetForm();
         antiSaveSession(null);
         antiStatus('已退出登录。');
+        loadAntiList();
+      });
+    }
+
+    var listBox = antiEl('antiList');
+    if (listBox) {
+      listBox.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        var editBtn = target.closest('[data-anti-edit]');
+        if (editBtn) { antiStartEdit(editBtn.getAttribute('data-anti-edit')); return; }
+        var delBtn = target.closest('[data-anti-del]');
+        if (delBtn && antiSession) antiDelete(delBtn.getAttribute('data-anti-del'));
+      });
+    }
+
+    var imageInput = antiEl('antiImage');
+    if (imageInput) {
+      imageInput.addEventListener('change', function () {
+        var file = imageInput.files && imageInput.files[0];
+        if (!file) { antiSetPreview(antiEditingId ? antiEditingImage : ''); return; }
+        if (!/^image\//.test(file.type)) {
+          antiStatus('请选择图片文件（JPG / PNG / WebP / GIF）。', 'err');
+          imageInput.value = '';
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          antiStatus('图片超过 5MB，请压缩后再传。', 'err');
+          imageInput.value = '';
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () { antiSetPreview(String(reader.result || '')); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    var clearImage = antiEl('antiImageClearBtn');
+    if (clearImage) {
+      clearImage.addEventListener('click', function () {
+        if (imageInput) imageInput.value = '';
+        antiEditingImage = '';
+        antiSetPreview('');
+        antiStatus('已移除配图，保存后生效。');
+      });
+    }
+
+    var cancelEdit = antiEl('antiCancelEditBtn');
+    if (cancelEdit) {
+      cancelEdit.addEventListener('click', function () {
+        antiResetForm();
+        antiStatus('已取消编辑。');
       });
     }
 
@@ -6277,65 +6744,80 @@
         if (!antiSession) { antiStatus('请先登录管理员账号。', 'err'); return; }
         var title = antiEl('antiTitle').value.trim();
         if (!title) { antiStatus('标题不能为空。', 'err'); return; }
+        var isEdit = !!antiEditingId;
         var url = antiEl('antiUrl').value.trim();
-        var payload = {
-          title: title,
-          platform: antiEl('antiPlatform').value.trim() || null,
-          url: /^https?:\/\//i.test(url) ? url : null,
-          note: antiEl('antiNote').value.trim() || null
-        };
-        var timeValue = antiEl('antiTime').value;
-        if (timeValue) {
-          var parsed = new Date(timeValue);
-          if (!isNaN(parsed.getTime())) payload.created_at = parsed.toISOString();
-        }
         var btn = antiEl('antiSubmitBtn');
+        var file = imageInput && imageInput.files ? imageInput.files[0] : null;
         btn.disabled = true;
-        btn.textContent = '发布中…';
-        antiStatus('正在发布…');
-        fetch(ANTI_TABLE_URL, {
-          method: 'POST',
-          headers: {
-            apikey: ANTI_CONFIG.key,
-            Authorization: 'Bearer ' + antiSession.access_token,
-            'Content-Type': 'application/json',
-            Prefer: 'return=representation'
-          },
-          body: JSON.stringify(payload)
-        })
-          .then(function (response) {
-            return response.text().then(function (text) {
-              return { response: response, text: text };
-            });
-          })
-          .then(function (result) {
-            var status = result.response.status;
-            if (status === 200 || status === 201) {
-              antiStatus('发布成功，列表已刷新。', 'ok');
-              uploadForm.reset();
+        btn.textContent = isEdit ? '保存中…' : '发布中…';
+        antiStatus(file ? '正在上传配图…' : (isEdit ? '正在保存修改…' : '正在发布…'));
+
+        (file ? antiUploadImage(file) : Promise.resolve(antiEditingImage || '')).then(function (imageUrl) {
+          var payload = {
+            title: title,
+            platform: antiEl('antiPlatform').value.trim() || null,
+            url: /^https?:\/\//i.test(url) ? url : null,
+            note: antiEl('antiNote').value.trim() || null
+          };
+          if (imageUrl) payload.image_url = imageUrl;
+          else if (isEdit) payload.image_url = null;
+          var timeValue = antiEl('antiTime').value;
+          if (timeValue) {
+            var parsed = new Date(timeValue);
+            if (!isNaN(parsed.getTime())) payload.created_at = parsed.toISOString();
+          }
+          var endpoint = ANTI_TABLE_URL + (isEdit ? '?id=eq.' + encodeURIComponent(antiEditingId) : '');
+          return fetch(endpoint, {
+            method: isEdit ? 'PATCH' : 'POST',
+            headers: {
+              apikey: ANTI_CONFIG.key,
+              Authorization: 'Bearer ' + antiSession.access_token,
+              'Content-Type': 'application/json',
+              Prefer: isEdit ? 'return=minimal' : 'return=representation'
+            },
+            body: JSON.stringify(payload)
+          }).then(function (response) {
+            if (response.ok) {
+              antiResetForm();
+              antiStatus(isEdit ? '修改已保存，列表已刷新。' : '发布成功，列表已刷新。', 'ok');
               loadAntiList();
               return;
             }
-            if (status === 401) {
+            if (response.status === 401) {
               antiSaveSession(null);
-              antiStatus('登录已失效，请重新登录后再发布。', 'err');
-              return;
+              throw new Error('登录已失效，请重新登录后再试。');
             }
-            if (status === 403) {
-              antiStatus('当前账号没有发布权限，请联系站长开通。', 'err');
-              return;
+            if (response.status === 403) {
+              throw new Error('当前账号没有权限，请联系站长开通。');
             }
-            antiStatus('这次没有发布成功，未写入任何内容；请稍后再试。', 'err');
-          })
-          .catch(function () {
-            antiStatus('网络连接失败，未写入任何内容；请稍后再试。', 'err');
-          })
-          .then(function () {
-            btn.disabled = false;
-            btn.textContent = '发布条目';
+            if (response.status === 400) {
+              return response.text().then(function (text) {
+                if (/image_url/i.test(text)) {
+                  throw new Error('数据库还没有 image_url 字段：请先在 Supabase 执行 migrations 里的配图 SQL。');
+                }
+                throw new Error((isEdit ? '这次没有保存成功' : '这次没有发布成功') + '（HTTP 400），请稍后再试。');
+              });
+            }
+            throw new Error((isEdit ? '这次没有保存成功' : '这次没有发布成功') + '（HTTP ' + response.status + '），请稍后再试。');
           });
+        }).catch(function (error) {
+          antiStatus(error && error.message ? error.message : '操作失败，请稍后再试。', 'err');
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = antiEditingId ? '保存修改' : '发布条目';
+        });
       });
     }
+
+    setInterval(function () {
+      var view = antiEl('view-variety');
+      if (!antiConfigured() || document.hidden || !view || view.hidden) return;
+      loadAntiList();
+    }, 60000);
+    document.addEventListener('visibilitychange', function () {
+      var view = antiEl('view-variety');
+      if (!document.hidden && antiConfigured() && view && !view.hidden) loadAntiList();
+    });
   }
   initAntiBlack();
 
@@ -6345,6 +6827,7 @@
   loadExternalData().then(loadLiveData, loadLiveData);
   loadLywMetrics();
   loadTopics();
+  loadMusic();
   loadHotrise();
   loadIqiyiRank();
   loadThirdParty();
@@ -6360,6 +6843,7 @@
         loadExternalData().then(loadLiveData, loadLiveData),
         loadLywMetrics(),
         loadTopics(),
+        loadMusic(),
         loadHotrise(),
         loadIqiyiRank(),
         loadThirdParty(),
