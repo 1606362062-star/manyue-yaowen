@@ -2720,6 +2720,20 @@
   body.theme-b .hotrise-empty { padding: 10px 0; color: #8b8e93; font-size: 10px; }
 
   /* 反黑 · 管理员入口与列表 */
+  body.theme-b .anti-setup-note {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0 0 14px;
+    padding: 11px 13px;
+    border: 1px solid rgba(198, 200, 204, .55);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .52);
+    color: #6f7278;
+    font-size: 10.5px;
+    line-height: 1.6;
+  }
+  body.theme-b .anti-setup-note strong { color: #34373b; font-size: 11px; letter-spacing: .03em; }
   body.theme-b .anti-admin-entry {
     display: flex;
     align-items: center;
@@ -2833,9 +2847,9 @@
   body.theme-b .hotrise-heatup { padding: 0 5px; border-radius: 999px; background: rgba(34, 36, 39, .08); color: #2f3135; font-size: 8px; font-weight: 600; line-height: 1.5; }
 
   /* 我的记录 · 分组间距 */
-  body.theme-b .record-summary-grid { gap: 12px; margin-bottom: 18px; }
-  body.theme-b .records-card { margin-bottom: 16px; }
-  body.theme-b .record-history li { padding: 9px 0; }
+  body.theme-b .record-summary-grid { gap: 14px; margin-bottom: 24px; }
+  body.theme-b .records-card { margin-top: 4px; margin-bottom: 18px; padding: 16px; }
+  body.theme-b .record-history li { padding: 11px 0; }
   body.theme-b .records-card + .fine { margin-top: 0; }
 
   body.theme-b .site-address { margin-top: 4px; font-size: 10px; color: #7a7d82; }
@@ -3460,6 +3474,8 @@
           </span>
           <span class="anti-admin-go">进入 →</span>
         </button>
+
+        <p class="anti-notice anti-setup-note" id="antiPublicConfigNote" hidden><strong>未配置 Supabase</strong><span>当前列表读取 antiblack.json；管理员通道暂不可用。站长在 supabase-config.js 填入 URL 与 anon key 后自动切换。</span></p>
 
         <section class="anti-list-wrap" aria-labelledby="antiListTitle">
           <div class="anti-list-head">
@@ -5251,6 +5267,11 @@
         .map(function (k) { return String(k).trim(); })
         .filter(Boolean);
       if (!keywords.length) keywords = DEFAULT_HOT_KEYWORDS.slice();
+      var douyinKeywords = (cfg && Array.isArray(cfg.douyin_keywords) && cfg.douyin_keywords.length ? cfg.douyin_keywords : keywords)
+        .map(function (k) { return String(k).trim(); })
+        .filter(Boolean);
+      if (!douyinKeywords.length) douyinKeywords = keywords.slice();
+      var shownKeywords = keywords.concat(douyinKeywords.filter(function (k) { return keywords.indexOf(k) < 0; }));
       var limit = cfg && Number(cfg.limit) > 0 ? Math.min(30, Math.floor(Number(cfg.limit))) : 20;
 
       Promise.all([
@@ -5290,7 +5311,7 @@
           if (dt > latest) latest = dt;
           var douyinBoard = String((douyin.meta && douyin.meta.board) || '热搜总榜');
           douyin.top.forEach(function (row) {
-            if (!row || !row.word || !hotKeywordHit(row.word, keywords)) return;
+            if (!row || !row.word || !hotKeywordHit(row.word, douyinKeywords)) return;
             items.push({
               platform: '抖音',
               board: douyinBoard,
@@ -5320,7 +5341,7 @@
           hideHotrise();
           return;
         }
-        renderHotrise(items, { checked: latest ? new Date(latest).toISOString() : '', boards: boards }, keywords);
+        renderHotrise(items, { checked: latest ? new Date(latest).toISOString() : '', boards: boards }, shownKeywords);
       }).catch(function () {
         hideHotrise();
       });
@@ -5367,12 +5388,14 @@
     antiSyncUI();
   }
   function antiSyncUI() {
+    var publicNote = antiEl('antiPublicConfigNote');
     var note = antiEl('antiConfigNote');
     var login = antiEl('antiLoginForm');
     var box = antiEl('antiSession');
     var upload = antiEl('antiUploadForm');
     var tag = antiEl('antiAdminTag');
     var email = antiEl('antiUserEmail');
+    if (publicNote) publicNote.hidden = antiConfigured();
     if (!note || !login || !box || !upload) return;
 
     if (!antiConfigured()) {
@@ -5460,8 +5483,10 @@
   }
   function loadAntiList() {
     if (!antiConfigured()) {
-      return loadAntiJson('本地 JSON · 未配置', '未配置 Supabase：当前显示 antiblack.json；管理员通道暂不可用。');
+      if (antiEl('antiPublicConfigNote')) antiEl('antiPublicConfigNote').hidden = false;
+      return loadAntiJson('未配置 Supabase', '未配置 Supabase：当前显示 antiblack.json；管理员通道暂不可用。');
     }
+    if (antiEl('antiPublicConfigNote')) antiEl('antiPublicConfigNote').hidden = true;
     return fetch(ANTI_TABLE_URL + '?select=id,title,platform,url,note,created_at&order=created_at.desc&limit=100', {
       cache: 'no-store',
       headers: { apikey: ANTI_CONFIG.key }
