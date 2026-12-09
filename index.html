@@ -2509,6 +2509,19 @@
   body.theme-b .stat-value { color: #222427; }
   body.theme-b .record-history li { border-bottom-color: rgba(198, 200, 204, .55); }
   body.theme-b .record-history .rh-value.is-strong { color: #3f4347; }
+  body.theme-b .record-list { list-style: none; margin: 6px 0 0; padding: 0; }
+  body.theme-b .record-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(198, 200, 204, .45);
+    font-size: 10px;
+  }
+  body.theme-b .record-list li:last-child { border-bottom: 0; }
+  body.theme-b .record-name { color: #6f757e; }
+  body.theme-b .record-value { color: #a4a9b0; text-align: right; }
 
   body.theme-b footer { border-top-color: rgba(255, 255, 255, .9); }
 
@@ -2548,7 +2561,185 @@
   body.theme-b .notice-close { border-color: rgba(122, 125, 130, .3); background: rgba(255, 255, 255, .7); border-radius: 50%; }
   body.theme-b .notice-item { border: 1px solid rgba(198, 200, 204, .5); background: rgba(255, 255, 255, .6); border-radius: 12px; }
 
+  /* 数据分区 */
+  body.theme-b .data-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    max-width: 420px;
+    padding: 4px;
+    margin: 14px 0 12px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .55);
+    box-shadow: inset 0 1px 0 #fff;
+  }
+  body.theme-b .other-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body.theme-b .data-switch-btn {
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #6f7278;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    cursor: pointer;
+  }
+  body.theme-b .data-switch-btn.is-active {
+    background: #222427;
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(34, 36, 39, .2);
+  }
+  body.theme-b .data-switch-btn:focus-visible { outline: 2px solid #222427; outline-offset: 2px; }
+  body.theme-b .data-panel[hidden] { display: none; }
+  body.theme-b .data-section-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 2px 2px 8px;
+  }
+  body.theme-b .data-section-label h3 { margin: 0; font-size: 13.5px; letter-spacing: .05em; color: #2d2f33; }
+  body.theme-b .data-section-label span { font-size: 9.5px; color: #8b8e93; }
+
+  /* 刘耀文 · 今日关注 */
+  body.theme-b .lyw-today { margin: 2px 0 4px; }
+  body.theme-b .section-head-sm { margin-bottom: 8px; align-items: flex-start; }
+  body.theme-b .section-head-sm h3 { margin: 0; font-size: 15px; letter-spacing: .04em; color: #26282c; }
+  body.theme-b .section-head-sm .section-sub { margin-top: 3px; font-size: 10.5px; }
+  body.theme-b .lyw-hot-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; }
+  body.theme-b .lyw-card { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 13px 14px; }
+  body.theme-b .lyw-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  body.theme-b .lyw-card-title { font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: #2c2e32; }
+  body.theme-b .lyw-card-date { font-size: 9.5px; color: #96999e; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  body.theme-b .lyw-hot-body { min-height: 40px; display: flex; align-items: center; }
+  body.theme-b .lyw-empty-value { font-size: 30px; line-height: 1; font-weight: 300; color: #b9bcc1; }
+  body.theme-b .lyw-hot-list { display: flex; flex-direction: column; gap: 5px; width: 100%; margin: 0; padding: 0; list-style: none; }
+  body.theme-b .lyw-hot-item { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 11px; color: #3b3d41; }
+  body.theme-b .lyw-hot-rank { flex: none; font-size: 9.5px; color: #8b8e93; font-variant-numeric: tabular-nums; }
+  body.theme-b .lyw-hot-word { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.theme-b .lyw-hot-heat { flex: none; margin-left: auto; font-size: 9px; color: #8b8e93; }
+  body.theme-b .lyw-card-detail { margin: 0; font-size: 10px; line-height: 1.55; color: #7a7d82; }
+  body.theme-b .lyw-card-source {
+    align-self: flex-start;
+    margin-top: auto;
+    border-bottom: 1px solid rgba(122, 125, 130, .25);
+    color: #5d6064;
+    font-size: 9.5px;
+    text-decoration: none;
+  }
+  body.theme-b .lyw-weibo { margin-bottom: 8px; padding: 13px 14px; }
+  body.theme-b .lyw-subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  body.theme-b .lyw-subhead h4 { margin: 0; font-size: 12.5px; letter-spacing: .05em; color: #2d2f33; }
+  body.theme-b .lyw-subhead span { font-size: 9.5px; color: #8b8e93; }
+  body.theme-b .lyw-weibo-list { margin: 0; padding: 0; list-style: none; }
+  body.theme-b .lyw-weibo-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 2px 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(198, 200, 204, .45);
+  }
+  body.theme-b .lyw-weibo-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  body.theme-b .lyw-weibo-name { font-size: 11px; font-weight: 500; color: #333539; }
+  body.theme-b .lyw-weibo-time { font-size: 9.5px; color: #8b8e93; font-variant-numeric: tabular-nums; }
+  body.theme-b .lyw-weibo-go { font-size: 9.5px; color: #5d6064; text-decoration: none; white-space: nowrap; }
+  body.theme-b .lyw-weibo-detail {
+    grid-column: 1 / -1;
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: #7a7d82;
+    font-size: 9.5px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* 节目榜单 */
+  body.theme-b .lyw-programs { margin: 10px 0; padding: 13px 12px; }
+  body.theme-b .lyw-table { display: flex; flex-direction: column; gap: 4px; }
+  body.theme-b .lyw-table-row {
+    display: grid;
+    grid-template-columns: minmax(78px, 1.15fr) repeat(3, minmax(58px, 1fr));
+    gap: 5px;
+    align-items: center;
+    padding: 7px 8px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .45);
+    color: #4a4c50;
+    font-size: 10px;
+  }
+  body.theme-b .lyw-table-head { padding-top: 0; padding-bottom: 2px; background: transparent; color: #8b8e93; font-size: 9px; }
+  body.theme-b .lyw-program-name { color: #2f3135; font-size: 10.5px; font-weight: 500; }
+  body.theme-b .lyw-table-head .lyw-program-name { color: #8b8e93; font-size: 9px; font-weight: 400; }
+  body.theme-b .lyw-cell { color: #8b8e93; font-variant-numeric: tabular-nums; }
+  body.theme-b .lyw-cell.is-real { color: #2f3135; font-weight: 600; }
+
+  /* 音乐与话题 */
+  body.theme-b .lyw-topic-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  body.theme-b .lyw-topic-card .lyw-topic-value { margin: 0; color: #2a2c30; font-size: 28px; font-weight: 300; line-height: 1.1; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+  body.theme-b .lyw-topic-card.is-empty .lyw-topic-value { color: #b9bcc1; }
+
+  /* 反黑 */
+  body.theme-b .anti-notice {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 10px;
+    padding: 11px 13px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .66);
+    color: #5d6064;
+    font-size: 10.5px;
+    line-height: 1.6;
+  }
+  body.theme-b .anti-notice strong { color: #2f3135; }
+  body.theme-b .anti-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+  body.theme-b .anti-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; }
+  body.theme-b .anti-card-top { display: flex; align-items: center; gap: 6px; }
+  body.theme-b .anti-badge { padding: 1px 7px; border-radius: 999px; background: #222427; color: #fff; font-size: 9px; letter-spacing: .04em; }
+  body.theme-b .anti-type { color: #8b8e93; font-size: 9.5px; }
+  body.theme-b .anti-card h3 { margin: 2px 0 0; color: #26282c; font-size: 14px; letter-spacing: .03em; }
+  body.theme-b .anti-card p { margin: 0; color: #7a7d82; font-size: 10.5px; line-height: 1.6; }
+  body.theme-b .anti-btn { width: 100%; margin-top: 4px; text-align: center; }
+  body.theme-b .anti-accounts { padding: 14px; }
+  body.theme-b .anti-account-list { margin: 0; padding: 0; list-style: none; }
+  body.theme-b .anti-account-list a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 8px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(198, 200, 204, .45);
+    color: inherit;
+    text-decoration: none;
+  }
+  body.theme-b .anti-account-list li:last-child a,
+  body.theme-b .anti-account-list li:last-child {
+    border-bottom: 0;
+  }
+  body.theme-b .anti-account-list li.is-pending {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 8px;
+    padding: 9px 0;
+  }
+  body.theme-b .anti-account-name { color: #333539; font-size: 11px; font-weight: 500; }
+  body.theme-b .anti-account-role { grid-column: 1; color: #8b8e93; font-size: 9.5px; }
+  body.theme-b .anti-account-go { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: #5d6064; font-size: 9.5px; white-space: nowrap; }
+  body.theme-b .anti-foot { margin-top: 10px; }
+  body.theme-b .site-address { margin-top: 4px; font-size: 10px; color: #7a7d82; }
+  body.theme-b .site-address a { color: #4b4e52; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .3); }
+
   @media (min-width: 620px) {
+    body.theme-b .lyw-hot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.theme-b .lyw-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.theme-b .anti-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.theme-b .other-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     body.theme-b .hero h1 { font-size: 34px; }
     body.theme-b .hero h1 span:last-child { font-size: 24px; }
     body.theme-b .cal-cell { min-height: 74px; }
@@ -2846,13 +3037,49 @@
       <section class="section" id="outbound" aria-labelledby="outbound-title">
         <div class="section-head">
           <div>
-            <h2 id="outbound-title">外务数据</h2>
-            <p class="section-sub" id="outboundSub">14 个源状态看板 · 3 项已接入</p>
+            <h2 id="outbound-title">数据</h2>
+            <p class="section-sub" id="outboundSub">综艺与音乐分区 · 14 个源状态看板</p>
           </div>
           <span class="tag tag-real">部分真实</span>
         </div>
 
-        <div class="program-grid">
+        <section class="lyw-today" id="lywToday" aria-labelledby="lywTodayTitle">
+          <div class="section-head section-head-sm">
+            <div>
+              <h3 id="lywTodayTitle">刘耀文 · 今日关注</h3>
+              <p class="section-sub">公开热搜与官组动态；未命中、未接入统一显示「-」</p>
+            </div>
+            <span class="tag" id="lywMetricsTag">读取中</span>
+          </div>
+          <div class="lyw-hot-grid">
+            <article class="card lyw-card" data-lyw-card="weibo_hot">
+              <div class="lyw-card-top"><span class="lyw-card-title">微博热搜</span><span class="lyw-card-date" data-role="date">—</span></div>
+              <div class="lyw-hot-body" data-role="body"><span class="lyw-empty-value">-</span></div>
+              <p class="lyw-card-detail" data-role="detail">读取中…</p>
+              <a class="lyw-card-source" data-role="source" href="https://s.weibo.com/top/summary" target="_blank" rel="noopener">微博实时热搜榜 ↗</a>
+            </article>
+            <article class="card lyw-card" data-lyw-card="douyin_hot">
+              <div class="lyw-card-top"><span class="lyw-card-title">抖音热搜</span><span class="lyw-card-date" data-role="date">—</span></div>
+              <div class="lyw-hot-body" data-role="body"><span class="lyw-empty-value">-</span></div>
+              <p class="lyw-card-detail" data-role="detail">读取中…</p>
+              <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hot" target="_blank" rel="noopener">抖音热搜总榜 ↗</a>
+            </article>
+          </div>
+          <article class="card lyw-weibo">
+            <div class="lyw-subhead"><h4>微博动态</h4><span>5 个官组 / 本人账号最新发博</span></div>
+            <ul class="lyw-weibo-list" id="lywWeiboList"><li class="lyw-weibo-row">读取中…</li></ul>
+          </article>
+          <p class="fine" id="lywMetricsNote">数据源：liuyaowen-metrics.json；读取失败时保留「-」，不影响其他板块。</p>
+        </section>
+
+        <div class="data-switch" role="tablist" aria-label="数据类型">
+          <button type="button" class="data-switch-btn is-active" data-data-panel="variety" role="tab" aria-selected="true">综艺</button>
+          <button type="button" class="data-switch-btn" data-data-panel="music" role="tab" aria-selected="false">音乐</button>
+        </div>
+
+        <div class="data-panel" data-data-panel="variety">
+          <div class="data-section-label"><h3>综艺榜单</h3><span>节目、平台热度与榜单指数</span></div>
+          <div class="program-grid">
           <article class="card program-card" data-program="yushan2">
             <div class="program-top">
               <div>
@@ -2887,6 +3114,31 @@
             <p class="program-updated">更新于 2026-12-08 · 来源：<a href="https://bigdata.cmmrmedia.com" target="_blank" rel="noopener">蓝鹰 · 美兰德</a> / <a href="https://weibo.com/u/2041291667" target="_blank" rel="noopener">Vlinkage</a> / <a href="https://weibo.com/u/5585973943" target="_blank" rel="noopener">猫眼专业版</a></p>
           </article>
         </div>
+
+        <article class="card lyw-programs" aria-labelledby="lywProgramTitle">
+          <div class="lyw-subhead"><h4 id="lywProgramTitle">节目榜单</h4><span>蓝鹰 / 骨朵 / 云合</span></div>
+          <div class="lyw-table" role="table" aria-label="刘耀文相关节目榜单">
+            <div class="lyw-table-row lyw-table-head" role="row">
+              <span class="lyw-program-name" role="columnheader">节目</span>
+              <span role="columnheader">蓝鹰</span>
+              <span role="columnheader">骨朵 GDI</span>
+              <span role="columnheader">云合市占</span>
+            </div>
+            <div class="lyw-table-row" role="row">
+              <span class="lyw-program-name" role="rowheader">声生不息</span>
+              <span class="lyw-cell" data-lyw-cell="program_shengsheng_lanying">-</span>
+              <span class="lyw-cell" data-lyw-cell="program_shengsheng_guduo">-</span>
+              <span class="lyw-cell" data-lyw-cell="program_shengsheng_yunhe">-</span>
+            </div>
+            <div class="lyw-table-row" role="row">
+              <span class="lyw-program-name" role="rowheader">宇闪2</span>
+              <span class="lyw-cell" data-lyw-cell="program_yushan2_lanying">-</span>
+              <span class="lyw-cell" data-lyw-cell="program_yushan2_guduo">-</span>
+              <span class="lyw-cell" data-lyw-cell="program_yushan2_yunhe">-</span>
+            </div>
+          </div>
+          <p class="fine" id="lywProgramNote">榜单日期读取中…</p>
+        </article>
 
         <div class="source-groups">
           <article class="card source-group">
@@ -2976,22 +3228,10 @@
 
         <div class="other-records">
           <div class="other-head">
-            <h3>音源与小红书日榜</h3>
+            <h3>小红书日榜</h3>
             <span>未接入 · 不计入 14 个源</span>
           </div>
           <div class="other-grid">
-            <article class="card mini-record">
-              <div class="mini-record-head">
-                <h4>音源平台</h4>
-                <span class="tag">未接入</span>
-              </div>
-              <ul class="record-list">
-                <li><span class="record-name">QQ音乐</span><span class="record-value">-</span></li>
-                <li><span class="record-name">网易云音乐</span><span class="record-value">-</span></li>
-                <li><span class="record-name">酷狗音乐</span><span class="record-value">-</span></li>
-              </ul>
-              <p class="fine">保留三平台入口，暂不抓取音源数据。</p>
-            </article>
             <article class="card mini-record">
               <div class="mini-record-head">
                 <h4>小红书日榜</h4>
@@ -3005,6 +3245,54 @@
             </article>
           </div>
         </div>
+        </div><!-- /数据 · 综艺 -->
+
+        <div class="data-panel" data-data-panel="music" hidden>
+          <section class="lyw-music" aria-labelledby="lywMusicTitle">
+            <div class="section-head section-head-sm">
+              <div>
+                <h3 id="lywMusicTitle">音乐与话题</h3>
+                <p class="section-sub">抖音话题公开播放量；抓取失败显示「-」，不补数</p>
+              </div>
+              <span class="tag">公开接口</span>
+            </div>
+            <div class="lyw-topic-grid">
+              <article class="card lyw-card lyw-topic-card" data-lyw-card="douyin_topic_liuyaowen">
+                <div class="lyw-card-top"><span class="lyw-card-title">#刘耀文</span><span class="lyw-card-date" data-role="date">—</span></div>
+                <p class="lyw-topic-value" data-role="value">-</p>
+                <p class="lyw-card-detail" data-role="detail">话题播放量 · 读取中…</p>
+                <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hashtag/1583093219756045" target="_blank" rel="noopener">抖音话题页 ↗</a>
+              </article>
+              <article class="card lyw-card lyw-topic-card" data-lyw-card="douyin_topic_ssbx">
+                <div class="lyw-card-top"><span class="lyw-card-title">#声生不息</span><span class="lyw-card-date" data-role="date">—</span></div>
+                <p class="lyw-topic-value" data-role="value">-</p>
+                <p class="lyw-card-detail" data-role="detail">话题播放量 · 读取中…</p>
+                <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hashtag/1660936418013198" target="_blank" rel="noopener">抖音话题页 ↗</a>
+              </article>
+            </div>
+          </section>
+
+          <div class="other-records">
+            <div class="other-head">
+              <h3>音源平台</h3>
+              <span>未接入 · 不计入 14 个源</span>
+            </div>
+            <div class="other-grid">
+              <article class="card mini-record">
+                <div class="mini-record-head">
+                  <h4>平台入口</h4>
+                  <span class="tag">未接入</span>
+                </div>
+                <ul class="record-list">
+                  <li><span class="record-name">QQ音乐</span><span class="record-value">-</span></li>
+                  <li><span class="record-name">网易云音乐</span><span class="record-value">-</span></li>
+                  <li><span class="record-name">酷狗音乐</span><span class="record-value">-</span></li>
+                </ul>
+                <p class="fine">保留三平台入口，暂不抓取音源数据。</p>
+              </article>
+            </div>
+          </div>
+        </div><!-- /数据 · 音乐 -->
 
         <div class="data-foot">
           <p id="dataStatus">数据源：data.json</p>
@@ -3013,95 +3301,56 @@
       </section>
     </section>
 
-    <!-- ==================== 综艺日历 ==================== -->
+    <!-- ==================== 反黑 ==================== -->
     <section class="view" id="view-variety" data-view="variety" role="tabpanel" aria-labelledby="tab-variety" hidden>
       <div class="narrow">
         <div class="section-head">
           <div>
-            <h2>综艺更新日历</h2>
-            <p class="section-sub">已核实排播 + 推算节奏 · 每期带平台与跳转</p>
+            <h2>反黑</h2>
+            <p class="section-sub">官方投诉入口 + 官组公开主页；不提供任务清单、不代行平台操作</p>
           </div>
-          <span class="tag tag-real">排播 + 推算</span>
+          <span class="tag tag-real">官方入口</span>
         </div>
 
-        <div class="card variety-card">
-          <ul class="variety-list">
-            <li class="variety-row">
-              <div class="variety-date"><strong>12.11</strong><span>周五</span></div>
-              <div class="variety-info">
-                <a class="variety-title" href="https://www.mgtv.com" target="_blank" rel="noopener">声生不息 · 天涯共此时</a>
-                <span class="variety-meta">第 4 期 + 直拍 · 芒果TV / 湖南卫视</span>
-              </div>
-              <span class="variety-flag">排播</span>
-              <a class="variety-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去看</a>
-            </li>
-            <li class="variety-row">
-              <div class="variety-date"><strong>12.12</strong><span>周六</span></div>
-              <div class="variety-info">
-                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
-                <span class="variety-meta">正片上集 · 12:00 · 爱奇艺 · 推算</span>
-              </div>
-              <span class="variety-flag">推算</span>
-              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
-            </li>
-            <li class="variety-row">
-              <div class="variety-date"><strong>12.13</strong><span>周日</span></div>
-              <div class="variety-info">
-                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
-                <span class="variety-meta">正片下集 · 12:00 · 爱奇艺 · 推算</span>
-              </div>
-              <span class="variety-flag">推算</span>
-              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
-            </li>
-            <li class="variety-row">
-              <div class="variety-date"><strong>12.18</strong><span>周五</span></div>
-              <div class="variety-info">
-                <a class="variety-title" href="https://www.mgtv.com" target="_blank" rel="noopener">声生不息 · 天涯共此时</a>
-                <span class="variety-meta">第 5 期 + 直拍 · 芒果TV / 湖南卫视</span>
-              </div>
-              <span class="variety-flag">排播</span>
-              <a class="variety-link" href="https://www.mgtv.com" target="_blank" rel="noopener">去看</a>
-            </li>
-            <li class="variety-row">
-              <div class="variety-date"><strong>12.19</strong><span>周六</span></div>
-              <div class="variety-info">
-                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
-                <span class="variety-meta">正片上集 · 12:00 · 爱奇艺 · 推算</span>
-              </div>
-              <span class="variety-flag">推算</span>
-              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
-            </li>
-            <li class="variety-row">
-              <div class="variety-date"><strong>12.20</strong><span>周日</span></div>
-              <div class="variety-info">
-                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
-                <span class="variety-meta">正片下集 · 12:00 · 爱奇艺 · 推算</span>
-              </div>
-              <span class="variety-flag">推算</span>
-              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
-            </li>
-            <li class="variety-row">
-              <div class="variety-date"><strong>12.26</strong><span>周六</span></div>
-              <div class="variety-info">
-                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
-                <span class="variety-meta">正片上集 · 12:00 · 爱奇艺 · 推算</span>
-              </div>
-              <span class="variety-flag">推算</span>
-              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
-            </li>
-            <li class="variety-row">
-              <div class="variety-date"><strong>12.27</strong><span>周日</span></div>
-              <div class="variety-info">
-                <a class="variety-title" href="https://www.iqiyi.com" target="_blank" rel="noopener">宇宙闪烁请注意2</a>
-                <span class="variety-meta">正片下集 · 12:00 · 爱奇艺 · 推算</span>
-              </div>
-              <span class="variety-flag">推算</span>
-              <a class="variety-link" href="https://www.iqiyi.com" target="_blank" rel="noopener">去看</a>
-            </li>
+        <div class="anti-notice">
+          <strong>先核实，再举报。</strong>
+          <span>只提交可核验的事实与证据，按官方页面指引独立判断并操作。本站不编造任务、不代填内容，也不保存举报记录。</span>
+        </div>
+
+        <div class="anti-grid">
+          <article class="card anti-card">
+            <div class="anti-card-top"><span class="anti-badge">微博</span><span class="anti-type">投诉 / 举报</span></div>
+            <h3>微博社区管理中心</h3>
+            <p>微博官方投诉与违规信息举报入口；处理结果与进度以平台反馈为准。</p>
+            <a class="btn btn-primary anti-btn" href="https://service.account.weibo.com/" target="_blank" rel="noopener">去微博投诉 ↗</a>
+          </article>
+          <article class="card anti-card">
+            <div class="anti-card-top"><span class="anti-badge">官方</span><span class="anti-type">违法与不良信息</span></div>
+            <h3>中央网信办举报中心</h3>
+            <p>12377 举报中心，受理互联网违法和不良信息；按属地与类别选择入口。</p>
+            <a class="btn btn-primary anti-btn" href="https://www.12377.cn/" target="_blank" rel="noopener">去 12377 举报 ↗</a>
+          </article>
+          <article class="card anti-card">
+            <div class="anti-card-top"><span class="anti-badge">公安</span><span class="anti-type">涉网违法</span></div>
+            <h3>网络违法犯罪举报网站</h3>
+            <p>公安部网络违法犯罪举报网站；涉及违法犯罪线索时，按页面要求提交。</p>
+            <a class="btn btn-primary anti-btn" href="https://cyberpolice.mps.gov.cn/" target="_blank" rel="noopener">去公安部举报 ↗</a>
+          </article>
+        </div>
+
+        <article class="card anti-accounts">
+          <div class="lyw-subhead"><h4>官组公开主页</h4><span>来自 weibo.json · 具体分工以官组置顶为准</span></div>
+          <ul class="anti-account-list">
+            <li><a href="https://m.weibo.cn/u/7195335657" target="_blank" rel="noopener"><span class="anti-account-name">文后控评组</span><span class="anti-account-role">控评 / 反黑相关</span><span class="anti-account-go">去主页 ↗</span></a></li>
+            <li><a href="https://m.weibo.cn/u/3579419321" target="_blank" rel="noopener"><span class="anti-account-name">文后数据组</span><span class="anti-account-role">数据 / 轮博</span><span class="anti-account-go">去主页 ↗</span></a></li>
+            <li><a href="https://m.weibo.cn/u/6755959233" target="_blank" rel="noopener"><span class="anti-account-name">文后网宣组</span><span class="anti-account-role">宣传 / 澄清</span><span class="anti-account-go">去主页 ↗</span></a></li>
+            <li><a href="https://m.weibo.cn/u/3157145971" target="_blank" rel="noopener"><span class="anti-account-name">文后音源组</span><span class="anti-account-role">音源 / 打投</span><span class="anti-account-go">去主页 ↗</span></a></li>
+            <li><a href="https://m.weibo.cn/u/6177367279" target="_blank" rel="noopener"><span class="anti-account-name">刘耀文本人</span><span class="anti-account-role">本人账号</span><span class="anti-account-go">去主页 ↗</span></a></li>
+            <li class="is-pending"><span class="anti-account-name">反黑专项账号</span><span class="anti-account-role">待补充 · 未拿到可核验主页前不填写</span><span class="anti-account-go">-</span></li>
           </ul>
-        </div>
+        </article>
 
-        <p class="fine variety-note">声生不息日期按官方排播表；宇宙闪烁请注意2 节奏按图 2 追综日历推算，实际以官宣为准。</p>
+        <p class="fine anti-foot">举报入口均指向官方站点；反黑专项账号与具体任务待补充，未核实前保持「-」。本站只做入口汇总。</p>
       </div>
     </section>
 
@@ -3162,6 +3411,7 @@
   <footer>
     <p>满月陪耀文 · 个人记录站，与官方无关。</p>
     <p>日历区分事实与推算，未上榜数据统一显示「-」；真实数据标注日期与来源。自动抓取仅覆盖微博公开访客页与公开榜单，受登录态与平台限制。</p>
+    <p class="site-address">本站地址：<a href="https://1606362062-star.github.io/manyue-yaowen/" target="_blank" rel="noopener">1606362062-star.github.io/manyue-yaowen/</a> · 建议收藏此地址</p>
   </footer>
 </div>
 
@@ -3177,11 +3427,11 @@
     </button>
     <button class="tab-btn" type="button" role="tab" id="tab-outbound" data-view-target="outbound" aria-controls="view-outbound" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5M4 19.5h16"/><path d="M8 16v-4.2M12.5 16V7.8M17 16v-6.5"/></svg>
-      <span>外务数据</span>
+      <span>数据</span>
     </button>
     <button class="tab-btn" type="button" role="tab" id="tab-variety" data-view-target="variety" aria-controls="view-variety" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="13.6" rx="2.4"/><path d="m10.2 9 4.6 2.8-4.6 2.8z"/></svg>
-      <span>综艺日历</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5.2 5.9v5.2c0 4.2 2.8 7.4 6.8 8.5 4-1.1 6.8-4.3 6.8-8.5V5.9z"/><path d="m9.1 11.6 2 2 3.9-3.9"/></svg>
+      <span>反黑</span>
     </button>
     <button class="tab-btn" type="button" role="tab" id="tab-records" data-view-target="records" aria-controls="view-records" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 4.2h8.3l3.3 3.3v12.3H6.2z"/><path d="M14.2 4.5v3.4h3.4M9.2 10.4h5.6M9.2 13.4h5.6M9.2 16.4h3.6"/></svg>
@@ -3268,6 +3518,34 @@
       var next = (index + dir + tabButtons.length) % tabButtons.length;
       tabButtons[next].focus();
       activateView(tabButtons[next].dataset.viewTarget);
+    });
+  });
+
+  /* ---------- 数据页：综艺 / 音乐分区 ---------- */
+  var dataSwitchButtons = Array.prototype.slice.call(document.querySelectorAll('.data-switch-btn[data-data-panel]'));
+  var dataPanels = Array.prototype.slice.call(document.querySelectorAll('.data-panel[data-data-panel]'));
+  function activateDataPanel(name) {
+    dataSwitchButtons.forEach(function (button) {
+      var on = button.dataset.dataPanel === name;
+      button.classList.toggle('is-active', on);
+      button.setAttribute('aria-selected', on ? 'true' : 'false');
+      button.tabIndex = on ? 0 : -1;
+    });
+    dataPanels.forEach(function (panel) {
+      panel.hidden = panel.dataset.dataPanel !== name;
+    });
+  }
+  dataSwitchButtons.forEach(function (button, index) {
+    button.addEventListener('click', function () {
+      activateDataPanel(button.dataset.dataPanel);
+    });
+    button.addEventListener('keydown', function (event) {
+      var dir = event.key === 'ArrowRight' ? 1 : (event.key === 'ArrowLeft' ? -1 : 0);
+      if (!dir) return;
+      event.preventDefault();
+      var next = (index + dir + dataSwitchButtons.length) % dataSwitchButtons.length;
+      dataSwitchButtons[next].focus();
+      activateDataPanel(dataSwitchButtons[next].dataset.dataPanel);
     });
   });
 
@@ -4399,7 +4677,7 @@
     maybeShowUpdateNotice(data);
 
     var connected = sources.filter(function (s) { return s && s.status === 'connected'; }).length;
-    outboundSub.textContent = '14 个源状态看板 · ' + connected + ' 项已接入';
+    outboundSub.textContent = '综艺与音乐分区 · 14 个源 · ' + connected + ' 项已接入';
 
     var meta = data.meta && typeof data.meta === 'object' ? data.meta : {};
     var statusText = '数据源：data.json';
@@ -4423,10 +4701,229 @@
         /* Keep the built-in sample silently. */
       });
   }
+  /* ---------- 刘耀文关注指标：同源读取 liuyaowen-metrics.json ---------- */
+  var LYW_METRICS_URL = './liuyaowen-metrics.json';
+
+  function lywDate(value) {
+    var s = String(value || '');
+    return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(5, 10) : '—';
+  }
+  function lywUsable(metric) {
+    return metric && (metric.status === 'ok' || metric.status === 'stale');
+  }
+  function lywFind(metrics, id) {
+    for (var i = 0; i < metrics.length; i++) {
+      if (metrics[i] && metrics[i].id === id) return metrics[i];
+    }
+    return null;
+  }
+  function lywHeat(value) {
+    var n = Number(value);
+    if (!isFinite(n) || n <= 0) return '';
+    if (n >= 10000) return (n / 10000).toFixed(1) + '万';
+    return String(n);
+  }
+
+  function renderLywHot(id, metric) {
+    var card = document.querySelector('[data-lyw-card="' + id + '"]');
+    if (!card || !metric) return;
+    var dateEl = card.querySelector('[data-role="date"]');
+    var bodyEl = card.querySelector('[data-role="body"]');
+    var detailEl = card.querySelector('[data-role="detail"]');
+    var sourceEl = card.querySelector('[data-role="source"]');
+    if (dateEl) dateEl.textContent = lywDate(metric.date);
+    if (bodyEl) {
+      bodyEl.innerHTML = '';
+      if (lywUsable(metric) && Array.isArray(metric.items) && metric.items.length) {
+        var ul = document.createElement('ul');
+        ul.className = 'lyw-hot-list';
+        metric.items.slice(0, 5).forEach(function (item) {
+          var li = document.createElement('li');
+          li.className = 'lyw-hot-item';
+          var rank = document.createElement('span');
+          rank.className = 'lyw-hot-rank';
+          rank.textContent = item.rank ? '#' + item.rank : '-';
+          var word = document.createElement('span');
+          word.className = 'lyw-hot-word';
+          word.textContent = item.word || '-';
+          word.title = item.word || '';
+          li.appendChild(rank);
+          li.appendChild(word);
+          var heat = lywHeat(item.hot);
+          if (heat) {
+            var heatEl = document.createElement('span');
+            heatEl.className = 'lyw-hot-heat';
+            heatEl.textContent = heat;
+            li.appendChild(heatEl);
+          }
+          ul.appendChild(li);
+        });
+        bodyEl.appendChild(ul);
+      } else {
+        var empty = document.createElement('span');
+        empty.className = 'lyw-empty-value';
+        empty.textContent = '-';
+        bodyEl.appendChild(empty);
+      }
+    }
+    if (detailEl) {
+      detailEl.textContent = lywUsable(metric) && Array.isArray(metric.items) && metric.items.length
+        ? (metric.detail || ('命中 ' + metric.items.length + ' 条'))
+        : (metric.status === 'error' ? '抓取失败，保留「-」' : (metric.detail || '榜单前 50 无命中'));
+    }
+    if (sourceEl) {
+      if (metric.source_url) sourceEl.href = metric.source_url;
+      if (metric.source) sourceEl.textContent = metric.source + ' ↗';
+    }
+  }
+
+  function renderLywTopic(id, metric) {
+    var card = document.querySelector('[data-lyw-card="' + id + '"]');
+    if (!card || !metric) return;
+    var dateEl = card.querySelector('[data-role="date"]');
+    var valueEl = card.querySelector('[data-role="value"]');
+    var detailEl = card.querySelector('[data-role="detail"]');
+    var sourceEl = card.querySelector('[data-role="source"]');
+    var usable = lywUsable(metric) && metric.display_value;
+    if (dateEl) dateEl.textContent = lywDate(metric.date);
+    if (valueEl) valueEl.textContent = usable ? metric.display_value : '-';
+    card.classList.toggle('is-empty', !usable);
+    if (detailEl) {
+      var note = '话题播放量';
+      if (metric.date) note += ' · 截至 ' + lywDate(metric.date);
+      if (metric.status === 'stale') note += '（沿用上次）';
+      if (!usable && metric.status === 'error') note += ' · 抓取失败';
+      detailEl.textContent = note;
+    }
+    if (sourceEl) {
+      if (metric.source_url) sourceEl.href = metric.source_url;
+      if (metric.source) sourceEl.textContent = metric.source + ' ↗';
+    }
+  }
+
+  function renderLywPrograms(metrics) {
+    var dates = {};
+    metrics.forEach(function (metric) {
+      if (!metric || metric.group !== '节目榜单') return;
+      var cell = document.querySelector('[data-lyw-cell="' + metric.id + '"]');
+      if (!cell) return;
+      var parts = [];
+      if (lywUsable(metric)) {
+        if (metric.rank) parts.push('#' + metric.rank);
+        if (metric.display_value) parts.push(metric.display_value);
+      }
+      cell.textContent = parts.length ? parts.join(' · ') : '-';
+      cell.classList.toggle('is-real', parts.length > 0);
+      if (metric.detail) cell.title = metric.detail;
+      if (metric.date) dates[metric.id] = metric.date;
+    });
+    var note = document.getElementById('lywProgramNote');
+    if (note) {
+      note.textContent = '蓝鹰 ' + lywDate(dates.program_shengsheng_lanying) +
+        ' / 骨朵 ' + lywDate(dates.program_shengsheng_guduo) +
+        ' / 云合 ' + lywDate(dates.program_shengsheng_yunhe) +
+        '；未进 TOP10 或未上榜显示「-」。';
+    }
+  }
+
+  function renderLywWeibo(metrics) {
+    var list = document.getElementById('lywWeiboList');
+    if (!list) return;
+    var rows = metrics.filter(function (metric) { return metric && metric.group === '微博动态'; });
+    list.innerHTML = '';
+    if (!rows.length) {
+      var none = document.createElement('li');
+      none.className = 'lyw-weibo-row';
+      none.textContent = '-';
+      list.appendChild(none);
+      return;
+    }
+    rows.forEach(function (metric) {
+      var usable = lywUsable(metric);
+      var li = document.createElement('li');
+      li.className = 'lyw-weibo-row';
+      var name = document.createElement('span');
+      name.className = 'lyw-weibo-name';
+      name.textContent = String(metric.name || '微博').replace(/^微博 · /, '');
+      var time = document.createElement('span');
+      time.className = 'lyw-weibo-time';
+      time.textContent = usable && metric.display_value ? metric.display_value : '-';
+      var go = document.createElement('a');
+      go.className = 'lyw-weibo-go';
+      go.textContent = '去微博 ↗';
+      go.href = metric.source_url || 'https://m.weibo.cn/';
+      go.target = '_blank';
+      go.rel = 'noopener';
+      var detail = document.createElement('p');
+      detail.className = 'lyw-weibo-detail';
+      detail.textContent = usable ? (metric.detail || '-') : '-';
+      if (usable && metric.detail) detail.title = metric.detail;
+      li.appendChild(name);
+      li.appendChild(time);
+      li.appendChild(go);
+      li.appendChild(detail);
+      list.appendChild(li);
+    });
+  }
+
+  function renderLywMetrics(data) {
+    var metrics = Array.isArray(data && data.metrics) ? data.metrics : [];
+    if (!metrics.length) throw new Error('metrics empty');
+    renderLywHot('weibo_hot', lywFind(metrics, 'weibo_hot'));
+    renderLywHot('douyin_hot', lywFind(metrics, 'douyin_hot'));
+    renderLywTopic('douyin_topic_liuyaowen', lywFind(metrics, 'douyin_topic_liuyaowen'));
+    renderLywTopic('douyin_topic_ssbx', lywFind(metrics, 'douyin_topic_ssbx'));
+    renderLywPrograms(metrics);
+    renderLywWeibo(metrics);
+
+    var tag = document.getElementById('lywMetricsTag');
+    if (tag) {
+      tag.className = 'tag tag-real';
+      tag.textContent = '自动抓取';
+    }
+    var note = document.getElementById('lywMetricsNote');
+    if (note) {
+      var meta = data.meta || {};
+      note.textContent = '数据源：liuyaowen-metrics.json' +
+        (meta.generated_at ? ' · 更新于 ' + fmtUpdated(meta.generated_at) : '') +
+        '；热搜只保留命中词条，空态与失败态显示「-」。';
+    }
+  }
+
+  function renderLywUnavailable() {
+    var tag = document.getElementById('lywMetricsTag');
+    if (tag) {
+      tag.className = 'tag';
+      tag.textContent = '暂不可用';
+    }
+    var note = document.getElementById('lywMetricsNote');
+    if (note) note.textContent = '指标数据暂不可用；保留「-」，其他板块不受影响。';
+  }
+
+  function loadLywMetrics() {
+    if (!window.fetch || location.protocol === 'file:') {
+      renderLywUnavailable();
+      return Promise.resolve();
+    }
+    return fetch(LYW_METRICS_URL, { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('metrics unavailable');
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.metrics)) throw new Error('metrics malformed');
+        renderLywMetrics(data);
+      })
+      .catch(function () {
+        renderLywUnavailable();
+      });
+  }
+
   snapshotTasks();
   renderRecords();
   activateView(savedView() || 'calendar', { keepScroll: true });
   loadExternalData().then(loadLiveData, loadLiveData);
+  loadLywMetrics();
 
 })();
 </script>
