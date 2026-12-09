@@ -25,3 +25,4 @@
 - 未填 URL/key 时，页面会显示「未配置 Supabase」，列表只读 `antiblack.json`，不会伪造上传成功。
 - 上传成功后列表会重新从 Supabase 拉取；失败会显示对应 HTTP 错误，不写本地假数据。
 - 时间字段写入表的 `created_at`；表单留空时使用数据库默认时间 `now()`。
+- `schema.sql` 是幂等的，可重复执行（每条策略都先 `drop policy if exists` 再创建）。若在 SQL Editor 遇到 `42710: policy "public read" for table "antiblack_tasks" already exists`，说明表和策略此前已建过、属于重复执行，可忽略，或改用本目录的幂等版重跑。

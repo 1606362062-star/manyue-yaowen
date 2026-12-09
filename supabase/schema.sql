@@ -1,5 +1,5 @@
 -- 满月陪耀文 · 反黑条目表
--- 在 Supabase 项目的 SQL Editor 中执行一次即可。
+-- 在 Supabase 项目的 SQL Editor 中执行即可；本文件幂等，可重复执行（策略先 drop if exists 再创建）。
 -- 与 supabase/migrations/20261209120000_antiblack_tasks.sql 内容一致；
 -- Supabase GitHub Integration 自动部署时只用 migrations/ 下的文件。
 
