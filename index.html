@@ -2633,33 +2633,9 @@
     font-size: 9.5px;
     text-decoration: none;
   }
-  body.theme-b .lyw-weibo { margin-bottom: 8px; padding: 13px 14px; }
   body.theme-b .lyw-subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
   body.theme-b .lyw-subhead h4 { margin: 0; font-size: 12.5px; letter-spacing: .05em; color: #2d2f33; }
   body.theme-b .lyw-subhead span { font-size: 9.5px; color: #8b8e93; }
-  body.theme-b .lyw-weibo-list { margin: 0; padding: 0; list-style: none; }
-  body.theme-b .lyw-weibo-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 2px 8px;
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(198, 200, 204, .45);
-  }
-  body.theme-b .lyw-weibo-row:last-child { border-bottom: 0; padding-bottom: 0; }
-  body.theme-b .lyw-weibo-name { font-size: 11px; font-weight: 500; color: #333539; }
-  body.theme-b .lyw-weibo-time { font-size: 9.5px; color: #8b8e93; font-variant-numeric: tabular-nums; }
-  body.theme-b .lyw-weibo-go { font-size: 9.5px; color: #5d6064; text-decoration: none; white-space: nowrap; }
-  body.theme-b .lyw-weibo-detail {
-    grid-column: 1 / -1;
-    display: -webkit-box;
-    margin: 0;
-    overflow: hidden;
-    color: #7a7d82;
-    font-size: 9.5px;
-    line-height: 1.5;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
 
   /* 节目榜单 */
   body.theme-b .lyw-programs { margin: 10px 0; padding: 13px 12px; }
@@ -3208,7 +3184,7 @@
           <span class="tag tag-real">部分真实</span>
         </div>
 
-        <section class="lyw-today" id="lywToday" aria-labelledby="lywTodayTitle">
+        <section class="lyw-today" id="lywToday" aria-labelledby="lywTodayTitle" hidden>
           <div class="section-head section-head-sm">
             <div>
               <h3 id="lywTodayTitle">刘耀文 · 今日关注</h3>
@@ -3230,10 +3206,6 @@
               <a class="lyw-card-source" data-role="source" href="https://www.douyin.com/hot" target="_blank" rel="noopener">抖音热搜总榜 ↗</a>
             </article>
           </div>
-          <article class="card lyw-weibo">
-            <div class="lyw-subhead"><h4>微博动态</h4><span>5 个官组 / 本人账号最新发博</span></div>
-            <ul class="lyw-weibo-list" id="lywWeiboList"><li class="lyw-weibo-row">读取中…</li></ul>
-          </article>
           <p class="fine" id="lywMetricsNote">来自公开页面的定期整理；暂时拿不到时保留「-」，不影响其他板块。</p>
         </section>
 
@@ -5156,53 +5128,12 @@
     }
   }
 
-  function renderLywWeibo(metrics) {
-    var list = document.getElementById('lywWeiboList');
-    if (!list) return;
-    var rows = metrics.filter(function (metric) { return metric && metric.group === '微博动态'; });
-    list.innerHTML = '';
-    if (!rows.length) {
-      var none = document.createElement('li');
-      none.className = 'lyw-weibo-row';
-      none.textContent = '-';
-      list.appendChild(none);
-      return;
-    }
-    rows.forEach(function (metric) {
-      var usable = lywUsable(metric);
-      var li = document.createElement('li');
-      li.className = 'lyw-weibo-row';
-      var name = document.createElement('span');
-      name.className = 'lyw-weibo-name';
-      name.textContent = String(metric.name || '微博').replace(/^微博 · /, '');
-      var time = document.createElement('span');
-      time.className = 'lyw-weibo-time';
-      time.textContent = usable && metric.display_value ? metric.display_value : '-';
-      var go = document.createElement('a');
-      go.className = 'lyw-weibo-go';
-      go.textContent = '去微博 ↗';
-      go.href = metric.source_url || 'https://m.weibo.cn/';
-      go.target = '_blank';
-      go.rel = 'noopener';
-      var detail = document.createElement('p');
-      detail.className = 'lyw-weibo-detail';
-      detail.textContent = usable ? (metric.detail || '-') : '-';
-      if (usable && metric.detail) detail.title = metric.detail;
-      li.appendChild(name);
-      li.appendChild(time);
-      li.appendChild(go);
-      li.appendChild(detail);
-      list.appendChild(li);
-    });
-  }
-
   function renderLywMetrics(data) {
     var metrics = Array.isArray(data && data.metrics) ? data.metrics : [];
     if (!metrics.length) throw new Error('metrics empty');
     renderLywTopic('douyin_topic_liuyaowen', lywFind(metrics, 'douyin_topic_liuyaowen'));
     renderLywTopic('douyin_topic_ssbx', lywFind(metrics, 'douyin_topic_ssbx'));
     renderLywPrograms(metrics);
-    renderLywWeibo(metrics);
 
     var tag = document.getElementById('lywMetricsTag');
     if (tag) {
@@ -5386,7 +5317,9 @@
       renderLywBoard('weibo_hot', [], null, '', '');
       renderLywBoard('douyin_hot', [], null, '', '');
       var grid = document.getElementById('lywHotGrid');
+      var today = document.getElementById('lywToday');
       if (grid) grid.hidden = true;
+      if (today) today.hidden = true;
     }
     if (!window.fetch || location.protocol === 'file:') {
       hideHotrise();
@@ -5471,7 +5404,9 @@
         var wCount = renderLywBoard('weibo_hot', weiboRows, weibo && weibo.meta, '微博实时热搜榜', 'https://s.weibo.com/top/summary');
         var dCount = renderLywBoard('douyin_hot', douyinRows, douyin && douyin.meta, '抖音热搜总榜', 'https://www.douyin.com/hot');
         var grid = document.getElementById('lywHotGrid');
+        var today = document.getElementById('lywToday');
         if (grid) grid.hidden = !(wCount || dCount);
+        if (today) today.hidden = !(wCount || dCount);
         var boards = [];
         if (risingRows.length) boards.push('微博实时上升热点');
         if (wCount) boards.push('微博热搜榜');
