@@ -2834,6 +2834,14 @@
   body.theme-b .anti-form-status.is-err { color: #8a4a46; }
   body.theme-b .account-pending { color: #b9bcc1; font-size: 11px; }
   body.theme-b .account-note { margin-top: 10px; }
+  body.theme-b .account-list { grid-template-columns: 1fr 1fr; gap: 6px; }
+  body.theme-b .account-mini { padding: 8px 10px; border-radius: 12px; box-shadow: 0 8px 20px rgba(76, 78, 82, .08), inset 0 1px 0 #fff; }
+  body.theme-b .account-mini:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  body.theme-b .account-mini h3 { font-size: 11.5px; }
+  body.theme-b .account-desc { margin: 1px 0 0; font-size: 9px; }
+  body.theme-b .account-actions { margin-top: 5px; }
+  body.theme-b .account-actions .btn-ghost { min-height: 24px; padding: 3px 9px; font-size: 9.5px; border-radius: 999px; }
+  body.theme-b .account-pending { font-size: 9.5px; }
 
   /* 重点任务 · 阶梯目标 */
   body.theme-b .goals { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(198, 200, 204, .45); }
@@ -2846,9 +2854,13 @@
   body.theme-b .goal-current { color: #2a2c30; font-size: 24px; font-weight: 300; line-height: 1.1; font-variant-numeric: tabular-nums; }
   body.theme-b .goal-current.is-empty { color: #b9bcc1; }
   body.theme-b .goal-unit { color: #8b8e93; font-size: 9.5px; }
-  body.theme-b .goal-target { margin-left: auto; color: #8b8e93; font-size: 9.5px; text-align: right; }
-  body.theme-b .goal-bar { height: 6px; overflow: hidden; border-radius: 999px; background: rgba(34, 36, 39, .08); }
-  body.theme-b .goal-bar span { display: block; height: 100%; border-radius: inherit; background: #3a3d41; transition: width .4s ease; }
+  body.theme-b .goal-target { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: rgba(34, 36, 39, .06); color: #3c3f43; font-size: 10px; font-weight: 500; text-align: right; white-space: nowrap; }
+  body.theme-b .goal-target.is-reached { color: #4d6b52; background: rgba(90, 140, 96, .12); }
+  body.theme-b .goal-progress { display: flex; align-items: center; gap: 9px; margin-top: 9px; }
+  body.theme-b .goal-bar { flex: 1 1 auto; height: 9px; overflow: hidden; border-radius: 999px; background: rgba(34, 36, 39, .1); }
+  body.theme-b .goal-bar span { display: block; height: 100%; border-radius: inherit; background: #2f3236; transition: width .4s ease; }
+  body.theme-b .goal-pct { flex: none; min-width: 38px; color: #2a2c30; font-size: 12px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  body.theme-b .goal-pct.is-empty { color: #b9bcc1; font-weight: 400; }
   body.theme-b .goal-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; margin-top: 6px; color: #8b8e93; font-size: 9px; line-height: 1.6; }
   body.theme-b .goal-meta a { color: #4b4e52; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35); }
   body.theme-b .goal-empty { margin: 0; padding: 14px 0; color: #8b8e93; font-size: 10.5px; }
@@ -2857,6 +2869,8 @@
   body.theme-b .goal-sub { margin: 4px 0 0; color: #8b8e93; font-size: 9.5px; line-height: 1.55; }
   body.theme-b .goal-metrics { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 8px 0 2px; color: #5d6064; font-size: 10px; line-height: 1.6; }
   body.theme-b .goal-metrics b { color: #2a2c30; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  body.theme-b .goal-metrics i { font-style: normal; color: #2a2c30; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  body.theme-b .goal-sub a { color: #3c3f43; text-decoration: none; border-bottom: 1px dashed rgba(122, 125, 130, .45); }
   body.theme-b .goal-captured { margin-left: auto; color: #9a9da2; font-size: 8.5px; }
   body.theme-b .goal-episode { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; color: #8b8e93; font-size: 9.5px; line-height: 1.5; }
   body.theme-b .goal-episode select { flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 3px 7px; border: 1px solid rgba(198, 200, 204, .8); border-radius: 8px; background: rgba(255, 255, 255, .78); color: #3c3f43; font-size: 10px; }
@@ -2923,6 +2937,27 @@
   .index-grid.is-rows .index-item:nth-child(2) { border-top: 1px solid rgba(198, 200, 204, .4); }
   .index-item span { color: #8b8e93; font-size: 9px; }
   .index-item b { color: #2a2c30; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .data-refresh {
+    flex: none; min-height: 30px; padding: 5px 13px;
+    border: 1px solid rgba(198, 200, 204, .9); border-radius: 999px;
+    background: rgba(255, 255, 255, .72); color: #4a4c50;
+    font-size: 10px; line-height: 1.5; font-variant-numeric: tabular-nums;
+    cursor: pointer; -webkit-appearance: none; appearance: none;
+  }
+  .data-refresh[disabled] { opacity: .55; cursor: default; }
+  .tp-list { display: flex; flex-direction: column; }
+  .tp-row {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 9px 0; border-top: 1px solid rgba(198, 200, 204, .4);
+    text-decoration: none; color: inherit;
+  }
+  .tp-row:first-child { border-top: 0; }
+  .tp-name { flex: 1 1 auto; min-width: 0; color: #2d2f33; font-size: 11px; line-height: 1.5; }
+  .tp-name i { margin-left: 6px; color: #8b8e93; font-size: 9px; font-style: normal; }
+  .tp-value { flex: none; color: #2a2c30; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tp-value.is-empty { color: #b0b3b8; font-weight: 400; }
+  .tp-date { flex: none; min-width: 34px; text-align: right; color: #9a9da2; font-size: 8.5px; font-variant-numeric: tabular-nums; }
+  .tp-empty { margin: 8px 0 2px; color: #9a9da2; font-size: 10px; line-height: 1.6; }
   .data-note-line { margin: 10px 0 0; padding: 8px 10px; border: 1px dashed rgba(198, 200, 204, .85); border-radius: 10px; color: #8b8e93; font-size: 9px; line-height: 1.65; }
   body.theme-b .accounts-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(198, 200, 204, .45); }
 
@@ -3078,7 +3113,7 @@
           <div class="notify-main">
             <span class="notify-label" id="letters-title">月亮来信</span>
             <p class="notify-text" id="letterNotifyText">刘耀文本人 · 2 小时前：发微博了</p>
-            <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span><span id="letterNotifyMeta"> · 每 10 分钟同步</span></p>
+            <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span><span id="letterNotifyMeta"> · 每 30 分钟同步</span></p>
           </div>
           <div class="notify-actions">
             <button class="mini-btn" id="lettersToggle" type="button" aria-expanded="false" aria-controls="lettersPanel">查看来信</button>
@@ -3144,7 +3179,7 @@
             </li>
           </ul>
 
-          <p class="fine letter-note" id="letterLiveNote">每 10 分钟同步微博公开动态。</p>
+          <p class="fine letter-note" id="letterLiveNote">每 30 分钟同步微博公开动态。</p>
         </div>
       </section>
     </section>
@@ -3257,6 +3292,7 @@
           <div>
             <h2 id="outbound-title">数据</h2>
           </div>
+          <button type="button" class="data-refresh" id="dataRefreshBtn">刷新</button>
         </div>
 
         <section class="lyw-today" id="lywToday" aria-labelledby="lywTodayTitle" hidden>
@@ -3327,16 +3363,9 @@
               <p class="fine">来源：<a href="https://www.iqiyi.com/ranks1PCA/6/0" target="_blank" rel="noopener">爱奇艺风云榜</a></p>
             </article>
 
-            <div class="data-section-label"><h3>第三方指数</h3></div>
+            <div class="data-section-label"><h3>第三方指数</h3><span id="ysThirdPartyTag">读取中</span></div>
             <article class="index-card">
-              <div class="index-grid">
-                <div class="index-item"><span>云合市占</span><b data-index-cell="yushan2:yunhe">-</b></div>
-                <div class="index-item"><span>骨朵 GDI</span><b data-index-cell="yushan2:guduo">-</b></div>
-                <div class="index-item"><span>猫眼热度</span><b data-index-cell="yushan2:maoyan">-</b></div>
-                <div class="index-item"><span>Vlinkage</span><b data-index-cell="yushan2:vlinkage">-</b></div>
-                <div class="index-item"><span>蓝鹰</span><b data-index-cell="yushan2:lanying">-</b></div>
-              </div>
-              <p class="fine">公开节目页：<a href="https://www.iqiyi.com/a_1qa82m2hda9.html" target="_blank" rel="noopener">去爱奇艺节目页</a></p>
+              <div class="tp-list" id="ysThirdParty"><p class="tp-empty">读取中…</p></div>
             </article>
           </div>
 
@@ -3369,16 +3398,9 @@
               </div>
             </article>
 
-            <div class="data-section-label"><h3>第三方指数</h3></div>
+            <div class="data-section-label"><h3>第三方指数</h3><span id="ssThirdPartyTag">读取中</span></div>
             <article class="index-card">
-              <div class="index-grid">
-                <div class="index-item"><span>云合市占</span><b data-index-cell="shengsheng:yunhe">-</b></div>
-                <div class="index-item"><span>骨朵 GDI</span><b data-index-cell="shengsheng:guduo">-</b></div>
-                <div class="index-item"><span>猫眼热度</span><b data-index-cell="shengsheng:maoyan">-</b></div>
-                <div class="index-item"><span>Vlinkage</span><b data-index-cell="shengsheng:vlinkage">-</b></div>
-                <div class="index-item"><span>蓝鹰</span><b data-index-cell="shengsheng:lanying">-</b></div>
-              </div>
-              <p class="fine">公开节目页：<a href="https://www.mgtv.com/h/918293.html" target="_blank" rel="noopener">去芒果节目页</a></p>
+              <div class="tp-list" id="ssThirdParty"><p class="tp-empty">读取中…</p></div>
             </article>
           </div>
 
@@ -4027,7 +4049,7 @@
       }
       var unit = goal.unit ? String(goal.unit) : '';
       var target = next
-        ? (reached ? '已达最高档 ' + goalFormat(next) + unit : '下一档 ' + goalFormat(next) + unit)
+        ? (reached ? '最高档 ' + goalFormat(next) + unit : '目标 ' + goalFormat(next) + unit)
         : '目标待补充';
       var ladder = steps.length
         ? '阶梯 ' + steps.map(function (s) { return goalFormat(s); }).join(' → ')
@@ -4035,14 +4057,25 @@
       var link = /^https?:\/\//i.test(String(goal.link || ''))
         ? '<a href="' + esc(String(goal.link)) + '" target="_blank" rel="noopener">去' + esc(goal.platform || '平台') + '</a>'
         : '<span>链接待补充</span>';
-      var episode = selected && selected.title ? '<p class="goal-sub">' + esc(selected.title) + '</p>' : '';
+      var episodeUrl = selected && /^https?:\/\//i.test(String(selected.pageUrl || '')) ? String(selected.pageUrl) : '';
+      var episode = selected && selected.title
+        ? '<p class="goal-sub">' + (episodeUrl
+            ? '<a href="' + esc(episodeUrl) + '" target="_blank" rel="noopener">' + esc(selected.title) + ' ↗</a>'
+            : esc(selected.title)) + '</p>'
+        : '';
       var captured = selected ? goalCaptured(selected.capturedAt) : '';
+      var heatText = metric && typeof metric.heat === 'number' ? metricValue(metric.heat) : '';
       var metricsRow = goal.metric
-        ? '<div class="goal-metrics"><span>弹幕量 <b>' + metricValue(selected ? selected.danmaku : null) + '</b></span>' +
-          '<span>评论量 <b>' + metricValue(selected ? selected.comments : null) + '</b></span>' +
+        ? '<div class="goal-metrics">' +
+          '<span>弹幕 <i>' + metricValue(selected ? selected.danmaku : null) + '</i></span>' +
+          '<span>评论 <i>' + metricValue(selected ? selected.comments : null) + '</i></span>' +
+          (heatText ? '<span>热度 <i>' + heatText + '</i></span>' : '') +
           '<span class="goal-captured">' + (captured ? esc(captured) : '数据接入中') + '</span>' +
           '</div>'
         : '';
+      var pctText = hasCurrent
+        ? (pct >= 100 ? '100%' : (pct >= 10 ? pct.toFixed(0) : pct >= 1 ? pct.toFixed(1) : pct.toFixed(2)) + '%')
+        : '—';
       var selector = goalEpisodeSelect(goal, metric, episodes, selectedIndex);
       var hintParts = [];
       if (metric && metric.note) hintParts.push(metric.note);
@@ -4065,11 +4098,12 @@
         '<div class="goal-values"><span class="goal-current' + (hasCurrent ? '' : ' is-empty') + '">' +
         (hasCurrent ? goalFormat(current) : '-') + '</span>' +
         (unit ? '<span class="goal-unit">' + esc(unit) + '</span>' : '') +
-        '<span class="goal-target">' + target + '</span></div>' +
+        '<span class="goal-target' + (reached ? ' is-reached' : '') + '">' + target + '</span></div>' +
         metricsRow +
         totalLine +
         hint +
-        '<div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
+        '<div class="goal-progress"><div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
+        '<span class="goal-pct' + (hasCurrent ? '' : ' is-empty') + '">' + pctText + '</span></div>' +
         '<div class="goal-meta"><span>' + ladder + '</span>' + link + '</div>' +
         heatBlock +
         '</article>';
@@ -4098,7 +4132,7 @@
       return Promise.resolve();
     }
     function readJson(url) {
-      return fetch(url, { cache: 'no-store' }).then(function (response) {
+      return fetch(bustUrl(url), { cache: 'no-store' }).then(function (response) {
         if (!response.ok) throw new Error('unavailable');
         return response.json();
       });
@@ -4246,9 +4280,39 @@
       refreshLabel.textContent = '上次刷新：未手动刷新';
     }
   }
+  var refreshBusy = false;
+  function setRefreshLabel(text) {
+    if (refreshLabel) refreshLabel.textContent = text;
+  }
   refreshBtn.addEventListener('click', function () {
-    try { localStorage.setItem(LETTER_REFRESH_KEY, new Date().toISOString()); } catch (e) {}
-    renderRefresh();
+    if (refreshBusy) return;
+    if (!window.fetch || location.protocol === 'file:') return;
+    refreshBusy = true;
+    refreshBtn.disabled = true;
+    var original = refreshBtn.textContent;
+    refreshBtn.textContent = '刷新中…';
+    setRefreshLabel('正在刷新…');
+    fetch('./weibo.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.accounts)) throw new Error('malformed');
+        applyWeiboSnapshot(data);
+        try { localStorage.setItem(LETTER_REFRESH_KEY, new Date().toISOString()); } catch (e) {}
+        var meta = data.meta || {};
+        var stamp = meta.checked_at || meta.updated_at;
+        setRefreshLabel(stamp ? '更新于 ' + fmtUpdated(stamp) : '已刷新');
+      })
+      .catch(function () {
+        setRefreshLabel('刷新失败，稍后再试');
+      })
+      .then(function () {
+        refreshBusy = false;
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = original;
+      });
   });
   renderLetters();
   renderRefresh();
@@ -4658,6 +4722,10 @@
 
   /* ---------- Optional external data: ./data.json ---------- */
   var DATA_URL = './data.json';
+  /* GitHub Pages 的静态文件会走 CDN 缓存，统一加时间戳，刷新页面即取最新快照。 */
+  function bustUrl(url) {
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
+  }
   var BADGE_META = {
     connected: { label: '已接入', cls: 'badge-ok' },
     login_required: { label: '需登录', cls: 'badge-login' },
@@ -4978,13 +5046,14 @@
     if (!ordered.length) return;
     liveWeibo = ordered;
     if (letterNotifyMeta) {
-      letterNotifyMeta.textContent = ' · 每 10 分钟同步';
+      letterNotifyMeta.textContent = ' · 每 30 分钟同步';
     }
     if (letterLiveNote) {
       var meta = data.meta || {};
-      var note = '每 10 分钟同步';
-      if (meta.updated_at) note = '更新于 ' + fmtUpdated(meta.updated_at) + ' · 每 10 分钟同步';
-      letterLiveNote.textContent = note + '。';
+      var stamp = meta.checked_at || meta.updated_at;
+      var note = '每 30 分钟同步';
+      if (stamp) note = '更新于 ' + fmtUpdated(stamp) + ' · 每 30 分钟同步';
+      letterLiveNote.textContent = note;
     }
     renderLetters();
     renderLetterNotify();
@@ -5041,7 +5110,6 @@
       if (Array.isArray(data[group])) sources = sources.concat(data[group]);
     });
     sources.forEach(updateSource);
-    renderIndexTable(data);
     if (Array.isArray(data.programs)) data.programs.forEach(updateProgram);
     if (Array.isArray(data.letters)) {
       data.letters.forEach(updateLetter);
@@ -5054,33 +5122,68 @@
 
 
   }
-  /* ---------- 综艺：第三方指数 ---------- */
-  var INDEX_CELL_MAP = {
-    'yushan2:yunhe': 'yushan_yunhe',
-    'yushan2:maoyan': '',
-    'yushan2:vlinkage': '',
-    'yushan2:lanying': '',
-    'shengsheng:yunhe': 'shengsheng_yunhe',
-    'shengsheng:maoyan': 'maoyan_heat',
-    'shengsheng:vlinkage': 'vlinkage',
-    'shengsheng:lanying': 'blue_eagle'
-  };
-  function renderIndexTable(data) {
-    var pool = {};
-    ['platform_heat', 'social_topics', 'indices'].forEach(function (group) {
-      if (!Array.isArray(data[group])) return;
-      data[group].forEach(function (item) {
-        if (item && item.key) pool[item.key] = item;
+  /* ---------- 综艺：第三方指数（third-party.json） ---------- */
+  var THIRD_PARTY_URL = './third-party.json';
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function boardStamp(iso) {
+    var t = Date.parse(iso || '');
+    if (!isFinite(t)) return '';
+    var d = new Date(t + 8 * 3600 * 1000);
+    return pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+  function tpNumber(value) {
+    var n = Number(value);
+    if (!isFinite(n)) return String(value || '');
+    return String(n >= 1000 ? Math.round(n * 10) / 10 : Math.round(n * 100) / 100);
+  }
+  function tpValue(row) {
+    if (!row || row.status !== 'ok') return '';
+    var parts = [];
+    if (row.value !== '' && row.value !== null && typeof row.value !== 'undefined') parts.push(tpNumber(row.value));
+    if (row.rank) parts.push('第 ' + row.rank);
+    return parts.join(' · ');
+  }
+  function renderTpList(listId, tagId, rows) {
+    var list = document.getElementById(listId);
+    var tag = document.getElementById(tagId);
+    if (!list) return;
+    var items = Array.isArray(rows) ? rows : [];
+    if (!items.length) {
+      list.innerHTML = '<p class="tp-empty">当前没有可用的第三方榜单</p>';
+      if (tag) tag.textContent = '';
+      return;
+    }
+    list.innerHTML = items.map(function (row) {
+      var value = tpValue(row);
+      var date = String(row.date || '').slice(5, 10);
+      return '<a class="tp-row" href="' + esc(row.url || '#') + '" target="_blank" rel="noopener">' +
+        '<span class="tp-name">' + esc(row.source || '') + '<i>' + esc(row.board || '') + '</i></span>' +
+        '<span class="tp-value' + (value ? '' : ' is-empty') + '">' + (value ? esc(value) : '未上榜') + '</span>' +
+        '<span class="tp-date">' + esc(date) + '</span>' +
+      '</a>';
+    }).join('');
+    if (tag) tag.textContent = '';
+  }
+  function renderThirdParty(data) {
+    var programs = data && data.programs ? data.programs : {};
+    renderTpList('ysThirdParty', 'ysThirdPartyTag', programs.ys2);
+    renderTpList('ssThirdParty', 'ssThirdPartyTag', programs.ssbx);
+    if (data && data.checkedAt) {
+      ['ysThirdPartyTag', 'ssThirdPartyTag'].forEach(function (id) {
+        var tag = document.getElementById(id);
+        if (tag) tag.textContent = '更新 ' + boardStamp(data.checkedAt);
       });
-    });
-    Object.keys(INDEX_CELL_MAP).forEach(function (slot) {
-      var cell = document.querySelector('[data-index-cell="' + slot + '"]');
-      if (!cell) return;
-      var item = pool[INDEX_CELL_MAP[slot]];
-      var text = item ? displayValue(item) : '-';
-      cell.textContent = text && text !== '' ? text : '-';
-      cell.title = item && item.updated_at ? '更新于 ' + fmtUpdated(item.updated_at) : '';
-    });
+    }
+  }
+  function loadThirdParty() {
+    if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
+    return fetch(bustUrl(THIRD_PARTY_URL), { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('third-party ' + response.status);
+        return response.json();
+      })
+      .then(renderThirdParty)
+      .catch(function () { renderThirdParty(null); });
   }
 
   /* ---------- 综艺：节目切换 ---------- */
@@ -5110,12 +5213,7 @@
   /* ---------- 综艺：爱奇艺风云榜 ---------- */
   var IQIYI_RANK_URL = './iqiyi-rank.json';
   function rankHm(iso) {
-    var t = Date.parse(iso || '');
-    if (!isFinite(t)) return '';
-    var d = new Date(t + 8 * 3600 * 1000);
-    var h = d.getUTCHours();
-    var m = d.getUTCMinutes();
-    return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
+    return boardStamp(iso);
   }
   function renderIqiyiBoards(data) {
     var list = document.getElementById('yushanBoardList');
@@ -5156,7 +5254,7 @@
   }
   function loadIqiyiRank() {
     if (!window.fetch) return Promise.resolve();
-    return fetch(IQIYI_RANK_URL, { cache: 'no-store' })
+    return fetch(bustUrl(IQIYI_RANK_URL), { cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('rank ' + response.status);
         return response.json();
@@ -5167,7 +5265,7 @@
 
   function loadExternalData() {
     if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
-    return fetch(DATA_URL, { cache: 'no-store' })
+    return fetch(bustUrl(DATA_URL), { cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('data.json unavailable');
         return response.json();
@@ -5326,7 +5424,7 @@
       renderLywUnavailable();
       return Promise.resolve();
     }
-    return fetch(LYW_METRICS_URL, { cache: 'no-store' })
+    return fetch(bustUrl(LYW_METRICS_URL), { cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('metrics unavailable');
         return response.json();
@@ -5370,7 +5468,7 @@
   }
 
   function hotFetchJson(url) {
-    return fetch(url, { cache: 'no-store' }).then(function (response) {
+    return fetch(bustUrl(url), { cache: 'no-store' }).then(function (response) {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.json();
     });
@@ -5914,6 +6012,40 @@
   loadLywMetrics();
   loadHotrise();
   loadIqiyiRank();
+  loadThirdParty();
+
+  /* 刷新按钮 / bfcache 返回：重新读取所有快照 */
+  (function () {
+    var btn = document.getElementById('dataRefreshBtn');
+    if (!btn) return;
+    var busy = false;
+    function run() {
+      if (busy) return;
+      busy = true;
+      btn.disabled = true;
+      btn.textContent = '刷新中…';
+      Promise.all([
+        loadExternalData().then(loadLiveData, loadLiveData),
+        loadLywMetrics(),
+        loadHotrise(),
+        loadIqiyiRank(),
+        loadThirdParty(),
+        loadGoals()
+      ]).then(function () {
+        btn.textContent = '已刷新';
+      }).catch(function () {
+        btn.textContent = '刷新失败';
+      }).then(function () {
+        busy = false;
+        btn.disabled = false;
+        setTimeout(function () { btn.textContent = '刷新'; }, 1500);
+      });
+    }
+    btn.addEventListener('click', run);
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) run();
+    });
+  })();
 
 })();
 </script>
