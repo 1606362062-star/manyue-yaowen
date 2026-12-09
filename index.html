@@ -2684,6 +2684,41 @@
   body.theme-b .lyw-topic-card .lyw-topic-value { margin: 0; color: #2a2c30; font-size: 28px; font-weight: 300; line-height: 1.1; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
   body.theme-b .lyw-topic-card.is-empty .lyw-topic-value { color: #b9bcc1; }
 
+  /* 实时上升热点 */
+  body.theme-b .hotrise { margin: 8px 0 2px; }
+  body.theme-b .hotrise-card { padding: 12px 14px; }
+  body.theme-b .hotrise-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3px 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(198, 200, 204, .45);
+    color: #8b8e93;
+    font-size: 9.5px;
+    line-height: 1.5;
+  }
+  body.theme-b .hotrise-list { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+  body.theme-b .hotrise-item {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 1px 8px;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(198, 200, 204, .36);
+  }
+  body.theme-b .hotrise-item:last-child { border-bottom: 0; }
+  body.theme-b .hotrise-rank { grid-row: 1 / span 2; color: #a0a3a8; font-size: 10px; font-variant-numeric: tabular-nums; }
+  body.theme-b .hotrise-main { min-width: 0; }
+  body.theme-b .hotrise-word { display: block; overflow: hidden; color: #2f3135; font-size: 11px; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+  body.theme-b .hotrise-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 2px; color: #8b8e93; font-size: 9px; }
+  body.theme-b .hotrise-label { padding: 0 5px; border-radius: 999px; background: #222427; color: #fff; font-size: 8.5px; line-height: 1.5; }
+  body.theme-b .hotrise-label.is-new { border: 1px solid #222427; background: transparent; color: #222427; }
+  body.theme-b .hotrise-delta { color: #2f3135; font-weight: 600; }
+  body.theme-b .hotrise-heat { grid-column: 3; grid-row: 1 / span 2; align-self: center; color: #8b8e93; font-size: 9.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  body.theme-b .hotrise-empty { padding: 10px 0; color: #8b8e93; font-size: 10px; }
+
   /* 反黑 */
   body.theme-b .anti-notice {
     display: flex;
@@ -2740,6 +2775,7 @@
     body.theme-b .lyw-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     body.theme-b .anti-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     body.theme-b .other-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.theme-b .hotrise-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
     body.theme-b .hero h1 { font-size: 34px; }
     body.theme-b .hero h1 span:last-child { font-size: 24px; }
     body.theme-b .cal-cell { min-height: 74px; }
@@ -3070,6 +3106,26 @@
             <ul class="lyw-weibo-list" id="lywWeiboList"><li class="lyw-weibo-row">读取中…</li></ul>
           </article>
           <p class="fine" id="lywMetricsNote">数据源：liuyaowen-metrics.json；读取失败时保留「-」，不影响其他板块。</p>
+        </section>
+
+        <section class="hotrise" id="hotrise" aria-labelledby="hotriseTitle">
+          <div class="section-head section-head-sm">
+            <div>
+              <h3 id="hotriseTitle">实时上升热点</h3>
+              <p class="section-sub">微博热搜前 16 · ↑ 为较上次快照上升</p>
+            </div>
+            <span class="tag" id="hotriseTag">读取中</span>
+          </div>
+          <article class="card hotrise-card">
+            <div class="hotrise-meta">
+              <span id="hotriseTime">更新时间 —</span>
+              <span>数据来源：微博热搜 · 热度为官方热度值，非阅读量</span>
+            </div>
+            <ol class="hotrise-list" id="hotriseList">
+              <li class="hotrise-item"><span class="hotrise-rank">-</span><div class="hotrise-main"><span class="hotrise-word">读取中…</span></div></li>
+            </ol>
+            <p class="fine hotrise-foot" id="hotriseFoot">每 5 分钟自动更新；接口失败时保留上一份快照并标注延迟。</p>
+          </article>
         </section>
 
         <div class="data-switch" role="tablist" aria-label="数据类型">
@@ -4919,11 +4975,144 @@
       });
   }
 
+  /* ---------- 实时上升热点：同源读取 hotsearch.json ---------- */
+  var HOTSEARCH_URL = './hotsearch.json';
+
+  function hotsearchHeat(value) {
+    var n = Number(value);
+    if (!isFinite(n) || n <= 0) return '-';
+    if (n >= 1e8) return (n / 1e8).toFixed(2) + '亿';
+    if (n >= 1e4) return (n / 1e4).toFixed(1) + '万';
+    return String(n);
+  }
+
+  function hotsearchClock(value) {
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return '';
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function hotsearchWordUrl(word) {
+    return 'https://s.weibo.com/weibo?q=%23' + encodeURIComponent(word) + '%23';
+  }
+
+  function renderHotriseUnavailable() {
+    var tag = document.getElementById('hotriseTag');
+    var time = document.getElementById('hotriseTime');
+    var list = document.getElementById('hotriseList');
+    var foot = document.getElementById('hotriseFoot');
+    if (tag) {
+      tag.className = 'tag';
+      tag.textContent = '来源待接入';
+    }
+    if (time) time.textContent = '更新时间 —';
+    if (list) list.innerHTML = '<li class="hotrise-empty">-</li>';
+    if (foot) foot.textContent = '来源待接入；未取得数据时显示「-」，不补数。';
+  }
+
+  function renderHotrise(data) {
+    var meta = (data && data.meta) || {};
+    var items = data && Array.isArray(data.items) ? data.items : [];
+    var tag = document.getElementById('hotriseTag');
+    var time = document.getElementById('hotriseTime');
+    var list = document.getElementById('hotriseList');
+    var foot = document.getElementById('hotriseFoot');
+    if (!items.length) {
+      renderHotriseUnavailable();
+      return;
+    }
+
+    var checked = meta.checked_at ? new Date(meta.checked_at).getTime() : 0;
+    var stale = checked > 0 && Date.now() - checked > 30 * 60 * 1000;
+    if (tag) {
+      tag.className = stale ? 'tag tag-est' : 'tag';
+      tag.textContent = stale ? '数据延迟' : '5 分钟快照';
+    }
+    if (time) {
+      time.textContent = checked ? '更新于 ' + hotsearchClock(meta.checked_at) : '更新时间 —';
+      if (stale) time.textContent += ' · 数据延迟';
+    }
+
+    if (list) {
+      list.innerHTML = '';
+      items.slice(0, 16).forEach(function (item) {
+        if (!item || !item.word) return;
+        var li = document.createElement('li');
+        li.className = 'hotrise-item';
+
+        var rank = document.createElement('span');
+        rank.className = 'hotrise-rank';
+        rank.textContent = item.rank ? '#' + item.rank : '-';
+
+        var main = document.createElement('div');
+        main.className = 'hotrise-main';
+        var link = document.createElement('a');
+        link.className = 'hotrise-word';
+        link.textContent = item.word;
+        link.href = item.url || hotsearchWordUrl(item.word);
+        link.target = '_blank';
+        link.rel = 'noopener';
+        main.appendChild(link);
+
+        var sub = document.createElement('span');
+        sub.className = 'hotrise-sub';
+        if (item.label) {
+          var label = document.createElement('span');
+          label.className = 'hotrise-label' + (item.label === '新' ? ' is-new' : '');
+          label.textContent = item.label;
+          sub.appendChild(label);
+        }
+        if (item.is_new) {
+          var fresh = document.createElement('span');
+          fresh.className = 'hotrise-delta';
+          fresh.textContent = '新上榜';
+          sub.appendChild(fresh);
+        } else if (Number(item.rank_delta) >= 2) {
+          var delta = document.createElement('span');
+          delta.className = 'hotrise-delta';
+          delta.textContent = '↑' + Number(item.rank_delta);
+          sub.appendChild(delta);
+        }
+        if (sub.childNodes.length) main.appendChild(sub);
+
+        var heat = document.createElement('span');
+        heat.className = 'hotrise-heat';
+        heat.textContent = hotsearchHeat(item.hot);
+
+        li.appendChild(rank);
+        li.appendChild(main);
+        li.appendChild(heat);
+        list.appendChild(li);
+      });
+    }
+    if (foot) foot.textContent = '每 5 分钟自动更新；接口失败时保留上一份快照并标注延迟。';
+  }
+
+  function loadHotsearch() {
+    if (!window.fetch || location.protocol === 'file:') {
+      renderHotriseUnavailable();
+      return Promise.resolve();
+    }
+    return fetch(HOTSEARCH_URL, { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('hotsearch unavailable');
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.items)) throw new Error('hotsearch malformed');
+        renderHotrise(data);
+      })
+      .catch(function () {
+        renderHotriseUnavailable();
+      });
+  }
+
   snapshotTasks();
   renderRecords();
   activateView(savedView() || 'calendar', { keepScroll: true });
   loadExternalData().then(loadLiveData, loadLiveData);
   loadLywMetrics();
+  loadHotsearch();
 
 })();
 </script>

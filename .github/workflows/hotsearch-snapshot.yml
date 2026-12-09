@@ -1,0 +1,44 @@
+name: Weibo hot search snapshot
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub Actions 的最小调度粒度是 5 分钟；实际触发可能延后。
+    - cron: '*/5 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  # 与现有微博 / 蓝鹰 workflow 共用一组，避免同时 push main 冲突。
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch public Weibo hot search
+        run: node scripts/hotsearch-snapshot.mjs
+
+      - name: Commit snapshot if changed
+        run: |
+          if git diff --quiet -- hotsearch.json; then
+            echo "No content change; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hotsearch.json
+          git commit -m "Update Weibo hot search snapshot [skip ci]"
+          git pull --rebase origin main
+          git push
