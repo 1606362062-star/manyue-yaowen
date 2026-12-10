@@ -3282,9 +3282,10 @@
   body.theme-b .goal-browser-title { display: block; font-size: 13px; line-height: 1.45; color: #f4f5f7; }
   body.theme-b .goal-browser-rail { min-width: 0; display: flex; gap: 8px; margin-top: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   body.theme-b .goal-browser-rail::-webkit-scrollbar { display: none; }
-  body.theme-b .goal-browser-item { position: relative; flex: 0 0 auto; max-width: 100%; scroll-snap-align: start; }
+  body.theme-b .goal-browser-item { position: relative; flex: 0 0 calc(50% - 4px); min-width: 0; max-width: 100%; scroll-snap-align: start; }
+  body.theme-b .goal-browser-rail.is-single .goal-browser-item { flex-basis: 100%; }
   body.theme-b .goal-browser-card {
-    position: relative; display: block; width: auto; max-width: 100%; min-width: 0; min-height: 54px;
+    position: relative; display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 54px;
     padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 12px;
     background: linear-gradient(155deg, #494d54 0%, #34373c 52%, #232528 100%);
     color: #f2f3f5; text-align: left; font-family: inherit; cursor: pointer; overflow: hidden;
@@ -3292,15 +3293,16 @@
     transition: border-color .16s ease, box-shadow .16s ease;
   }
   body.theme-b .goal-browser-card::before {
-    content: ""; position: absolute; right: 7px; bottom: 6px; width: 22px; height: 22px;
-    border-radius: 50%; opacity: .62; pointer-events: none;
+    content: ""; position: absolute; right: 6px; bottom: 6px; width: 16px; height: 16px;
+    border-radius: 50%; opacity: .6; pointer-events: none;
     background: radial-gradient(circle at 36% 30%, #ffffff 0%, #e6e9ed 40%, #bcc2c9 72%, #939aa2 100%);
-    box-shadow: 0 0 12px rgba(238, 241, 245, .3);
+    box-shadow: 0 0 10px rgba(238, 241, 245, .26);
   }
+  body.theme-b .goal-browser-rail.is-single .goal-browser-card::before { width: 20px; height: 20px; right: 8px; bottom: 7px; }
   body.theme-b .goal-browser-card::after {
-    content: ""; position: absolute; right: 33px; top: 36px; width: 2px; height: 2px; border-radius: 50%;
+    content: ""; position: absolute; right: 25px; bottom: 15px; width: 2px; height: 2px; border-radius: 50%;
     background: rgba(255, 255, 255, .38); pointer-events: none;
-    box-shadow: -6px 4px 0 -0.5px rgba(255, 255, 255, .24);
+    box-shadow: -5px 4px 0 -0.5px rgba(255, 255, 255, .24);
   }
   body.theme-b .goal-browser-item.has-jump .goal-browser-card { padding-right: 42px; }
   body.theme-b .goal-browser-kicker { position: relative; z-index: 1; }
