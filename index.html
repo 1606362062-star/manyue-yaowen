@@ -6606,9 +6606,9 @@
     var start = Date.parse('2026-11-20T00:00:00');
     var now = new Date();
     var body = '';
-    for (var n = 1; n <= 40; n++) {
+    for (var n = 40; n >= 1; n--) {
       var d = new Date(start + (n - 1) * 7 * 86400000);
-      if (d > now) break;
+      if (d > now) continue;
       var name = '第' + n + '期';
       var item = ratings[name] || {};
       var shown = item.date ? new Date(String(item.date) + 'T00:00:00') : d;
