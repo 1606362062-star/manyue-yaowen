@@ -547,6 +547,7 @@
   .routine-card { padding: 14px; }
   .routine-head h3 { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: .02em; }
   .routine-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 9px; }
+  .routine-list:empty::after { content: "暂无常规任务，发布后会自动出现。"; padding: 2px 2px 4px; color: #9a9da2; font-size: 12px; line-height: 1.6; }
   .routine-item { min-width: 0; padding: 11px 12px; border: 1px solid var(--site-border); border-radius: 16px; background: rgba(255, 255, 255, .58); }
   .routine-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .routine-dot { flex: none; width: 15px; height: 15px; padding: 0; border: 1.5px solid #b9bec5; border-radius: 50%; background: #fff; cursor: pointer; -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; justify-content: center; }
@@ -4136,33 +4137,7 @@
               <h3 id="routineTitle">常规任务</h3>
             </div>
 
-            <ul class="routine-list" id="routineList">
-              <li class="routine-item is-active" data-routine-weight="0">
-                <div class="routine-row">
-                  <button class="routine-dot" type="button" data-routine-check="static:superlike" aria-label="打卡：超like 养成计划" aria-pressed="false"></button>
-                  <span class="routine-name">超like 养成计划</span>
-                  <button class="routine-cta" type="button" data-routine-images='[{"src":"./assets/superlike-guide.jpg","alt":"超like怎么做长图","label":"超like 养成计划 · 教程长图"}]' data-routine-title="超like 养成计划 · 教程" aria-haspopup="dialog">查看教程</button>
-                  <a class="routine-cta" href="https://m.weibo.cn/p/100808b8be41fe83ba990678f3e11a63fbe041" target="_blank" rel="noopener">去超话</a>
-                </div>
-              </li>
-
-              <li class="routine-item" data-routine-weight="0">
-                <div class="routine-row">
-                  <button class="routine-dot" type="button" data-routine-check="static:producer" aria-label="打卡：成为刘耀文巅峰制作人" aria-pressed="false"></button>
-                  <span class="routine-name">成为刘耀文巅峰制作人</span>
-                  <a class="routine-cta" href="https://c6.y.qq.com/base/fcgi-bin/u?__=vsjSrLy8qI7U" target="_blank" rel="noopener">去完成</a>
-                </div>
-              </li>
-
-              <li class="routine-item" data-routine-weight="0">
-                <div class="routine-row">
-                  <button class="routine-dot" type="button" data-routine-check="static:taotao" aria-label="打卡：成为桃桃鉴定官" aria-pressed="false"></button>
-                  <span class="routine-name">成为桃桃鉴定官</span>
-                  <button class="routine-cta" type="button" data-routine-images='[{"src":"./assets/taotao-guide.jpg","alt":"桃桃鉴定官完整教程长图","label":"桃桃鉴定官 · 教程长图"},{"src":"./assets/taotao-group-qr.jpg","alt":"刘耀文0923星际勘测器群聊二维码","label":"扫码进群 · 刘耀文0923星际勘测器"}]' data-routine-title="桃桃鉴定官 · 教程与进群" aria-haspopup="dialog">查看教程</button>
-                </div>
-              </li>
-
-            </ul>
+            <ul class="routine-list" id="routineList"></ul>
           </section>
         </div>
 
