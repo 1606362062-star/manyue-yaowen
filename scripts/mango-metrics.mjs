@@ -207,6 +207,12 @@ function isoDay(value) {
 function episodePageUrl(vid) {
   return `https://www.mgtv.com/b/${ALBUM_ID}/${vid}.html`;
 }
+function mediaCover(it) {
+  const src = String((it && (it.image || it.pic || it.cover || it.img || it.poster || '')) || '').trim();
+  const hitv = src.match(/^(https?:\/\/[^/]*hitv\.com[^?#]+?\.(?:jpe?g|png|webp))(?:_\d+x\d+\.(?:jpe?g|png|webp)|_\d+)?(?:[?#].*)?$/i);
+  if (hitv) return hitv[1] + '?x-oss-process=image/resize,w_360';
+  return /^https?:\/\//i.test(src) ? src : '';
+}
 function clipItem(it, group, label) {
   return {
     key: String(it.video_id),
@@ -216,6 +222,7 @@ function clipItem(it, group, label) {
     label,
     title: String(it.t1 || label || ''),
     pageUrl: episodePageUrl(it.video_id),
+    cover: mediaCover(it),
     durationSec: parseDuration(it.time),
     date: isoDay(it.t2),
     danmaku: null,
@@ -266,6 +273,7 @@ async function collectCatalog() {
         duration: parseDuration(it.time),
         rank,
         date: isoDay(it.t2),
+        cover: mediaCover(it),
         pageUrl: episodePageUrl(it.video_id)
       });
       continue;
@@ -461,6 +469,7 @@ async function collectEpisode(ep, prevItem) {
     label: episodeLabel(ep.title),
     title: ep.title,
     pageUrl: ep.pageUrl,
+    cover: ep.cover || '',
     durationSec: ep.duration,
     date: ep.date || '',
     ...metrics

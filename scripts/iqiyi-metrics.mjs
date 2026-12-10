@@ -224,7 +224,8 @@ function collectEpisodes(data) {
               tvid,
               title: ep.short_display_name || ep.title || '',
               order: Number(ep.album_order) || 0,
-              contentType: Number(ep.content_type)
+              contentType: Number(ep.content_type),
+              cover: mediaCover(ep)
             });
           }
         }
@@ -233,12 +234,16 @@ function collectEpisodes(data) {
   }
   return rows;
 }
+function mediaCover(it) {
+  const src = String((it && (it.image_url || it.image || it.pic || it.cover || it.img || it.poster || '')) || '').trim();
+  return /^https?:\/\//i.test(src) ? src : '';
+}
 function prevuesOf(album) {
   return (album.prevues || []).map((p) => {
     const title = String(p.title || '').trim();
     const tvid = ((p.playUrl || '').match(/tvid=(\d+)/) || [])[1] || '';
     const durationSec = Number(p.duration) > 0 ? Math.round(Number(p.duration) / 1000) : 0;
-    return { tvid, title, durationSec };
+    return { tvid, title, durationSec, cover: mediaCover(p) };
   }).filter((p) => p.tvid);
 }
 function clipLabel(title) {
@@ -270,7 +275,7 @@ function buildCandidates(album, baseRows) {
     return actual.slice(-MAX_ITEMS).reverse().map((row, index) => {
       const match = String(row.title || '').match(/第\s*(\d+)\s*期/);
       const label = match ? '第' + match[1] + '期' : '正片 ' + (index + 1);
-      return { tvid: row.tvid, kind: 'episode', label, title: row.title, pageUrl: ALBUM_URL };
+      return { tvid: row.tvid, kind: 'episode', label, title: row.title, cover: row.cover || '', pageUrl: ALBUM_URL };
     });
   }
 
@@ -289,6 +294,7 @@ function buildCandidates(album, baseRows) {
       label: clipLabel(prevue.title),
       title: prevue.title,
       durationSec: prevue.durationSec || 0,
+      cover: prevue.cover || '',
       pageUrl: ALBUM_URL
     });
   }
@@ -507,6 +513,7 @@ async function collectCandidate(candidate, prevItem) {
     group: candidate.group || '',
     label: candidate.label,
     title: candidate.title,
+    cover: candidate.cover || '',
     pageUrl: candidate.pageUrl,
     danmaku: prev ? asNumber(prev.danmaku) : null,
     comments: prev ? asNumber(prev.comments) : null,

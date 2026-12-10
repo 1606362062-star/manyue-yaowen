@@ -958,7 +958,7 @@
   .view > .calendar-section,
   .view > .letters-section,
   .view > .tasks-section { margin-top: 0; }
-  .narrow { width: 100%; max-width: 780px; margin: 0 auto; }
+  .narrow { width: 100%; max-width: 780px; min-width: 0; margin: 0 auto; }
   .view .section-head { margin-bottom: 0; }
 
   .tabbar {
@@ -3258,7 +3258,7 @@
   body.theme-b .goal-episode { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; color: #8b8e93; font-size: 10.5px; line-height: 1.5; }
   body.theme-b .goal-episode select { flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 3px 7px; border: 1px solid rgba(198, 200, 204, .8); border-radius: 8px; background: rgba(255, 255, 255, .78); color: #3c3f43; font-size: 11px; }
   /* 爱奇艺内容浏览：分组胶囊 + 横滑卡片 */
-  body.theme-b .goal-browser { margin-top: 10px; padding: 10px 10px 9px; border: 1px solid rgba(255, 255, 255, .82); border-radius: 14px; background: linear-gradient(180deg, rgba(247, 247, 248, .92), rgba(241, 242, 243, .9)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9); }
+  body.theme-b .goal-browser { min-width: 0; margin-top: 10px; padding: 10px 10px 9px; border: 1px solid rgba(255, 255, 255, .82); border-radius: 14px; background: linear-gradient(180deg, rgba(247, 247, 248, .92), rgba(241, 242, 243, .9)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9); }
   body.theme-b .goal-browser-tabs { display: flex; align-items: center; gap: 7px; overflow-x: auto; scrollbar-width: none; }
   body.theme-b .goal-browser-tabs::-webkit-scrollbar { display: none; }
   body.theme-b .goal-browser-tab { flex: none; padding: 4px 12px; border: 0; border-radius: 999px; background: rgba(34, 36, 39, .05); color: #5d6064; font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.5; cursor: pointer; transition: background .16s ease, color .16s ease; }
@@ -3273,10 +3273,18 @@
   }
   body.theme-b .goal-browser-kicker { display: block; margin-bottom: 3px; color: #8a8e93; font-size: 10.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.theme-b .goal-browser-title { display: block; font-size: 13px; line-height: 1.45; }
-  body.theme-b .goal-browser-rail { display: flex; gap: 8px; margin-top: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  body.theme-b .goal-browser-rail { min-width: 0; display: flex; gap: 8px; margin-top: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   body.theme-b .goal-browser-rail::-webkit-scrollbar { display: none; }
-  body.theme-b .goal-browser-card { position: relative; flex: 0 0 calc((100% - 8px) / 2); min-height: 66px; padding: 10px 11px; border: 1px solid rgba(34, 36, 39, .07); border-radius: 10px; background: #fff; color: #222427; text-align: left; font-family: inherit; cursor: pointer; scroll-snap-align: start; box-shadow: 0 1px 2px rgba(40, 42, 46, .03); transition: border-color .16s ease, box-shadow .16s ease; }
-  body.theme-b .goal-browser-rail.is-single .goal-browser-card { flex-basis: 100%; }
+  body.theme-b .goal-browser-item { position: relative; flex: 0 0 auto; max-width: 100%; scroll-snap-align: start; }
+  body.theme-b .goal-browser-card { display: block; width: auto; max-width: 100%; min-width: 104px; min-height: 54px; padding: 9px 11px; border: 1px solid rgba(34, 36, 39, .07); border-radius: 10px; background: #fff; color: #222427; text-align: left; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(40, 42, 46, .03); transition: border-color .16s ease, box-shadow .16s ease; }
+  body.theme-b .goal-browser-item.has-jump .goal-browser-card { padding-right: 33px; }
+  body.theme-b .goal-browser-item.has-cover .goal-browser-card { padding-right: 11px; }
+  body.theme-b .goal-browser-item.has-cover .goal-browser-jump { background: rgba(255, 255, 255, .9); color: #3c3f43; box-shadow: 0 1px 4px rgba(20, 21, 24, .16); }
+  body.theme-b .goal-browser-item.has-cover { min-width: 152px; }
+  body.theme-b .goal-browser-cover { display: block; width: 100%; height: 76px; margin: 0 0 7px; border-radius: 7px; background: #eef0f2; object-fit: cover; }
+  body.theme-b .goal-browser-jump { position: absolute; top: 7px; right: 7px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(34, 36, 39, .06); color: #5d6064; font-size: 10px; line-height: 1; text-decoration: none; }
+  body.theme-b .goal-browser-jump:hover,
+  body.theme-b .goal-browser-jump:focus-visible { background: #2f3236; color: #fff; }
   body.theme-b .goal-browser-card:hover { border-color: rgba(34, 36, 39, .18); }
   body.theme-b .goal-browser-card.is-selected { border-color: #2a2c30; box-shadow: 0 4px 12px rgba(42, 44, 48, .12); }
   body.theme-b .goal-browser-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; font-weight: 500; line-height: 1.55; letter-spacing: .01em; }
@@ -5366,6 +5374,10 @@
     if (latest) return { group: metricGroup(latest.item.ep), item: latest.item };
     return { group: 'main', item: null };
   }
+  function goalEpisodeCover(ep) {
+    var src = ep && (ep.cover || ep.pic || ep.image || ep.img || ep.poster || '');
+    return /^https?:\/\//i.test(String(src)) ? String(src) : '';
+  }
   function goalBrowserHtml(goal, metric, eps, picked) {
     var groupKeys = metricBrowserGroups(metric);
     var labels = metricBrowserLabels(metric);
@@ -5385,12 +5397,18 @@
       var on = item.index === selectedIndex;
       var parts = goalCardParts(ep);
       var title = goalTitleHasFocus(ep) ? (ep.title || ep.label || ('第 ' + (item.index + 1) + ' 期')) : (ep.label || ep.title || ('第 ' + (item.index + 1) + ' 期'));
-      return '<button type="button" class="goal-browser-card' + (on ? ' is-selected' : '') + '"' +
+      var cover = goalEpisodeCover(ep);
+      var jump = /^https?:\/\//i.test(String(ep.pageUrl || '')) ? String(ep.pageUrl) : '';
+      return '<div class="goal-browser-item' + (jump ? ' has-jump' : '') + (cover ? ' has-cover' : '') + '">' +
+        '<button type="button" class="goal-browser-card' + (on ? ' is-selected' : '') + '"' +
         ' data-goal-pick="' + esc(goal.metric) + '" data-goal-key="' + esc(episodeKey(ep, item.index)) + '"' +
         ' data-group="' + active + '" role="option" aria-selected="' + (on ? 'true' : 'false') + '"' +
         ' title="' + esc(title) + '">' +
+        (cover ? '<img class="goal-browser-cover" src="' + esc(cover) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
         (parts.kicker ? '<span class="goal-browser-kicker">' + esc(parts.kicker) + '</span>' : '') +
-        '<span class="goal-browser-title">' + esc(parts.topic) + '</span></button>';
+        '<span class="goal-browser-title">' + esc(parts.topic) + '</span></button>' +
+        (jump ? '<a class="goal-browser-jump" href="' + esc(jump) + '" target="_blank" rel="noopener" title="打开节目页" aria-label="打开节目页">↗</a>' : '') +
+        '</div>';
     }).join('') : '<div class="goal-browser-empty">这组还没有上线内容</div>';
     var groupHint = metric && metric.browserHints && metric.browserHints[active]
       ? String(metric.browserHints[active])
