@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * 微博「实时上升热点」快照。
+ * 微博「实时上升热点」+「文娱热搜」快照。
  *
- * 只读 m.weibo.cn 的公开热搜接口（匿名访客身份），取实时热搜卡片里的
- * 「实时上升热点」分组，输出 rising-hot.json 给页面直接渲染。
+ * 只读 m.weibo.cn 的公开热搜接口（匿名访客身份），一次请求取实时热搜卡片里的
+ * 「实时上升热点」「文娱热搜」两个分组，分别输出 rising-hot.json、weibo-ent.json。
  *
  * 不登录、不付费、不绕风控；抓不到就保留旧文件，绝不补数。
  *
@@ -17,6 +17,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const OUT = path.resolve(ROOT, 'rising-hot.json');
+const OUT_ENT = path.resolve(ROOT, 'weibo-ent.json');
 const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
@@ -108,7 +109,7 @@ function formatHeat(value) {
   return String(value);
 }
 
-async function fetchBoard(jar) {
+async function fetchBoards(jar) {
   let lastError = '';
   for (let attempt = 1; attempt <= 2; attempt++) {
     let res;
@@ -126,14 +127,18 @@ async function fetchBoard(jar) {
       await sleep(2000 * attempt);
       continue;
     }
-    log('rising API HTTP', res.status, 'attempt=' + attempt);
+    log('hot boards API HTTP', res.status, 'attempt=' + attempt);
     if (res.status !== 200) { lastError = 'HTTP ' + res.status; await sleep(1500 * attempt); continue; }
     let json;
     try { json = await res.json(); } catch (e) { lastError = 'JSON parse failed'; await sleep(1500); continue; }
     const cards = (json && json.data && json.data.cards) || [];
-    const card = cards.find((c) => c && String(c.title || '').includes('实时上升热点'));
-    if (!card || !Array.isArray(card.card_group)) { lastError = '实时上升热点分组缺失'; await sleep(1200); continue; }
-    return card.card_group;
+    const risingCard = cards.find((c) => c && String(c.title || '').includes('实时上升热点'));
+    if (!risingCard || !Array.isArray(risingCard.card_group)) { lastError = '实时上升热点分组缺失'; await sleep(1200); continue; }
+    // 文娱热搜分组的首行是一条带 title 的入口，正文行才有 desc。
+    const entCard = cards.find((c) => c && Array.isArray(c.card_group) &&
+      c.card_group.some((row) => /文娱热搜|文娱榜|娱乐榜/.test(String((row && row.title) || ''))));
+    const ent = entCard ? entCard.card_group.filter((row) => row && row.desc) : [];
+    return { rising: risingCard.card_group, ent };
   }
   throw new Error(lastError || 'unknown');
 }
@@ -157,14 +162,34 @@ function buildItems(group) {
   return items;
 }
 
+function buildEntItems(group) {
+  const items = [];
+  for (const row of group) {
+    const word = cleanWord(row && (row.desc || row.word));
+    if (!word || word.includes('查看更多')) continue;
+    const raw = row.desc_extr;
+    const heat = typeof raw === 'number' && Number.isFinite(raw) ? raw : null;
+    items.push({
+      rank: items.length + 1,
+      word,
+      heat,
+      heat_text: heat === null ? (typeof raw === 'string' && raw ? raw : null) : formatHeat(heat),
+      scheme: row.scheme || ''
+    });
+    if (items.length >= 20) break;
+  }
+  return items;
+}
+
 async function main() {
   const jar = await createVisitorSession().catch(async (e) => {
     log('session failed, retry once:', e.message);
     return createVisitorSession();
   });
-  const group = await fetchBoard(jar);
-  const items = buildItems(group);
+  const boards = await fetchBoards(jar);
+  const items = buildItems(boards.rising);
   if (!items.length) throw new Error('实时上升热点为空');
+  const entItems = buildEntItems(boards.ent);
 
   const payload = {
     meta: {
@@ -190,9 +215,28 @@ async function main() {
 
   fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n');
   console.log('rising hot snapshot written:', OUT, 'total=' + items.length);
+
+  if (entItems.length) {
+    const entPayload = {
+      meta: {
+        checked_at: payload.meta.checked_at,
+        source: '微博文娱热搜',
+        source_url: 'https://s.weibo.com/top/summary?cate=entertainment',
+        method: 'public_visitor_session',
+        status: 'ok',
+        total: entItems.length,
+        note: '文娱榜顺序即名次；热度来自接口 desc_extr。'
+      },
+      items: entItems
+    };
+    fs.writeFileSync(OUT_ENT, JSON.stringify(entPayload, null, 2) + '\n');
+    console.log('weibo ent snapshot written:', OUT_ENT, 'total=' + entItems.length);
+  } else {
+    console.error('weibo ent board missing; keep existing weibo-ent.json');
+  }
 }
 
 main().catch((e) => {
-  console.error('rising hot fetch failed (' + ((e && e.message) || e) + '); keep existing rising-hot.json');
+  console.error('weibo hot fetch failed (' + ((e && e.message) || e) + '); keep existing rising-hot.json / weibo-ent.json');
   process.exitCode = 0;
 });
