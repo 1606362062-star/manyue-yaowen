@@ -567,6 +567,8 @@
   .routine-item.is-active .routine-dot { border-color: var(--pink-ink); box-shadow: 0 0 0 3px var(--pink-soft); }
   .routine-item.is-done .routine-dot { border-color: var(--pink-ink); background: var(--pink-ink); box-shadow: none; }
   .routine-item.is-done .routine-dot::after { display: block; }
+  .routine-dot.is-static { border-color:#d2d5da; cursor:default; }
+  .routine-dot.is-static::after { content:""; display:block; width:4px; height:4px; margin:0; border:0; border-radius:50%; background:#c6cacf; transform:none; }
   .routine-name { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--site-fg); cursor: pointer; }
   .routine-cta { flex: none; padding: 3px 9px; border: 1px solid var(--site-border); border-radius: 999px; background: #fff; color: var(--pink-ink); font: inherit; font-size: 9.5px; line-height: 1.7; white-space: nowrap; text-decoration: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
   .routine-cta:hover { border-color: #e7b8c5; background: var(--pink-soft); }
@@ -3241,6 +3243,9 @@
   body.theme-b .goal-task-text { color: #3c3f43; font-size: 12px; line-height: 1.5; }
   body.theme-b .goal-task-text.is-bold { font-weight: 700; }
   body.theme-b .goal-task-text.is-red { color: #b23a3a; }
+  body.theme-b .goal-task-check.is-static { cursor: default; }
+  body.theme-b .goal-task-dot { flex: none; width: 17px; height: 17px; display: inline-flex; align-items: center; justify-content: center; }
+  body.theme-b .goal-task-dot::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #c6cacf; }
   body.theme-b .goal-task-check input:checked + .goal-task-text { color: #b3b7bc; text-decoration: line-through; text-decoration-color: #dcdfe4; }
   body.theme-b .goal-task-actions { flex: none; display: flex; align-items: center; gap: 7px; }
   body.theme-b .goal-task-actions a,
@@ -4530,6 +4535,7 @@
           <label class="goal-admin-check"><input type="checkbox" id="goalTaskBold" /> 标题加粗</label>
           <label class="goal-admin-check"><input type="checkbox" id="goalTaskRed" /> 标题标红</label>
         </div>
+        <label class="goal-admin-check"><input type="checkbox" id="goalTaskCheckin" checked /> 可打卡（显示勾选并计入今日任务）</label>
         <label class="goal-admin-check"><input type="checkbox" id="goalTaskActive" checked /> 立即上架</label>
         <div class="anti-form-actions">
           <button class="btn btn-primary" type="submit" id="goalTaskSubmitBtn">保存任务</button>
@@ -4681,7 +4687,7 @@
       goalsCache.goals.forEach(function (goal) {
         if (!goal || !goal.id) return;
         (Array.isArray(goal.tasks) ? goal.tasks : []).forEach(function (task) {
-          if (!task || !task.id || !task.label) return;
+          if (!task || !task.id || !task.label || task.checkin === false) return;
           var key = goalTaskKey(goal, task.id);
           if (seen[key]) return;
           seen[key] = 1;
@@ -4691,6 +4697,7 @@
         if (Array.isArray(goalDbRows)) {
           goalDbRows.forEach(function (row) {
             if (!row || row.goal_id !== goal.id || !row.title) return;
+            if (row.is_checkin === false) return;
             if (!goalDbVisible(row)) return;
             var key = goalTaskKey(goal, 'db:' + row.id);
             if (seen[key]) return;
@@ -5960,6 +5967,7 @@
       steps: steps,
       bold: row.is_bold === true,
       red: row.is_red === true,
+      checkin: row.is_checkin !== false,
       badge: goalDbWindowLabel(row) === '长期' ? '' : '限时',
       badgeTitle: goalDbWindowLabel(row) === '长期' ? '' : goalDbWindowLabel(row)
     };
@@ -6045,10 +6053,15 @@
   function goalTaskHtml(goal, tasks) {
     var map = loadGoalTasks();
     var done = 0;
+    var checkinTotal = 0;
     var items = tasks.map(function (task) {
       var key = goalTaskKey(goal, task.id);
-      var checked = !!map[key];
-      if (checked) done++;
+      var checkin = task.checkin !== false;
+      var checked = checkin && !!map[key];
+      if (checkin) {
+        checkinTotal++;
+        if (checked) done++;
+      }
       var actions = '';
       if (/^https?:\/\//i.test(String(task.jump || ''))) {
         actions += '<a href="' + esc(String(task.jump)) + '" target="_blank" rel="noopener">' + esc(task.action || '去这里') + '</a>';
@@ -6062,15 +6075,19 @@
       if (steps.length) {
         actions += '<button type="button" class="goal-task-how" aria-expanded="false">怎么做</button>';
       }
-      return '<li class="goal-task">' +
+      var text = '<span class="goal-task-text' + (task.bold ? ' is-bold' : '') + (task.red ? ' is-red' : '') + '">' + esc(task.label) + (task.badge ? '<span class="goal-task-badge" title="' + esc(task.badgeTitle || '') + '">' + esc(task.badge) + '</span>' : '') + '</span>';
+      var check = checkin
+        ? '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '>' + text + '</label>'
+        : '<span class="goal-task-check is-static"><span class="goal-task-dot" aria-hidden="true"></span>' + text + '</span>';
+      return '<li class="goal-task' + (checkin ? '' : ' is-readonly') + '">' +
         '<div class="goal-task-main">' +
-        '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '><span class="goal-task-text' + (task.bold ? ' is-bold' : '') + (task.red ? ' is-red' : '') + '">' + esc(task.label) + (task.badge ? '<span class="goal-task-badge" title="' + esc(task.badgeTitle || '') + '">' + esc(task.badge) + '</span>' : '') + '</span></label>' +
+        check +
         (actions ? '<span class="goal-task-actions">' + actions + '</span>' : '') +
         '</div>' +
         (steps.length ? '<div class="goal-task-steps" hidden><ol>' + steps.map(function (step) { return '<li>' + esc(step) + '</li>'; }).join('') + '</ol></div>' : '') +
         '</li>';
     }).join('');
-    var count = tasks.length ? '<span class="goal-tasks-count">' + done + ' / ' + tasks.length + '</span>' : '';
+    var count = checkinTotal ? '<span class="goal-tasks-count">' + done + ' / ' + checkinTotal + '</span>' : '';
     var list = tasks.length
       ? '<ul class="goal-task-list">' + items + '</ul>'
       : '<p class="goal-task-empty">任务还在整理，先看看最新内容。</p>';
@@ -6267,7 +6284,9 @@
         var windowText = goalDbWindowLabel(row);
         return '<li class="routine-item routine-item-dynamic" data-routine-db-id="' + esc(String(row.id || '')) + '" data-routine-weight="' + (Number(row.sort_order) || 0) + '">' +
           '<div class="routine-row">' +
-          '<button class="routine-dot" type="button" data-routine-check="db:' + esc(String(row.id || '')) + '" aria-label="打卡：' + esc(String(row.title || '')) + '" aria-pressed="false"></button>' +
+          (row.is_checkin === false
+            ? '<span class="routine-dot is-static" aria-hidden="true"></span>'
+            : '<button class="routine-dot" type="button" data-routine-check="db:' + esc(String(row.id || '')) + '" aria-label="打卡：' + esc(String(row.title || '')) + '" aria-pressed="false"></button>') +
           '<span class="routine-name' + (row.is_bold === true ? ' is-bold' : '') + (row.is_red === true ? ' is-red' : '') + '">' + esc(String(row.title || '')) + '</span>' +
           (url ? '<a class="routine-cta" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(String(row.action_label || '去完成')) + '</a>' : '') +
           '</div>' +
@@ -9448,7 +9467,8 @@
       var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
       var meta = (GOAL_GOAL_LABELS[row.goal_id] || row.goal_id || '未分组') +
         ' · 排序 ' + (Number(row.sort_order) || 0) + ' · ' + goalDbWindowLabel(row) +
-        (row.is_bold === true ? ' · 加粗' : '') + (row.is_red === true ? ' · 标红' : '');
+        (row.is_bold === true ? ' · 加粗' : '') + (row.is_red === true ? ' · 标红' : '') +
+        (row.is_checkin === false ? ' · 不打卡' : '');
       return '<article class="goal-admin-item' + (row.active === false ? ' is-off' : '') + '" data-goal-row="' + esc(id) + '">' +
         '<div class="goal-admin-item-top"><strong>' + esc(String(row.title || '未命名任务')) +
           '</strong><span class="goal-admin-state ' + state.kind + '">' + state.label + '</span></div>' +
@@ -9469,6 +9489,7 @@
     if (goalAdminEl('goalTaskGoal')) goalAdminEl('goalTaskGoal').value = 'ssbx';
     if (goalAdminEl('goalTaskSort')) goalAdminEl('goalTaskSort').value = '100';
     if (goalAdminEl('goalTaskActive')) goalAdminEl('goalTaskActive').checked = true;
+    if (goalAdminEl('goalTaskCheckin')) goalAdminEl('goalTaskCheckin').checked = true;
     if (goalAdminEl('goalTaskBold')) goalAdminEl('goalTaskBold').checked = false;
     if (goalAdminEl('goalTaskRed')) goalAdminEl('goalTaskRed').checked = false;
     var btn = goalAdminEl('goalTaskSubmitBtn');
@@ -9489,6 +9510,7 @@
     if (goalAdminEl('goalTaskEnd')) goalAdminEl('goalTaskEnd').value = antiLocalValue(row.ends_at);
     if (goalAdminEl('goalTaskSort')) goalAdminEl('goalTaskSort').value = String(Number(row.sort_order) || 0);
     if (goalAdminEl('goalTaskActive')) goalAdminEl('goalTaskActive').checked = row.active !== false;
+    if (goalAdminEl('goalTaskCheckin')) goalAdminEl('goalTaskCheckin').checked = row.is_checkin !== false;
     if (goalAdminEl('goalTaskBold')) goalAdminEl('goalTaskBold').checked = row.is_bold === true;
     if (goalAdminEl('goalTaskRed')) goalAdminEl('goalTaskRed').checked = row.is_red === true;
     var btn = goalAdminEl('goalTaskSubmitBtn');
@@ -9704,8 +9726,10 @@
         };
         payload.is_bold = !!(goalAdminEl('goalTaskBold') || {}).checked;
         payload.is_red = !!(goalAdminEl('goalTaskRed') || {}).checked;
+        payload.is_checkin = !!(goalAdminEl('goalTaskCheckin') || {}).checked;
         var isEdit = !!goalEditingId;
         var endpoint = GOAL_TASKS_URL + (isEdit ? '?id=eq.' + encodeURIComponent(goalEditingId) : '');
+        var checkinDropped = false;
         var styleDropped = false;
         function sendTask(body) {
           return fetch(endpoint, {
@@ -9723,17 +9747,24 @@
           });
         }
         sendTask(payload).catch(function (error) {
-          if (!/is_bold|is_red|PGRST204|column .* does not exist/i.test(String(error && error.message || ''))) throw error;
-          styleDropped = true;
-          var legacy = Object.assign({}, payload);
-          delete legacy.is_bold;
-          delete legacy.is_red;
-          return sendTask(legacy);
+          if (!/is_checkin|is_bold|is_red|PGRST204|column .* does not exist/i.test(String(error && error.message || ''))) throw error;
+          checkinDropped = true;
+          var withoutCheckin = Object.assign({}, payload);
+          delete withoutCheckin.is_checkin;
+          return sendTask(withoutCheckin).catch(function (error2) {
+            if (!/is_bold|is_red|PGRST204|column .* does not exist/i.test(String(error2 && error2.message || ''))) throw error2;
+            styleDropped = true;
+            var legacy = Object.assign({}, withoutCheckin);
+            delete legacy.is_bold;
+            delete legacy.is_red;
+            return sendTask(legacy);
+          });
         }).then(function () {
           goalAdminResetForm();
-          goalAdminStatus(styleDropped
-            ? '已保存，前台已刷新；加粗/标红需先执行最新迁移 SQL。'
-            : (isEdit ? '修改已保存，前台已刷新。' : '任务已发布，前台已刷新。'), 'ok');
+          var note = '';
+          if (styleDropped) note = '；加粗/标红/可打卡需先执行最新迁移 SQL';
+          else if (checkinDropped) note = '；可打卡设置需先执行最新迁移 SQL';
+          goalAdminStatus((isEdit ? '修改已保存，前台已刷新' : '任务已发布，前台已刷新') + note + '。', 'ok');
           return loadGoalDbTasks();
         }).catch(function (error) {
           goalAdminStatus(error && error.message ? error.message : '操作失败，请稍后再试。', 'err');
