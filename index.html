@@ -3451,11 +3451,14 @@
   .xh-mini-value { display: block; margin-top: 1px; color: #2a2c30; font-size: 15px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .xh-mini-value.is-empty { color: #b9bcc1; font-weight: 400; }
 
-  .xh-dates { display: flex; gap: 6px; overflow-x: auto; margin: 0 -2px; padding: 1px 2px 5px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .xh-dates::-webkit-scrollbar { display: none; }
-  .xh-date { flex: 0 0 auto; padding: 4px 9px; border: 1px solid rgba(198, 200, 204, .75); border-radius: 999px; background: rgba(255, 255, 255, .55); color: #6f7277; font-family: inherit; font-size: 9px; line-height: 1.6; white-space: nowrap; cursor: pointer; -webkit-appearance: none; appearance: none; }
-  .xh-date.is-active { border-color: #2b2e33; background: #2b2e33; color: #fff; }
-  .xh-date:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
+  .xh-datebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 1px 0 8px; }
+  .xh-datepick { display: inline-flex; align-items: center; gap: 6px; min-height: 27px; padding: 2px 9px; border: 1px solid rgba(198, 200, 204, .8); border-radius: 10px; background: rgba(255, 255, 255, .66); color: #3c3f43; }
+  .xh-datepick:focus-within { border-color: #8b8e93; background: #fff; }
+  .xh-datepick svg { width: 13px; height: 13px; flex: none; color: #6f7277; }
+  .xh-datepick input { width: 112px; min-width: 0; border: 0; padding: 0; background: transparent; color: inherit; font-family: inherit; font-size: 10px; line-height: 1.6; }
+  .xh-datepick input:focus { outline: 0; }
+  .xh-datepick input::-webkit-calendar-picker-indicator { opacity: 0; cursor: pointer; }
+  .xh-datehint { color: #9a9da2; font-size: 9px; line-height: 1.5; white-space: nowrap; }
 
   .xh-switch { display: inline-flex; align-items: center; gap: 5px; color: #8b8e93; font-size: 8.5px; line-height: 1.5; cursor: pointer; user-select: none; -webkit-user-select: none; }
   .xh-switch input { position: absolute; width: 0; height: 0; opacity: 0; }
@@ -4756,6 +4759,12 @@
     if (key === xhDayAdd(xhTodayKey(), -1)) return '昨天 ' + md;
     return md + ' 周' + xhWeekday(key);
   }
+  function xhDayFull(key) {
+    var start = xhDayStart(key);
+    if (!isFinite(start)) return key || '';
+    var d = new Date(start + 8 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + heatPad(d.getUTCMonth() + 1) + '-' + heatPad(d.getUTCDate()) + ' 周' + xhWeekday(key);
+  }
   function xhParsePoints(metric) {
     var list = metric && Array.isArray(metric.heatHistory) ? metric.heatHistory : [];
     var out = [];
@@ -4809,26 +4818,21 @@
     var n = Math.round(Number(delta));
     return { text: (n > 0 ? '+' : '') + xhNum(n), cls: n > 0 ? 'is-up' : (n < 0 ? 'is-down' : '') };
   }
-  function xhStats(all) {
-    var todayKey = xhTodayKey();
-    var latest = xhLast(all);
-    var todayPts = xhDayPoints(all, todayKey);
-    var yPts = xhDayPoints(all, xhDayAdd(todayKey, -1));
+  function xhStats(all, selected) {
+    var selPts = xhDayPoints(all, selected);
+    var prevPts = xhDayPoints(all, xhDayAdd(selected, -1));
+    var latest = xhLast(selPts);
     var delta = null;
     var deltaFrom = null;
     if (latest) {
-      var latestKey = xhDayKey(latest.t);
-      var prevPts = xhDayPoints(all, xhDayAdd(latestKey, -1));
-      var start = xhDayStart(latestKey);
-      var minute = (latest.t - start) / 60000;
-      var match = xhNearestByMinute(prevPts, minute, 10);
+      var match = xhNearestByMinute(prevPts, latest.m, 10);
       if (match) { delta = latest.v - match.v; deltaFrom = match; }
     }
     return {
       current: latest ? latest.v : null,
       latest: latest,
-      todayPeak: xhPeak(todayPts),
-      yesterdayPeak: xhPeak(yPts),
+      selectedPeak: xhPeak(selPts),
+      prevPeak: xhPeak(prevPts),
       historyPeak: xhPeak(all),
       delta: delta,
       deltaFrom: deltaFrom
@@ -5002,7 +5006,7 @@
     var all = xhParsePoints(metrics.ys2);
     var days = xhDays(all);
     var today = xhTodayKey();
-    if (!xhState.selected || days.indexOf(xhState.selected) < 0) {
+    if (!xhState.selected || !isFinite(xhDayStart(xhState.selected)) || xhState.selected > today) {
       if (xhDayPoints(all, today).length) {
         xhState.selected = today;
       } else {
@@ -5013,21 +5017,29 @@
         xhState.selected = pick || today;
       }
     }
-    if (days.indexOf(xhState.selected) < 0) xhState.selected = days[0] || today;
-    var stats = xhStats(all);
+    var minDay = days.length ? days[days.length - 1] : xhState.selected;
+    if (xhState.selected < minDay) xhState.selected = minDay;
+    if (xhState.selected > today) xhState.selected = today;
     var selected = xhState.selected;
+    var stats = xhStats(all, selected);
     var selPts = xhDayPoints(all, selected);
     var prevPts = xhDayPoints(all, xhDayAdd(selected, -1));
     var delta = xhDeltaText(stats.delta);
     var currentText = stats.current === null ? '—' : xhNum(stats.current);
-    var latestText = stats.latest ? heatClock(stats.latest.t, true) : '—';
-    var stale = stats.latest && Date.now() - stats.latest.t > 2 * 3600 * 1000;
+    var stale = !!(selected === today && stats.latest && Date.now() - stats.latest.t > 2 * 3600 * 1000);
     var statusText = stats.latest
-      ? (stale ? '采样停滞 · ' : '更新于 ') + heatClock(stats.latest.t, true)
-      : '暂无采样';
-    var dateChips = days.map(function (key) {
-      return '<button type="button" class="xh-date' + (key === selected ? ' is-active' : '') + '" data-xh-date="' + esc(key) + '" aria-pressed="' + (key === selected ? 'true' : 'false') + '">' + esc(xhDayChip(key)) + '</button>';
-    }).join('');
+      ? (selected === today
+          ? (stale ? '采样停滞 · ' : '更新于 ') + heatClock(stats.latest.t, true)
+          : '所选日截至 ' + heatClock(stats.latest.t, true))
+      : '所选日暂无采样';
+    var datePick =
+      '<div class="xh-datebar">' +
+        '<label class="xh-datepick" aria-label="选择查看日期">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4.8" width="17" height="15.7" rx="2.4"/><path d="M3.5 9.2h17M8 2.8v3.8M16 2.8v3.8"/></svg>' +
+          '<input type="date" id="xhDateInput" value="' + esc(selected) + '" min="' + esc(minDay) + '" max="' + esc(today) + '">' +
+        '</label>' +
+        '<span class="xh-datehint">对比 ' + esc(xhDayShort(xhDayAdd(selected, -1))) + '</span>' +
+      '</div>';
     var trendSeries = [
       { key: 'selected', label: '所选日 ' + xhDayShort(selected), tipLabel: '所选日', color: XH_COLOR_SELECTED, width: 1.8, fill: true, pts: selPts },
       { key: 'prev', label: '前一天 ' + xhDayShort(xhDayAdd(selected, -1)), tipLabel: '前一天', color: XH_COLOR_PREV, width: 1.4, fill: false, pts: prevPts }
@@ -5066,28 +5078,28 @@
         '<div class="xh-card-head"><div><h3>宇宙闪烁请注意2 · 热度看板</h3>' +
           '<p class="xh-card-sub">爱奇艺站内公开热度 · 按实际采样呈现</p></div>' +
           '<span class="xh-status' + (stale ? ' is-stale' : '') + '">' + esc(statusText) + '</span></div>' +
-        '<div class="xh-now"><span class="xh-now-label">当前热度</span>' +
+        '<div class="xh-now"><span class="xh-now-label">' + (selected === today ? '当前热度' : '所选日最新') + '</span>' +
           '<div class="xh-now-value' + (stats.current === null ? ' is-empty' : '') + '">' + currentText + '</div>' +
-          '<div class="xh-now-delta"><span>较昨日同期 <b class="' + delta.cls + '">' + delta.text + '</b></span>' +
+          '<div class="xh-now-delta"><span>较前一日同期 <b class="' + delta.cls + '">' + delta.text + '</b></span>' +
             '<span class="xh-captured">' + esc(stats.latest ? heatClock(stats.latest.t, true) : '—') + '</span></div></div>' +
         '<div class="xh-mini">' +
-          '<div class="xh-mini-item"><span class="xh-mini-label">昨日峰值</span><span class="xh-mini-value' + (stats.yesterdayPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.yesterdayPeak) + '</span></div>' +
-          '<div class="xh-mini-item"><span class="xh-mini-label">今日峰值</span><span class="xh-mini-value' + (stats.todayPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.todayPeak) + '</span></div>' +
+          '<div class="xh-mini-item"><span class="xh-mini-label">' + esc(xhDayShort(xhDayAdd(selected, -1))) + ' 峰值</span><span class="xh-mini-value' + (stats.prevPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.prevPeak) + '</span></div>' +
+          '<div class="xh-mini-item"><span class="xh-mini-label">' + esc(xhDayShort(selected)) + ' 峰值</span><span class="xh-mini-value' + (stats.selectedPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.selectedPeak) + '</span></div>' +
           '<div class="xh-mini-item"><span class="xh-mini-label">历史峰值</span><span class="xh-mini-value' + (stats.historyPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.historyPeak) + '</span></div>' +
         '</div>' +
         '<p class="xh-note">同期差值匹配前一日 ±10 分钟内最近采样；历史峰值按当前保留的采样计算；无匹配显示「—」，不做估算。</p>' +
       '</section>' +
       '<section class="card xh-card xh-trend">' +
-        '<div class="xh-card-head"><div><h4>日内走势</h4><p class="xh-card-sub">所选日对比前一天</p></div>' +
+        '<div class="xh-card-head"><div><h4>日内走势</h4><p class="xh-card-sub">' + esc(xhDayShort(selected)) + ' 对比 ' + esc(xhDayShort(xhDayAdd(selected, -1))) + '</p></div>' +
           '<label class="xh-switch"><input type="checkbox" id="xhGridToggle"' + (xhState.grid ? ' checked' : '') + '><span class="xh-switch-track"></span>网格线</label></div>' +
-        '<div class="xh-dates" role="group" aria-label="选择日期">' + dateChips + '</div>' +
+        datePick +
         xhSeriesLegend(trendSeries) +
         (trendChart ? '<div class="xh-chart">' + trendChart + '<div class="xh-tip" role="status" hidden></div></div>' : trendEmpty) +
         insuff +
         '<p class="xh-note">断点处不连线，按实际采样间隔呈现；当前约 25–40 分钟一个点，正片期建议 5–15 分钟（需调整采集工作流）。</p>' +
       '</section>' +
       '<section class="card xh-card xh-detail">' +
-        '<div class="xh-card-head"><div><h4>每日明细</h4><p class="xh-card-sub">' + esc(xhDayChip(selected)) + ' · ' + selPts.length + ' 个采样</p></div>' +
+        '<div class="xh-card-head"><div><h4>每日明细</h4><p class="xh-card-sub">' + esc(xhDayFull(selected)) + ' · ' + selPts.length + ' 个采样</p></div>' +
           '<button type="button" class="xh-compare' + (xhState.compare ? ' is-on' : '') + '" id="xhCompareBtn" aria-pressed="' + (xhState.compare ? 'true' : 'false') + '">与前一日对比</button></div>' +
         '<div class="xh-table-wrap"><table class="xh-table"><thead><tr><th>时间</th><th>热度值</th><th>相邻时刻变化</th>' +
           (xhState.compare ? '<th>同时刻变化</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
@@ -5095,12 +5107,18 @@
           (xhState.compare ? '「同时刻变化」为与前一日 ±10 分钟内最近采样之差，无匹配显示「—」。' : '') + '</p>' +
       '</section>';
 
-    Array.prototype.forEach.call(board.querySelectorAll('[data-xh-date]'), function (btn) {
-      btn.addEventListener('click', function () {
-        xhState.selected = btn.getAttribute('data-xh-date');
+    var dateInput = document.getElementById('xhDateInput');
+    if (dateInput) {
+      dateInput.addEventListener('change', function () {
+        var value = String(dateInput.value || '');
+        if (!isFinite(xhDayStart(value))) { dateInput.value = selected; return; }
+        if (value > today) value = today;
+        if (value < minDay) value = minDay;
+        dateInput.value = value;
+        xhState.selected = value;
         xhRenderBoard();
       });
-    });
+    }
     var gridToggle = document.getElementById('xhGridToggle');
     if (gridToggle) {
       gridToggle.addEventListener('change', function () {
