@@ -5254,6 +5254,7 @@
     var savedItem = findByKey(all);
     if (savedItem) return { group: metricGroup(savedItem.ep), item: savedItem };
     if (groups.main && groups.main.length) return { group: 'main', item: groups.main[0] };
+    if (groups.press && groups.press.length) return { group: 'press', item: groups.press[0] };
     var latest = null;
     all.forEach(function (item) {
       var t = Date.parse(item.ep && item.ep.capturedAt || '');
