@@ -33,7 +33,7 @@ const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
 const HEAT_KEEP_MS = 3 * 365 * 24 * 60 * 60 * 1000;
 const HEAT_MAX_POINTS = 6000;
 const MAX_DANMAKU_PAGES = 24;
-const MAX_ITEMS = 4;
+const MAX_ITEMS = 8;
 const FOCUS_NAME = '刘耀文';
 // 正片未上线时，只保留刘耀文相关的公开物料；这条是爱奇艺公开的宇闪2路透。
 const FOCUS_FALLBACK = {
@@ -246,6 +246,14 @@ function clipLabel(title) {
   if (/^MV/.test(text)) return 'MV';
   return '节目物料';
 }
+function clipGroup(title) {
+  const text = String(title || '');
+  if (/^第\s*\d+\s*期预告/.test(text)) return 'trailer';
+  if (/^抢先看/.test(text)) return 'preview';
+  if (/^(高能回顾|高光回顾)/.test(text)) return 'recap';
+  if (/^宣传片/.test(text)) return 'promo';
+  return 'material';
+}
 function buildCandidates(album, baseRows) {
   const actual = baseRows.filter((row) => row.contentType === 1);
   if (actual.length) {
@@ -257,24 +265,32 @@ function buildCandidates(album, baseRows) {
     });
   }
 
-  // 没有正片时，物料只看刘耀文：优先用节目页里标题含他名字的公开物料。
+  // 没有正片时：预告片、抢先看、高能回顾、宣传片照常展示；
+  // 只有「物料」分组按刘耀文过滤，避免混入其他嘉宾的路透/侧拍。
   const prevues = prevuesOf(album);
-  const focused = prevues.filter((p) => String(p.title || '').includes(FOCUS_NAME)).slice(0, MAX_ITEMS);
-  const picks = focused.map((p) => ({
-    tvid: p.tvid,
-    kind: 'clip',
-    label: clipLabel(p.title),
-    title: p.title,
-    pageUrl: ALBUM_URL
-  }));
-  if (!picks.length && FOCUS_FALLBACK.tvid) {
+  const picks = [];
+  const seen = new Set();
+  function add(prevue, group) {
+    if (!prevue || !prevue.tvid || seen.has(prevue.tvid) || picks.length >= MAX_ITEMS) return;
+    seen.add(prevue.tvid);
     picks.push({
-      tvid: FOCUS_FALLBACK.tvid,
+      tvid: prevue.tvid,
       kind: 'clip',
-      label: FOCUS_FALLBACK.label,
-      title: FOCUS_FALLBACK.title,
-      pageUrl: FOCUS_FALLBACK.pageUrl
+      group,
+      label: clipLabel(prevue.title),
+      title: prevue.title,
+      pageUrl: ALBUM_URL
     });
+  }
+  ['trailer', 'preview', 'recap', 'promo'].forEach((group) => {
+    add(prevues.find((p) => clipGroup(p.title) === group), group);
+  });
+  prevues
+    .filter((p) => clipGroup(p.title) === 'material' && String(p.title || '').includes(FOCUS_NAME))
+    .slice(0, 2)
+    .forEach((p) => add(p, 'material'));
+  if (!picks.some((p) => p.group === 'material') && FOCUS_FALLBACK.tvid) {
+    add(FOCUS_FALLBACK, 'material');
   }
   return picks;
 }
@@ -454,6 +470,7 @@ async function collectCandidate(candidate, prevItem) {
     key,
     tvId: candidate.tvid,
     kind: candidate.kind,
+    group: candidate.group || '',
     label: candidate.label,
     title: candidate.title,
     pageUrl: candidate.pageUrl,
@@ -555,8 +572,8 @@ async function main() {
     albumId: ALBUM_ID,
     status: 'pending',
     focus: FOCUS_NAME,
-    selectorLabel: '物料 · 刘耀文',
-    note: '正片未上线；物料只保留刘耀文相关公开内容',
+    selectorLabel: '本期内容',
+    note: '正片未上线；预告、抢先看照常展示，物料只保留刘耀文相关公开内容',
     episodes: []
   };
 
@@ -577,10 +594,10 @@ async function main() {
     const hasEpisodes = candidates.some((c) => c.kind === 'episode');
     ys2.status = hasEpisodes ? 'ok' : 'clips_only';
     ys2.focus = hasEpisodes ? '' : FOCUS_NAME;
-    ys2.selectorLabel = hasEpisodes ? '期数' : '物料 · 刘耀文';
+    ys2.selectorLabel = hasEpisodes ? '期数' : '本期内容';
     ys2.note = hasEpisodes
       ? ''
-      : '正片未上线；物料只保留刘耀文相关公开内容';
+      : '正片未上线；预告、抢先看照常展示，物料只保留刘耀文相关公开内容';
     if (!candidates.length) {
       ys2.status = 'empty';
       ys2.note = '暂无刘耀文相关公开物料；数值保持「-」。';
