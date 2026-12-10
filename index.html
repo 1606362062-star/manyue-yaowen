@@ -7826,10 +7826,12 @@
         return String(b.published_iso || b.published_at || '').localeCompare(String(a.published_iso || a.published_at || ''));
       });
       var post = picked[0] || null;
+      var postBlock = card.querySelector('.spot-post');
       var textEl = card.querySelector('[data-role="post-text"]');
       var timeEl = card.querySelector('[data-role="post-time"]');
       var authorEl = card.querySelector('[data-role="post-author"]');
       var linkEl = card.querySelector('[data-role="post-link"]');
+      if (postBlock) postBlock.hidden = !post;
       if (post) {
         if (textEl) textEl.textContent = post.text;
         if (timeEl) timeEl.textContent = spotPostTime(post.published_at || post.published_iso);
@@ -7842,11 +7844,6 @@
             linkEl.hidden = true;
           }
         }
-      } else {
-        if (textEl) textEl.textContent = '暂未抓到节目相关微博，等待采集更新';
-        if (timeEl) timeEl.textContent = '—';
-        if (authorEl) authorEl.textContent = '—';
-        if (linkEl) linkEl.hidden = true;
       }
 
       if (key === 'ys2') {
