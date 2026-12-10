@@ -6360,6 +6360,10 @@
     if (!s) return '发微博了';
     return s.length > max ? s.slice(0, max) + '…' : s;
   }
+  function letterNameHtml(name) {
+    var n = String(name || '');
+    return (n === '刘耀文本人' || n === '刘耀文') ? '<b>刘耀文</b>' : esc(n);
+  }
   function renderLetterNotify() {
     if (!letterNotifyText || !letterNotifyUnread) return;
     var read = loadLetterRead();
@@ -6385,10 +6389,10 @@
       var source = fallback.querySelector('.letter-source');
       var time = fallback.querySelector('.letter-time');
       var text = fallback.querySelector('.letter-text');
-      letterNotifyText.textContent =
-        (source ? source.textContent : '月亮来信') +
-        (time ? ' · ' + time.textContent : '') +
-        (text ? '：' + text.textContent : '');
+      letterNotifyText.innerHTML =
+        (source ? letterNameHtml(source.textContent) : '月亮来信') +
+        (time ? ' · ' + esc(time.textContent) : '') +
+        (text ? '：' + esc(text.textContent) : '');
     }
     letterNotifyUnread.textContent = unread.length ? unread.length + ' 条未读' : '全部已读';
   }
@@ -7006,7 +7010,7 @@
     var timeEl = row.querySelector('.letter-time');
     var textEl = row.querySelector('.letter-text');
     var linkEl = row.querySelector('.letter-go');
-    if (sourceEl && item.source) sourceEl.textContent = item.source;
+    if (sourceEl && item.source) sourceEl.innerHTML = letterNameHtml(item.source);
     if (timeEl) timeEl.textContent = item.updated_at ? ('更新于 ' + fmtUpdated(item.updated_at)) : (item.time || '时间未标注');
     if (textEl) textEl.textContent = item.text || (item.has_update === false ? '暂无更新' : '');
     if (linkEl && item.link) linkEl.href = item.link;
@@ -7163,7 +7167,7 @@
       var textEl = row.querySelector('.letter-text');
       var linkEl = row.querySelector('.letter-go');
       var name = account.name || (sourceEl ? sourceEl.textContent : '');
-      if (sourceEl) sourceEl.textContent = name;
+      if (sourceEl) sourceEl.innerHTML = letterNameHtml(name);
       if (account.status === 'ok' && account.latest) {
         if (timeEl) timeEl.textContent = fmtPostTime(account.latest.published_at);
         if (textEl) {
