@@ -29,6 +29,10 @@ jobs:
         continue-on-error: true
         run: node scripts/weibo-snapshot.mjs
 
+      - name: Check Douyin profile works count
+        continue-on-error: true
+        run: node scripts/douyin-profile.mjs
+
       - name: Fetch public Weibo hot search
         continue-on-error: true
         run: node scripts/hotsearch-snapshot.mjs
@@ -63,13 +67,13 @@ jobs:
 
       - name: Commit snapshot if changed
         run: |
-          if git diff --quiet -- weibo.json hotsearch.json rising-hot.json douyin-hot.json iqiyi-metrics.json mango-metrics.json iqiyi-rank.json maoyan-heat.json third-party.json; then
+          if git diff --quiet -- weibo.json douyin-profile.json hotsearch.json rising-hot.json douyin-hot.json iqiyi-metrics.json mango-metrics.json iqiyi-rank.json maoyan-heat.json third-party.json; then
             echo "No content change; nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add weibo.json hotsearch.json rising-hot.json douyin-hot.json iqiyi-metrics.json mango-metrics.json iqiyi-rank.json maoyan-heat.json third-party.json
+          git add weibo.json douyin-profile.json hotsearch.json rising-hot.json douyin-hot.json iqiyi-metrics.json mango-metrics.json iqiyi-rank.json maoyan-heat.json third-party.json
           git commit -m "Update public snapshots [skip ci]"
           for i in 1 2 3 4; do
             git fetch origin main

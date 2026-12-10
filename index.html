@@ -3862,49 +3862,19 @@
                 <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
               </div>
             </li>
-            <li class="letter" data-letter="main">
+            <li class="letter" data-letter="douyin">
               <div class="letter-main">
-                <span class="letter-source">文后数据组</span><span class="letter-time">5 小时前</span>
-                <p class="letter-text">发微博了</p>
+                <span class="letter-source"><b>刘耀文</b></span><span class="letter-time">检测中</span>
+                <p class="letter-text">抖音 · 读取中…</p>
               </div>
               <div class="letter-actions">
-                <a class="letter-go" href="https://m.weibo.cn/u/3579419321" target="_blank" rel="noopener">去看看</a>
-                <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
-              </div>
-            </li>
-            <li class="letter" data-letter="promo">
-              <div class="letter-main">
-                <span class="letter-source">文后网宣组</span><span class="letter-time">昨天 22:10</span>
-                <p class="letter-text">更新了数据帖</p>
-              </div>
-              <div class="letter-actions">
-                <a class="letter-go" href="https://m.weibo.cn/u/6755959233" target="_blank" rel="noopener">去看看</a>
-                <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
-              </div>
-            </li>
-            <li class="letter" data-letter="comment">
-              <div class="letter-main">
-                <span class="letter-source">文后控评组</span><span class="letter-time">昨天 20:45</span>
-                <p class="letter-text">发了控评任务</p>
-              </div>
-              <div class="letter-actions">
-                <a class="letter-go" href="https://m.weibo.cn/u/7195335657" target="_blank" rel="noopener">去看看</a>
-                <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
-              </div>
-            </li>
-            <li class="letter" data-letter="report">
-              <div class="letter-main">
-                <span class="letter-source">文后音源组</span><span class="letter-time">12-08 21:00</span>
-                <p class="letter-text">汇总了一条音源任务</p>
-              </div>
-              <div class="letter-actions">
-                <a class="letter-go" href="https://m.weibo.cn/u/3157145971" target="_blank" rel="noopener">去看看</a>
+                <a class="letter-go" href="https://www.douyin.com/user/MS4wLjABAAAAGNwaRwRZkTvt_1K9FVSHBJQTgnI0x9SmsEgHCNbalMHp76J8nukEFqUofOY1BYXH" target="_blank" rel="noopener">去主页</a>
                 <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
               </div>
             </li>
           </ul>
 
-          <p class="fine letter-note" id="letterLiveNote">每 30 分钟同步微博公开动态。</p>
+          <p class="fine letter-note" id="letterLiveNote">每 30 分钟同步微博动态；抖音按作品数检测更新。</p>
         </div>
       </section>
 
@@ -6408,6 +6378,9 @@
   var letterNotifyMeta = document.getElementById('letterNotifyMeta');
   var letterLiveNote = document.getElementById('letterLiveNote');
   var liveWeibo = null;
+  var liveWeiboMeta = null;
+  var liveDouyin = null;
+  var liveDouyinMeta = null;
 
   function loadLetterRead() {
     try { return JSON.parse(localStorage.getItem(LETTER_READ_KEY) || '{}') || {}; }
@@ -6436,20 +6409,31 @@
   function renderLetterNotify() {
     if (!letterNotifyText || !letterNotifyUnread) return;
     var read = loadLetterRead();
-    var live = (liveWeibo || []).filter(function (item) {
-      return item && item.status === 'ok' && item.latest;
-    });
-    if (live.length) {
-      live.sort(function (a, b) {
-        return String(b.latest.published_iso || b.latest.published_at)
-          .localeCompare(String(a.latest.published_iso || a.latest.published_at));
+    var candidates = [];
+    (liveWeibo || []).forEach(function (item) {
+      if (!item || item.status !== 'ok' || !item.latest) return;
+      candidates.push({
+        id: item.id,
+        name: item.name === '刘耀文本人' ? '刘耀文' : item.name,
+        time: item.latest.published_at || item.latest.published_iso || '',
+        text: shortText(item.latest.text, 52)
       });
-      var unreadLive = live.filter(function (item) { return !read[item.id]; });
-      var latest = unreadLive.length ? unreadLive[0] : live[0];
-      var shownName = latest.name === '刘耀文本人' ? '刘耀文' : latest.name;
-      letterNotifyText.innerHTML = '<b>' + esc(shownName) + '</b> · ' + esc(fmtPostTime(latest.latest.published_at)) +
-        '：' + esc(shortText(latest.latest.text, 52));
-      letterNotifyUnread.textContent = unreadLive.length ? unreadLive.length + ' 条未读' : '全部已读';
+    });
+    if (liveDouyin && liveDouyin.profile && liveDouyin.update && liveDouyin.update.has_new) {
+      candidates.push({
+        id: 'douyin',
+        name: '刘耀文',
+        time: liveDouyin.update.detected_at_bj || liveDouyin.update.detected_at || '',
+        text: '抖音更新了（作品 ' + liveDouyin.profile.aweme_count + '）'
+      });
+    }
+    if (candidates.length) {
+      candidates.sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); });
+      var unread = candidates.filter(function (item) { return !read[item.id]; });
+      var latest = unread.length ? unread[0] : candidates[0];
+      letterNotifyText.innerHTML = '<b>' + esc(latest.name) + '</b> · ' + esc(fmtPostTime(latest.time)) +
+        '：' + esc(latest.text);
+      letterNotifyUnread.textContent = unread.length ? unread.length + ' 条未读' : '全部已读';
       return;
     }
     var unread = letterItems.filter(function (item) { return !read[item.dataset.letter]; });
@@ -7256,21 +7240,51 @@
     });
     if (!ordered.length) return;
     liveWeibo = ordered;
+    liveWeiboMeta = data.meta || null;
     if (letterNotifyMeta) {
       letterNotifyMeta.textContent = ' · 每 30 分钟同步';
     }
-    if (letterLiveNote) {
-      var meta = data.meta || {};
-      var stamp = meta.checked_at || meta.updated_at;
-      var stampMs = stamp ? Date.parse(stamp) : NaN;
-      var overdue = isFinite(stampMs) && Date.now() - stampMs > 45 * 60 * 1000;
-      var note = '每 30 分钟同步';
-      if (stamp) note = '更新于 ' + fmtUpdated(stamp) + (overdue ? ' · 数据延迟（超过 45 分钟未同步）' : ' · 每 30 分钟同步');
-      letterLiveNote.textContent = note;
-      letterLiveNote.classList.toggle('is-stale', overdue);
-    }
+    updateLetterNote();
     renderLetters();
     renderLetterNotify();
+  }
+  function updateLetterNote() {
+    if (!letterLiveNote) return;
+    var stamps = [];
+    if (liveWeiboMeta) stamps.push(liveWeiboMeta.checked_at || liveWeiboMeta.updated_at);
+    if (liveDouyinMeta) stamps.push(liveDouyinMeta.checked_at || liveDouyinMeta.updated_at);
+    var stamp = '';
+    stamps.forEach(function (s) {
+      if (s && (!stamp || Date.parse(s) > Date.parse(stamp))) stamp = s;
+    });
+    var stampMs = stamp ? Date.parse(stamp) : NaN;
+    var overdue = isFinite(stampMs) && Date.now() - stampMs > 45 * 60 * 1000;
+    var note = '每 30 分钟同步';
+    if (stamp) note = '更新于 ' + fmtUpdated(stamp) + (overdue ? ' · 数据延迟（超过 45 分钟未同步）' : ' · 每 30 分钟同步');
+    letterLiveNote.textContent = note;
+    letterLiveNote.classList.toggle('is-stale', overdue);
+  }
+  function applyDouyinSnapshot(data) {
+    if (!data || !data.profile) return;
+    liveDouyin = data;
+    liveDouyinMeta = data.meta || null;
+    var row = document.querySelector('.letter[data-letter="douyin"]');
+    if (row) {
+      var timeEl = row.querySelector('.letter-time');
+      var textEl = row.querySelector('.letter-text');
+      var linkEl = row.querySelector('.letter-go');
+      var count = data.profile.aweme_count;
+      var hasNew = !!(data.update && data.update.has_new);
+      var stamp = hasNew
+        ? ((data.update.detected_at_bj || data.update.detected_at) || '')
+        : ((data.meta && (data.meta.checked_at_bj || data.meta.checked_at)) || '');
+      if (timeEl) timeEl.textContent = hasNew ? fmtPostTime(stamp) : (fmtPostTime(stamp) + ' 检测');
+      if (textEl) textEl.textContent = '抖音 · ' + (hasNew ? '更新了（作品 ' + count + '）' : '暂无新作品（作品 ' + count + '）');
+      if (linkEl && data.meta && data.meta.profile_url) linkEl.href = data.meta.profile_url;
+      row.classList.remove('is-stale');
+    }
+    updateLetterNote();
+    renderLetters();
   }
   function fetchLiveJson(url, apply) {
     return fetch(url, { cache: 'no-store' })
@@ -7288,7 +7302,8 @@
   function loadLiveData() {
     if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
     return Promise.all([
-      fetchLiveJson('./weibo.json', applyWeiboSnapshot)
+      fetchLiveJson('./weibo.json', applyWeiboSnapshot),
+      fetchLiveJson('./douyin-profile.json', applyDouyinSnapshot)
     ]);
   }
   function applyExternalData(data) {
