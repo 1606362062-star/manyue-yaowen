@@ -3334,6 +3334,140 @@
     body.theme-b .variety-flag { display: none; }
   }
 </style>
+
+<style>
+  /* ============================================================
+     feat/external-heat · 外务热度看板 + 团建任务卡
+     银灰玻璃体系，手机优先；仅作用于本模块，不改动其他板块。
+     ============================================================ */
+  .xh-board { display: grid; gap: 10px; margin: 0 0 16px; min-width: 0; }
+  .xh-board[hidden], .team-build[hidden] { display: none !important; }
+  .xh-card { padding: 13px 14px 12px; border-radius: 20px; min-width: 0; overflow: hidden; }
+  .xh-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .xh-card-head h3 { margin: 0; color: #26282c; font-size: 13px; font-weight: 650; letter-spacing: .01em; line-height: 1.4; }
+  .xh-card-head h4 { margin: 0; color: #26282c; font-size: 11.5px; font-weight: 600; line-height: 1.4; }
+  .xh-card-sub { margin: 2px 0 0; color: #9a9da2; font-size: 8.5px; line-height: 1.5; }
+  .xh-status { flex: none; max-width: 46%; padding: 1px 7px; border: 1px solid rgba(198, 200, 204, .7); border-radius: 999px; background: rgba(255, 255, 255, .6); color: #6f7277; font-size: 8px; line-height: 1.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .xh-status.is-stale { color: #8b6262; border-color: rgba(180, 130, 130, .45); }
+
+  .xh-now { padding: 1px 0 10px; border-bottom: 1px solid rgba(198, 200, 204, .5); }
+  .xh-now-label { display: block; color: #8b8e93; font-size: 9px; letter-spacing: .08em; line-height: 1.5; }
+  .xh-now-value { margin-top: 1px; color: #24262a; font-size: 30px; font-weight: 300; line-height: 1.08; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .xh-now-value.is-empty { color: #b9bcc1; }
+  .xh-now-delta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 3px; color: #6f7277; font-size: 9.5px; line-height: 1.5; }
+  .xh-now-delta b { color: #3c3f43; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .xh-now-delta b.is-up { color: #4d6b52; }
+  .xh-now-delta b.is-down { color: #8b6262; }
+  .xh-now-delta .xh-captured { margin-left: auto; color: #9a9da2; font-size: 8.5px; white-space: nowrap; }
+  .xh-mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 10px; }
+  .xh-mini-item { min-width: 0; padding: 0 8px; border-left: 1px solid rgba(198, 200, 204, .5); }
+  .xh-mini-item:first-child { padding-left: 0; border-left: 0; }
+  .xh-mini-item:last-child { padding-right: 0; }
+  .xh-mini-label { display: block; color: #9a9da2; font-size: 8.5px; line-height: 1.5; white-space: nowrap; }
+  .xh-mini-value { display: block; margin-top: 1px; color: #2a2c30; font-size: 15px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .xh-mini-value.is-empty { color: #b9bcc1; font-weight: 400; }
+
+  .xh-dates { display: flex; gap: 6px; overflow-x: auto; margin: 0 -2px; padding: 1px 2px 5px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .xh-dates::-webkit-scrollbar { display: none; }
+  .xh-date { flex: 0 0 auto; padding: 4px 9px; border: 1px solid rgba(198, 200, 204, .75); border-radius: 999px; background: rgba(255, 255, 255, .55); color: #6f7277; font-family: inherit; font-size: 9px; line-height: 1.6; white-space: nowrap; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .xh-date.is-active { border-color: #2b2e33; background: #2b2e33; color: #fff; }
+  .xh-date:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
+
+  .xh-switch { display: inline-flex; align-items: center; gap: 5px; color: #8b8e93; font-size: 8.5px; line-height: 1.5; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .xh-switch input { position: absolute; width: 0; height: 0; opacity: 0; }
+  .xh-switch-track { position: relative; width: 26px; height: 15px; border-radius: 999px; background: rgba(141, 150, 162, .28); transition: background .18s ease; }
+  .xh-switch-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(40, 42, 46, .25); transition: transform .18s ease; }
+  .xh-switch input:checked + .xh-switch-track { background: #3c4045; }
+  .xh-switch input:checked + .xh-switch-track::after { transform: translateX(11px); }
+  .xh-switch input:focus-visible + .xh-switch-track { outline: 2px solid #b9bec5; outline-offset: 2px; }
+
+  .xh-legend { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 2px 0 3px; color: #6f7277; font-size: 8.5px; line-height: 1.6; }
+  .xh-legend span { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+  .xh-legend i { width: 7px; height: 2px; border-radius: 2px; }
+  .xh-legend b { color: #2a2c30; font-size: 9.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .xh-legend .is-empty b { color: #b0b3b8; font-weight: 400; }
+
+  .xh-chart { position: relative; margin: 0 -2px; touch-action: manipulation; }
+  .xh-chart svg { display: block; width: 100%; height: auto; }
+  .xh-hit { cursor: pointer; }
+  .xh-dot { pointer-events: none; }
+  .xh-tip { position: absolute; z-index: 3; transform: translate(-50%, -128%); padding: 3px 7px; border-radius: 7px; background: rgba(40, 42, 46, .94); color: #fff; font-size: 8.5px; line-height: 1.55; white-space: nowrap; pointer-events: none; box-shadow: 0 5px 12px rgba(0, 0, 0, .16); }
+  .xh-tip b { font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .xh-tip i { color: #cfd3d8; font-style: normal; }
+  .xh-empty { margin: 4px 0 2px; padding: 15px 10px; border: 1px dashed rgba(198, 200, 204, .8); border-radius: 10px; background: rgba(255, 255, 255, .4); color: #9a9da2; font-size: 9px; line-height: 1.7; text-align: center; }
+  .xh-note { margin: 5px 0 0; color: #9a9da2; font-size: 8px; line-height: 1.6; }
+  .xh-note b { color: #6f7277; font-weight: 500; }
+
+  .xh-table-wrap { max-height: 292px; overflow: auto; border: 1px solid rgba(198, 200, 204, .55); border-radius: 10px; background: rgba(255, 255, 255, .66); -webkit-overflow-scrolling: touch; }
+  .xh-table { width: 100%; border-collapse: collapse; font-size: 10px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .xh-table th { position: sticky; top: 0; z-index: 1; padding: 6px 8px; border-bottom: 1px solid rgba(198, 200, 204, .6); background: #f3f4f6; color: #6f7277; font-weight: 500; text-align: right; white-space: nowrap; }
+  .xh-table th:first-child, .xh-table td:first-child { text-align: left; }
+  .xh-table td { padding: 5px 8px; border-bottom: 1px solid rgba(240, 241, 243, .9); color: #3c3f43; text-align: right; white-space: nowrap; }
+  .xh-table tbody tr:last-child td { border-bottom: 0; }
+  .xh-table td.is-up { color: #4d6b52; }
+  .xh-table td.is-down { color: #8b6262; }
+  .xh-table td.is-empty { color: #b0b3b8; }
+  .xh-table td.xh-empty-cell { padding: 16px 8px; color: #9a9da2; font-size: 9px; text-align: center; white-space: normal; }
+
+  .xh-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 2px 0 6px; }
+  .xh-compare-item { min-width: 0; padding: 8px 9px; border: 1px solid rgba(198, 200, 204, .55); border-radius: 11px; background: rgba(255, 255, 255, .58); }
+  .xh-compare-name { display: flex; align-items: center; gap: 5px; color: #3c3f43; font-size: 9px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .xh-compare-name i { flex: none; width: 7px; height: 2px; border-radius: 2px; }
+  .xh-compare-max { display: block; margin-top: 2px; color: #24262a; font-size: 16px; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .xh-compare-max.is-empty { color: #b9bcc1; font-weight: 400; }
+  .xh-compare-miss { display: block; margin-top: 1px; color: #a7abb2; font-size: 7.5px; line-height: 1.5; white-space: normal; }
+
+  /* 团建任务卡 */
+  .team-build { margin: 0 0 16px; }
+  .tb-head { margin: 0 2px 8px; }
+  .tb-head h3 { margin: 0; color: #26282c; font-size: 13px; font-weight: 650; letter-spacing: .01em; line-height: 1.4; }
+  .tb-card { padding: 13px 14px 12px; border-radius: 20px; }
+  .tb-active { border-color: rgba(80, 84, 90, .28); }
+  .tb-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 5px; }
+  .tb-badge { flex: none; padding: 1px 8px; border-radius: 999px; background: #2b2e33; color: #fff; font-size: 8.5px; line-height: 1.7; letter-spacing: .02em; }
+  .tb-time { color: #6f7277; font-size: 9px; line-height: 1.5; }
+  .tb-sample-tag { margin-left: auto; color: #a7abb2; font-size: 8px; line-height: 1.5; }
+  .tb-theme { margin: 0; color: #24262a; font-size: 14px; font-weight: 650; line-height: 1.45; }
+  .tb-purpose { margin: 4px 0 0; color: #6f7277; font-size: 9.5px; line-height: 1.65; }
+  .tb-block { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(198, 200, 204, .7); }
+  .tb-block h5 { margin: 0 0 3px; color: #8b8e93; font-size: 8.5px; font-weight: 500; letter-spacing: .06em; }
+  .tb-block ul { margin: 0; padding-left: 14px; color: #3c3f43; font-size: 10px; line-height: 1.7; }
+  .tb-block p { margin: 0; }
+  .tb-target { color: #24262a; font-size: 20px; font-weight: 300; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .tb-target em { margin-left: 4px; color: #9a9da2; font-size: 8.5px; font-style: normal; }
+  .tb-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tb-link { display: inline-flex; align-items: center; gap: 3px; padding: 5px 10px; border: 1px solid rgba(108, 113, 121, .35); border-radius: 999px; background: rgba(255, 255, 255, .62); color: #3c3f43; font-size: 9px; line-height: 1.5; text-decoration: none; }
+  .tb-link::after { content: "↗"; color: #9a9da2; font-size: 8px; }
+  .tb-link.is-missing { border-style: dashed; color: #a7abb2; }
+  .tb-link.is-missing::after { content: ""; }
+  .tb-cover { display: block; width: 100%; max-height: 180px; margin-top: 10px; border-radius: 12px; object-fit: cover; }
+  .tb-updated { margin: 8px 0 0; color: #a7abb2; font-size: 8px; line-height: 1.5; }
+  .tb-none { padding: 12px 14px; border-radius: 16px; color: #9a9da2; font-size: 9.5px; line-height: 1.6; }
+
+  .tb-pending { margin-top: 10px; padding: 0 2px; }
+  .tb-pending-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px 6px; }
+  .tb-pending-head h4 { margin: 0; color: #5d6064; font-size: 10px; font-weight: 600; letter-spacing: .04em; }
+  .tb-pending-head span { color: #a7abb2; font-size: 8.5px; font-variant-numeric: tabular-nums; }
+  .tb-item { border: 1px solid rgba(198, 200, 204, .6); border-radius: 14px; background: rgba(255, 255, 255, .58); }
+  .tb-item + .tb-item { margin-top: 6px; }
+  .tb-item summary { display: flex; align-items: center; gap: 8px; padding: 9px 11px; list-style: none; cursor: pointer; }
+  .tb-item summary::-webkit-details-marker { display: none; }
+  .tb-item-time { flex: none; color: #8b8e93; font-size: 8.5px; line-height: 1.5; white-space: nowrap; }
+  .tb-item-theme { flex: 1 1 auto; min-width: 0; color: #3c3f43; font-size: 10.5px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb-item-chevron { flex: none; width: 7px; height: 7px; margin: 0 2px 3px 0; border-right: 1px solid #8b8e93; border-bottom: 1px solid #8b8e93; transform: rotate(45deg); transition: transform .16s ease; }
+  .tb-item[open] .tb-item-chevron { margin-bottom: 0; transform: rotate(-135deg); }
+  .tb-item-body { padding: 0 11px 10px; }
+  .tb-item-body .tb-purpose { margin-top: 0; }
+  .tb-item[open] summary { padding-bottom: 4px; }
+
+  @media (max-width: 359px) {
+    .xh-card, .tb-card { padding: 12px 11px 11px; }
+    .xh-now-value { font-size: 27px; }
+    .xh-mini-item { padding: 0 6px; }
+    .xh-mini-value { font-size: 13.5px; }
+    .xh-compare-name { font-size: 8.5px; }
+  }
+</style>
 </head>
 <body class="theme-b">
 <div class="wrap">
@@ -3506,6 +3640,8 @@
 
         <div class="tab-panel" id="task-panel-goals" role="tabpanel" aria-labelledby="task-tab-goals">
           <section class="goals goals-flat" aria-label="外务任务">
+            <div class="xh-board" id="xhBoard" hidden></div>
+            <div class="team-build" id="teamBuild" hidden></div>
             <div class="pg-tabs" role="group" aria-label="节目切换">
               <button type="button" class="pg-tab is-active" data-goal-tab="ys2" aria-pressed="true">宇宙闪烁请注意2</button>
               <button type="button" class="pg-tab" data-goal-tab="ssbx" aria-pressed="false">声生不息</button>
@@ -4456,6 +4592,531 @@
     });
   }
 
+  /* ---------- 外务热度看板 + 团建任务卡（feat/external-heat） ---------- */
+  var TEAM_BUILD_URL = './team-build.json';
+  var XH_MAX_DAYS = 14;
+  var XH_COLOR_SELECTED = '#2b2e33';
+  var XH_COLOR_PREV = '#a9aeb6';
+  var XH_COLOR_SSBX = '#b4838f';
+  var xhState = { selected: '', grid: true };
+  var teamBuildCache = null;
+
+  function xhNum(value) {
+    var n = Number(value);
+    if (!isFinite(n)) return '—';
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function xhValue(value) {
+    if (value === null || typeof value === 'undefined' || value === '') return '—';
+    var n = Number(value);
+    return isFinite(n) ? xhNum(n) : '—';
+  }
+  function xhDayKey(ms) {
+    var d = new Date(ms + 8 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + heatPad(d.getUTCMonth() + 1) + '-' + heatPad(d.getUTCDate());
+  }
+  function xhTodayKey() { return xhDayKey(Date.now()); }
+  function xhDayStart(key) {
+    var parts = String(key || '').split('-');
+    if (parts.length !== 3) return NaN;
+    return Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])) - 8 * 3600 * 1000;
+  }
+  function xhDayAdd(key, offset) {
+    var start = xhDayStart(key);
+    return isFinite(start) ? xhDayKey(start + offset * 86400000) : key;
+  }
+  function xhWeekday(key) {
+    var start = xhDayStart(key);
+    return isFinite(start) ? '日一二三四五六'.charAt(new Date(start + 8 * 3600 * 1000).getUTCDay()) : '';
+  }
+  function xhDayShort(key) {
+    var start = xhDayStart(key);
+    if (!isFinite(start)) return key || '';
+    var d = new Date(start + 8 * 3600 * 1000);
+    return heatPad(d.getUTCMonth() + 1) + '-' + heatPad(d.getUTCDate());
+  }
+  function xhDayChip(key) {
+    var md = xhDayShort(key);
+    if (key === xhTodayKey()) return '今天 ' + md;
+    if (key === xhDayAdd(xhTodayKey(), -1)) return '昨天 ' + md;
+    return md + ' 周' + xhWeekday(key);
+  }
+  function xhParsePoints(metric) {
+    var list = metric && Array.isArray(metric.heatHistory) ? metric.heatHistory : [];
+    var out = [];
+    list.forEach(function (p) {
+      var t = Date.parse(p && p.t);
+      var v = Number(p && p.v);
+      if (!isFinite(t) || !isFinite(v)) return;
+      out.push({ t: t, v: v });
+    });
+    out.sort(function (a, b) { return a.t - b.t; });
+    return out;
+  }
+  function xhDayPoints(all, key) {
+    var start = xhDayStart(key);
+    if (!isFinite(start)) return [];
+    var end = start + 86400000;
+    return all.filter(function (p) { return p.t >= start && p.t < end; })
+      .map(function (p) { return { t: p.t, v: p.v, m: (p.t - start) / 60000 }; });
+  }
+  function xhDays(all) {
+    var seen = {};
+    var days = [];
+    all.forEach(function (p) {
+      var key = xhDayKey(p.t);
+      if (!seen[key]) { seen[key] = 1; days.push(key); }
+    });
+    days.sort(function (a, b) { return xhDayStart(b) - xhDayStart(a); });
+    var today = xhTodayKey();
+    if (days.indexOf(today) < 0) days.unshift(today);
+    return days.slice(0, XH_MAX_DAYS);
+  }
+  function xhLast(pts) { return pts && pts.length ? pts[pts.length - 1] : null; }
+  function xhPeak(pts) {
+    var max = null;
+    (pts || []).forEach(function (p) { if (max === null || p.v > max) max = p.v; });
+    return max;
+  }
+  function xhNearestByMinute(pts, minute, tolerance) {
+    var best = null;
+    var bestD = tolerance + 1;
+    (pts || []).forEach(function (p) {
+      var d = Math.abs(p.m - minute);
+      if (d <= tolerance && d < bestD) { best = p; bestD = d; }
+    });
+    return best;
+  }
+  function xhDeltaText(delta) {
+    if (delta === null || typeof delta === 'undefined' || !isFinite(Number(delta))) {
+      return { text: '—', cls: 'is-empty' };
+    }
+    var n = Math.round(Number(delta));
+    return { text: (n > 0 ? '+' : '') + xhNum(n), cls: n > 0 ? 'is-up' : (n < 0 ? 'is-down' : '') };
+  }
+  function xhStats(all) {
+    var todayKey = xhTodayKey();
+    var latest = xhLast(all);
+    var todayPts = xhDayPoints(all, todayKey);
+    var yPts = xhDayPoints(all, xhDayAdd(todayKey, -1));
+    var delta = null;
+    var deltaFrom = null;
+    if (latest) {
+      var latestKey = xhDayKey(latest.t);
+      var prevPts = xhDayPoints(all, xhDayAdd(latestKey, -1));
+      var start = xhDayStart(latestKey);
+      var minute = (latest.t - start) / 60000;
+      var match = xhNearestByMinute(prevPts, minute, 10);
+      if (match) { delta = latest.v - match.v; deltaFrom = match; }
+    }
+    return {
+      current: latest ? latest.v : null,
+      latest: latest,
+      todayPeak: xhPeak(todayPts),
+      yesterdayPeak: xhPeak(yPts),
+      historyPeak: xhPeak(all),
+      delta: delta,
+      deltaFrom: deltaFrom
+    };
+  }
+  function xhMedianInterval(series) {
+    var gaps = [];
+    series.forEach(function (s) {
+      for (var i = 1; i < s.pts.length; i++) {
+        var d = s.pts[i].t - s.pts[i - 1].t;
+        if (d > 0) gaps.push(d);
+      }
+    });
+    if (!gaps.length) return 0;
+    gaps.sort(function (a, b) { return a - b; });
+    return gaps[Math.floor(gaps.length / 2)];
+  }
+  function xhSplit(pts, gapMs) {
+    var segs = [];
+    var cur = [];
+    (pts || []).forEach(function (p) {
+      if (cur.length && p.t - cur[cur.length - 1].t > gapMs) { segs.push(cur); cur = []; }
+      cur.push(p);
+    });
+    if (cur.length) segs.push(cur);
+    return segs;
+  }
+  function xhChart(series, opts) {
+    opts = opts || {};
+    var W = 340, H = 150, L = 32, R = 10, T = 11, B = 21;
+    var iw = W - L - R;
+    var ih = H - T - B;
+    var allPts = [];
+    series.forEach(function (s) { allPts = allPts.concat(s.pts || []); });
+    if (!allPts.length) return '';
+    var lo = Infinity;
+    var hi = -Infinity;
+    allPts.forEach(function (p) { if (p.v < lo) lo = p.v; if (p.v > hi) hi = p.v; });
+    var pad = Math.max(2, Math.round((hi - lo) * 0.18));
+    lo -= pad;
+    hi += pad;
+    if (hi - lo < 4) hi = lo + 4;
+    function X(m) { return L + (Math.max(0, Math.min(1440, m)) / 1440) * iw; }
+    function Y(v) { return T + ih - (v - lo) / (hi - lo) * ih; }
+    var grid = '';
+    if (opts.grid !== false) {
+      for (var g = 0; g < 3; g++) {
+        var val = lo + (hi - lo) * g / 2;
+        var gy = Y(val).toFixed(1);
+        grid += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="rgba(141,150,162,.26)" stroke-width="0.8" />';
+      }
+      [0, 6, 12, 18, 24].forEach(function (hour) {
+        var gx = X(hour * 60).toFixed(1);
+        grid += '<line x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + (T + ih) + '" stroke="rgba(141,150,162,.16)" stroke-width="0.7" />';
+      });
+    }
+    var axis = '';
+    for (var a = 0; a < 3; a++) {
+      var av = lo + (hi - lo) * a / 2;
+      axis += '<text x="' + (L - 4) + '" y="' + (Number(Y(av).toFixed(1)) + 2.6).toFixed(1) + '" text-anchor="end" font-size="7.5" fill="#9a9da2">' + Math.round(av) + '</text>';
+    }
+    [0, 6, 12, 18, 24].forEach(function (hour, index) {
+      var anchor = index === 0 ? 'start' : (index === 4 ? 'end' : 'middle');
+      axis += '<text x="' + X(hour * 60).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="' + anchor + '" font-size="7.5" fill="#9a9da2">' + heatPad(hour) + ':00</text>';
+    });
+    var gapMs = Math.max(75 * 60000, xhMedianInterval(series.filter(function (s) { return s.pts.length > 1; })) * 2.5);
+    var paths = '';
+    var waits = '';
+    var dots = '';
+    var lit = false;
+    series.forEach(function (s, si) {
+      var pts = s.pts || [];
+      function addWait(x0, x1) {
+        if (X(x1) - X(x0) < 40) return;
+        var mx = Math.max(L + 17, Math.min(W - R - 17, (X(x0) + X(x1)) / 2));
+        waits += '<text x="' + mx.toFixed(1) + '" y="' + (T + 9 + si * 10) + '" text-anchor="middle" font-size="6.5" fill="#a7abb2">等待采样</text>';
+      }
+      if (pts.length) {
+        if (pts[0].m > 60) addWait(0, pts[0].m);
+        if (pts[pts.length - 1].m < 1380) addWait(pts[pts.length - 1].m, 1440);
+      }
+      for (var i = 1; i < pts.length; i++) {
+        if (pts[i].t - pts[i - 1].t > gapMs) {
+          var gx0 = X(pts[i - 1].m);
+          var gx1 = X(pts[i].m);
+          if (gx1 - gx0 > 34) {
+            var mx = Math.max(L + 17, Math.min(W - R - 17, (gx0 + gx1) / 2));
+            waits += '<text x="' + mx.toFixed(1) + '" y="' + (T + 9 + si * 10) + '" text-anchor="middle" font-size="6.5" fill="#a7abb2">等待采样</text>';
+          }
+        }
+      }
+      var segs = xhSplit(pts, gapMs);
+      segs.forEach(function (seg) {
+        lit = true;
+        if (s.fill && seg.length >= 2) {
+          var base = (T + ih).toFixed(1);
+          var area = 'M' + X(seg[0].m).toFixed(1) + ' ' + base;
+          seg.forEach(function (p) { area += 'L' + X(p.m).toFixed(1) + ' ' + Y(p.v).toFixed(1); });
+          area += 'L' + X(seg[seg.length - 1].m).toFixed(1) + ' ' + base + 'Z';
+          paths += '<path d="' + area + '" fill="rgba(120,125,133,.10)" stroke="none" />';
+        }
+        if (seg.length >= 2) {
+          var line = seg.map(function (p) { return X(p.m).toFixed(1) + ',' + Y(p.v).toFixed(1); });
+          paths += '<polyline points="' + line.join(' ') + '" fill="none" stroke="' + s.color + '" stroke-width="' + (s.width || 1.7) + '" stroke-linejoin="round" stroke-linecap="round" />';
+        }
+      });
+      pts.forEach(function (p, index) {
+        var cx = X(p.m).toFixed(1);
+        var cy = Y(p.v).toFixed(1);
+        dots += '<circle class="xh-dot" data-k="' + esc(s.key) + '" data-i="' + index + '" cx="' + cx + '" cy="' + cy + '" r="' + (pts.length === 1 ? 2.6 : 1.5) + '" fill="' + s.color + '" />';
+        dots += '<circle class="xh-hit" cx="' + cx + '" cy="' + cy + '" r="7" fill="transparent"' +
+          ' data-k="' + esc(s.key) + '" data-i="' + index + '"' +
+          ' data-name="' + esc(s.tipLabel || s.label) + '" data-time="' + esc(heatClock(p.t, true)) + '"' +
+          ' data-v="' + esc(xhNum(p.v)) + '"><title>' + esc((s.tipLabel || s.label) + ' ' + heatClock(p.t, true) + ' · ' + xhNum(p.v)) + '</title></circle>';
+      });
+    });
+    if (!lit && !dots) return '';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(opts.aria || '日内热度曲线') + '">' +
+      grid + axis + waits + paths + dots + '</svg>';
+  }
+  function xhBindTips(scope) {
+    Array.prototype.forEach.call(scope.querySelectorAll('.xh-chart'), function (chart) {
+      var svg = chart.querySelector('svg');
+      var tip = chart.querySelector('.xh-tip');
+      if (!svg || !tip) return;
+      var activeDot = null;
+      var activeHit = null;
+      var pinned = false;
+      function clear() {
+        if (activeDot) activeDot.setAttribute('r', activeDot.getAttribute('data-r') || '1.5');
+        activeDot = null;
+        activeHit = null;
+        pinned = false;
+        tip.hidden = true;
+      }
+      function show(hit) {
+        if (!hit) return;
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        var W = vb && vb.width ? vb.width : 340;
+        var H = vb && vb.height ? vb.height : 150;
+        if (activeDot) activeDot.setAttribute('r', activeDot.getAttribute('data-r') || '1.5');
+        var dot = svg.querySelector('.xh-dot[data-k="' + hit.getAttribute('data-k') + '"][data-i="' + hit.getAttribute('data-i') + '"]');
+        if (dot) {
+          if (!dot.getAttribute('data-r')) dot.setAttribute('data-r', dot.getAttribute('r'));
+          dot.setAttribute('r', '3.4');
+          activeDot = dot;
+        }
+        activeHit = hit;
+        tip.innerHTML = '<i>' + esc(hit.getAttribute('data-name')) + '</i> <b>' + esc(hit.getAttribute('data-v')) + '</b> <i>' + esc(hit.getAttribute('data-time')) + '</i>';
+        tip.style.left = Math.max(15, Math.min(85, Number(hit.getAttribute('cx')) / W * 100)) + '%';
+        tip.style.top = Math.max(14, Math.min(92, Number(hit.getAttribute('cy')) / H * 100)) + '%';
+        tip.hidden = false;
+      }
+      svg.addEventListener('click', function (event) {
+        var rect = svg.getBoundingClientRect();
+        if (!rect.width) return;
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        var W = vb && vb.width ? vb.width : 340;
+        var H = vb && vb.height ? vb.height : 150;
+        var x = (event.clientX - rect.left) / rect.width * W;
+        var y = (event.clientY - rect.top) / rect.height * H;
+        var best = null;
+        var bestD = Infinity;
+        Array.prototype.forEach.call(svg.querySelectorAll('.xh-hit'), function (hit) {
+          var dx = Number(hit.getAttribute('cx')) - x;
+          var dy = Number(hit.getAttribute('cy')) - y;
+          var d = dx * dx + dy * dy * 0.35;
+          if (d < bestD) { bestD = d; best = hit; }
+        });
+        if (!best || bestD > 1400) { clear(); return; }
+        if (best === activeHit && pinned) { clear(); return; }
+        show(best);
+        pinned = true;
+      });
+      chart.addEventListener('mouseleave', function () { if (!pinned) clear(); });
+      Array.prototype.forEach.call(svg.querySelectorAll('.xh-hit'), function (hit) {
+        hit.addEventListener('mouseenter', function () { if (!pinned) show(hit); });
+      });
+    });
+  }
+  function xhSeriesLegend(defs) {
+    return '<div class="xh-legend">' + defs.map(function (s) {
+      var last = xhLast(s.pts);
+      return '<span class="' + (last ? '' : 'is-empty') + '"><i style="background:' + s.color + '"></i>' + esc(s.label) + ' <b>' + (last ? xhNum(last.v) : '—') + '</b></span>';
+    }).join('') + '</div>';
+  }
+  function xhRenderBoard() {
+    var board = document.getElementById('xhBoard');
+    if (!board) return;
+    var metrics = (goalMetrics && goalMetrics.items) || {};
+    var all = xhParsePoints(metrics.ys2);
+    var days = xhDays(all);
+    var today = xhTodayKey();
+    if (!xhState.selected || days.indexOf(xhState.selected) < 0) xhState.selected = today;
+    if (days.indexOf(xhState.selected) < 0) xhState.selected = days[0] || today;
+    var stats = xhStats(all);
+    var selected = xhState.selected;
+    var selPts = xhDayPoints(all, selected);
+    var prevPts = xhDayPoints(all, xhDayAdd(selected, -1));
+    var delta = xhDeltaText(stats.delta);
+    var currentText = stats.current === null ? '—' : xhNum(stats.current);
+    var latestText = stats.latest ? heatClock(stats.latest.t, true) : '等待首个采样';
+    var stale = stats.latest && Date.now() - stats.latest.t > 2 * 3600 * 1000;
+    var statusText = stats.latest
+      ? (stale ? '采样停滞 · ' : '更新于 ') + heatClock(stats.latest.t, true)
+      : '等待采样';
+    var dateChips = days.map(function (key) {
+      return '<button type="button" class="xh-date' + (key === selected ? ' is-active' : '') + '" data-xh-date="' + esc(key) + '" aria-pressed="' + (key === selected ? 'true' : 'false') + '">' + esc(xhDayChip(key)) + '</button>';
+    }).join('');
+    var trendSeries = [
+      { key: 'selected', label: '所选日 ' + xhDayShort(selected), tipLabel: '所选日', color: XH_COLOR_SELECTED, width: 1.8, fill: true, pts: selPts },
+      { key: 'prev', label: '前一天 ' + xhDayShort(xhDayAdd(selected, -1)), tipLabel: '前一天', color: XH_COLOR_PREV, width: 1.4, fill: false, pts: prevPts }
+    ];
+    var trendChart = (selPts.length || prevPts.length)
+      ? xhChart(trendSeries, { grid: xhState.grid, aria: '宇宙闪烁请注意2 所选日与前一天日内热度曲线' })
+      : '';
+    var trendEmpty = trendChart ? '' : '<p class="xh-empty">所选日与前一天均无采样点，等待采集任务写入。</p>';
+    var insuff = selPts.length === 1 ? '<p class="xh-note">所选日目前只有 1 个采样点，暂不足以成线。</p>' : '';
+
+    var rows = selPts.map(function (p) {
+      var same = xhNearestByMinute(prevPts, p.m, 10);
+      var d = same ? p.v - same.v : null;
+      var dt = xhDeltaText(d);
+      return '<tr><td>' + esc(heatClock(p.t)) + '</td><td>' + xhNum(p.v) + '</td><td class="' + (same ? dt.cls : 'is-empty') + '">' + dt.text + '</td></tr>';
+    }).join('');
+    if (!rows) {
+      rows = '<tr><td colspan="3" class="xh-empty-cell">该日暂无采样；不插入补点，等待下一次采样。</td></tr>';
+    }
+
+    var ssbxAll = xhParsePoints(metrics.ssbx);
+    var ssbxPts = xhDayPoints(ssbxAll, selected);
+    var ys2Max = xhPeak(selPts);
+    var ssbxMax = xhPeak(ssbxPts);
+    var ssbxMissing = ssbxPts.length ? '' : (ssbxAll.length ? '所选日无采样' : '暂无热度采样源');
+    var ys2Missing = selPts.length ? '' : (all.length ? '所选日无采样' : '暂无站内热度采样');
+    var compareSeries = [
+      { key: 'ys2', label: '宇宙闪烁请注意2', tipLabel: '宇宙闪烁请注意2', color: XH_COLOR_SELECTED, width: 1.8, fill: false, pts: selPts },
+      { key: 'ssbx', label: '声生不息·天涯共此时', tipLabel: '声生不息·天涯共此时', color: XH_COLOR_SSBX, width: 1.6, fill: false, pts: ssbxPts }
+    ];
+    var compareChart = (selPts.length || ssbxPts.length)
+      ? xhChart(compareSeries, { grid: xhState.grid, aria: '宇宙闪烁请注意2 与声生不息·天涯共此时 日内热度对比' })
+      : '';
+    var compareEmpty = compareChart ? '' : '<p class="xh-empty">所选日两档节目均无可用采样，无法对比。</p>';
+
+    board.hidden = false;
+    board.innerHTML =
+      '<section class="card xh-card xh-overview">' +
+        '<div class="xh-card-head"><div><h3>宇宙闪烁请注意2 · 热度看板</h3>' +
+          '<p class="xh-card-sub">爱奇艺站内公开热度 · 按实际采样呈现</p></div>' +
+          '<span class="xh-status' + (stale ? ' is-stale' : '') + '">' + esc(statusText) + '</span></div>' +
+        '<div class="xh-now"><span class="xh-now-label">当前热度</span>' +
+          '<div class="xh-now-value' + (stats.current === null ? ' is-empty' : '') + '">' + currentText + '</div>' +
+          '<div class="xh-now-delta"><span>较昨日同期 <b class="' + delta.cls + '">' + delta.text + '</b></span>' +
+            '<span class="xh-captured">' + esc(stats.latest ? heatClock(stats.latest.t, true) : '等待首个采样') + '</span></div></div>' +
+        '<div class="xh-mini">' +
+          '<div class="xh-mini-item"><span class="xh-mini-label">昨日峰值</span><span class="xh-mini-value' + (stats.yesterdayPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.yesterdayPeak) + '</span></div>' +
+          '<div class="xh-mini-item"><span class="xh-mini-label">今日峰值</span><span class="xh-mini-value' + (stats.todayPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.todayPeak) + '</span></div>' +
+          '<div class="xh-mini-item"><span class="xh-mini-label">历史峰值</span><span class="xh-mini-value' + (stats.historyPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.historyPeak) + '</span></div>' +
+        '</div>' +
+        '<p class="xh-note">同期差值匹配前一日 ±10 分钟内最近采样；历史峰值按当前保留的采样计算；无匹配显示「—」，不做估算。</p>' +
+      '</section>' +
+      '<section class="card xh-card xh-trend">' +
+        '<div class="xh-card-head"><div><h4>日内走势</h4><p class="xh-card-sub">所选日对比前一天</p></div>' +
+          '<label class="xh-switch"><input type="checkbox" id="xhGridToggle"' + (xhState.grid ? ' checked' : '') + '><span class="xh-switch-track"></span>网格线</label></div>' +
+        '<div class="xh-dates" role="group" aria-label="选择日期">' + dateChips + '</div>' +
+        xhSeriesLegend(trendSeries) +
+        (trendChart ? '<div class="xh-chart">' + trendChart + '<div class="xh-tip" role="status" hidden></div></div>' : trendEmpty) +
+        insuff +
+        '<p class="xh-note">断点处不连线，标注「等待采样」；当前约 25–40 分钟一个点，正片期建议 5–15 分钟（需调整采集工作流）。</p>' +
+      '</section>' +
+      '<section class="card xh-card xh-detail">' +
+        '<div class="xh-card-head"><div><h4>每日明细</h4><p class="xh-card-sub">' + esc(xhDayChip(selected)) + ' · ' + selPts.length + ' 个采样</p></div></div>' +
+        '<div class="xh-table-wrap"><table class="xh-table"><thead><tr><th>时间</th><th>热度值</th><th>较前一日同时刻</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="xh-note">按实际采样间隔展示；暂未达到 5 分钟粒度。</p>' +
+      '</section>' +
+      '<section class="card xh-card xh-compare-card">' +
+        '<div class="xh-card-head"><div><h4>双节目对比</h4><p class="xh-card-sub">' + esc(xhDayChip(selected)) + ' 日内曲线与当日最高</p></div></div>' +
+        '<div class="xh-compare">' +
+          '<div class="xh-compare-item"><div class="xh-compare-name" title="宇宙闪烁请注意2"><i style="background:' + XH_COLOR_SELECTED + '"></i>宇宙闪烁请注意2</div>' +
+            '<span class="xh-compare-max' + (ys2Max === null ? ' is-empty' : '') + '">' + xhValue(ys2Max) + '</span>' +
+            '<span class="xh-compare-miss">' + (ys2Missing ? esc(ys2Missing) : '当日最高') + '</span></div>' +
+          '<div class="xh-compare-item"><div class="xh-compare-name" title="声生不息·天涯共此时"><i style="background:' + XH_COLOR_SSBX + '"></i>声生不息·天涯共此时</div>' +
+            '<span class="xh-compare-max' + (ssbxMax === null ? ' is-empty' : '') + '">' + xhValue(ssbxMax) + '</span>' +
+            '<span class="xh-compare-miss">' + (ssbxMissing ? esc(ssbxMissing) : '当日最高') + '</span></div>' +
+        '</div>' +
+        (compareChart ? '<div class="xh-chart">' + compareChart + '<div class="xh-tip" role="status" hidden></div></div>' : compareEmpty) +
+        '<p class="xh-note">' + (ssbxAll.length ? '' : '声生不息·天涯共此时暂无站内热度采样源（芒果TV 未提供公开数值），缺失不估算。') + '两档来源与采样频率不同，仅作同时间段趋势参考。</p>' +
+      '</section>';
+
+    Array.prototype.forEach.call(board.querySelectorAll('[data-xh-date]'), function (btn) {
+      btn.addEventListener('click', function () {
+        xhState.selected = btn.getAttribute('data-xh-date');
+        xhRenderBoard();
+      });
+    });
+    var gridToggle = document.getElementById('xhGridToggle');
+    if (gridToggle) {
+      gridToggle.addEventListener('change', function () {
+        xhState.grid = !!gridToggle.checked;
+        xhRenderBoard();
+      });
+    }
+    xhBindTips(board);
+  }
+
+  function xhTeamUrl(value) {
+    var url = String(value == null ? '' : value).trim();
+    if (/^https?:\/\//i.test(url)) return url;
+    if (url.slice(0, 2) !== '//' && /^(?:\.{1,2}\/|\/)?[\w./%?=&-]+$/.test(url)) return url;
+    return '';
+  }
+  function xhTextList(value) {
+    if (Array.isArray(value)) {
+      return value.map(function (item) { return String(item == null ? '' : item).trim(); }).filter(Boolean);
+    }
+    var one = String(value == null ? '' : value).trim();
+    return one ? [one] : [];
+  }
+  function xhTeamTarget(value) {
+    if (typeof value === 'number' && isFinite(value)) return xhNum(value);
+    return String(value == null ? '' : value).trim();
+  }
+  function xhTeamLinks(item) {
+    var tutorials = item && Array.isArray(item.tutorials) ? item.tutorials : [];
+    var out = tutorials.map(function (t) {
+      if (!t || !t.name) return '';
+      var url = xhTeamUrl(t.url);
+      if (!url) return '<span class="tb-link is-missing">' + esc(t.name) + ' · 待补充</span>';
+      return '<a class="tb-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t.name) + '</a>';
+    }).filter(Boolean);
+    return out.length ? out.join('') : '<span class="tb-link is-missing">挂播 / 弹幕教程待补充</span>';
+  }
+  function xhTeamBody(item) {
+    var purpose = String(item && item.purpose || '').trim();
+    var actions = xhTextList(item && item.actions);
+    var notes = xhTextList(item && item.notes);
+    var target = xhTeamTarget(item && item.targetHeat);
+    var cover = xhTeamUrl(item && (item.cover || item.image));
+    var parts = '';
+    if (purpose) parts += '<p class="tb-purpose">' + esc(purpose) + '</p>';
+    if (actions.length) {
+      parts += '<div class="tb-block"><h5>主要操作</h5><ul>' + actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if (target || notes.length) {
+      parts += '<div class="tb-block"><h5>目标热度</h5><p class="tb-target">' + esc(target || '待定') + (target ? '<em>站内热度</em>' : '') + '</p></div>';
+    }
+    if (notes.length) {
+      parts += '<div class="tb-block"><h5>注意事项</h5><ul>' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if (cover) parts += '<img class="tb-cover" src="' + esc(cover) + '" alt="" loading="lazy">';
+    parts += '<div class="tb-links">' + xhTeamLinks(item) + '</div>';
+    return parts;
+  }
+  function xhTeamHasContent(item) {
+    return !!(item && (item.theme || item.time || item.purpose || item.targetHeat || (Array.isArray(item.actions) && item.actions.length)));
+  }
+  function xhRenderTeamBuild(data) {
+    var wrap = document.getElementById('teamBuild');
+    if (!wrap) return;
+    var enabled = !data || data.enabled !== false;
+    var active = data && xhTeamHasContent(data.active) ? data.active : null;
+    var pending = data && Array.isArray(data.pending) ? data.pending.filter(xhTeamHasContent) : [];
+    if (!enabled || (!active && !pending.length)) {
+      wrap.hidden = true;
+      wrap.innerHTML = '';
+      return;
+    }
+    var updated = data && data.meta && data.meta.updatedAt ? String(data.meta.updatedAt) : '';
+    var sample = !!(data && data.meta && data.meta.sample);
+    var activeHtml = '';
+    if (active) {
+      activeHtml = '<article class="card tb-card tb-active">' +
+        '<div class="tb-top"><span class="tb-badge">当前团建</span>' +
+          (active.time ? '<span class="tb-time">' + esc(active.time) + '</span>' : '') +
+          (sample ? '<span class="tb-sample-tag">示例配置</span>' : '') + '</div>' +
+        (active.theme ? '<h4 class="tb-theme">' + esc(active.theme) + '</h4>' : '') +
+        xhTeamBody(active) +
+        (updated ? '<p class="tb-updated">配置更新于 ' + esc(updated) + '</p>' : '') +
+      '</article>';
+    } else {
+      activeHtml = '<p class="tb-none card">当前暂无进行中的团建，下方为待团建。</p>';
+    }
+    var pendingHtml = '';
+    if (pending.length) {
+      pendingHtml = '<section class="tb-pending" aria-label="待团建">' +
+        '<div class="tb-pending-head"><h4>待团建</h4><span>' + pending.length + ' 条 · 点击展开</span></div>' +
+        pending.map(function (item) {
+          return '<details class="tb-item">' +
+            '<summary>' +
+              (item.time ? '<span class="tb-item-time">' + esc(item.time) + '</span>' : '') +
+              '<span class="tb-item-theme">' + esc(item.theme || '未命名团建') + '</span>' +
+              '<i class="tb-item-chevron" aria-hidden="true"></i>' +
+            '</summary>' +
+            '<div class="tb-item-body">' + xhTeamBody(item) + '</div>' +
+          '</details>';
+        }).join('') +
+      '</section>';
+    }
+    wrap.hidden = false;
+    wrap.innerHTML = '<div class="tb-head"><h3>团建任务</h3><p class="xh-card-sub">当前团建置顶展开，待团建点击查看；文案与链接来自 team-build.json</p></div>' +
+      activeHtml + pendingHtml;
+  }
+
   function goalTiers(base) {
     var out = [];
     var v = Number(base);
@@ -4688,14 +5349,25 @@
       readJson(GOALS_URL),
       readJson(IQIYI_METRICS_URL).catch(function () { return null; }),
       readJson(MANGO_METRICS_URL).catch(function () { return null; }),
-      readJson(BROADCAST_HEAT_URL).catch(function () { return null; })
+      readJson(BROADCAST_HEAT_URL).catch(function () { return null; }),
+      readJson(TEAM_BUILD_URL).catch(function () { return null; })
     ])
       .then(function (results) {
         var iqiyi = (results[1] && results[1].items) || {};
         var mango = (results[2] && results[2].items) || {};
-        goalMetrics = { items: Object.assign({}, iqiyi, mango) };
+        var merged = {};
+        Object.keys(iqiyi).forEach(function (key) {
+          merged[key] = Object.assign({}, iqiyi[key]);
+        });
+        Object.keys(mango).forEach(function (key) {
+          merged[key] = Object.assign({}, merged[key] || {}, mango[key]);
+        });
+        goalMetrics = { items: merged };
         broadcastHeat = results[3];
+        teamBuildCache = results[4];
         renderGoals(results[0]);
+        xhRenderBoard();
+        xhRenderTeamBuild(teamBuildCache);
       })
       .catch(function () {
         if (list) list.innerHTML = '<p class="goal-empty">暂无数据</p>';

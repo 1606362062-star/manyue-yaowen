@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "updatedAt": null,
+    "note": "团建内容由本文件驱动。active 与 pending 都为空时，页面整块隐藏。字段说明与示例见 team-build.sample.json；正片更新前一晚直接改这里的文字、cover 图片路径和 tutorials 链接即可。"
+  },
+  "enabled": true,
+  "active": null,
+  "pending": []
+}
