@@ -2580,39 +2580,60 @@
   body.theme-b .notice-close { border-color: rgba(122, 125, 130, .3); background: rgba(255, 255, 255, .7); border-radius: 50%; }
   body.theme-b .notice-item { border: 1px solid rgba(198, 200, 204, .5); background: rgba(255, 255, 255, .6); border-radius: 12px; }
 
-  /* 数据分区 */
+  /* 数据分区：浅底下划线 tab，选中态用字重 + 深色下划线区分 */
   body.theme-b .data-switch {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    gap: 0;
     width: 100%;
     max-width: 420px;
-    padding: 4px;
-    margin: 14px 0 12px;
-    border: 1px solid rgba(255, 255, 255, .9);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .55);
-    box-shadow: inset 0 1px 0 #fff;
+    padding: 0 2px;
+    margin: 14px 0 14px;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(148, 154, 162, .32);
+    background: transparent;
+    box-shadow: none;
   }
   body.theme-b .other-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   body.theme-b .data-switch-btn {
+    position: relative;
+    min-height: 40px;
     border: 0;
-    border-radius: 10px;
+    border-radius: 9px 9px 0 0;
     background: transparent;
-    color: #6f7278;
-    padding: 8px 10px;
+    color: #62666c;
+    padding: 9px 8px 11px;
     font: inherit;
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 500;
-    letter-spacing: .08em;
+    letter-spacing: .14em;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .18s ease, background .18s ease;
   }
+  body.theme-b .data-switch-btn::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: #26292e;
+    transform: translateX(-50%);
+    transition: width .2s ease;
+  }
+  body.theme-b .data-switch-btn:hover { color: #3b3e43; background: rgba(255, 255, 255, .5); }
   body.theme-b .data-switch-btn.is-active {
-    background: #222427;
-    color: #fff;
-    box-shadow: 0 6px 14px rgba(34, 36, 39, .2);
+    background: transparent;
+    color: #1f2226;
+    font-weight: 650;
+    box-shadow: none;
   }
-  body.theme-b .data-switch-btn:focus-visible { outline: 2px solid #222427; outline-offset: 2px; }
+  body.theme-b .data-switch-btn.is-active::after { width: min(calc(100% - 44px), 104px); }
+  body.theme-b .data-switch-btn:focus-visible { outline: 2px solid #222427; outline-offset: -2px; }
   body.theme-b .data-panel[hidden] { display: none; }
   body.theme-b .data-section-label {
     display: flex;
@@ -3140,6 +3161,50 @@
   .pg-tab i { font-style: normal; font-size: 8.5px; color: #a2a5aa; }
   .pg-tab.is-active { background: #fff; color: #2a2c30; font-weight: 600; box-shadow: 0 2px 8px rgba(76, 78, 82, .10); }
   .pg-tab.is-active i { color: #8b8e93; }
+
+  /* 综艺节目切换：紧凑卡片，选中态用深色描边 + 银底 + 左侧色条 */
+  .pg-tabs--programs { gap: 8px; padding: 0; margin: 0 0 16px; background: transparent; }
+  .pg-tabs--programs .pg-tab {
+    position: relative;
+    align-items: flex-start;
+    gap: 2px;
+    min-height: 56px;
+    padding: 10px 11px 9px;
+    border: 1px solid rgba(132, 139, 149, .30);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .46);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85);
+    color: #62666c;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, color .18s ease;
+  }
+  .pg-tabs--programs .pg-tab i { margin-top: 3px; font-size: 9.5px; line-height: 1.4; color: #777b82; }
+  .pg-tabs--programs .pg-tab:hover { border-color: rgba(92, 98, 107, .48); color: #3d4045; }
+  .pg-tabs--programs .pg-tab.is-active {
+    border-color: #303338;
+    background: linear-gradient(180deg, #ffffff 0%, #eceef2 100%);
+    color: #1e2024;
+    font-weight: 650;
+    box-shadow: 0 3px 10px rgba(45, 48, 53, .13), inset 0 1px 0 #fff;
+  }
+  .pg-tabs--programs .pg-tab.is-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: #2b2e33;
+  }
+  .pg-tabs--programs .pg-tab.is-active i { color: #5f636a; }
+  .pg-tabs--programs .pg-tab:focus-visible { outline: 2px solid #222427; outline-offset: 2px; }
   .pg-panel[hidden] { display: none; }
 
   .board-card,
@@ -3255,6 +3320,9 @@
   }
   @media (max-width: 359px) {
     body.theme-b .wrap { width: calc(100% - 24px); }
+    body.theme-b .data-switch-btn { font-size: 12.5px; letter-spacing: .10em; }
+    .pg-tabs--programs { gap: 6px; }
+    .pg-tabs--programs .pg-tab { min-height: 54px; padding: 9px 9px 8px; font-size: 11.5px; }
     body.theme-b .hero h1 { font-size: 28px; }
     body.theme-b .hero h1 span:last-child { font-size: 21px; }
     body.theme-b .moon-wrap { width: 76px; height: 76px; }
@@ -3569,7 +3637,7 @@
         </div>
 
         <div class="data-panel" data-data-panel="variety">
-          <div class="pg-tabs" role="tablist" aria-label="节目切换">
+          <div class="pg-tabs pg-tabs--programs" role="tablist" aria-label="节目切换">
             <button type="button" class="pg-tab is-active" data-program-tab="yushan" role="tab" aria-selected="true">宇宙闪烁请注意2<i>爱奇艺</i></button>
             <button type="button" class="pg-tab" data-program-tab="shengsheng" role="tab" aria-selected="false">声生不息 · 天涯共此时<i>芒果TV · 湖南卫视</i></button>
           </div>
