@@ -303,8 +303,11 @@ async function collectCatalog() {
     .filter((it) => it && it.video_id)
     .map((it) => {
       const label = String(it.t1 || '').replace(/^纯享[：:]\s*/, '纯享 · ');
-      return clipItem(it, 'pure', label);
+      const ep = clipItem(it, 'pure', label);
+      ep.performers = String(it.t3 || '').replace(/^纯享[：:]\s*/, '').trim();
+      return ep;
     })
+    .filter((ep) => /刘耀文/.test([ep.title, ep.label, ep.performers].join(' ')))
     .sort((a, b) => Number(b.tvId) - Number(a.tvId))
     .slice(0, 6);
 
@@ -494,7 +497,7 @@ async function main() {
     browser: 'tabs',
     browserGroups: ['main', 'pure', 'special', 'extra', 'companion', 'tidbits'],
     browserLabels: { extra: '加更版', companion: '陪录' },
-    browserHints: { tidbits: '花絮只列与刘耀文相关的内容。' },
+    browserHints: { pure: '纯享只列刘耀文的作品。', tidbits: '花絮只列与刘耀文相关的内容。' },
     selectorLabel: '内容',
     note: '',
     latest: prevSsBx ? prevSsBx.latest || null : null,

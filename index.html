@@ -5173,6 +5173,11 @@
     } else if (metric.tvId || typeof metric.danmaku === 'number' || typeof metric.comments === 'number') {
       eps = [metric];
     }
+    /* 纯享只保留刘耀文的作品（数据侧已带 performers，旧快照则按标题判断） */
+    eps = eps.filter(function (ep) {
+      if (metricGroup(ep) !== 'pure') return true;
+      return /刘耀文/.test([ep.title, ep.label, ep.note, ep.performers].join(' '));
+    });
     var focus = String(metric.focus || '').trim();
     if (focus) {
       /* 只过滤「物料」分组；正片 / 纯享 / 未播 / 番外 / 发布会 / 宣传片照常展示 */
@@ -5263,9 +5268,13 @@
     });
     return out;
   }
+  function goalTitleHasFocus(ep) {
+    return /刘耀文/.test([ep && ep.title, ep && ep.label, ep && ep.note, ep && ep.performers].join(' '));
+  }
   function goalCardParts(ep) {
     var label = ep && ep.label ? String(ep.label).trim() : '';
     var title = ep && ep.title ? String(ep.title).trim() : label;
+    if (!goalTitleHasFocus(ep)) return { kicker: '', topic: label || title };
     var kicker = '';
     var topic = title;
     var sep = title.indexOf('：');
@@ -5339,7 +5348,7 @@
       var ep = item.ep;
       var on = item.index === selectedIndex;
       var parts = goalCardParts(ep);
-      var title = ep.title || ep.label || ('第 ' + (item.index + 1) + ' 期');
+      var title = goalTitleHasFocus(ep) ? (ep.title || ep.label || ('第 ' + (item.index + 1) + ' 期')) : (ep.label || ep.title || ('第 ' + (item.index + 1) + ' 期'));
       return '<button type="button" class="goal-browser-card' + (on ? ' is-selected' : '') + '"' +
         ' data-goal-pick="' + esc(goal.metric) + '" data-goal-key="' + esc(episodeKey(ep, item.index)) + '"' +
         ' data-group="' + active + '" role="option" aria-selected="' + (on ? 'true' : 'false') + '"' +
