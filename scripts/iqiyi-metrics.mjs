@@ -145,7 +145,11 @@ async function findAlbum() {
   for (const tpl of templates) {
     const album = tpl && tpl.albumInfo;
     if (!album) continue;
-    if (String(album.qipuId) !== ALBUM_ID && !/宇宙闪烁请注意/.test(album.title || '')) continue;
+    const qipuId = String(album.qipuId || '');
+    const title = String(album.title || '');
+    // 只认《宇宙闪烁请注意2》：优先用专辑 ID，标题兜底也必须带 2/第二季，避免抓到第一季。
+    const isTarget = qipuId === ALBUM_ID || /宇宙闪烁请注意.*(?:第\s*[2二]\s*季|[2²])/.test(title);
+    if (!isTarget) continue;
     return album;
   }
   throw new Error('album not found in search');
@@ -570,10 +574,11 @@ async function main() {
     program: '宇宙闪烁请注意2',
     platform: '爱奇艺',
     albumId: ALBUM_ID,
+    browser: 'iqiyi',
     status: 'pending',
     focus: FOCUS_NAME,
-    selectorLabel: '本期内容',
-    note: '正片未上线；预告、抢先看照常展示，物料只保留刘耀文相关公开内容',
+    selectorLabel: '内容',
+    note: '数据取自宇宙闪烁请注意2节目页；正片未上线时，未播、番外、宣传片照常展示，物料只保留刘耀文相关公开内容',
     episodes: []
   };
 
@@ -594,10 +599,10 @@ async function main() {
     const hasEpisodes = candidates.some((c) => c.kind === 'episode');
     ys2.status = hasEpisodes ? 'ok' : 'clips_only';
     ys2.focus = hasEpisodes ? '' : FOCUS_NAME;
-    ys2.selectorLabel = hasEpisodes ? '期数' : '本期内容';
+    ys2.selectorLabel = '内容';
     ys2.note = hasEpisodes
       ? ''
-      : '正片未上线；预告、抢先看照常展示，物料只保留刘耀文相关公开内容';
+      : '数据取自宇宙闪烁请注意2节目页；正片未上线时，未播、番外、宣传片照常展示，物料只保留刘耀文相关公开内容';
     if (!candidates.length) {
       ys2.status = 'empty';
       ys2.note = '暂无刘耀文相关公开物料；数值保持「-」。';
@@ -612,7 +617,7 @@ async function main() {
     if (prevYs2 && Array.isArray(prevYs2.episodes)) {
       ys2.episodes = prevYs2.episodes;
       ys2.status = prevYs2.status || 'error';
-      ys2.selectorLabel = prevYs2.selectorLabel || '物料';
+      ys2.selectorLabel = prevYs2.selectorLabel || '内容';
       ys2.note = prevYs2.note || ys2.note;
     }
     log('节目获取失败：' + e.message);

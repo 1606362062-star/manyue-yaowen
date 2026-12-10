@@ -3151,7 +3151,26 @@
   body.theme-b .goal-captured { margin-left: auto; color: #9a9da2; font-size: 8.5px; }
   body.theme-b .goal-episode { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; color: #8b8e93; font-size: 9.5px; line-height: 1.5; }
   body.theme-b .goal-episode select { flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 3px 7px; border: 1px solid rgba(198, 200, 204, .8); border-radius: 8px; background: rgba(255, 255, 255, .78); color: #3c3f43; font-size: 10px; }
-  /* 任务进度：评论 / 弹幕双条，进度节点用人物头像 */
+  /* 爱奇艺内容浏览：分组胶囊 + 横滑卡片 */
+  body.theme-b .goal-browser { margin-top: 10px; padding: 10px 10px 9px; border: 1px solid rgba(255, 255, 255, .82); border-radius: 14px; background: linear-gradient(180deg, rgba(247, 247, 248, .92), rgba(241, 242, 243, .9)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9); }
+  body.theme-b .goal-browser-tabs { display: flex; align-items: center; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+  body.theme-b .goal-browser-tabs::-webkit-scrollbar { display: none; }
+  body.theme-b .goal-browser-tab { flex: none; padding: 4px 12px; border: 0; border-radius: 999px; background: rgba(34, 36, 39, .05); color: #5d6064; font-family: inherit; font-size: 10.5px; line-height: 1.5; cursor: pointer; transition: background .16s ease, color .16s ease; }
+  body.theme-b .goal-browser-tab:hover { background: rgba(34, 36, 39, .08); }
+  body.theme-b .goal-browser-tab.is-active { background: #e6f6ea; color: #15813f; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(29, 145, 70, .08); }
+  body.theme-b .goal-browser-tab:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
+  body.theme-b .goal-browser-rail { display: flex; gap: 8px; margin-top: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  body.theme-b .goal-browser-rail::-webkit-scrollbar { display: none; }
+  body.theme-b .goal-browser-card { position: relative; flex: 0 0 calc((100% - 8px) / 2); min-height: 66px; padding: 10px 11px; border: 1px solid rgba(34, 36, 39, .07); border-radius: 10px; background: #fff; color: #222427; text-align: left; font-family: inherit; cursor: pointer; scroll-snap-align: start; box-shadow: 0 1px 2px rgba(40, 42, 46, .03); transition: border-color .16s ease, box-shadow .16s ease; }
+  body.theme-b .goal-browser-rail.is-single .goal-browser-card { flex-basis: 100%; }
+  body.theme-b .goal-browser-card:hover { border-color: rgba(34, 36, 39, .18); }
+  body.theme-b .goal-browser-card.is-selected { border-color: #2a2c30; box-shadow: 0 4px 12px rgba(42, 44, 48, .12); }
+  body.theme-b .goal-browser-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; font-weight: 500; line-height: 1.55; letter-spacing: .01em; }
+  body.theme-b .goal-browser-empty { display: flex; flex: 0 0 100%; min-height: 66px; align-items: center; justify-content: center; border: 1px dashed rgba(34, 36, 39, .14); border-radius: 10px; background: rgba(255, 255, 255, .52); color: #9a9da2; font-size: 10px; line-height: 1.5; }
+  body.theme-b .goal-material { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 9px 2px 0; color: #8b8e93; font-size: 9px; line-height: 1.5; }
+  body.theme-b .goal-material b { color: #5d6064; font-weight: 500; }
+  body.theme-b .goal-material a { color: #4b4e52; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35); }
+  /* 任务进度：评论 / 弹幕双条 */
   body.theme-b .goal-bars { margin-top: 12px; margin-bottom: 10px; }
   body.theme-b .goal-bar-row + .goal-bar-row { margin-top: 14px; }
   body.theme-b .goal-bar-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 7px; }
@@ -3164,7 +3183,6 @@
   body.theme-b .goal-bar-head .goal-pct { flex: none; min-width: 36px; margin-left: 2px; font-size: 11px; }
   body.theme-b .goal-track { position: relative; height: 8px; border-radius: 999px; background: rgba(34, 36, 39, .1); }
   body.theme-b .goal-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4a4e54, #26282c); transition: width .45s ease; }
-  body.theme-b .goal-thumb { position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px; margin-left: -9px; border: 2px solid #fff; border-radius: 50%; background: #eef0f2; box-shadow: 0 1px 5px rgba(40, 42, 46, .22); object-fit: cover; pointer-events: none; }
   body.theme-b .goal-hint, body.theme-b .goal-total { margin: 6px 0 0; color: #8b8e93; font-size: 9px; line-height: 1.55; }
   body.theme-b .goal-total { color: #9a9da2; }
   /* 本期任务：正片直达 + 每日清单 */
@@ -4734,6 +4752,7 @@
   var goalsCache = null;
   var broadcastHeat = null;
   var goalSelection = {};
+  var goalGroupSelection = {};
   var goalTab = 'ys2';
 
   function goalNumber(value) {
@@ -4761,17 +4780,25 @@
   function metricValue(value) {
     return typeof value === 'number' && isFinite(value) && value >= 0 ? goalFormat(value) : '-';
   }
-  var METRIC_GROUPS = ['episode', 'trailer', 'preview', 'recap', 'promo', 'material'];
+  var METRIC_GROUPS = ['main', 'pure', 'unreleased', 'extra', 'promo', 'material'];
+  var METRIC_GROUP_LABELS = { main: '正片', pure: '纯享', unreleased: '未播', extra: '番外', promo: '宣传片', material: '物料' };
   function metricGroup(ep) {
     if (!ep) return 'material';
     var group = String(ep.group || '').trim();
-    if (METRIC_GROUPS.indexOf(group) !== -1) return group;
-    if (ep.kind === 'episode') return 'episode';
+    var aliases = {
+      episode: 'main', main: 'main',
+      pure: 'pure',
+      trailer: 'unreleased', preview: 'unreleased', unreleased: 'unreleased',
+      recap: 'extra', extra: 'extra',
+      promo: 'promo', material: 'material'
+    };
+    if (aliases[group]) return aliases[group];
+    if (ep.kind === 'episode') return 'main';
     var label = String(ep.label || '').trim();
     var text = label + ' ' + String(ep.title || '');
-    if (/^第\s*\d+\s*期预告/.test(label) || /第\s*\d+\s*期预告/.test(text)) return 'trailer';
-    if (/^抢先看/.test(label) || /抢先看/.test(text)) return 'preview';
-    if (/^(高能回顾|高光回顾)/.test(label) || /(高能回顾|高光回顾)/.test(text)) return 'recap';
+    if (/^第\s*\d+\s*期预告/.test(label) || /第\s*\d+\s*期预告/.test(text)) return 'unreleased';
+    if (/^抢先看/.test(label) || /抢先看/.test(text)) return 'unreleased';
+    if (/^(高能回顾|高光回顾)/.test(label) || /(高能回顾|高光回顾)/.test(text)) return 'extra';
     if (/^宣传片/.test(label) || /宣传片/.test(text)) return 'promo';
     return 'material';
   }
@@ -4787,7 +4814,7 @@
     }
     var focus = String(metric.focus || '').trim();
     if (focus) {
-      /* 只过滤「物料」分组；正片 / 预告片 / 抢先看 / 高能回顾 / 宣传片照常展示 */
+      /* 只过滤「物料」分组；正片 / 纯享 / 未播 / 番外 / 宣传片照常展示 */
       eps = eps.filter(function (ep) {
         if (metricGroup(ep) !== 'material') return true;
         return [ep.title, ep.label, ep.note].join(' ').indexOf(focus) !== -1;
@@ -4831,7 +4858,7 @@
   function goalEpisodeSelect(goal, metric, eps, selectedIndex) {
     if (!goal || !goal.metric || !eps.length) return '';
     if (eps.length < 2 && !(metric && metric.focus)) return '';
-    var groupLabels = { episode: '正片', trailer: '预告片', preview: '抢先看', recap: '高能回顾', promo: '宣传片', material: '物料' };
+    var groupLabels = METRIC_GROUP_LABELS;
     var groups = [];
     eps.forEach(function (ep, index) {
       var key = metricGroup(ep);
@@ -4854,6 +4881,94 @@
     var label = metric && metric.selectorLabel ? metric.selectorLabel : '期数';
     return '<label class="goal-episode"><span>' + esc(label) + '</span>' +
       '<select data-goal-episode="' + esc(goal.metric) + '">' + options + '</select></label>';
+  }
+  /* 爱奇艺式内容浏览：五个分组，物料单独放，不混进正片列表 */
+  var GOAL_BROWSER_GROUPS = ['main', 'pure', 'unreleased', 'extra', 'promo'];
+  function goalBrowserGroups(eps) {
+    var out = {};
+    GOAL_BROWSER_GROUPS.forEach(function (key) { out[key] = []; });
+    (eps || []).forEach(function (ep, index) {
+      var group = metricGroup(ep);
+      if (group === 'material' || !out[group]) return;
+      out[group].push({ ep: ep, index: index });
+    });
+    return out;
+  }
+  function goalBrowserPick(goal, eps) {
+    var groups = goalBrowserGroups(eps);
+    var metricKey = goal && goal.metric ? goal.metric : '';
+    var savedGroup = metricKey ? goalGroupSelection[metricKey] : '';
+    var savedKey = metricKey ? goalSelection[metricKey] : '';
+    function findByKey(list) {
+      for (var i = 0; i < list.length; i++) {
+        if (episodeKey(list[i].ep, list[i].index) === savedKey) return list[i];
+      }
+      return null;
+    }
+    if (savedGroup && groups[savedGroup]) {
+      var savedList = groups[savedGroup];
+      return { group: savedGroup, item: findByKey(savedList) || savedList[0] || null };
+    }
+    var all = [];
+    GOAL_BROWSER_GROUPS.forEach(function (key) { all = all.concat(groups[key]); });
+    var savedItem = findByKey(all);
+    if (savedItem) return { group: metricGroup(savedItem.ep), item: savedItem };
+    if (groups.main.length) return { group: 'main', item: groups.main[0] };
+    var latest = null;
+    all.forEach(function (item) {
+      var t = Date.parse(item.ep && item.ep.capturedAt || '');
+      if (!latest || (isFinite(t) && (!latest.time || t > latest.time))) {
+        latest = { item: item, time: isFinite(t) ? t : 0 };
+      }
+    });
+    if (latest) return { group: metricGroup(latest.item.ep), item: latest.item };
+    return { group: 'main', item: null };
+  }
+  function goalBrowserHtml(goal, eps, picked) {
+    var groups = goalBrowserGroups(eps);
+    var active = picked && picked.group ? picked.group : 'main';
+    var selectedIndex = picked && picked.item ? picked.item.index : -1;
+    var tabs = GOAL_BROWSER_GROUPS.map(function (key) {
+      var on = key === active;
+      return '<button type="button" class="goal-browser-tab' + (on ? ' is-active' : '') + '"' +
+        ' data-goal-group="' + esc(goal.metric) + '" data-group="' + key + '"' +
+        ' role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' + esc(METRIC_GROUP_LABELS[key]) + '</button>';
+    }).join('');
+    var items = groups[active] || [];
+    var cards = items.length ? items.map(function (item) {
+      var ep = item.ep;
+      var on = item.index === selectedIndex;
+      var title = ep.title || ep.label || ('第 ' + (item.index + 1) + ' 期');
+      return '<button type="button" class="goal-browser-card' + (on ? ' is-selected' : '') + '"' +
+        ' data-goal-pick="' + esc(goal.metric) + '" data-goal-key="' + esc(episodeKey(ep, item.index)) + '"' +
+        ' data-group="' + active + '" role="option" aria-selected="' + (on ? 'true' : 'false') + '"' +
+        ' title="' + esc(title) + '"><span class="goal-browser-title">' + esc(title) + '</span></button>';
+    }).join('') : '<div class="goal-browser-empty">这组还没有上线内容</div>';
+    return '<div class="goal-browser" aria-label="节目内容分组">' +
+      '<div class="goal-browser-tabs" role="tablist">' + tabs + '</div>' +
+      '<div class="goal-browser-rail' + (items.length === 1 ? ' is-single' : '') + '" role="listbox" aria-label="' + esc(METRIC_GROUP_LABELS[active] || '内容') + '">' + cards + '</div>' +
+      '</div>';
+  }
+  function goalForMetric(metricKey) {
+    var goals = goalsCache && Array.isArray(goalsCache.goals) ? goalsCache.goals : [];
+    for (var i = 0; i < goals.length; i++) {
+      if (goals[i] && goals[i].metric === metricKey) return goals[i];
+    }
+    return null;
+  }
+  function goalMaterialHtml(metric, eps) {
+    var focus = metric && metric.focus ? String(metric.focus) : '';
+    var items = (eps || []).filter(function (ep) { return metricGroup(ep) === 'material'; });
+    if (!items.length) return '';
+    var links = items.map(function (ep) {
+      var label = ep.label || ep.title || '物料';
+      var title = ep.title || label;
+      var url = /^https?:\/\//i.test(String(ep.pageUrl || '')) ? String(ep.pageUrl) : '';
+      return url
+        ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" title="' + esc(title) + '">' + esc(label) + ' ↗</a>'
+        : '<span title="' + esc(title) + '">' + esc(label) + '</span>';
+    }).join('');
+    return '<p class="goal-material"><span>物料' + (focus ? ' · <b>' + esc(focus) + '</b>：' : '') + '</span>' + links + '</p>';
   }
   /* ---------- 站内热度曲线 ---------- */
   function heatBj(ms) { return new Date(ms + 8 * 3600 * 1000); }
@@ -5682,9 +5797,6 @@
     if (!bar || !bar.key) return '';
     var label = bar.label || bar.key;
     var target = state.next ? goalFormat(state.next) + unit : '—';
-    var left = 'clamp(9px, ' + state.pct.toFixed(1) + '%, calc(100% - 9px))';
-    var thumb = /^\.?\/?[\w./-]+\.(png|jpe?g|webp|svg)$/i.test(String(bar.thumb || '')) ? String(bar.thumb) : '';
-    if (!state.hasCurrent || state.pct <= 0) thumb = '';
     return '<div class="goal-bar-row">' +
       '<div class="goal-bar-head"><span class="goal-bar-label">' + esc(label) + '</span>' +
       '<span class="goal-bar-num"><b>' + (state.hasCurrent ? goalFormat(state.current) : '-') + '</b>' +
@@ -5694,7 +5806,6 @@
       goalPercentText(state.pct, state.hasCurrent) + '</span></div>' +
       '<div class="goal-track" role="progressbar" aria-label="' + esc(label) + '进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(state.pct) + '">' +
       '<span class="goal-fill" style="width:' + state.pct.toFixed(1) + '%"></span>' +
-      (thumb ? '<img class="goal-thumb" src="' + esc(thumb) + '" alt="" loading="lazy" style="left:' + left + '">' : '') +
       '</div></div>';
   }
   var GOAL_TASK_KEY = 'manyue.goal.tasks.v1';
@@ -5868,37 +5979,43 @@
     list.innerHTML = activeGoals.map(function (goal) {
       var metric = goalMetric(goal);
       var episodes = metricEpisodes(metric);
-      var picked = pickEpisode(goal, metric);
-      var selected = picked ? picked.ep : null;
-      var selectedIndex = picked ? picked.index : -1;
+      var browser = !!(metric && metric.browser === 'iqiyi');
+      var picked = browser ? goalBrowserPick(goal, episodes) : pickEpisode(goal, metric);
+      var selected = picked ? (browser ? (picked.item ? picked.item.ep : null) : picked.ep) : null;
+      var selectedIndex = picked ? (browser ? (picked.item ? picked.item.index : -1) : picked.index) : -1;
       var unit = goal.unit ? String(goal.unit) : '';
       var bars = Array.isArray(goal.bars) ? goal.bars.filter(function (bar) { return bar && bar.key; }) : [];
-      var barsHtml = bars.length
+      var barsHtml = (!browser || selected) && bars.length
         ? '<div class="goal-bars">' + bars.map(function (bar) {
             return goalBarHtml(bar, goalBarState(bar, selected), unit);
           }).join('') + '</div>'
-        : '<p class="goal-hint">目标待补充</p>';
+        : ((!browser || selected) ? '<p class="goal-hint">目标待补充</p>' : '');
       var link = /^https?:\/\//i.test(String(goal.link || ''))
         ? '<a href="' + esc(String(goal.link)) + '" target="_blank" rel="noopener">去' + esc(goal.platform || '平台') + '</a>'
         : '<span>链接待补充</span>';
       var episodeUrl = selected && /^https?:\/\//i.test(String(selected.pageUrl || '')) ? String(selected.pageUrl) : '';
-      var episode = selected && selected.title
+      var episode = !browser && selected && selected.title
         ? '<p class="goal-sub">' + (episodeUrl
             ? '<a href="' + esc(episodeUrl) + '" target="_blank" rel="noopener" title="' + esc(selected.title) + '"><span class="goal-sub-text">' + esc(selected.title) + '</span> ↗</a>'
             : '<span class="goal-sub-text" title="' + esc(selected.title) + '">' + esc(selected.title) + '</span>') + '</p>'
         : '';
       var captured = selected ? goalCaptured(selected.capturedAt) : '';
-      var selector = goalEpisodeSelect(goal, metric, episodes, selectedIndex);
+      var selector = browser
+        ? goalBrowserHtml(goal, episodes, picked)
+        : goalEpisodeSelect(goal, metric, episodes, selectedIndex);
+      var materialHtml = browser ? goalMaterialHtml(metric, episodes) : '';
       var focusName = metric && metric.focus ? String(metric.focus) : '';
-      var materialHint = focusName && !episodes.length
-        ? '<p class="goal-hint">暂无' + esc(focusName) + '相关物料，有新增会自动补上。</p>'
-        : '';
+      var materialCount = 0;
+      episodes.forEach(function (ep) { if (metricGroup(ep) === 'material') materialCount += 1; });
+      var materialHint = browser
+        ? (focusName && !materialCount ? '<p class="goal-hint">暂无' + esc(focusName) + '相关物料，有新增会自动补上。</p>' : '')
+        : (focusName && !episodes.length ? '<p class="goal-hint">暂无' + esc(focusName) + '相关物料，有新增会自动补上。</p>' : '');
       var totalParts = [];
       var danmakuSum = goalEpisodeSum(episodes, 'danmaku');
       var commentsSum = goalEpisodeSum(episodes, 'comments');
       if (danmakuSum !== null) totalParts.push('弹幕 ' + goalFormat(danmakuSum));
       if (commentsSum !== null) totalParts.push('评论 ' + goalFormat(commentsSum));
-      var totalLine = episodes.length > 1 && totalParts.length
+      var totalLine = (!browser || selected) && episodes.length > 1 && totalParts.length
         ? '<p class="goal-total">合计：' + totalParts.join(' · ') + '</p>'
         : '';
       var tasks = Array.isArray(goal.tasks) ? goal.tasks.filter(function (task) { return task && task.id && task.label; }) : [];
@@ -5906,11 +6023,12 @@
         var extra = goalDbTask(row);
         if (extra.id !== 'db:' && extra.label) tasks.push(extra);
       });
-      var tasksHtml = goalTaskHtml(goal, selected, episodeUrl, tasks);
+      var tasksHtml = (!browser || selected) ? goalTaskHtml(goal, selected, episodeUrl, tasks) : '';
       return '<article class="card goal-card">' +
         '<div class="goal-top"><h4 class="goal-name">' + esc(goal.name) + '</h4>' +
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
         selector +
+        materialHtml +
         episode +
         materialHint +
         goalUpdatesHtml(metric) +
@@ -5933,6 +6051,36 @@
         renderGoals(goalsCache);
       });
     });
+    Array.prototype.forEach.call(list.querySelectorAll('[data-goal-group]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var metricKey = btn.getAttribute('data-goal-group');
+        var group = btn.getAttribute('data-group');
+        goalGroupSelection[metricKey] = group;
+        var goal = goalForMetric(metricKey);
+        var groups = goalBrowserGroups(metricEpisodes(goalMetric(goal)));
+        var first = groups[group] && groups[group][0];
+        goalSelection[metricKey] = first ? episodeKey(first.ep, first.index) : '';
+        renderGoals(goalsCache);
+      });
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('[data-goal-pick]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var metricKey = btn.getAttribute('data-goal-pick');
+        goalGroupSelection[metricKey] = btn.getAttribute('data-group');
+        goalSelection[metricKey] = btn.getAttribute('data-goal-key');
+        renderGoals(goalsCache);
+      });
+    });
+    var activeBrowserCard = list.querySelector('.goal-browser-card.is-selected');
+    if (activeBrowserCard) {
+      var rail = activeBrowserCard.closest('.goal-browser-rail');
+      if (rail) {
+        var railRect = rail.getBoundingClientRect();
+        var cardRect = activeBrowserCard.getBoundingClientRect();
+        var delta = cardRect.left - railRect.left;
+        rail.scrollLeft = Math.max(0, rail.scrollLeft + delta - (rail.clientWidth - cardRect.width) / 2);
+      }
+    }
     Array.prototype.forEach.call(list.querySelectorAll('.goal-task-check input[data-goal-key]'), function (box) {
       box.addEventListener('change', function () {
         var map = loadGoalTasks();
