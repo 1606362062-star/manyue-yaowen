@@ -26,6 +26,7 @@ jobs:
           node-version: '22'
 
       - name: Fetch public Weibo timelines
+        continue-on-error: true
         run: node scripts/weibo-snapshot.mjs
 
       - name: Fetch public Weibo hot search

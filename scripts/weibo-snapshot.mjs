@@ -29,6 +29,12 @@ const ACCOUNTS = [
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const nowIso = () => new Date().toISOString();
+const FETCH_TIMEOUT_MS = 20000;
+
+/* 单次网络抖动不应让整批快照停摆：每个请求 20 秒超时，访客会话最多重试 3 次。 */
+function fetchTimed(url, options) {
+  return fetch(url, Object.assign({}, options, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) }));
+}
 
 function log(...parts) {
   if (VERBOSE) console.log(...parts);
@@ -71,7 +77,7 @@ async function createVisitorSession() {
     return_url: 'https://m.weibo.cn/'
   });
 
-  const genRes = await fetch('https://visitor.passport.weibo.cn/visitor/genvisitor2', {
+  const genRes = await fetchTimed('https://visitor.passport.weibo.cn/visitor/genvisitor2', {
     method: 'POST',
     headers: {
       'user-agent': UA,
@@ -103,7 +109,7 @@ async function createVisitorSession() {
     '&t=' + encodeURIComponent(data.tid) +
     '&w=2&c=' + encodeURIComponent(String(data.confidence || 100)) +
     '&gc=&cb=cross_domain&from=weibo&_rand=' + Math.random();
-  const incRes = await fetch(incUrl, {
+  const incRes = await fetchTimed(incUrl, {
     headers: { 'user-agent': UA, referer: 'https://visitor.passport.weibo.cn/' },
     redirect: 'manual'
   });
@@ -113,6 +119,20 @@ async function createVisitorSession() {
     throw new Error('visitor session has no SUB/SUBP (HTTP ' + incRes.status + ')');
   }
   return jar;
+}
+
+async function openVisitorSession() {
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      return await createVisitorSession();
+    } catch (e) {
+      lastError = e;
+      log('visitor session attempt ' + attempt + ' failed:', e.message);
+      if (attempt < 3) await sleep(2500 * attempt);
+    }
+  }
+  throw lastError || new Error('visitor session failed');
 }
 
 const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
@@ -170,7 +190,7 @@ async function fetchAccount(session, account) {
   for (let attempt = 1; attempt <= 2; attempt++) {
     let res;
     try {
-      res = await fetch(url, {
+      res = await fetchTimed(url, {
         headers: {
           'user-agent': UA,
           referer: 'https://m.weibo.cn/u/' + account.uid,
@@ -256,7 +276,13 @@ async function main() {
   const started = nowIso();
   log('start', started);
 
-  const session = await createVisitorSession();
+  let session;
+  try {
+    session = await openVisitorSession();
+  } catch (e) {
+    console.error('weibo timelines unavailable (' + ((e && e.message) || e) + '); keep existing weibo.json');
+    return;
+  }
   const accounts = [];
   for (let i = 0; i < ACCOUNTS.length; i++) {
     const account = ACCOUNTS[i];
