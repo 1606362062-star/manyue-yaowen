@@ -3367,6 +3367,35 @@
   body.theme-b .goal-task-steps { margin: 7px 0 2px 23px; padding: 8px 10px; border-radius: 9px; background: rgba(141, 150, 162, .10); color: #5d6064; font-size: 11.5px; line-height: 1.65; }
   body.theme-b .goal-task-steps[hidden] { display: none; }
   body.theme-b .goal-task-steps ol { margin: 0; padding-left: 14px; }
+  body.theme-b .goal-task-note-toggle,
+  .routine-note-toggle {
+    flex: none; width: 15px; height: 15px; padding: 0; margin: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(122, 125, 130, .5); border-radius: 50%;
+    background: rgba(255, 255, 255, .9); color: #7a7e84;
+    font-family: inherit; font-size: 10px; font-weight: 700; line-height: 1;
+    cursor: pointer; -webkit-appearance: none; appearance: none;
+  }
+  body.theme-b .goal-task-note-toggle:hover,
+  .routine-note-toggle:hover { border-color: #8a6a52; color: #8a6a52; }
+  body.theme-b .goal-task-note-toggle:focus-visible,
+  .routine-note-toggle:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
+  body.theme-b .goal-task-note-toggle[aria-expanded="true"],
+  .routine-note-toggle[aria-expanded="true"] { background: #8a6a52; border-color: #8a6a52; color: #fff; }
+  body.theme-b .goal-task-note {
+    margin: 7px 0 2px 23px; padding: 8px 10px; border-radius: 9px;
+    background: rgba(138, 106, 82, .10); color: #5d6064;
+    font-size: 11.5px; line-height: 1.65; white-space: pre-line;
+  }
+  body.theme-b .goal-task-note[hidden] { display: none; }
+  body.theme-b .goal-task-note p { margin: 0; }
+  .routine-note-toggle { width: 14px; height: 14px; font-size: 9.5px; }
+  .routine-purpose {
+    margin: 6px 0 0 21px; padding: 7px 9px; border-radius: 9px;
+    background: rgba(214, 116, 145, .08); color: #6f7277;
+    font-size: 10.5px; line-height: 1.65; white-space: pre-line;
+  }
+  .routine-purpose[hidden] { display: none; }
   body.theme-b .goal-task-badge {
     display: inline-block; margin-left: 5px; padding: 0 5px;
     border: 1px solid rgba(122, 125, 130, .35); border-radius: 999px;
@@ -3375,12 +3404,20 @@
   }
 
   body.theme-b .task-flower {
-    flex: none; display: inline-flex; align-items: center; gap: 1px;
-    color: #cf7d95; line-height: 0;
+    flex: none; display: inline-flex; align-items: center; gap: 2px;
+    line-height: 0;
   }
   body.theme-b .task-flower[hidden] { display: none; }
-  body.theme-b .task-flower svg { width: 12px; height: 12px; display: block; }
-  body.theme-b .routine-row .task-flower svg { width: 11px; height: 11px; }
+  body.theme-b .task-flower svg { display: block; }
+  body.theme-b .task-flower.tier-1 { color: #d9aab9; }
+  body.theme-b .task-flower.tier-1 svg { width: 11px; height: 11px; }
+  body.theme-b .task-flower.tier-2 { color: #c95f7d; }
+  body.theme-b .task-flower.tier-2 svg { width: 14px; height: 14px; }
+  body.theme-b .task-flower.tier-3 { color: #e2693a; }
+  body.theme-b .task-flower.tier-3 svg { width: 17px; height: 17px; filter: drop-shadow(0 0 3px rgba(226, 105, 58, .45)); }
+  body.theme-b .routine-row .task-flower.tier-1 svg { width: 10px; height: 10px; }
+  body.theme-b .routine-row .task-flower.tier-2 svg { width: 13px; height: 13px; }
+  body.theme-b .routine-row .task-flower.tier-3 svg { width: 15px; height: 15px; }
 
   /* 任务管理入口 + 弹层 */
   body.theme-b .task-admin-entry {
@@ -4716,6 +4753,7 @@
         <label>链接<input type="url" id="goalTaskUrl" placeholder="https://（可留空）" /></label>
         <label>按钮文字<input type="text" id="goalTaskAction" maxlength="16" placeholder="不填就用「去这里」" /></label>
         <label>怎么做（一行一步，可留空）<textarea id="goalTaskSteps" rows="3" maxlength="800" placeholder="打开链接，投完回来打个勾"></textarea></label>
+        <label>任务说明（可留空，前台显示 ? 圆圈，点开可见）<textarea id="goalTaskNote" rows="2" maxlength="300" placeholder="这段是干嘛的、为什么值得做"></textarea></label>
         <label class="goal-admin-check"><input type="checkbox" id="goalTaskTutorial" /> 附带教程图片（前台显示「查看教程」）</label>
         <div class="goal-task-tutorial-box" id="goalTaskTutorialBox" hidden>
           <label>教程图片（可多选，单张 ≤5MB）<input type="file" id="goalTaskImages" accept="image/jpeg,image/png,image/webp,image/gif" multiple /></label>
@@ -6279,6 +6317,7 @@
       jump: String(row.url || ''),
       action: String(row.action_label || ''),
       steps: steps,
+      note: String(row.note || ''),
       images: goalTaskImages(row.images),
       bold: row.is_bold === true,
       red: row.is_red === true,
@@ -6401,14 +6440,19 @@
       }
       var text = '<span class="goal-task-text' + (task.bold ? ' is-bold' : '') + (task.red ? ' is-red' : '') + '">' + esc(task.label) + (task.badge ? '<span class="goal-task-badge" title="' + esc(task.badgeTitle || '') + '">' + esc(task.badge) + '</span>' : '') + '</span>';
       var flower = checkin && String(task.id || '').indexOf('db:') === 0 ? flowerSlotHtml(String(task.id).slice(3)) : '';
+      var noteText = String(task.note || '').trim();
+      var noteButton = noteText
+        ? '<button type="button" class="goal-task-note-toggle" data-task-note aria-expanded="false" aria-label="这个任务有什么用" title="这个任务有什么用">?</button>'
+        : '';
       var check = checkin
         ? '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '>' + text + flower + '</label>'
         : '<span class="goal-task-check is-static"><span class="goal-task-dot" aria-hidden="true"></span>' + text + '</span>';
       return '<li class="goal-task' + (checkin ? '' : ' is-readonly') + '">' +
         '<div class="goal-task-main">' +
-        check +
+        check + noteButton +
         (actions ? '<span class="goal-task-actions">' + actions + '</span>' : '') +
         '</div>' +
+        (noteText ? '<div class="goal-task-note" hidden><p>' + esc(noteText) + '</p></div>' : '') +
         (steps.length ? '<div class="goal-task-steps" hidden><ol>' + steps.map(function (step) { return '<li>' + esc(step) + '</li>'; }).join('') + '</ol></div>' : '') +
         '</li>';
     }).join('');
@@ -6612,6 +6656,7 @@
       list.insertAdjacentHTML('beforeend', rows.map(function (row) {
         var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
         var steps = String(row.steps || '').replace(/\s*\r?\n\s*/g, ' · ').trim();
+        var noteText = String(row.note || '').trim();
         var windowText = goalDbWindowLabel(row);
         var images = goalTaskImages(row.images);
         var tutorialName = String(row.title || '任务') + ' · 教程';
@@ -6621,10 +6666,12 @@
             ? '<span class="routine-dot is-static" aria-hidden="true"></span>'
             : '<button class="routine-dot" type="button" data-routine-check="db:' + esc(String(row.id || '')) + '" aria-label="打卡：' + esc(String(row.title || '')) + '" aria-pressed="false"></button>') +
           '<span class="routine-name' + (row.is_bold === true ? ' is-bold' : '') + (row.is_red === true ? ' is-red' : '') + '">' + esc(String(row.title || '')) + '</span>' +
+          (noteText ? '<button class="routine-note-toggle" type="button" data-task-note aria-expanded="false" aria-label="这个任务有什么用" title="这个任务有什么用">?</button>' : '') +
           (row.is_checkin === false ? '' : flowerSlotHtml(String(row.id || ''))) +
           (images.length ? '<button class="routine-cta" type="button" data-routine-images="' + esc(JSON.stringify(images.map(function (src) { return { src: src, alt: tutorialName + ' 图' }; }))) + '" data-routine-title="' + esc(tutorialName) + '" aria-haspopup="dialog">查看教程</button>' : '') +
           (url ? '<a class="routine-cta" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(String(row.action_label || '去完成')) + '</a>' : '') +
           '</div>' +
+          (noteText ? '<p class="routine-purpose" hidden>' + esc(noteText) + '</p>' : '') +
           (steps ? '<p class="routine-dynamic-note">' + esc(steps) + '</p>' : '') +
           (windowText !== '长期' ? '<span class="routine-window">' + esc(windowText) + '</span>' : '') +
           '</li>';
@@ -9917,7 +9964,11 @@
   var FLOWER_SENT_KEY = 'manyue.flower.sent.v1';
   var FLOWER_TIERS = [[100, 3], [50, 2], [1, 1]];
   var FLOWER_LABELS = { 1: '小火花', 2: '中火花', 3: '大火花' };
-  var FLOWER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6.4" r="3.4" fill="currentColor"/><circle cx="12" cy="17.6" r="3.4" fill="currentColor"/><circle cx="6.4" cy="12" r="3.4" fill="currentColor"/><circle cx="17.6" cy="12" r="3.4" fill="currentColor"/><circle cx="12" cy="12" r="2.3" fill="#fff"/></svg>';
+  var FLOWER_SHAPES = {
+    1: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6.6" r="3.2" fill="currentColor"/><circle cx="12" cy="17.4" r="3.2" fill="currentColor"/><circle cx="6.6" cy="12" r="3.2" fill="currentColor"/><circle cx="17.4" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg>',
+    2: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5.6" r="2.9" fill="currentColor"/><circle cx="17.5" cy="8.8" r="2.9" fill="currentColor"/><circle cx="17.5" cy="15.2" r="2.9" fill="currentColor"/><circle cx="12" cy="18.4" r="2.9" fill="currentColor"/><circle cx="6.5" cy="15.2" r="2.9" fill="currentColor"/><circle cx="6.5" cy="8.8" r="2.9" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="#fff"/></svg>',
+    3: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z" fill="currentColor"/><circle cx="19.6" cy="4.4" r="1.3" fill="currentColor"/><circle cx="4.4" cy="19.6" r="1.1" fill="currentColor"/></svg>'
+  };
   var flowerCounts = {};
   var flowerClientCache = '';
   var flowerLoading = false;
@@ -9968,6 +10019,7 @@
       var tier = flowerTier(flowerCounts[taskId]);
       if (!tier) {
         slot.hidden = true;
+        slot.className = 'task-flower';
         slot.innerHTML = '';
         slot.removeAttribute('title');
         slot.removeAttribute('aria-label');
@@ -9975,13 +10027,25 @@
       }
       var label = FLOWER_LABELS[tier] + ' · 已经有同好完成';
       var html = '';
-      for (var i = 0; i < tier; i++) html += FLOWER_SVG;
+      for (var i = 0; i < tier; i++) html += FLOWER_SHAPES[tier];
+      slot.className = 'task-flower tier-' + tier;
       slot.innerHTML = html;
       slot.hidden = false;
       slot.title = label;
       slot.setAttribute('aria-label', label);
     });
   }
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest ? event.target.closest('[data-task-note]') : null;
+    if (!btn) return;
+    var scope = btn.closest('.goal-task, .routine-item');
+    var panel = scope ? scope.querySelector('.goal-task-note, .routine-purpose') : null;
+    if (!panel) return;
+    event.preventDefault();
+    var open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
   function flowerAdd(taskId) {
     taskId = flowerTaskId(taskId);
     if (!taskId || !antiConfigured() || !window.fetch) return;
@@ -10208,6 +10272,7 @@
     if (goalAdminEl('goalTaskUrl')) goalAdminEl('goalTaskUrl').value = row.url || '';
     if (goalAdminEl('goalTaskAction')) goalAdminEl('goalTaskAction').value = row.action_label || '';
     if (goalAdminEl('goalTaskSteps')) goalAdminEl('goalTaskSteps').value = row.steps || '';
+    if (goalAdminEl('goalTaskNote')) goalAdminEl('goalTaskNote').value = row.note || '';
     if (goalAdminEl('goalTaskStart')) goalAdminEl('goalTaskStart').value = antiLocalValue(row.starts_at);
     if (goalAdminEl('goalTaskEnd')) goalAdminEl('goalTaskEnd').value = antiLocalValue(row.ends_at);
     if (goalAdminEl('goalTaskResetStart')) goalAdminEl('goalTaskResetStart').value = row.reset_start || '';
@@ -10441,6 +10506,7 @@
         var url = String((goalAdminEl('goalTaskUrl') || {}).value || '').trim();
         var action = String((goalAdminEl('goalTaskAction') || {}).value || '').trim();
         var steps = String((goalAdminEl('goalTaskSteps') || {}).value || '').trim();
+        var noteText = String((goalAdminEl('goalTaskNote') || {}).value || '').trim();
         var startValue = String((goalAdminEl('goalTaskStart') || {}).value || '');
         var endValue = String((goalAdminEl('goalTaskEnd') || {}).value || '');
         if (!title) { goalAdminStatus('任务标题不能为空。', 'err'); return; }
@@ -10466,6 +10532,7 @@
           url: url || null,
           action_label: action || null,
           steps: steps || null,
+          note: noteText || null,
           starts_at: start ? start.toISOString() : null,
           ends_at: end ? end.toISOString() : null,
           reset_start: resetStartValue || null,
@@ -10483,6 +10550,7 @@
         var styleDropped = false;
         var imagesDropped = false;
         var resetDropped = false;
+        var noteDropped = false;
         function sendTask(body) {
           return fetch(endpoint, {
             method: isEdit ? 'PATCH' : 'POST',
@@ -10506,12 +10574,13 @@
             var match = message.match(/Could not find the '([a-z0-9_]+)' column/i);
             var field = match ? match[1] : '';
             if (!field || !(field in body)) {
-              field = ['images', 'is_checkin', 'is_red', 'is_bold', 'reset_start', 'reset_end'].filter(function (name) { return name in body; })[0] || '';
+              field = ['images', 'is_checkin', 'is_red', 'is_bold', 'note', 'reset_start', 'reset_end'].filter(function (name) { return name in body; })[0] || '';
             }
             if (!field || depth > 8) throw error;
             if (field === 'images') imagesDropped = true;
             else if (field === 'is_checkin') checkinDropped = true;
             else if (field === 'is_bold' || field === 'is_red') styleDropped = true;
+            else if (field === 'note') noteDropped = true;
             else if (field === 'reset_start' || field === 'reset_end') resetDropped = true;
             var next = Object.assign({}, body);
             delete next[field];
@@ -10528,6 +10597,7 @@
           if (styleDropped) notes.push('加粗/标红需先执行最新迁移 SQL');
           if (checkinDropped) notes.push('可打卡设置需先执行最新迁移 SQL');
           if (imagesDropped) notes.push('教程图片需先执行最新迁移 SQL');
+          if (noteDropped) notes.push('任务说明需先执行最新迁移 SQL');
           if (resetDropped) notes.push('重置日期范围需先执行最新迁移 SQL');
           var note = notes.length ? '；' + notes.join('；') : '';
           goalAdminStatus((isEdit ? '修改已保存，前台已刷新' : '任务已发布，前台已刷新') + note + '。', 'ok');
