@@ -3296,6 +3296,7 @@
   body.theme-b .goal-admin-list-head span { color: #9a9da2; font-size: 9px; font-variant-numeric: tabular-nums; }
   body.theme-b .goal-admin-list { display: grid; gap: 7px; }
   body.theme-b .goal-admin-empty { margin: 0; padding: 12px; border: 1px dashed rgba(198, 200, 204, .7); border-radius: 11px; color: #9a9da2; font-size: 9.5px; line-height: 1.6; text-align: center; }
+  body.theme-b .goal-admin-empty a { color: #4b4e52; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35); }
   body.theme-b .goal-admin-item {
     padding: 10px 11px; border: 1px solid rgba(198, 200, 204, .55);
     border-radius: 11px; background: #fff;
@@ -8780,16 +8781,19 @@
       list.innerHTML = '<p class="goal-admin-empty">还没有配置 Supabase，暂时不能在线管理任务。</p>';
       return;
     }
-    if (!antiSession) {
-      list.innerHTML = '<p class="goal-admin-empty">登录管理员账号后，这里会列出全部任务。</p>';
-      return;
-    }
     if (!goalDbLoaded) {
       list.innerHTML = '<p class="goal-admin-empty">读取中…</p>';
       return;
     }
     if (goalDbError) {
-      list.innerHTML = '<p class="goal-admin-empty">' + esc(goalDbError) + '</p>';
+      var sqlLink = /任务表还没建好|任务表不存在/.test(goalDbError)
+        ? '<br><a href="https://supabase.com/dashboard/project/qtwrxfssethvjyycxkqv/sql/new" target="_blank" rel="noopener">打开 Supabase SQL Editor</a>'
+        : '';
+      list.innerHTML = '<p class="goal-admin-empty">' + esc(goalDbError) + sqlLink + '</p>';
+      return;
+    }
+    if (!antiSession) {
+      list.innerHTML = '<p class="goal-admin-empty">登录管理员账号后，这里会列出全部任务。</p>';
       return;
     }
     if (!goalDbRows.length) {
