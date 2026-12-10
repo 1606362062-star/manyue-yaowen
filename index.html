@@ -3722,6 +3722,46 @@
   body.theme-b .record-history li { padding: 11px 0; }
   body.theme-b .records-card + .fine { margin-top: 0; }
 
+  /* 我的 · 小游戏：轻量清爽 */
+  body.theme-b .games-section { margin: 0 0 20px; }
+  body.theme-b .games-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px 8px; }
+  body.theme-b .games-head h3 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: #26282c; }
+  body.theme-b .games-head span { color: #9a9da2; font-size: 10px; }
+  body.theme-b .puzzle-card { padding: 14px; border: 1px solid rgba(198, 200, 204, .55); border-radius: 16px; background: #fff; box-shadow: 0 8px 22px rgba(82, 84, 88, .05); }
+  body.theme-b .puzzle-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  body.theme-b .puzzle-head h4 { margin: 0; font-size: 13.5px; font-weight: 600; color: #24262a; }
+  body.theme-b .puzzle-head p { margin: 2px 0 0; font-size: 10.5px; color: #9a9da2; line-height: 1.5; }
+  body.theme-b .puzzle-stats { display: flex; flex: none; gap: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+  body.theme-b .puzzle-stats i { display: block; font-style: normal; font-size: 9px; color: #a4a7ac; }
+  body.theme-b .puzzle-stats b { display: block; margin-top: 1px; font-size: 13px; font-weight: 600; color: #2a2c2f; line-height: 1.2; }
+  body.theme-b .puzzle-photos { display: flex; align-items: center; gap: 8px; margin: 11px 0 10px; }
+  body.theme-b .puzzle-photo { width: 38px; height: 52px; padding: 0; overflow: hidden; border: 1px solid #e3e5e8; border-radius: 9px; background: #fff; cursor: pointer; }
+  body.theme-b .puzzle-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  body.theme-b .puzzle-photo.is-active { border-color: #222427; box-shadow: 0 0 0 2px rgba(34, 36, 39, .14); }
+  body.theme-b .puzzle-photo:focus-visible { outline: 2px solid #222427; outline-offset: 2px; }
+  body.theme-b .puzzle-photo-note { margin-left: 2px; color: #9a9da2; font-size: 10px; }
+  body.theme-b .puzzle-stage { position: relative; width: min(100%, 268px); margin: 0 auto; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 12px; background: #f3f4f6; box-shadow: inset 0 0 0 1px rgba(198, 200, 204, .4); touch-action: manipulation; }
+  body.theme-b .puzzle-board { position: absolute; inset: 0; }
+  body.theme-b .puzzle-peek { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; pointer-events: none; }
+  body.theme-b .puzzle-stage.is-peek .puzzle-peek { opacity: 1; }
+  body.theme-b .puzzle-stage.is-peek .puzzle-tile,
+  body.theme-b .puzzle-stage.is-peek .puzzle-blank { visibility: hidden; }
+  body.theme-b .puzzle-tile { position: absolute; top: 0; left: 0; width: 33.3333%; height: 33.3333%; padding: 0; border: 0; background-repeat: no-repeat; background-size: 300% 300%; cursor: pointer; transition: transform 170ms cubic-bezier(.22, .61, .36, 1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); -webkit-tap-highlight-color: transparent; }
+  body.theme-b .puzzle-tile:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  body.theme-b .puzzle-blank { position: absolute; top: 0; left: 0; width: 33.3333%; height: 33.3333%; background: #f1f2f4; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); transition: transform 170ms cubic-bezier(.22, .61, .36, 1); }
+  body.theme-b .puzzle-done[hidden] { display: none; }
+  body.theme-b .puzzle-done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: rgba(255, 255, 255, .62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  body.theme-b .puzzle-done strong { font-size: 17px; font-weight: 650; letter-spacing: .08em; color: #222427; }
+  body.theme-b .puzzle-done span { font-size: 11px; color: #7c7f84; font-variant-numeric: tabular-nums; }
+  body.theme-b .puzzle-done button { margin-top: 8px; padding: 5px 15px; border: 0; border-radius: 999px; background: #222427; color: #fff; font: inherit; font-size: 11.5px; cursor: pointer; }
+  body.theme-b .puzzle-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  body.theme-b .puzzle-btn { flex: 1 1 0; min-height: 32px; padding: 0 10px; border: 1px solid #e3e5e8; border-radius: 10px; background: #f7f8f9; color: #3a3d41; font: inherit; font-size: 11.5px; cursor: pointer; }
+  body.theme-b .puzzle-btn:hover { background: #eef0f2; }
+  body.theme-b .puzzle-btn:focus-visible { outline: 2px solid #222427; outline-offset: 2px; }
+  body.theme-b .puzzle-btn.is-dark { border-color: #222427; background: #222427; color: #fff; }
+  body.theme-b .puzzle-btn.is-dark:hover { background: #000; }
+  body.theme-b .puzzle-note { margin: 8px 2px 0; color: #a4a7ac; font-size: 9.5px; line-height: 1.55; }
+
   body.theme-b .site-address { margin-top: 4px; font-size: 11px; color: #7a7d82; }
   body.theme-b .site-address a { color: #4b4e52; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .3); }
 
@@ -4497,7 +4537,7 @@
       <div class="narrow">
         <div class="section-head">
           <div>
-            <h2>我的记录</h2>
+            <h2>我的</h2>
           </div>
           <span class="tag tag-local">本机数据</span>
         </div>
@@ -4525,6 +4565,48 @@
             <li><span class="rh-label">暂无记录</span><span class="rh-value">勾选或打卡后会出现在这里</span></li>
           </ul>
         </article>
+
+        <section class="games-section" id="games" aria-labelledby="gamesTitle">
+          <div class="games-head">
+            <h3 id="gamesTitle">小游戏</h3>
+            <span>慢慢拼，别着急</span>
+          </div>
+
+          <article class="card puzzle-card">
+            <div class="puzzle-head">
+              <div>
+                <h4>照片拼图</h4>
+                <p>点拼块滑动，拼回完整照片。</p>
+              </div>
+              <div class="puzzle-stats">
+                <span><i>步数</i><b id="puzzleMoves">0</b></span>
+                <span><i>用时</i><b id="puzzleTime">00:00</b></span>
+              </div>
+            </div>
+
+            <div class="puzzle-photos" role="group" aria-label="选择照片">
+              <button class="puzzle-photo is-active" type="button" data-puzzle-photo="0" aria-pressed="true" aria-label="切换照片：银色头盔"><img src="./assets/puzzle-helmet.jpg" alt=""></button>
+              <button class="puzzle-photo" type="button" data-puzzle-photo="1" aria-pressed="false" aria-label="切换照片：小憩"><img src="./assets/puzzle-rest.jpg" alt=""></button>
+              <span class="puzzle-photo-note" id="puzzlePhotoNote">银色头盔</span>
+            </div>
+
+            <div class="puzzle-stage" id="puzzleStage">
+              <div class="puzzle-peek" id="puzzlePeek" aria-hidden="true"></div>
+              <div class="puzzle-board" id="puzzleBoard" role="grid" aria-label="3 乘 3 拼图"></div>
+              <div class="puzzle-done" id="puzzleDone" hidden>
+                <strong>拼好啦</strong>
+                <span id="puzzleDoneMeta"></span>
+                <button type="button" id="puzzleAgain">再来一次</button>
+              </div>
+            </div>
+
+            <div class="puzzle-actions">
+              <button class="puzzle-btn is-dark" type="button" id="puzzleShuffle">重新打乱</button>
+              <button class="puzzle-btn" type="button" id="puzzlePeekBtn" aria-pressed="false">看原图</button>
+            </div>
+            <p class="puzzle-note">换照片或重新打乱会重置步数与计时。</p>
+          </article>
+        </section>
 
       </div>
     </section>
@@ -4557,7 +4639,7 @@
     </button>
     <button class="tab-btn" type="button" role="tab" id="tab-records" data-view-target="records" aria-controls="view-records" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 4.2h8.3l3.3 3.3v12.3H6.2z"/><path d="M14.2 4.5v3.4h3.4M9.2 10.4h5.6M9.2 13.4h5.6M9.2 16.4h3.6"/></svg>
-      <span>我的记录</span>
+      <span>我的</span>
     </button>
   </div>
 </nav>
@@ -10463,6 +10545,198 @@
       window.location.href = webUrl;
     }, 1400);
   });
+})();
+</script>
+<script>
+(function () {
+  var stage = document.getElementById('puzzleStage');
+  if (!stage) return;
+  var board = document.getElementById('puzzleBoard');
+  var movesEl = document.getElementById('puzzleMoves');
+  var timeEl = document.getElementById('puzzleTime');
+  var doneEl = document.getElementById('puzzleDone');
+  var doneMeta = document.getElementById('puzzleDoneMeta');
+  var peekEl = document.getElementById('puzzlePeek');
+  var peekBtn = document.getElementById('puzzlePeekBtn');
+  var shuffleBtn = document.getElementById('puzzleShuffle');
+  var againBtn = document.getElementById('puzzleAgain');
+  var noteEl = document.getElementById('puzzlePhotoNote');
+  var photoBtns = Array.prototype.slice.call(document.querySelectorAll('[data-puzzle-photo]'));
+  var PHOTOS = [
+    { src: './assets/puzzle-helmet.jpg', label: '银色头盔' },
+    { src: './assets/puzzle-rest.jpg', label: '小憩' }
+  ];
+  var SIZE = 3;
+  var BLANK = SIZE * SIZE - 1;
+  var order = [];
+  var blankSlot = BLANK;
+  var photo = 0;
+  var moves = 0;
+  var startAt = 0;
+  var timer = null;
+  var solved = false;
+  var tiles = [];
+  var blankEl = null;
+
+  function solvedOrder() {
+    var list = [];
+    for (var i = 0; i < SIZE * SIZE; i++) list.push(i);
+    return list;
+  }
+  function isSolved() {
+    for (var i = 0; i < SIZE * SIZE; i++) if (order[i] !== i) return false;
+    return true;
+  }
+  function rowOf(slot) { return Math.floor(slot / SIZE); }
+  function colOf(slot) { return slot % SIZE; }
+  function adjacent(a, b) {
+    return Math.abs(rowOf(a) - rowOf(b)) + Math.abs(colOf(a) - colOf(b)) === 1;
+  }
+  function neighbors(slot) {
+    var out = [];
+    var r = rowOf(slot), c = colOf(slot);
+    if (r > 0) out.push(slot - SIZE);
+    if (r < SIZE - 1) out.push(slot + SIZE);
+    if (c > 0) out.push(slot - 1);
+    if (c < SIZE - 1) out.push(slot + 1);
+    return out;
+  }
+  function swap(a, b) {
+    var tmp = order[a];
+    order[a] = order[b];
+    order[b] = tmp;
+  }
+  function fmtClock(sec) {
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function elapsed() {
+    return startAt ? Math.floor((Date.now() - startAt) / 1000) : 0;
+  }
+  function stopTimer() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  function startTimer() {
+    if (timer || solved) return;
+    startAt = Date.now();
+    timer = setInterval(function () {
+      timeEl.textContent = fmtClock(elapsed());
+    }, 500);
+  }
+  function paintTiles() {
+    for (var slot = 0; slot < SIZE * SIZE; slot++) {
+      var tile = order[slot];
+      var el = tile === BLANK ? blankEl : tiles[tile];
+      if (!el) continue;
+      el.style.transform = 'translate(' + (colOf(slot) * 100) + '%,' + (rowOf(slot) * 100) + '%)';
+    }
+  }
+  function paintPhoto() {
+    var url = 'url("' + PHOTOS[photo].src + '")';
+    for (var t = 0; t < BLANK; t++) {
+      if (tiles[t]) tiles[t].style.backgroundImage = url;
+    }
+    peekEl.style.backgroundImage = url;
+    if (noteEl) noteEl.textContent = PHOTOS[photo].label;
+    photoBtns.forEach(function (btn, i) {
+      var on = i === photo;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function buildTiles() {
+    board.innerHTML = '';
+    tiles = [];
+    blankEl = document.createElement('div');
+    blankEl.className = 'puzzle-blank';
+    blankEl.setAttribute('aria-hidden', 'true');
+    board.appendChild(blankEl);
+    for (var t = 0; t < BLANK; t++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'puzzle-tile';
+      b.setAttribute('data-tile', String(t));
+      b.setAttribute('aria-label', '拼块 ' + (t + 1));
+      b.style.backgroundPosition = (colOf(t) * 50) + '% ' + (rowOf(t) * 50) + '%';
+      b.addEventListener('click', onTile);
+      board.appendChild(b);
+      tiles[t] = b;
+    }
+  }
+  function resetStats() {
+    stopTimer();
+    moves = 0;
+    startAt = 0;
+    if (movesEl) movesEl.textContent = '0';
+    if (timeEl) timeEl.textContent = '00:00';
+    doneEl.hidden = true;
+    solved = false;
+  }
+  function shuffle() {
+    order = solvedOrder();
+    blankSlot = BLANK;
+    var prev = -1;
+    do {
+      for (var i = 0; i < 90; i++) {
+        var options = neighbors(blankSlot).filter(function (slot) { return slot !== prev; });
+        var next = options[Math.floor(Math.random() * options.length)];
+        var from = blankSlot;
+        swap(from, next);
+        prev = from;
+        blankSlot = next;
+      }
+    } while (isSolved());
+    resetStats();
+    paintTiles();
+  }
+  function newGame() {
+    if (stage.classList.contains('is-peek')) setPeek(false);
+    shuffle();
+  }
+  function onTile() {
+    if (solved) return;
+    var tile = Number(this.getAttribute('data-tile'));
+    var slot = order.indexOf(tile);
+    if (!adjacent(slot, blankSlot)) return;
+    swap(slot, blankSlot);
+    blankSlot = slot;
+    moves++;
+    if (movesEl) movesEl.textContent = String(moves);
+    startTimer();
+    paintTiles();
+    if (isSolved()) {
+      solved = true;
+      stopTimer();
+      var sec = elapsed();
+      if (timeEl) timeEl.textContent = fmtClock(sec);
+      if (doneMeta) doneMeta.textContent = moves + ' 步 · ' + fmtClock(sec);
+      doneEl.hidden = false;
+    }
+  }
+  function setPeek(on) {
+    stage.classList.toggle('is-peek', on);
+    peekBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    peekBtn.textContent = on ? '收起原图' : '看原图';
+  }
+  photoBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = Number(btn.getAttribute('data-puzzle-photo'));
+      if (next === photo) return;
+      photo = next;
+      paintPhoto();
+      newGame();
+    });
+  });
+  peekBtn.addEventListener('click', function () {
+    setPeek(!stage.classList.contains('is-peek'));
+  });
+  shuffleBtn.addEventListener('click', newGame);
+  againBtn.addEventListener('click', newGame);
+
+  buildTiles();
+  paintPhoto();
+  shuffle();
 })();
 </script>
 </body>
