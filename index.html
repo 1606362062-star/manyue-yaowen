@@ -6604,7 +6604,11 @@
     var table = document.getElementById(tableId);
     if (!table) return;
     var program = data && data.programs ? data.programs[key] : null;
-    var rows = program && Array.isArray(program.rows) ? program.rows.slice(-RECORD_MAX_ROWS).reverse() : [];
+    var rows = program && Array.isArray(program.rows)
+      ? program.rows.filter(function (row) {
+          return row && String(row.date || '') < todayKey;
+        }).slice(-RECORD_MAX_ROWS).reverse()
+      : [];
     if (!rows.length) {
       table.innerHTML = '<tbody><tr><td class="record-empty">还没有记录，每日 03:00 生成</td></tr></tbody>';
       return;
