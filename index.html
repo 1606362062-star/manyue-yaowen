@@ -3278,22 +3278,39 @@
     body.theme-b .goal-browser-tabs.is-many { gap: 3px; }
     body.theme-b .goal-browser-tabs.is-many .goal-browser-tab { padding-left: 5px; padding-right: 5px; font-size: 10.5px; }
   }
-  body.theme-b .goal-browser-kicker { display: block; margin-bottom: 3px; color: #8a8e93; font-size: 10.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  body.theme-b .goal-browser-title { display: block; font-size: 13px; line-height: 1.45; }
+  body.theme-b .goal-browser-kicker { display: block; margin-bottom: 3px; color: #b9bec5; font-size: 10.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.theme-b .goal-browser-title { display: block; font-size: 13px; line-height: 1.45; color: #f4f5f7; }
   body.theme-b .goal-browser-rail { min-width: 0; display: flex; gap: 8px; margin-top: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   body.theme-b .goal-browser-rail::-webkit-scrollbar { display: none; }
   body.theme-b .goal-browser-item { position: relative; flex: 0 0 auto; max-width: 100%; scroll-snap-align: start; }
-  body.theme-b .goal-browser-card { display: block; width: auto; max-width: 100%; min-width: 104px; min-height: 54px; padding: 9px 11px; border: 1px solid rgba(34, 36, 39, .07); border-radius: 10px; background: #fff; color: #222427; text-align: left; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(40, 42, 46, .03); transition: border-color .16s ease, box-shadow .16s ease; }
-  body.theme-b .goal-browser-item.has-jump .goal-browser-card { padding-right: 33px; }
-  body.theme-b .goal-browser-item.has-cover .goal-browser-card { padding-right: 11px; }
-  body.theme-b .goal-browser-item.has-cover .goal-browser-jump { background: rgba(255, 255, 255, .9); color: #3c3f43; box-shadow: 0 1px 4px rgba(20, 21, 24, .16); }
-  body.theme-b .goal-browser-item.has-cover { min-width: 152px; }
-  body.theme-b .goal-browser-cover { display: block; width: 100%; height: 76px; margin: 0 0 7px; border-radius: 7px; background: #eef0f2; object-fit: cover; }
-  body.theme-b .goal-browser-jump { position: absolute; top: 7px; right: 7px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(34, 36, 39, .06); color: #5d6064; font-size: 10px; line-height: 1; text-decoration: none; }
+  body.theme-b .goal-browser-card {
+    position: relative; display: block; width: auto; max-width: 100%; min-width: 0; min-height: 54px;
+    padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 12px;
+    background: linear-gradient(155deg, #494d54 0%, #34373c 52%, #232528 100%);
+    color: #f2f3f5; text-align: left; font-family: inherit; cursor: pointer; overflow: hidden;
+    box-shadow: 0 2px 9px rgba(23, 25, 28, .2);
+    transition: border-color .16s ease, box-shadow .16s ease;
+  }
+  body.theme-b .goal-browser-card::before {
+    content: ""; position: absolute; right: 7px; bottom: 6px; width: 22px; height: 22px;
+    border-radius: 50%; opacity: .62; pointer-events: none;
+    background: radial-gradient(circle at 36% 30%, #ffffff 0%, #e6e9ed 40%, #bcc2c9 72%, #939aa2 100%);
+    box-shadow: 0 0 12px rgba(238, 241, 245, .3);
+  }
+  body.theme-b .goal-browser-card::after {
+    content: ""; position: absolute; right: 33px; top: 36px; width: 2px; height: 2px; border-radius: 50%;
+    background: rgba(255, 255, 255, .38); pointer-events: none;
+    box-shadow: -6px 4px 0 -0.5px rgba(255, 255, 255, .24);
+  }
+  body.theme-b .goal-browser-item.has-jump .goal-browser-card { padding-right: 42px; }
+  body.theme-b .goal-browser-kicker { position: relative; z-index: 1; }
+  body.theme-b .goal-browser-title { position: relative; z-index: 1; }
+  body.theme-b .goal-browser-jump { position: absolute; top: 7px; right: 7px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #eef0f3; font-size: 10px; line-height: 1; text-decoration: none; }
   body.theme-b .goal-browser-jump:hover,
-  body.theme-b .goal-browser-jump:focus-visible { background: #2f3236; color: #fff; }
-  body.theme-b .goal-browser-card:hover { border-color: rgba(34, 36, 39, .18); }
-  body.theme-b .goal-browser-card.is-selected { border-color: #2a2c30; box-shadow: 0 4px 12px rgba(42, 44, 48, .12); }
+  body.theme-b .goal-browser-jump:focus-visible { background: #f2f3f5; color: #26282c; }
+  body.theme-b .goal-browser-card:hover { border-color: rgba(255, 255, 255, .26); }
+  body.theme-b .goal-browser-card.is-selected { border-color: rgba(245, 246, 248, .9); box-shadow: 0 6px 16px rgba(20, 22, 25, .3), 0 0 0 1px rgba(255, 255, 255, .18); }
+  body.theme-b .goal-browser-card.is-selected::before { opacity: .48; }
   body.theme-b .goal-browser-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; font-weight: 500; line-height: 1.55; letter-spacing: .01em; }
   body.theme-b .goal-browser-empty { display: flex; flex: 0 0 100%; min-height: 66px; align-items: center; justify-content: center; border: 1px dashed rgba(34, 36, 39, .14); border-radius: 10px; background: rgba(255, 255, 255, .52); color: #9a9da2; font-size: 11px; line-height: 1.5; }
   body.theme-b .goal-material { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 9px 2px 0; color: #8b8e93; font-size: 10px; line-height: 1.5; }
@@ -5416,10 +5433,6 @@
     if (latest) return { group: metricGroup(latest.item.ep), item: latest.item };
     return { group: 'main', item: null };
   }
-  function goalEpisodeCover(ep) {
-    var src = ep && (ep.cover || ep.pic || ep.image || ep.img || ep.poster || '');
-    return /^https?:\/\//i.test(String(src)) ? String(src) : '';
-  }
   function goalBrowserHtml(goal, metric, eps, picked) {
     var groupKeys = metricBrowserGroups(metric);
     var labels = metricBrowserLabels(metric);
@@ -5439,14 +5452,12 @@
       var on = item.index === selectedIndex;
       var parts = goalCardParts(ep);
       var title = goalTitleHasFocus(ep) ? (ep.title || ep.label || ('第 ' + (item.index + 1) + ' 期')) : (ep.label || ep.title || ('第 ' + (item.index + 1) + ' 期'));
-      var cover = goalEpisodeCover(ep);
       var jump = /^https?:\/\//i.test(String(ep.pageUrl || '')) ? String(ep.pageUrl) : '';
-      return '<div class="goal-browser-item' + (jump ? ' has-jump' : '') + (cover ? ' has-cover' : '') + '">' +
+      return '<div class="goal-browser-item' + (jump ? ' has-jump' : '') + '">' +
         '<button type="button" class="goal-browser-card' + (on ? ' is-selected' : '') + '"' +
         ' data-goal-pick="' + esc(goal.metric) + '" data-goal-key="' + esc(episodeKey(ep, item.index)) + '"' +
         ' data-group="' + active + '" role="option" aria-selected="' + (on ? 'true' : 'false') + '"' +
         ' title="' + esc(title) + '">' +
-        (cover ? '<img class="goal-browser-cover" src="' + esc(cover) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
         (parts.kicker ? '<span class="goal-browser-kicker">' + esc(parts.kicker) + '</span>' : '') +
         '<span class="goal-browser-title">' + esc(parts.topic) + '</span></button>' +
         (jump ? '<a class="goal-browser-jump" href="' + esc(jump) + '" target="_blank" rel="noopener" title="打开节目页" aria-label="打开节目页">↗</a>' : '') +
