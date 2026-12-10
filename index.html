@@ -5037,16 +5037,26 @@
     var trendEmpty = trendChart ? '' : '<p class="xh-empty">所选日与前一天均无采样点。</p>';
     var insuff = selPts.length === 1 ? '<p class="xh-note">所选日目前只有 1 个采样点，暂不足以成线。</p>' : '';
 
-    var rows = selPts.map(function (p) {
+    var detailPts = selPts.slice().sort(function (a, b) { return a.t - b.t; });
+    var priorByT = {};
+    var prior = null;
+    all.slice().sort(function (a, b) { return a.t - b.t; }).forEach(function (p) {
+      priorByT[p.t] = prior;
+      prior = p;
+    });
+    var rows = detailPts.map(function (p) {
+      var prev = priorByT[p.t] || null;
+      var adj = prev ? p.v - prev.v : null;
+      var adjText = xhDeltaText(adj);
       var same = xhNearestByMinute(prevPts, p.m, 10);
-      var d = same ? p.v - same.v : null;
-      var dt = xhDeltaText(d);
+      var sameText = xhDeltaText(same ? p.v - same.v : null);
       return '<tr><td>' + esc(heatClock(p.t)) + '</td><td>' + xhNum(p.v) + '</td>' +
-        (xhState.compare ? '<td class="' + (same ? dt.cls : 'is-empty') + '">' + dt.text + '</td>' : '') +
+        '<td class="' + adjText.cls + '">' + adjText.text + '</td>' +
+        (xhState.compare ? '<td class="' + sameText.cls + '">' + sameText.text + '</td>' : '') +
         '</tr>';
     }).join('');
     if (!rows) {
-      rows = '<tr><td colspan="' + (xhState.compare ? 3 : 2) + '" class="xh-empty-cell">该日暂无采样。</td></tr>';
+      rows = '<tr><td colspan="' + (xhState.compare ? 4 : 3) + '" class="xh-empty-cell">该日暂无采样。</td></tr>';
     }
 
     board.hidden = false;
@@ -5078,8 +5088,10 @@
       '<section class="card xh-card xh-detail">' +
         '<div class="xh-card-head"><div><h4>每日明细</h4><p class="xh-card-sub">' + esc(xhDayChip(selected)) + ' · ' + selPts.length + ' 个采样</p></div>' +
           '<button type="button" class="xh-compare' + (xhState.compare ? ' is-on' : '') + '" id="xhCompareBtn" aria-pressed="' + (xhState.compare ? 'true' : 'false') + '">与前一日对比</button></div>' +
-        '<div class="xh-table-wrap"><table class="xh-table"><thead><tr><th>时间</th><th>热度值</th>' + (xhState.compare ? '<th>变化</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<p class="xh-note">按实际采样间隔展示；暂未达到 5 分钟粒度。' + (xhState.compare ? ' 变化为与前一日同时刻 ±10 分钟内最近采样之差。' : '') + '</p>' +
+        '<div class="xh-table-wrap"><table class="xh-table"><thead><tr><th>时间</th><th>热度值</th><th>相邻时刻变化</th>' +
+          (xhState.compare ? '<th>同时刻变化</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="xh-note">按实际采样间隔展示；暂未达到 5 分钟粒度。「相邻时刻变化」为与时间上最近的上一次实际采样之差（可跨日），无更早采样显示「—」。' +
+          (xhState.compare ? '「同时刻变化」为与前一日 ±10 分钟内最近采样之差，无匹配显示「—」。' : '') + '</p>' +
       '</section>';
 
     Array.prototype.forEach.call(board.querySelectorAll('[data-xh-date]'), function (btn) {
