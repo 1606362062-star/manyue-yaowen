@@ -4761,20 +4761,6 @@
   function metricValue(value) {
     return typeof value === 'number' && isFinite(value) && value >= 0 ? goalFormat(value) : '-';
   }
-  var METRIC_GROUPS = ['episode', 'trailer', 'preview', 'recap', 'promo', 'material'];
-  function metricGroup(ep) {
-    if (!ep) return 'material';
-    var group = String(ep.group || '').trim();
-    if (METRIC_GROUPS.indexOf(group) !== -1) return group;
-    if (ep.kind === 'episode') return 'episode';
-    var label = String(ep.label || '').trim();
-    var text = label + ' ' + String(ep.title || '');
-    if (/^第\s*\d+\s*期预告/.test(label) || /第\s*\d+\s*期预告/.test(text)) return 'trailer';
-    if (/^抢先看/.test(label) || /抢先看/.test(text)) return 'preview';
-    if (/^(高能回顾|高光回顾)/.test(label) || /(高能回顾|高光回顾)/.test(text)) return 'recap';
-    if (/^宣传片/.test(label) || /宣传片/.test(text)) return 'promo';
-    return 'material';
-  }
   function metricEpisodes(metric) {
     if (!metric) return [];
     var eps = [];
@@ -4786,21 +4772,10 @@
       eps = [metric];
     }
     var focus = String(metric.focus || '').trim();
-    if (focus) {
-      /* 只过滤「物料」分组；正片 / 预告片 / 抢先看 / 高能回顾 / 宣传片照常展示 */
-      eps = eps.filter(function (ep) {
-        if (metricGroup(ep) !== 'material') return true;
-        return [ep.title, ep.label, ep.note].join(' ').indexOf(focus) !== -1;
-      });
-    }
-    return eps.map(function (ep, index) {
-      return { ep: ep, index: index };
-    }).sort(function (a, b) {
-      var ga = METRIC_GROUPS.indexOf(metricGroup(a.ep));
-      var gb = METRIC_GROUPS.indexOf(metricGroup(b.ep));
-      return ga === gb ? a.index - b.index : ga - gb;
-    }).map(function (item) {
-      return item.ep;
+    if (!focus) return eps;
+    return eps.filter(function (ep) {
+      if (ep.kind && ep.kind !== 'clip') return true;
+      return [ep.title, ep.label, ep.note].join(' ').indexOf(focus) !== -1;
     });
   }
   function episodeKey(ep, index) {
@@ -4831,25 +4806,10 @@
   function goalEpisodeSelect(goal, metric, eps, selectedIndex) {
     if (!goal || !goal.metric || !eps.length) return '';
     if (eps.length < 2 && !(metric && metric.focus)) return '';
-    var groupLabels = { episode: '正片', trailer: '预告片', preview: '抢先看', recap: '高能回顾', promo: '宣传片', material: '物料' };
-    var groups = [];
-    eps.forEach(function (ep, index) {
-      var key = metricGroup(ep);
-      var last = groups[groups.length - 1];
-      if (!last || last.key !== key) {
-        last = { key: key, items: [] };
-        groups.push(last);
-      }
-      last.items.push({ ep: ep, index: index });
-    });
-    var options = groups.map(function (group) {
-      var items = group.items.map(function (item) {
-        var ep = item.ep;
-        var text = ep.label || ep.title || ('第 ' + (item.index + 1) + ' 期');
-        return '<option value="' + esc(episodeKey(ep, item.index)) + '"' +
-          (item.index === selectedIndex ? ' selected' : '') + '>' + esc(text) + '</option>';
-      }).join('');
-      return '<optgroup label="' + esc(groupLabels[group.key] || '内容') + '">' + items + '</optgroup>';
+    var options = eps.map(function (ep, index) {
+      var text = ep.label || ep.title || ('第 ' + (index + 1) + ' 期');
+      return '<option value="' + esc(episodeKey(ep, index)) + '"' +
+        (index === selectedIndex ? ' selected' : '') + '>' + esc(text) + '</option>';
     }).join('');
     var label = metric && metric.selectorLabel ? metric.selectorLabel : '期数';
     return '<label class="goal-episode"><span>' + esc(label) + '</span>' +
@@ -5501,7 +5461,7 @@
         xhSeriesLegend(trendSeries) +
         (trendChart ? '<div class="xh-chart">' + trendChart + '<div class="xh-tip" role="status" hidden></div></div>' : trendEmpty) +
         insuff +
-        '<p class="xh-note">断点处不连线，按实际采样间隔呈现；当前约 25–40 分钟一个点，正片期建议 5–15 分钟（需调整采集工作流）。</p>' +
+        '<p class="xh-note">断点处不连线，按实际采样间隔呈现；当前约 10 分钟一次自动采样，缺采处如实断开。</p>' +
       '</section>' +
       '<section class="card xh-card xh-detail">' +
         '<div class="xh-card-head"><div><h4>每日明细</h4><p class="xh-card-sub">' + esc(xhDayFull(selected)) + ' · ' + selPts.length + ' 个采样</p></div>' +
