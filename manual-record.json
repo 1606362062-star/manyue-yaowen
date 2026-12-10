@@ -1,58 +1,70 @@
 {
   "meta": {
     "note": "手动补录：云合、灯塔、猫眼等无公开接口的指标，以及上星收视（按每期）。daily-record 脚本会合并进每日记录表；ratings 由页面直接读取。",
-    "updated_at": "2026-12-09"
+    "updated_at": "2026-12-10"
   },
   "programs": {
     "ys2": {},
     "ssbx": {
       "2026-11-20": {
         "yunhe_rank": 3,
-        "dengta_rank": 2
+        "dengta_rank": 2,
+        "maoyan_heat": 9721.86
       },
       "2026-11-21": {
         "yunhe_rank": 6,
-        "dengta_rank": 3
+        "dengta_rank": 3,
+        "maoyan_heat": 9573.96
       },
       "2026-11-22": {
         "yunhe_rank": 8,
-        "dengta_rank": 3
+        "dengta_rank": 3,
+        "maoyan_heat": 9882.64
       },
       "2026-11-23": {
         "yunhe_rank": 8,
-        "dengta_rank": 5
+        "dengta_rank": 5,
+        "maoyan_heat": 9467.29
       },
       "2026-11-24": {
         "yunhe_rank": 9,
-        "dengta_rank": 6
+        "dengta_rank": 6,
+        "maoyan_heat": 9308.28
       },
       "2026-11-25": {
         "yunhe_rank": 8,
-        "dengta_rank": 5
+        "dengta_rank": 5,
+        "maoyan_heat": 8720.92
       },
       "2026-11-26": {
         "yunhe_rank": 8,
-        "dengta_rank": 6
+        "dengta_rank": 6,
+        "maoyan_heat": 8885.9
       },
       "2026-11-27": {
         "yunhe_rank": 5,
-        "dengta_rank": 6
+        "dengta_rank": 6,
+        "maoyan_heat": 8908.52
       },
       "2026-11-28": {
         "yunhe_rank": 7,
-        "dengta_rank": 9
+        "dengta_rank": 9,
+        "maoyan_heat": 9126.9
       },
       "2026-11-29": {
         "yunhe_rank": 7,
-        "dengta_rank": 7
+        "dengta_rank": 7,
+        "maoyan_heat": 9479.46
       },
       "2026-11-30": {
         "yunhe_rank": 10,
-        "dengta_rank": 7
+        "dengta_rank": 7,
+        "maoyan_heat": 9101.56
       },
       "2026-12-01": {
         "yunhe_rank": 9,
-        "dengta_rank": 7
+        "dengta_rank": 7,
+        "maoyan_heat": 8997.17
       },
       "2026-12-02": {
         "yunhe_rank": "非前10",
@@ -60,27 +72,39 @@
       },
       "2026-12-03": {
         "yunhe_rank": 10,
-        "dengta_rank": 7
+        "dengta_rank": 7,
+        "maoyan_heat": 7834.62
       },
       "2026-12-04": {
         "yunhe_rank": 6,
-        "dengta_rank": 6
+        "dengta_rank": 6,
+        "maoyan_heat": 8853.57
       },
       "2026-12-05": {
         "yunhe_rank": 7,
-        "dengta_rank": 6
+        "dengta_rank": 6,
+        "maoyan_heat": 8926.48
       },
       "2026-12-06": {
         "yunhe_rank": 9,
-        "dengta_rank": 8
+        "dengta_rank": 8,
+        "maoyan_heat": 8963.44
       },
       "2026-12-07": {
         "yunhe_rank": "非前10",
-        "dengta_rank": 6
+        "dengta_rank": 6,
+        "maoyan_heat": 8831.29
       },
       "2026-12-08": {
         "yunhe_rank": "非前10",
-        "dengta_rank": 16
+        "dengta_rank": 16,
+        "maoyan_heat": 8097.85
+      },
+      "2026-12-09": {
+        "maoyan_heat": 6947.83
+      },
+      "2026-12-10": {
+        "maoyan_heat": 3347.12
       }
     }
   },
