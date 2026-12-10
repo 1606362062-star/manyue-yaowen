@@ -3542,15 +3542,6 @@
     .xh-mini-item { padding: 0 6px; }
     .xh-mini-value { font-size: 13.5px; }
   }
-  /* 行程页：月亮来信置顶，与头图和行程日历保持统一间距 */
-  #view-calendar.view { gap: 24px; }
-  #view-calendar .letter-notify { margin-top: 24px; }
-  #view-calendar .section-head { margin-top: 0; }
-  #view-calendar .letter-notify .notify-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  @media (min-width: 720px) {
-    #view-calendar.view { gap: 28px; }
-    #view-calendar .letter-notify { margin-top: 28px; }
-  }
 </style>
 </head>
 <body class="theme-b">
@@ -3587,6 +3578,49 @@
 
     <!-- ==================== 行程 ==================== -->
     <section class="view" id="view-calendar" data-view="calendar" role="tabpanel" aria-labelledby="tab-calendar">
+      <section class="calendar-section" id="calendar" aria-labelledby="cal-title">
+        <div class="section-head">
+          <div>
+            <h2 id="cal-title">行程日历</h2>
+            <p class="section-sub">点日期展开当天</p>
+          </div>
+        </div>
+
+        <div class="card cal-card">
+          <div class="cal-toolbar">
+            <div class="cal-month">
+              <button class="icon-btn" id="calPrev" type="button" aria-label="上一个月">‹</button>
+              <strong id="calMonthLabel">2026 年 12 月</strong>
+              <button class="icon-btn" id="calNext" type="button" aria-label="下一个月">›</button>
+            </div>
+            <button class="today-btn" id="calToday" type="button">今天</button>
+          </div>
+
+          <div class="cal-filters" role="group" aria-label="按类型筛选">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter-chip" type="button" data-filter="variety" aria-pressed="false">综艺</button>
+            <button class="filter-chip" type="button" data-filter="festival" aria-pressed="false">节日</button>
+          </div>
+
+          <div class="cal-body">
+            <div class="cal-main">
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+              </div>
+              <div class="cal-grid" id="calGrid" role="grid" aria-label="行程月历"></div>
+
+              <div class="cal-legend" aria-hidden="true">
+                <span><i class="dot kind-ys2"></i>宇宙闪烁请注意</span>
+                <span><i class="dot kind-ss"></i>声生不息</span>
+                <span><i class="dot kind-festival"></i>节日</span>
+              </div>
+            </div>
+
+            <div class="day-detail" id="dayDetail" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- 月亮来信通知条 -->
       <section class="letter-notify card" id="letters" aria-labelledby="letters-title">
         <div class="notify-row">
@@ -3662,50 +3696,6 @@
           <p class="fine letter-note" id="letterLiveNote">每 30 分钟同步微博公开动态。</p>
         </div>
       </section>
-
-      <section class="calendar-section" id="calendar" aria-labelledby="cal-title">
-        <div class="section-head">
-          <div>
-            <h2 id="cal-title">行程日历</h2>
-            <p class="section-sub">点日期展开当天</p>
-          </div>
-        </div>
-
-        <div class="card cal-card">
-          <div class="cal-toolbar">
-            <div class="cal-month">
-              <button class="icon-btn" id="calPrev" type="button" aria-label="上一个月">‹</button>
-              <strong id="calMonthLabel">2026 年 12 月</strong>
-              <button class="icon-btn" id="calNext" type="button" aria-label="下一个月">›</button>
-            </div>
-            <button class="today-btn" id="calToday" type="button">今天</button>
-          </div>
-
-          <div class="cal-filters" role="group" aria-label="按类型筛选">
-            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
-            <button class="filter-chip" type="button" data-filter="variety" aria-pressed="false">综艺</button>
-            <button class="filter-chip" type="button" data-filter="festival" aria-pressed="false">节日</button>
-          </div>
-
-          <div class="cal-body">
-            <div class="cal-main">
-              <div class="cal-weekdays" aria-hidden="true">
-                <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
-              </div>
-              <div class="cal-grid" id="calGrid" role="grid" aria-label="行程月历"></div>
-
-              <div class="cal-legend" aria-hidden="true">
-                <span><i class="dot kind-ys2"></i>宇宙闪烁请注意</span>
-                <span><i class="dot kind-ss"></i>声生不息</span>
-                <span><i class="dot kind-festival"></i>节日</span>
-              </div>
-            </div>
-
-            <div class="day-detail" id="dayDetail" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
 
     </section>
 
@@ -5351,8 +5341,6 @@
         : '';
       var tasks = Array.isArray(goal.tasks) ? goal.tasks.filter(function (task) { return task && task.id && task.label; }) : [];
       var tasksHtml = goalTaskHtml(goal, selected, episodeUrl, tasks);
-      var heatBlock = goalHeatBlock(goal, metric);
-      var heatTable = heatTableHtml(goal, broadcastHeat);
       return '<article class="card goal-card">' +
         '<div class="goal-top"><h4 class="goal-name">' + esc(goal.name) + '</h4>' +
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
@@ -5363,8 +5351,6 @@
         totalLine +
         '<div class="goal-meta">' +
         '<span>' + (captured ? esc(captured) : '数据接入中') + '</span>' + link + '</div>' +
-        heatBlock +
-        heatTable +
         '</article>';
     }).join('');
     tabButtons.forEach(function (btn) {
@@ -5405,7 +5391,6 @@
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
-    bindHeatTips(list);
   }
   function loadGoals() {
     var list = document.getElementById('goalList');
