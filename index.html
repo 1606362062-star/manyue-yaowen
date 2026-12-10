@@ -2440,11 +2440,17 @@
   body.theme-b .day-detail { border-top-color: rgba(198, 200, 204, .8); }
   body.theme-b .detail-date { color: #2a2c2f; }
   body.theme-b .entry {
-    border: 1px solid rgba(255, 255, 255, .92);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid #222427;
     border-radius: 12px;
     background: rgba(255, 255, 255, .6);
   }
-  body.theme-b .entry.is-focused { background: #fff; border-color: #8d9299; box-shadow: 0 0 0 2px rgba(120, 124, 130, .14); }
+  body.theme-b .entry-main { min-width: 0; }
+  body.theme-b .entry.is-focused { background: #fff; border-color: #000; box-shadow: 0 0 0 2px rgba(34, 36, 39, .12); }
   body.theme-b .type-chip { padding: 0 7px; font-size: 10.5px; color: #5c5f63; border-color: #e4e6e9; background: #f3f4f5; }
   body.theme-b .type-variety { color: #4f5257; border-color: #dfe1e4; background: #eceef0; }
   body.theme-b .type-festival { color: #6f7276; border-color: #e6e7e9; background: #f4f5f6; }
@@ -2475,17 +2481,17 @@
   body.theme-b .notice-item-link:hover { background: #17181a; border-color: #17181a; color: #fff; }
   body.theme-b .entry-jump {
     flex: none;
-    margin-left: auto;
+    margin-left: 0;
     align-self: center;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 22px;
-    height: 22px;
+    width: 30px;
+    height: 30px;
     border-radius: 999px;
     background: #222427;
     color: #fff;
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1;
     text-decoration: none;
     box-shadow: 0 2px 6px rgba(34, 36, 39, .18);
@@ -3963,6 +3969,15 @@
               </div>
               <div class="letter-actions">
                 <a class="letter-go" href="https://m.weibo.cn/u/7768186064" target="_blank" rel="noopener">去看看</a>
+              </div>
+            </li>
+            <li class="letter" data-letter="yaowen" data-platform="weibo">
+              <div class="letter-main">
+                <span class="letter-source"><span class="letter-platform platform-weibo">微博</span><b class="letter-name">刘耀文本人</b></span><span class="letter-time">读取中</span>
+                <p class="letter-text">读取中…</p>
+              </div>
+              <div class="letter-actions">
+                <a class="letter-go" href="https://m.weibo.cn/u/6177367279" target="_blank" rel="noopener">去看看</a>
               </div>
             </li>
             <li class="letter" data-letter="douyin" data-platform="douyin">
@@ -6989,13 +7004,16 @@
       var focused = event.id === state.focusedEvent ? ' is-focused' : '';
       var timeText = event.time ? String(event.time) : '';
       return '<li class="entry' + focused + '" id="event-' + esc(event.id) + '" tabindex="-1">' +
+        '<div class="entry-main">' +
         '<div class="entry-top">' +
         (timeText ? '<span class="entry-time">' + esc(timeText) + '</span>' : '') +
         '<span class="type-chip kind-' + kindOf(event) + '">' + subtypeOf(event) + '</span>' +
-        link + '</div>' +
+        '</div>' +
         '<p class="entry-title">' + esc(event.title) + '</p>' +
         (event.place ? '<p class="entry-place">' + esc(event.place) + '</p>' : '') +
         (event.note ? '<p class="entry-note">' + esc(event.note) + '</p>' : '') +
+        '</div>' +
+        link +
         '</li>';
     }).join('');
     dayDetail.innerHTML =

@@ -21,6 +21,7 @@ const VERBOSE = args.has('--verbose') || DRY;
 // 昵称号已通过 https://m.weibo.cn/n/<昵称> 的公开跳转解析为 UID（2026-12-09）。
 const ACCOUNTS = [
   { id: 'liuyaowen', name: 'FM月亮来信', uid: '7768186064' },
+  { id: 'yaowen', name: '刘耀文本人', uid: '6177367279' },
   { id: 'main', name: '文后数据组', uid: '3579419321' },
   { id: 'promo', name: '文后网宣组', uid: '6755959233' },
   { id: 'comment', name: '文后控评组', uid: '7195335657', nickname: '刘耀文月光汇集所' },
