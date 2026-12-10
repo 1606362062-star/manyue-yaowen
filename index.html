@@ -4254,11 +4254,6 @@
             </div>
           </div>
           <div class="lyw-hot-grid" id="lywHotGrid">
-            <article class="card lyw-card" data-lyw-card="weibo_hot" hidden>
-              <div class="lyw-card-top"><span class="lyw-card-title">微博热搜榜 · 在榜</span><span class="lyw-card-date" data-role="date">—</span></div>
-              <div class="lyw-hot-body" data-role="body"><span class="lyw-empty-value">-</span></div>
-              <a class="lyw-card-source" data-role="source" href="https://s.weibo.com/top/summary" target="_blank" rel="noopener">微博热搜榜 ↗</a>
-            </article>
             <article class="card lyw-card" data-lyw-card="douyin_hot" hidden>
               <div class="lyw-card-top"><span class="lyw-card-title">抖音热榜 · 在榜</span><span class="lyw-card-date" data-role="date">—</span></div>
               <div class="lyw-hot-body" data-role="body"><span class="lyw-empty-value">-</span></div>
@@ -4283,7 +4278,7 @@
         <section class="hotrise" id="hotrise" aria-labelledby="hotriseTitle" hidden>
           <div class="section-head section-head-sm">
             <div>
-              <h3 id="hotriseTitle">实时上升热点</h3>
+              <h3 id="hotriseTitle">微博热搜榜</h3>
             </div>
             <span class="tag" id="hotriseTag">读取中</span>
           </div>
@@ -4292,10 +4287,10 @@
               <span id="hotriseTime">更新时间 —</span>
             </div>
             <div class="hotrise-group" id="hotriseRisingGroup" hidden>
-              <div class="hotrise-group-head"><strong>实时上升</strong><span>微博热搜</span></div>
+              <div class="hotrise-group-head"><strong>在榜热搜</strong><span>微博</span></div>
               <ol class="hotrise-list" id="hotriseRisingList"></ol>
             </div>
-            <p class="fine hotrise-foot" id="hotriseFoot">来源：微博实时上升热点 · 每 30 分钟更新</p>
+            <p class="fine hotrise-foot" id="hotriseFoot">来源：微博热搜 · 每 30 分钟更新</p>
           </article>
         </section>
 
@@ -9090,7 +9085,7 @@
       });
   }
 
-  /* ---------- 实时上升热点：关键词命中才显示 ---------- */
+  /* ---------- 微博热搜榜：主榜 / 文娱榜 / 实时上升，关键词命中才显示 ---------- */
   var HOTSEARCH_URL = './hotsearch.json';
   var DOUYIN_HOT_URL = './douyin-hot.json';
   var RISING_HOT_URL = './rising-hot.json';
@@ -9166,7 +9161,7 @@
     plat.textContent = item.platform;
     sub.appendChild(plat);
     var board = document.createElement('span');
-    board.textContent = item.board;
+    board.textContent = item.boardList && item.boardList.length ? item.boardList.join(' / ') : item.board;
     sub.appendChild(board);
     if (item.label && !(item.isNew && item.label === '新')) {
       var label = document.createElement('span');
@@ -9220,7 +9215,7 @@
     var stale = checked > 0 && Date.now() - checked > 45 * 60 * 1000;
     if (tag) {
       tag.className = stale ? 'tag tag-est' : 'tag';
-      tag.textContent = stale ? '数据延迟' : ('上升 ' + items.length + ' 条');
+      tag.textContent = stale ? '数据延迟' : ('命中 ' + items.length + ' 条');
     }
     if (time) {
       time.textContent = checked ? ('更新于 ' + hotsearchClock(meta.checked)) : '更新时间 —';
@@ -9233,13 +9228,12 @@
       list.appendChild(hotriseNode(item));
     });
     if (foot) {
-      foot.textContent = '来源：微博实时上升热点 · 每 30 分钟更新';
+      foot.textContent = '来源：微博热搜 · 每 30 分钟更新';
     }
   }
 
   function loadHotrise() {
     function hideBoards() {
-      renderLywBoard('weibo_hot', [], null, '', '');
       renderLywBoard('douyin_hot', [], null, '', '');
       var grid = document.getElementById('lywHotGrid');
       var today = document.getElementById('lywToday');
@@ -9276,11 +9270,11 @@
         var risingRows = [];
         var weiboRows = [];
         var douyinRows = [];
-        var latest = 0;
+        var weiboLatest = 0;
 
         if (risingSource && Array.isArray(risingSource.items)) {
           var rt = risingSource.meta && risingSource.meta.checked_at ? new Date(risingSource.meta.checked_at).getTime() : 0;
-          if (rt > latest) latest = rt;
+          if (rt > weiboLatest) weiboLatest = rt;
           risingSource.items.forEach(function (row) {
             if (!row || !row.word || !hotKeywordHit(row.word, keywords)) return;
             risingRows.push({
@@ -9312,7 +9306,7 @@
 
         if (weibo && Array.isArray(weibo.items)) {
           var wt = weibo.meta && weibo.meta.checked_at ? new Date(weibo.meta.checked_at).getTime() : 0;
-          if (wt > latest) latest = wt;
+          if (wt > weiboLatest) weiboLatest = wt;
           weibo.items.forEach(function (row) {
             if (!row || !row.word || !hotKeywordHit(row.word, keywords)) return;
             addWeiboRow({
@@ -9328,7 +9322,7 @@
 
         if (weiboEnt && Array.isArray(weiboEnt.items)) {
           var et = weiboEnt.meta && weiboEnt.meta.checked_at ? new Date(weiboEnt.meta.checked_at).getTime() : 0;
-          if (et > latest) latest = et;
+          if (et > weiboLatest) weiboLatest = et;
           weiboEnt.items.forEach(function (row) {
             if (!row || !row.word || !hotKeywordHit(row.word, keywords)) return;
             addWeiboRow({
@@ -9361,8 +9355,6 @@
         weiboRows = weiboOrder;
 
         if (douyin) {
-          var dt = douyin.meta && douyin.meta.checked_at ? new Date(douyin.meta.checked_at).getTime() : 0;
-          if (dt > latest) latest = dt;
           var douyinBoards = Array.isArray(douyin.boards) && douyin.boards.length
             ? douyin.boards
             : [{ name: (douyin.meta && douyin.meta.board) || '热点榜', list: douyin.top || [] }];
@@ -9402,19 +9394,24 @@
           douyinRows.sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
         }
 
-        var wCount = renderLywBoard('weibo_hot', weiboRows, latest ? { checked_at: new Date(latest).toISOString() } : null, '微博热搜榜', 'https://s.weibo.com/top/summary');
         var dCount = renderLywBoard('douyin_hot', douyinRows, douyin && douyin.meta, '抖音热榜', 'https://www.douyin.com/hot');
         var grid = document.getElementById('lywHotGrid');
         var today = document.getElementById('lywToday');
-        if (grid) grid.hidden = !(wCount || dCount);
-        if (today) today.hidden = !(wCount || dCount || lywTopicCount);
-        if (!risingRows.length) {
+        if (grid) grid.hidden = !dCount;
+        if (today) today.hidden = !(dCount || lywTopicCount);
+        if (!weiboRows.length) {
           hideHotrise();
           return;
         }
-        renderHotrise(risingRows, {
-          checked: latest ? new Date(latest).toISOString() : '',
-          boards: ['微博实时上升热点']
+        var hitBoards = [];
+        weiboRows.forEach(function (row) {
+          (row.boardList || [row.board]).forEach(function (name) {
+            if (hitBoards.indexOf(name) < 0) hitBoards.push(name);
+          });
+        });
+        renderHotrise(weiboRows, {
+          checked: weiboLatest ? new Date(weiboLatest).toISOString() : '',
+          boards: hitBoards
         }, shownKeywords);
       }).catch(function () {
         hideHotrise();
