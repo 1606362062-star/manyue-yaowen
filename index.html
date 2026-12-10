@@ -3516,6 +3516,34 @@
   body.theme-b .record-foot { margin: 7px 6px 2px; text-align: right; }
   body.theme-b .record-foot a { color: #6f7277; font-size: 9px; text-decoration: none; border-bottom: 1px dashed rgba(122, 125, 130, .45); }
   .data-note-line { margin: 10px 0 0; padding: 8px 10px; border: 1px dashed rgba(198, 200, 204, .85); border-radius: 10px; color: #8b8e93; font-size: 9px; line-height: 1.65; }
+
+  /* 节目热点 · 微博贴 + 社媒指标 */
+  .spot-card { padding: 11px; border: 1px solid rgba(198, 200, 204, .62); border-radius: 16px; background: #fff; }
+  .spot-post { padding: 10px 11px 9px; border: 1px solid rgba(240, 205, 214, .9); border-radius: 13px; background: linear-gradient(135deg, rgba(255, 244, 247, .96), rgba(255, 255, 255, .92)); }
+  .spot-post-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .spot-badge { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; background: #fdeef2; color: #a24d63; font-size: 8.5px; font-weight: 600; line-height: 1.8; }
+  .spot-time { color: #9a9da2; font-size: 8.5px; }
+  .spot-text { margin: 7px 0 0; color: #2c2f33; font-size: 11px; line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .spot-post-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px; color: #8b8e93; font-size: 8.5px; }
+  .spot-post-foot a { color: #6f7277; text-decoration: none; border-bottom: 1px dashed rgba(122, 125, 130, .45); }
+  .spot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 9px; }
+  .spot-card[data-spot="ys2"] .spot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spot-card[data-spot="ssbx"] .spot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spot-card[data-spot="ssbx"] .spot-grid .spot-metric:last-child { grid-column: 1 / -1; }
+  @media (min-width: 720px) {
+    .spot-card[data-spot="ssbx"] .spot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .spot-card[data-spot="ssbx"] .spot-grid .spot-metric:last-child { grid-column: auto; }
+  }
+  .spot-metric { min-width: 0; padding: 9px 10px 8px; border: 1px solid rgba(198, 200, 204, .62); border-radius: 13px; background: #fff; }
+  .spot-metric .sm-label { display: block; color: #8b8e93; font-size: 8.5px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spot-metric .sm-value { display: block; margin-top: 2px; color: #24262a; font-size: 19px; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spot-metric .sm-sub { display: block; margin-top: 1px; color: #9a9da2; font-size: 8.5px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spot-metric.is-pending { border-style: dashed; background: rgba(255, 255, 255, .55); }
+  .spot-metric.is-pending .sm-value { color: #a6a9ae; font-size: 12px; font-weight: 500; }
+  .spot-note { margin: 8px 2px 0; color: #9a9da2; font-size: 8.5px; line-height: 1.6; }
+  @media (min-width: 720px) {
+    .spot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
   body.theme-b .accounts-section { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(198, 200, 204, .45); }
 
   /* 实时热点补充 */
@@ -4096,6 +4124,23 @@
               </a>
             </article>
 
+            <div class="data-section-label"><h3>社媒话题</h3><span>抖音</span></div>
+            <article class="spot-card" data-spot="ys2">
+              <div class="spot-grid">
+                <div class="spot-metric">
+                  <span class="sm-label">抖音 · 节目主话题</span>
+                  <strong class="sm-value" data-role="yushan-value">—</strong>
+                  <small class="sm-sub" data-role="yushan-sub">#宇宙闪烁请注意</small>
+                </div>
+                <div class="spot-metric">
+                  <span class="sm-label">抖音 · 本季话题</span>
+                  <strong class="sm-value" data-role="season-value">—</strong>
+                  <small class="sm-sub" data-role="season-sub">#宇宙闪烁请注意2</small>
+                </div>
+              </div>
+              <p class="spot-note">数据源：抖音话题页；播放量为公开累计值。</p>
+            </article>
+
             <div class="data-section-label"><h3>第三方指数</h3><span id="ysThirdPartyTag">读取中</span></div>
             <article class="index-card">
               <div class="tp-list" id="ysThirdParty"><p class="tp-empty">读取中…</p></div>
@@ -4112,6 +4157,33 @@
           </div>
 
           <div class="pg-panel" data-program-panel="shengsheng" hidden>
+            <div class="data-section-label"><h3>节目热点</h3><span>微博 · 收视 · 互动 · 抖音</span></div>
+            <article class="spot-card" data-spot="ssbx">
+              <div class="spot-post">
+                <div class="spot-post-head"><span class="spot-badge">节目相关微博</span><time class="spot-time" data-role="post-time">—</time></div>
+                <p class="spot-text" data-role="post-text">读取中…</p>
+                <div class="spot-post-foot"><span data-role="post-author">—</span><a data-role="post-link" href="#" target="_blank" rel="noopener" hidden>查看原博 ↗</a></div>
+              </div>
+              <div class="spot-grid">
+                <div class="spot-metric">
+                  <span class="sm-label">上星收视</span>
+                  <strong class="sm-value" data-role="rating-value">—</strong>
+                  <small class="sm-sub" data-role="rating-sub">酷云 · 最新一期</small>
+                </div>
+                <div class="spot-metric">
+                  <span class="sm-label">芒果TV互动</span>
+                  <strong class="sm-value" data-role="mango-value">—</strong>
+                  <small class="sm-sub" data-role="mango-sub">弹幕 + 评论</small>
+                </div>
+                <div class="spot-metric">
+                  <span class="sm-label">抖音 · 主话题</span>
+                  <strong class="sm-value" data-role="topic-value">—</strong>
+                  <small class="sm-sub" data-role="topic-sub">#声生不息</small>
+                </div>
+              </div>
+              <p class="spot-note">数据源：酷云 EYE / 芒果TV 节目页 / 抖音话题页 / 微博。</p>
+            </article>
+
             <div class="data-section-label"><h3>上星收视</h3><span>湖南卫视 · 按每期</span></div>
             <article class="board-card">
               <div class="board-head">
@@ -7047,6 +7119,175 @@
     });
   }
 
+  /* ---------- 节目热点：节目相关微博 + 站内热度 + 社媒话题 ---------- */
+  var SPOT_POST_RULES = {
+    ys2: /宇宙闪烁|宇闪/,
+    ssbx: /声生不息/
+  };
+
+  function spotBjDay(value) {
+    var t = Date.parse(value);
+    if (!isFinite(t)) return '';
+    return new Date(t + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+
+  function spotCount(value) {
+    var n = Number(value);
+    if (!isFinite(n) || n <= 0) return '—';
+    if (n >= 1e8) return (n / 1e8).toFixed(2).replace(/\.?0+$/, '') + '亿';
+    if (n >= 1e7) return Math.round(n / 1e4) + '万';
+    if (n >= 1e4) return (n / 1e4).toFixed(1).replace(/\.0$/, '') + '万';
+    return Math.round(n).toLocaleString('en-US');
+  }
+
+  function spotPostTime(value) {
+    var m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+    return m ? m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5] : '时间未标注';
+  }
+
+  function setSpotMetric(card, role, value, sub) {
+    var valueEl = card.querySelector('[data-role="' + role + '-value"]');
+    var subEl = card.querySelector('[data-role="' + role + '-sub"]');
+    var metric = valueEl ? valueEl.closest('.spot-metric') : null;
+    if (valueEl) valueEl.textContent = value;
+    if (subEl && sub) subEl.textContent = sub;
+    if (metric) metric.classList.toggle('is-pending', value === '待接入');
+  }
+
+  function renderSpotlights(data) {
+    var cards = document.querySelectorAll('.spot-card[data-spot]');
+    if (!cards.length) return;
+
+    var accounts = data.weibo && Array.isArray(data.weibo.accounts) ? data.weibo.accounts : [];
+    var posts = [];
+    var seen = {};
+    accounts.forEach(function (account) {
+      var list = (Array.isArray(account.posts) ? account.posts : []).slice();
+      if (account.latest) list.push(account.latest);
+      list.forEach(function (post) {
+        if (!post || !post.text) return;
+        var id = String(post.mid || post.url || post.published_iso || post.text);
+        if (seen[id]) return;
+        seen[id] = true;
+        post.accountName = account.name || '';
+        posts.push(post);
+      });
+    });
+
+    var mango = data.mango && data.mango.items && data.mango.items.ssbx ? data.mango.items.ssbx : {};
+    var ratings = data.manual && data.manual.ratings && data.manual.ratings.ssbx ? data.manual.ratings.ssbx : {};
+    var ratingKeys = Object.keys(ratings).sort(function (a, b) {
+      return String(ratings[a].date || '').localeCompare(String(ratings[b].date || ''));
+    });
+    var ratingKey = ratingKeys.length ? ratingKeys[ratingKeys.length - 1] : '';
+    var rating = ratingKey ? ratings[ratingKey] : null;
+
+    var metrics = data.lyw && Array.isArray(data.lyw.metrics) ? data.lyw.metrics : [];
+    var ssbxTopic = null;
+    metrics.forEach(function (metric) {
+      if (metric && metric.id === 'douyin_topic_ssbx') ssbxTopic = metric;
+    });
+    var topicMap = data.topics && data.topics.topics ? data.topics.topics : {};
+    function latestTopic(key) {
+      var topic = topicMap[key];
+      var samples = topic && Array.isArray(topic.samples) ? topic.samples.filter(function (sample) {
+        return sample && isFinite(Number(sample.value)) && Number(sample.value) > 0;
+      }).sort(function (a, b) {
+        return String(a.t || a.date || '').localeCompare(String(b.t || b.date || ''));
+      }) : [];
+      return samples.length ? samples[samples.length - 1] : null;
+    }
+    var yushanLast = latestTopic('douyin_yushan');
+    var yushan2Last = latestTopic('douyin_yushan2');
+
+    Array.prototype.forEach.call(cards, function (card) {
+      var key = card.getAttribute('data-spot');
+      var rule = SPOT_POST_RULES[key];
+      var picked = rule ? posts.filter(function (post) {
+        return post.accountName === '刘耀文本人' && rule.test(post.text);
+      }) : [];
+      picked.sort(function (a, b) {
+        return String(b.published_iso || b.published_at || '').localeCompare(String(a.published_iso || a.published_at || ''));
+      });
+      var post = picked[0] || null;
+      var textEl = card.querySelector('[data-role="post-text"]');
+      var timeEl = card.querySelector('[data-role="post-time"]');
+      var authorEl = card.querySelector('[data-role="post-author"]');
+      var linkEl = card.querySelector('[data-role="post-link"]');
+      if (post) {
+        if (textEl) textEl.textContent = post.text;
+        if (timeEl) timeEl.textContent = spotPostTime(post.published_at || post.published_iso);
+        if (authorEl) authorEl.textContent = (post.screen_name || '微博') + ' · 微博';
+        if (linkEl) {
+          if (post.url) {
+            linkEl.setAttribute('href', post.url);
+            linkEl.hidden = false;
+          } else {
+            linkEl.hidden = true;
+          }
+        }
+      } else {
+        if (textEl) textEl.textContent = '暂未抓到节目相关微博，等待采集更新';
+        if (timeEl) timeEl.textContent = '—';
+        if (authorEl) authorEl.textContent = '—';
+        if (linkEl) linkEl.hidden = true;
+      }
+
+      if (key === 'ys2') {
+        setSpotMetric(card, 'yushan',
+          yushanLast ? spotCount(yushanLast.value) : '待接入',
+          yushanLast ? '#宇宙闪烁请注意 · ' + spotPostTime(yushanLast.t) : '#宇宙闪烁请注意 · 暂无采样');
+        setSpotMetric(card, 'season',
+          yushan2Last ? spotCount(yushan2Last.value) : '待接入',
+          yushan2Last ? '#宇宙闪烁请注意2 · ' + spotPostTime(yushan2Last.t) : '#宇宙闪烁请注意2 · 暂无采样');
+        [['yushan', yushanLast], ['season', yushan2Last]].forEach(function (pair) {
+          var valueEl = card.querySelector('[data-role="' + pair[0] + '-value"]');
+          if (valueEl && pair[1]) valueEl.title = Math.round(Number(pair[1].value)).toLocaleString('en-US') + ' 次播放';
+        });
+      }
+
+      if (key === 'ssbx') {
+        setSpotMetric(card, 'rating',
+          rating && isFinite(Number(rating.kuyun)) ? Number(rating.kuyun).toFixed(2) + '%' : '待接入',
+          rating ? ratingKey + ' ' + String(rating.date || '').slice(5) + ' · 酷云' : '酷云 · 暂无数据');
+        var total = Number(mango.danmakuTotal || 0) + Number(mango.commentsTotal || 0);
+        setSpotMetric(card, 'mango',
+          total > 0 ? spotCount(total) : '待接入',
+          total > 0 ? '弹幕 ' + spotCount(mango.danmakuTotal) + ' · 评论 ' + spotCount(mango.commentsTotal) : '芒果TV · 暂无数据');
+        setSpotMetric(card, 'topic',
+          ssbxTopic && ssbxTopic.display_value ? ssbxTopic.display_value : (ssbxTopic && isFinite(Number(ssbxTopic.value)) ? spotCount(ssbxTopic.value) : '待接入'),
+          ssbxTopic && ssbxTopic.date ? '#声生不息 · ' + ssbxTopic.date.slice(5) : '#声生不息');
+      }
+    });
+  }
+
+  function loadSpotlights() {
+    if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
+    function readJson(url) {
+      return fetch(bustUrl(url), { cache: 'no-store' }).then(function (response) {
+        if (!response.ok) throw new Error(url + ' ' + response.status);
+        return response.json();
+      }).catch(function () { return null; });
+    }
+    return Promise.all([
+      readJson('./weibo.json'),
+      readJson(IQIYI_METRICS_URL),
+      readJson(MANGO_METRICS_URL),
+      readJson(LYW_METRICS_URL),
+      readJson(TOPIC_PLAYS_URL),
+      readJson('./manual-record.json')
+    ]).then(function (res) {
+      renderSpotlights({
+        weibo: res[0],
+        iqiyi: res[1],
+        mango: res[2],
+        lyw: res[3],
+        topics: res[4],
+        manual: res[5]
+      });
+    });
+  }
+
   function ratingCell(value) {
     if (value === null || typeof value === 'undefined' || value === '') return '<td class="is-empty">—</td>';
     var text = String(value);
@@ -9116,6 +9357,7 @@
   loadYsFocus();
   loadThirdParty();
   loadDailyRecord();
+  loadSpotlights();
 
   /* bfcache 返回：重新读取所有快照 */
   (function () {
@@ -9133,6 +9375,7 @@
         loadYsFocus(),
         loadThirdParty(),
         loadDailyRecord(),
+        loadSpotlights(),
         loadGoals()
       ]).then(function () {
         busy = false;
