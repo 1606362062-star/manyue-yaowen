@@ -33,7 +33,7 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const SOURCE = '微博热搜';
 const SOURCE_URL = 'https://weibo.com/';
 const NOTE = '热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。';
-const MAX_ITEMS = 20;
+const MAX_ITEMS = 50;
 const APIS = [
   {
     url: 'https://weibo.com/ajax/statuses/hot_band',
@@ -109,7 +109,7 @@ function buildItems(list, previous) {
   }
 
   items.sort((a, b) => a.rank - b.rank);
-  // 页面只展示 12–20 条；快照也限制在前 20，避免每 5 分钟提交整榜。
+  // 页面每张卡只展示前 5 条命中词，但数据保留整榜，避免漏掉 20 名之后的词条。
   return items.slice(0, MAX_ITEMS);
 }
 
