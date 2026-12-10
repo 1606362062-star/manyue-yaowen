@@ -5431,10 +5431,10 @@
     var prevPts = xhDayPoints(all, xhDayAdd(selected, -1));
     var delta = xhDeltaText(stats.delta);
     var currentText = stats.current === null ? '—' : xhNum(stats.current);
-    var stale = !!(selected === today && stats.latest && Date.now() - stats.latest.t > 2 * 3600 * 1000);
+    var stale = !!(selected === today && stats.latest && Date.now() - stats.latest.t > 40 * 60 * 1000);
     var statusText = stats.latest
       ? (selected === today
-          ? (stale ? '采样停滞 · ' : '更新于 ') + heatClock(stats.latest.t, true)
+          ? (stale ? '数据延迟 · ' + heatClock(stats.latest.t) : '更新于 ' + heatClock(stats.latest.t, true))
           : '所选日截至 ' + heatClock(stats.latest.t, true))
       : '所选日暂无采样';
     var datePick =
@@ -5482,7 +5482,7 @@
       '<section class="card xh-card xh-overview">' +
         '<div class="xh-card-head"><div><h3>宇宙闪烁请注意2 · 热度看板</h3>' +
           '<p class="xh-card-sub">爱奇艺站内公开热度 · 按实际采样呈现</p></div>' +
-          '<span class="xh-status' + (stale ? ' is-stale' : '') + '">' + esc(statusText) + '</span></div>' +
+          '<span class="xh-status' + (stale ? ' is-stale' : '') + '"' + (stale ? ' title="最近一次成功采样已超过 40 分钟未更新，可能采集延迟"' : '') + '>' + esc(statusText) + '</span></div>' +
         '<div class="xh-now"><span class="xh-now-label">' + (selected === today ? '当前热度' : '所选日最新') + '</span>' +
           '<div class="xh-now-value' + (stats.current === null ? ' is-empty' : '') + '">' + currentText + '</div>' +
           '<div class="xh-now-delta"><span>较前一日同期 <b class="' + delta.cls + '">' + delta.text + '</b></span>' +
@@ -6044,6 +6044,41 @@
       });
   }
   loadGoals();
+
+  /* 只刷新热度采样，不动目标/任务区 */
+  function refreshHeatSilently() {
+    if (!window.fetch || location.protocol === 'file:' || !goalMetrics) return;
+    fetch(bustUrl(IQIYI_METRICS_URL), { cache: 'no-store' })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        var ys2 = data && data.items && data.items.ys2;
+        if (!ys2) return;
+        var items = goalMetrics.items || (goalMetrics.items = {});
+        items.ys2 = Object.assign({}, items.ys2 || {}, ys2);
+        var board = document.getElementById('xhBoard');
+        if (board && board.contains(document.activeElement)) return;
+        xhRenderBoard();
+      })
+      .catch(function () {});
+  }
+  setInterval(function () { if (!document.hidden) refreshHeatSilently(); }, 5 * 60 * 1000);
+
+  /* 每分钟检查「数据延迟」状态，仅在状态翻转时重绘 */
+  var heatStaleKey = null;
+  setInterval(function () {
+    if (document.hidden || !goalMetrics) return;
+    var board = document.getElementById('xhBoard');
+    if (!board || board.hidden) return;
+    var all = xhParsePoints(goalMetrics.items.ys2);
+    var sel = xhState.selected;
+    var stats = xhStats(all, sel);
+    var key = (sel === xhTodayKey() && stats.latest && Date.now() - stats.latest.t > 40 * 60 * 1000) ? 'stale' : 'ok';
+    if (heatStaleKey === null) { heatStaleKey = key; return; }
+    if (key !== heatStaleKey) {
+      heatStaleKey = key;
+      xhRenderBoard();
+    }
+  }, 60 * 1000);
 
   /* ---------- Tabs ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('.segmented'), function (group) {
