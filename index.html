@@ -2720,7 +2720,6 @@
   body.theme-b .tb-delta.is-flat { padding: 0; background: transparent; color: #b0b3b8; font-weight: 400; }
   body.theme-b .topic-row.is-empty .tb-value { color: #b9bcc1; }
   body.theme-b .lyw-topic-note.is-stale { color: #b06a3b; font-weight: 600; }
-  body.theme-b .topic-foot { margin: 6px 2px 0; color: #a0a3a8; font-size: 8.5px; line-height: 1.6; }
 
   /* 音源 · 三平台歌曲榜 */
   body.theme-b .src-tabs { display: flex; gap: 6px; margin: 2px 0 10px; }
@@ -3604,13 +3603,12 @@
             <span class="lyw-topic-note" id="lywTopicNote">抖音</span>
           </div>
           <div class="topic-board" id="lywTopicGrid">
-            <div class="topic-board-head"><span>话题</span><span>总量</span><span title="当前累计 − 当日 00:00 首个采样；无当日基准时显示 -">今日涨幅</span></div>
+            <div class="topic-board-head"><span>话题</span><span>总量</span><span>今日涨幅</span></div>
             <div class="topic-row" data-lyw-topic="douyin_liuyaowen">
               <div class="tb-name"><strong>#刘耀文</strong><span class="tb-sub">抖音 · 播放量</span><a class="tb-link" data-role="source" href="https://www.douyin.com/hashtag/1583093219756045" target="_blank" rel="noopener" title="抖音话题页">↗</a></div>
               <div class="tb-value-cell"><p class="tb-value" data-role="value">-</p><span class="tb-date" data-role="date">—</span></div>
               <p class="tb-delta is-flat" data-role="delta">—</p>
             </div>
-            <p class="topic-foot">今日涨幅 = 当前累计 − 当日 00:00 首个采样；无当日基准显示「-」，每小时更新。</p>
           </div>
         </section>
 
@@ -6112,11 +6110,9 @@
           if (hasDiff && base) {
             var sign = diff > 0 ? '+' : (diff < 0 ? '-' : '');
             deltaEl.textContent = sign ? sign + topicDeltaText(diff) : '0';
-            deltaEl.title = '今日涨幅自 00:00 起：当前累计 − 当日首个 00:00 采样（' + topicStamp(base) + '）';
             deltaEl.classList.toggle('is-flat', diff === 0);
           } else {
             deltaEl.textContent = '-';
-            deltaEl.title = '今日涨幅自 00:00 起；当日暂无 00:00 基准采样，显示「-」';
             deltaEl.classList.add('is-flat');
           }
           deltaEl.hidden = false;
