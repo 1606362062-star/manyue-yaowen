@@ -42,3 +42,17 @@ jobs:
             dispatch sync-collect.yml
             sleep 300
           done
+
+      - name: Hand off to the next keeper
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          code=$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/cron-keeper.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "handoff cron-keeper -> $code"
+          test "$code" = "204"
