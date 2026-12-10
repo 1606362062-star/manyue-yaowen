@@ -3568,13 +3568,12 @@
   /* 开播热度表 */
   body.theme-b .goal-heat-table { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(198, 200, 204, .7); }
   body.theme-b .ght-title { margin: 0 0 6px; color: #5d6064; font-size: 10.5px; line-height: 1.6; }
-  body.theme-b .ght-wrap { overflow-x: auto; border: 1px solid rgba(198, 200, 204, .55); border-radius: 10px; background: rgba(255, 255, 255, .72); }
+  body.theme-b .ght-wrap { overflow-x: auto; padding: 1px; border-radius: 10px; background: rgba(255, 255, 255, .72); }
   body.theme-b .ght-table { width: 100%; border-collapse: collapse; font-size: 10.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-  body.theme-b .ght-table th { padding: 5px 6px; background: rgba(141, 150, 162, .12); color: #5d6064; font-weight: 600; text-align: right; white-space: nowrap; border-bottom: 1px solid rgba(198, 200, 204, .55); }
-  body.theme-b .ght-table td { padding: 4px 6px; color: #3c3f43; text-align: right; white-space: nowrap; border-bottom: 1px solid rgba(240, 241, 243, .9); }
+  body.theme-b .ght-table th { padding: 5px 6px; background: rgba(141, 150, 162, .12); color: #5d6064; font-weight: 600; text-align: right; white-space: nowrap; border: 1px solid rgba(198, 200, 204, .62); }
+  body.theme-b .ght-table td { padding: 4px 6px; color: #3c3f43; text-align: right; white-space: nowrap; border: 1px solid rgba(198, 200, 204, .62); }
   body.theme-b .ght-table th:first-child,
   body.theme-b .ght-table td:first-child { text-align: left; }
-  body.theme-b .ght-table tbody tr:last-child td { border-bottom: 0; }
   body.theme-b .ght-table tr.is-mark td { background: rgba(141, 150, 162, .13); font-weight: 600; }
   body.theme-b .ght-table td.ght-empty { text-align: center; color: #9a9da2; font-size: 10px; white-space: normal; padding: 12px 8px; }
   body.theme-b .ght-note { margin: 6px 0 0; color: #9a9da2; font-size: 9px; line-height: 1.5; }
@@ -3717,9 +3716,9 @@
   body.theme-b .record-table td { padding: 6px 6px; text-align: center; white-space: nowrap; border: 1px solid rgba(198, 200, 204, .62); }
   body.theme-b .record-table thead th { background: #f6f7f8; color: #55585c; font-size: 11px; font-weight: 500; }
   body.theme-b .record-table thead tr.is-groups th { text-align: center; color: #2c2f33; font-size: 11.5px; font-weight: 600; padding: 7px 6px 1px; letter-spacing: .01em; }
-  body.theme-b .record-table thead tr.is-groups th[colspan] { border-left-color: rgba(168, 172, 178, .85); }
+  body.theme-b .record-table thead tr.is-groups th[colspan] { border-left-color: rgba(198, 200, 204, .62); }
   body.theme-b .record-table thead tr.is-cols th { padding: 2px 6px 6px; }
-  body.theme-b .record-table td.is-group-start { border-left-color: rgba(168, 172, 178, .8); }
+  body.theme-b .record-table td.is-group-start { border-left-color: rgba(198, 200, 204, .62); }
   body.theme-b .record-table td.record-ep { color: #3c3f43; font-size: 10.5px; font-weight: 600; vertical-align: top; }
   body.theme-b .record-note { margin: 6px 6px 0; color: #a0a3a8; font-size: 9px; line-height: 1.6; }
   body.theme-b .rating-table td.rating-date { color: #6f7277; font-size: 10.5px; }
@@ -3938,12 +3937,11 @@
   .xh-note { margin: 5px 0 0; color: #9a9da2; font-size: 8.5px; line-height: 1.6; }
   .xh-note b { color: #6f7277; font-weight: 500; }
 
-  .xh-table-wrap { max-height: 292px; overflow: auto; border: 1px solid rgba(198, 200, 204, .55); border-radius: 10px; background: rgba(255, 255, 255, .66); -webkit-overflow-scrolling: touch; }
+  .xh-table-wrap { max-height: 292px; overflow: auto; padding: 1px; border-radius: 10px; background: rgba(255, 255, 255, .66); -webkit-overflow-scrolling: touch; }
   .xh-table { width: 100%; border-collapse: collapse; font-size: 11px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-  .xh-table th { position: sticky; top: 0; z-index: 1; padding: 6px 8px; border-bottom: 1px solid rgba(198, 200, 204, .6); background: #f3f4f6; color: #6f7277; font-weight: 500; text-align: right; white-space: nowrap; }
+  .xh-table th { position: sticky; top: 0; z-index: 1; padding: 6px 8px; border: 1px solid rgba(198, 200, 204, .62); background: #f3f4f6; color: #6f7277; font-weight: 500; text-align: right; white-space: nowrap; }
   .xh-table th:first-child, .xh-table td:first-child { text-align: left; }
-  .xh-table td { padding: 5px 8px; border-bottom: 1px solid rgba(240, 241, 243, .9); color: #3c3f43; text-align: right; white-space: nowrap; }
-  .xh-table tbody tr:last-child td { border-bottom: 0; }
+  .xh-table td { padding: 5px 8px; border: 1px solid rgba(198, 200, 204, .62); color: #3c3f43; text-align: right; white-space: nowrap; }
   .xh-table td.is-up { color: #4d6b52; }
   .xh-table td.is-down { color: #8b6262; }
   .xh-table td.is-empty { color: #b0b3b8; }
@@ -4033,7 +4031,7 @@
           <circle class="moon-crater" cx="71" cy="68" r="4.2" fill="#dfe5ec" opacity=".6"/>
           <circle class="moon-crater" cx="54" cy="72" r="2.4" fill="#e7ecf2" opacity=".6"/>
         </svg>
-        <div class="hero-moon-img"><img src="./assets/moon.jpg" alt="" /></div>
+        <div class="hero-moon-img"><img src="./assets/moon.webp" alt="" decoding="async" /></div>
       </div>
     </div>
   </header>
@@ -4614,8 +4612,8 @@
             </div>
 
             <div class="puzzle-photos" role="group" aria-label="选择照片">
-              <button class="puzzle-photo is-active" type="button" data-puzzle-photo="0" aria-pressed="true" aria-label="切换照片：银色头盔"><img src="./assets/puzzle-helmet.jpg" alt=""></button>
-              <button class="puzzle-photo" type="button" data-puzzle-photo="1" aria-pressed="false" aria-label="切换照片：小憩"><img src="./assets/puzzle-rest.jpg" alt=""></button>
+              <button class="puzzle-photo is-active" type="button" data-puzzle-photo="0" aria-pressed="true" aria-label="切换照片：银色头盔"><img src="./assets/puzzle-helmet.webp" alt="" loading="lazy" decoding="async"></button>
+              <button class="puzzle-photo" type="button" data-puzzle-photo="1" aria-pressed="false" aria-label="切换照片：小憩"><img src="./assets/puzzle-rest.webp" alt="" loading="lazy" decoding="async"></button>
               <span class="puzzle-photo-note" id="puzzlePhotoNote">银色头盔</span>
             </div>
 
@@ -4791,6 +4789,38 @@
 </div>
 
 <script src="./supabase-config.js"></script>
+<script>
+/* 同一份 JSON 在首屏会被多个模块同时请求；合并同路径的并发 GET，避免重复下载。 */
+(function () {
+  if (!window.fetch || window.__manyueJsonDedupe) return;
+  var nativeFetch = window.fetch.bind(window);
+  var inflight = {};
+  var recent = {};
+  var TTL = 5000;
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    var method = String((init && init.method) || 'GET').toUpperCase();
+    if (!url || method !== 'GET' || (init && init.signal) || location.protocol === 'file:') return nativeFetch(input, init);
+    if (!/\.json(?:[?#]|$)/i.test(url)) return nativeFetch(input, init);
+    var key;
+    try { key = new URL(url, location.href).pathname; } catch (e) { return nativeFetch(input, init); }
+    if (inflight[key]) return inflight[key].then(function (res) { return res.clone(); });
+    var hit = recent[key];
+    if (hit && Date.now() - hit.at < TTL) return Promise.resolve(hit.res.clone());
+    var pending = nativeFetch(input, init).then(function (res) {
+      recent[key] = { at: Date.now(), res: res.clone() };
+      delete inflight[key];
+      return res;
+    }, function (err) {
+      delete inflight[key];
+      throw err;
+    });
+    inflight[key] = pending;
+    return pending.then(function (res) { return res.clone(); });
+  };
+  window.__manyueJsonDedupe = true;
+})();
+</script>
 <script>
 (function () {
   'use strict';
@@ -10872,8 +10902,8 @@
   var noteEl = document.getElementById('puzzlePhotoNote');
   var photoBtns = Array.prototype.slice.call(document.querySelectorAll('[data-puzzle-photo]'));
   var PHOTOS = [
-    { src: './assets/puzzle-helmet.jpg', label: '银色头盔' },
-    { src: './assets/puzzle-rest.jpg', label: '小憩' }
+    { src: './assets/puzzle-helmet.webp', label: '银色头盔' },
+    { src: './assets/puzzle-rest.webp', label: '小憩' }
   ];
   var SIZE = 3;
   var BLANK = SIZE * SIZE - 1;
