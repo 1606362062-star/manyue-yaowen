@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>任务火花 · 执行 SQL</title>
+<style>
+  :root {
+    --bg: #f7f5f2;
+    --card: #ffffff;
+    --fg: #222427;
+    --muted: #6f7277;
+    --line: #e6e2dc;
+    --rose: #cf7d95;
+    --brown: #8a6a52;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    padding: 28px 16px 40px;
+    background: radial-gradient(120% 80% at 50% 0%, #fdfbf9 0%, var(--bg) 60%);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 14px;
+    color: var(--brown);
+    font-size: 12px;
+    letter-spacing: .08em;
+  }
+  .kicker::before {
+    content: "";
+    width: 16px;
+    height: 1px;
+    background: var(--brown);
+    opacity: .55;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 25px;
+    line-height: 1.3;
+    letter-spacing: .01em;
+  }
+  .lead {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 0 10px 30px rgba(34, 36, 39, .05);
+  }
+  ol.steps {
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 9px;
+  }
+  ol.steps li {
+    counter-increment: step;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #3c3f43;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  ol.steps li::before {
+    content: counter(step);
+    flex: none;
+    width: 19px;
+    height: 19px;
+    margin-top: 0;
+    border-radius: 50%;
+    background: #f1ece7;
+    color: var(--brown);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 19px;
+    text-align: center;
+  }
+  .actions {
+    display: grid;
+    gap: 9px;
+  }
+  button {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  button.primary {
+    border: 1px solid #222427;
+    background: #222427;
+    color: #fff;
+  }
+  button.primary:hover { background: #101113; border-color: #101113; }
+  button.ghost {
+    border: 1px solid #d8d3cc;
+    background: #fff;
+    color: #3c3f43;
+  }
+  button.ghost:hover { border-color: #c3bcb3; background: #faf8f6; }
+  button:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
+  .status {
+    min-height: 20px;
+    margin: 12px 2px 0;
+    color: #537a5c;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .status.is-warn { color: #a4553d; }
+  details {
+    margin-top: 16px;
+    border-top: 1px dashed var(--line);
+    padding-top: 14px;
+  }
+  summary {
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  summary:hover { color: #3c3f43; }
+  pre {
+    margin: 12px 0 0;
+    padding: 13px 14px;
+    max-height: 320px;
+    overflow: auto;
+    border-radius: 10px;
+    background: #f5f3f0;
+    color: #40434a;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 11.5px;
+    line-height: 1.62;
+    white-space: pre;
+    -webkit-overflow-scrolling: touch;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 16px;
+    font-size: 12px;
+  }
+  .links a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid #d9d4cd;
+    padding-bottom: 1px;
+  }
+  .links a:hover { color: var(--fg); border-bottom-color: #a9a299; }
+  .note {
+    margin: 18px 0 0;
+    color: #8a8d92;
+    font-size: 11.5px;
+    line-height: 1.75;
+  }
+  .note b { color: #63666b; font-weight: 600; }
+  @media (max-width: 360px) {
+    body { padding: 20px 12px 32px; }
+    h1 { font-size: 22px; }
+    .card { padding: 16px; border-radius: 14px; }
+    pre { font-size: 10.5px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">满月陪耀文 · 维护页</p>
+  <h1>执行「任务火花」SQL</h1>
+  <p class="lead">只需在 Supabase 执行一次。执行后回到站点刷新，任务旁边就会按完成人数出现小 / 中 / 大火花。</p>
+
+  <section class="card" aria-labelledby="howto">
+    <ol class="steps" id="howto">
+      <li><span>点下面的按钮，SQL 会自动复制到剪贴板。</span></li>
+      <li><span>弹出的 Supabase SQL Editor 里直接粘贴（Ctrl / ⌘ + V）。</span></li>
+      <li><span>点 Run，看到 <b>Success. No rows returned</b> 就是成功。</span></li>
+    </ol>
+
+    <div class="actions">
+      <button class="primary" type="button" id="copyOpen">复制 SQL 并打开 SQL Editor</button>
+      <button class="ghost" type="button" id="copyOnly">只复制 SQL</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <details>
+      <summary>查看要执行的 SQL</summary>
+      <pre id="sqlView"></pre>
+    </details>
+
+    <div class="links">
+      <a href="https://supabase.com/dashboard/project/qtwrxfssethvjyycxkqv/sql/new" target="_blank" rel="noopener">打开 SQL Editor ↗</a>
+      <a href="https://supabase.com/dashboard/project/qtwrxfssethvjyycxkqv" target="_blank" rel="noopener">项目首页 ↗</a>
+      <a href="https://1606362062-star.github.io/manyue-yaowen/" target="_blank" rel="noopener">回到站点 ↗</a>
+    </div>
+  </section>
+
+  <p class="note">
+    这条 SQL 是幂等的：重复执行不会重复建表，也不会清空已有的完成记录。<br>
+    如果浏览器拦截了复制，展开上面的「查看要执行的 SQL」手动全选复制即可。
+  </p>
+</main>
+
+<textarea id="sqlSource" hidden>-- 满月陪耀文 · 任务火花（完成人数 → 花朵标识）
+-- 在 Supabase SQL Editor 中执行；本文件幂等，可重复执行。
+--
+-- 设计说明：
+-- 站点没有访客账号，完成人数按「浏览器随机标识的 md5」去重：
+-- 同一浏览器对同一任务只记一次，不收集 IP、邮箱等个人信息。
+-- 页面不展示具体人数，只按人数映射成 1 / 2 / 3 朵花：不足 50 人小火花，50–99 人中火花，100 人以上大火花。
+-- 没有账号体系就无法完全防刷，花朵只作氛围标识，不作为精确统计。
+
+create table if not exists public.goal_task_flowers (
+  task_id uuid not null references public.goal_tasks(id) on delete cascade,
+  client_hash text not null,
+  created_at timestamptz not null default now(),
+  primary key (task_id, client_hash)
+);
+
+alter table public.goal_task_flowers enable row level security;
+-- 表本身不对访客开放，只能通过下面的函数写入 / 读取
+revoke all on table public.goal_task_flowers from anon, authenticated;
+
+create index if not exists goal_task_flowers_task_idx
+  on public.goal_task_flowers (task_id);
+
+-- 记录一次完成（同一浏览器重复调用只算一次）
+create or replace function public.goal_task_flower(p_task uuid, p_client text)
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if p_client is null or length(p_client) &lt; 16 or length(p_client) &gt; 64 then
+    return;
+  end if;
+  if not exists (
+    select 1 from public.goal_tasks t
+    where t.id = p_task and t.active is not false
+  ) then
+    return;
+  end if;
+  insert into public.goal_task_flowers (task_id, client_hash)
+  values (p_task, md5(p_client))
+  on conflict (task_id, client_hash) do nothing;
+end;
+$$;
+
+revoke all on function public.goal_task_flower(uuid, text) from public;
+grant execute on function public.goal_task_flower(uuid, text) to anon, authenticated;
+
+-- 读取每个任务的完成人数（只返回汇总数字，不返回任何访客标识）
+create or replace function public.goal_task_flower_counts()
+returns table (task_id uuid, total integer)
+language sql
+security definer
+set search_path = public, pg_temp
+as $$
+  select f.task_id, count(*)::integer as total
+  from public.goal_task_flowers f
+  join public.goal_tasks t on t.id = f.task_id
+  where t.active is not false
+  group by f.task_id;
+$$;
+
+revoke all on function public.goal_task_flower_counts() from public;
+grant execute on function public.goal_task_flower_counts() to anon, authenticated;</textarea>
+
+<script>
+(function () {
+  'use strict';
+  var SQL = document.getElementById('sqlSource').value.trim();
+  var EDITOR_URL = 'https://supabase.com/dashboard/project/qtwrxfssethvjyycxkqv/sql/new';
+  var statusEl = document.getElementById('status');
+  var view = document.getElementById('sqlView');
+  view.textContent = SQL;
+
+  function setStatus(message, warn) {
+    statusEl.textContent = message || '';
+    statusEl.className = 'status' + (warn ? ' is-warn' : '');
+  }
+  function legacyCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = SQL;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, SQL.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copySql() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(SQL).then(function () {
+        return true;
+      }).catch(function () {
+        return legacyCopy();
+      });
+    }
+    return Promise.resolve(legacyCopy());
+  }
+
+  document.getElementById('copyOnly').addEventListener('click', function () {
+    copySql().then(function (ok) {
+      setStatus(ok ? 'SQL 已复制，去 SQL Editor 粘贴运行。' : '没能自动复制，请展开下方 SQL 手动复制。', !ok);
+    });
+  });
+
+  document.getElementById('copyOpen').addEventListener('click', function () {
+    var win = window.open(EDITOR_URL, '_blank');
+    copySql().then(function (ok) {
+      if (ok) {
+        setStatus('SQL 已复制。在打开的页面里粘贴，然后点 Run。');
+      } else {
+        setStatus('没能自动复制，请在 SQL Editor 里手动粘贴下方 SQL。', true);
+      }
+      if (!win) {
+        setStatus('浏览器拦截了新窗口，请点下方「打开 SQL Editor」链接。', true);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
