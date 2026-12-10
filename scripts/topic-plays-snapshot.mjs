@@ -151,7 +151,7 @@ function main() {
       updated_at: new Date().toISOString(),
       last_ok_at: now.t,
       last_status: 'ok',
-      note: '话题数据快照：每小时采集一次抖音公开话题累计播放量；今日涨幅以当日 00:00 首个采样为基准，无当日基准时页面显示「-」。失败保留旧值。'
+      note: '话题数据快照：每小时采集一次抖音公开话题累计播放量；采集失败时保留旧值。'
     };
     const tmp = OUT + '.tmp';
     fs.writeFileSync(tmp, JSON.stringify(file, null, 2) + '\n');

@@ -2587,7 +2587,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
     width: 100%;
-    max-width: 420px;
+    max-width: none;
     padding: 0 2px;
     margin: 14px 0 14px;
     border: 0;
@@ -2720,7 +2720,6 @@
   body.theme-b .tb-delta.is-flat { padding: 0; background: transparent; color: #b0b3b8; font-weight: 400; }
   body.theme-b .topic-row.is-empty .tb-value { color: #b9bcc1; }
   body.theme-b .lyw-topic-note.is-stale { color: #b06a3b; font-weight: 600; }
-  body.theme-b .topic-foot { margin: 6px 2px 0; color: #a0a3a8; font-size: 8.5px; line-height: 1.6; }
 
   /* 音源 · 三平台歌曲榜 */
   body.theme-b .src-tabs { display: flex; gap: 6px; margin: 2px 0 10px; }
@@ -3228,6 +3227,30 @@
   .board-rank span { font-size: 8.5px; color: #9a9da2; }
   .board-rank.is-top b { color: #b3543f; }
   .board-empty { margin: 8px 0 2px; color: #9a9da2; font-size: 10px; line-height: 1.6; }
+
+  /* 数据页 · 综艺：节目焦点（站内热度 + 社交动态） */
+  body.theme-b .focus-card {
+    margin-top: 10px;
+    padding: 12px 13px 11px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .86), rgba(246, 247, 249, .72));
+    box-shadow: inset 0 1px 0 #fff, 0 8px 20px rgba(45, 48, 53, .05);
+  }
+  body.theme-b .focus-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  body.theme-b .focus-kicker { color: #2d2f33; font-size: 11px; font-weight: 650; letter-spacing: .10em; }
+  body.theme-b .focus-scope { color: #9a9da2; font-size: 8.5px; letter-spacing: .02em; }
+  body.theme-b .focus-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 12px; margin-top: 9px; }
+  body.theme-b .focus-label { display: block; color: #8b8e93; font-size: 9px; letter-spacing: .06em; }
+  body.theme-b .focus-value { display: flex; align-items: baseline; gap: 5px; margin: 3px 0 1px; min-width: 0; }
+  body.theme-b .focus-value b { color: #1f2226; font-size: 27px; font-weight: 650; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  body.theme-b .focus-value i { color: #6f7379; font-size: 9px; font-style: normal; white-space: nowrap; }
+  body.theme-b .focus-note { display: block; color: #9a9da2; font-size: 8.5px; line-height: 1.5; }
+  body.theme-b .focus-post { display: block; margin-top: 9px; padding: 8px 9px; border: 1px solid rgba(198, 200, 204, .45); border-radius: 10px; background: rgba(255, 255, 255, .66); text-decoration: none; color: inherit; }
+  body.theme-b .focus-post:hover { border-color: rgba(132, 139, 149, .55); background: #fff; }
+  body.theme-b .focus-post-meta { display: block; color: #9a9da2; font-size: 8.5px; line-height: 1.5; }
+  body.theme-b .focus-post p { margin: 2px 0 0; color: #3c3f43; font-size: 10.5px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 359px) {
+    body.theme-b .focus-grid { grid-template-columns: 1fr; gap: 8px; }
+  }
   .index-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .index-item { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 7px 0; border-top: 1px solid rgba(198, 200, 204, .4); }
   .index-item:nth-child(-n+2) { border-top: 0; }
@@ -3731,13 +3754,12 @@
             <span class="lyw-topic-note" id="lywTopicNote">抖音</span>
           </div>
           <div class="topic-board" id="lywTopicGrid">
-            <div class="topic-board-head"><span>话题</span><span>总量</span><span title="当前累计 − 当日 00:00 首个采样；无当日基准时显示 -">今日涨幅</span></div>
+            <div class="topic-board-head"><span>话题</span><span>总量</span><span>今日涨幅</span></div>
             <div class="topic-row" data-lyw-topic="douyin_liuyaowen">
               <div class="tb-name"><strong>#刘耀文</strong><span class="tb-sub">抖音 · 播放量</span><a class="tb-link" data-role="source" href="https://www.douyin.com/hashtag/1583093219756045" target="_blank" rel="noopener" title="抖音话题页">↗</a></div>
               <div class="tb-value-cell"><p class="tb-value" data-role="value">-</p><span class="tb-date" data-role="date">—</span></div>
               <p class="tb-delta is-flat" data-role="delta">—</p>
             </div>
-            <p class="topic-foot">今日涨幅 = 当前累计 − 当日 00:00 首个采样；无当日基准显示「-」，每小时更新。</p>
           </div>
         </section>
 
@@ -3783,6 +3805,29 @@
               </div>
               <div class="board-list" id="yushanBoardList"><p class="board-empty">读取中…</p></div>
               <p class="fine">来源：<a href="https://www.iqiyi.com/ranks1PCA/6/0" target="_blank" rel="noopener">爱奇艺风云榜</a></p>
+            </article>
+
+            <article class="board-card focus-card" id="ysFocusCard" hidden>
+              <div class="focus-head">
+                <span class="focus-kicker">节目焦点</span>
+                <span class="focus-scope">站内热度 · 社交动态</span>
+              </div>
+              <div class="focus-grid">
+                <div>
+                  <span class="focus-label">站内最高热度</span>
+                  <p class="focus-value"><b data-role="focus-peak">—</b><i data-role="focus-current">当前 —</i></p>
+                  <span class="focus-note">爱奇艺 · <span data-role="focus-heat-time">—</span></span>
+                </div>
+                <div>
+                  <span class="focus-label">综艺话题 · 社交动态</span>
+                  <p class="focus-value"><b data-role="focus-posts">—</b><i>条近期发博</i></p>
+                  <span class="focus-note">微博官号 · 最近 <span data-role="focus-social-time">—</span> · <span data-role="focus-hot">热搜/热榜暂无在榜</span></span>
+                </div>
+              </div>
+              <a class="focus-post" data-role="focus-post" target="_blank" rel="noopener" hidden>
+                <span class="focus-post-meta" data-role="focus-post-meta"></span>
+                <p data-role="focus-post-text"></p>
+              </a>
             </article>
 
             <div class="data-section-label"><h3>第三方指数</h3><span id="ysThirdPartyTag">读取中</span></div>
@@ -6547,6 +6592,21 @@
       }
       return;
     }
+    var keep = { hot: 1, mustsee: 1 };
+    var order = { hot: 0, mustsee: 1 };
+    boards = boards.filter(function (board) {
+      return board && keep[board.key];
+    }).sort(function (a, b) {
+      return order[a.key] - order[b.key];
+    });
+    if (!boards.length) {
+      list.innerHTML = '<p class="board-empty">热播榜 / 必看榜暂未更新。</p>';
+      if (tag) {
+        tag.className = 'board-tag is-muted';
+        tag.textContent = data.updatedAt ? '更新 ' + rankHm(data.updatedAt) : '';
+      }
+      return;
+    }
     list.innerHTML = boards.map(function (board) {
       var rank = Number(board.rank) || 0;
       var total = Number(board.total) || 0;
@@ -6572,6 +6632,149 @@
       })
       .then(renderIqiyiBoards)
       .catch(function () { renderIqiyiBoards(null); });
+  }
+
+  /* ---------- 综艺：节目焦点（站内峰值 + 社交动态） ---------- */
+  var YS_FOCUS_URLS = {
+    metrics: './iqiyi-metrics.json',
+    weibo: './weibo.json',
+    hotsearch: './hotsearch.json',
+    douyin: './douyin-hot.json'
+  };
+
+  function focusShowText(text) {
+    return /宇宙闪烁|宇闪/.test(String(text || ''));
+  }
+  function focusInt(value) {
+    var n = Number(value);
+    return isFinite(n) && n > 0 ? String(Math.round(n)) : '—';
+  }
+  function focusStamp(value) {
+    var text = String(value || '');
+    if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(text)) return text.slice(5, 16);
+    return boardStamp(text) || '—';
+  }
+  function focusHeatInfo(item) {
+    var history = item && Array.isArray(item.heatHistory) ? item.heatHistory : [];
+    var points = history.map(function (point) {
+      var t = Date.parse(point && point.t);
+      var v = Number(point && point.v);
+      return isFinite(t) && isFinite(v) && v > 0 ? { t: t, v: v, iso: point.t } : null;
+    }).filter(Boolean).sort(function (a, b) { return a.t - b.t; });
+    var latest = points.length ? points[points.length - 1] : null;
+    var current = Number(item && item.heat);
+    if (!isFinite(current) || current <= 0) current = latest ? latest.v : NaN;
+    var peak = Number(current) || 0;
+    points.forEach(function (point) {
+      if (point.v > peak) peak = point.v;
+    });
+    return {
+      current: current,
+      peak: peak || NaN,
+      at: latest ? latest.iso : (item && item.heatCapturedAt)
+    };
+  }
+  function focusWeiboPosts(weibo) {
+    var seen = {};
+    var posts = [];
+    (weibo && Array.isArray(weibo.accounts) ? weibo.accounts : []).forEach(function (account) {
+      (account && Array.isArray(account.posts) ? account.posts : []).forEach(function (post) {
+        if (!post || !focusShowText(post.text)) return;
+        var key = String(post.mid || post.url || ((post.published_at || '') + (post.text || '')));
+        if (seen[key]) return;
+        seen[key] = 1;
+        posts.push({
+          account: String(post.screen_name || account.name || '微博'),
+          text: String(post.text || ''),
+          url: String(post.url || ''),
+          published: String(post.published_at || post.published_iso || '')
+        });
+      });
+    });
+    posts.sort(function (a, b) { return b.published.localeCompare(a.published); });
+    return posts;
+  }
+  function focusHotCount(hotsearch, douyin) {
+    var seen = {};
+    var count = 0;
+    function add(word) {
+      var text = String(word || '');
+      if (!text || !focusShowText(text) || seen[text]) return;
+      seen[text] = 1;
+      count++;
+    }
+    (hotsearch && Array.isArray(hotsearch.items) ? hotsearch.items : []).forEach(function (item) { add(item.word); });
+    (douyin && Array.isArray(douyin.matches) ? douyin.matches : []).forEach(function (item) { add(item.word); });
+    (douyin && Array.isArray(douyin.boards) ? douyin.boards : []).forEach(function (board) {
+      (board && Array.isArray(board.list) ? board.list : []).forEach(function (item) { add(item.word); });
+    });
+    return count;
+  }
+  function renderYsFocus(metrics, weibo, hotsearch, douyin) {
+    var card = document.getElementById('ysFocusCard');
+    if (!card) return;
+    var ys = metrics && metrics.items ? metrics.items.ys2 : null;
+    var heat = focusHeatInfo(ys);
+    var posts = focusWeiboPosts(weibo);
+    var hasHeat = isFinite(heat.current) || isFinite(heat.peak);
+    if (!hasHeat && !posts.length) {
+      card.hidden = true;
+      return;
+    }
+    card.hidden = false;
+    var peakEl = card.querySelector('[data-role="focus-peak"]');
+    var currentEl = card.querySelector('[data-role="focus-current"]');
+    var heatTimeEl = card.querySelector('[data-role="focus-heat-time"]');
+    var postsEl = card.querySelector('[data-role="focus-posts"]');
+    var socialTimeEl = card.querySelector('[data-role="focus-social-time"]');
+    var hotEl = card.querySelector('[data-role="focus-hot"]');
+    var postEl = card.querySelector('[data-role="focus-post"]');
+    var postMetaEl = card.querySelector('[data-role="focus-post-meta"]');
+    var postTextEl = card.querySelector('[data-role="focus-post-text"]');
+    if (peakEl) peakEl.textContent = isFinite(heat.peak) ? focusInt(heat.peak) : '—';
+    if (currentEl) currentEl.textContent = isFinite(heat.current) ? '当前 ' + focusInt(heat.current) : '当前 —';
+    if (heatTimeEl) heatTimeEl.textContent = heat.at ? focusStamp(heat.at) : '—';
+    if (postsEl) postsEl.textContent = posts.length ? String(posts.length) : '—';
+    if (socialTimeEl) socialTimeEl.textContent = posts.length ? focusStamp(posts[0].published) : '—';
+    var hotCount = focusHotCount(hotsearch, douyin);
+    if (hotEl) hotEl.textContent = hotCount ? '热榜在榜 ' + hotCount + ' 条' : '热搜/热榜暂无在榜';
+    var featured = null;
+    for (var i = 0; i < posts.length; i++) {
+      if (/宇宙闪烁请注意2|宇闪2/.test(posts[i].text)) {
+        featured = posts[i];
+        break;
+      }
+    }
+    if (!featured) featured = posts[0] || null;
+    if (postEl && postMetaEl && postTextEl) {
+      if (featured) {
+        postEl.hidden = false;
+        if (featured.url) postEl.href = featured.url;
+        else postEl.removeAttribute('href');
+        postMetaEl.textContent = '微博 · ' + featured.account + ' · ' + focusStamp(featured.published) + ' ↗';
+        postTextEl.textContent = featured.text;
+        postTextEl.title = featured.text;
+      } else {
+        postEl.hidden = true;
+        postEl.removeAttribute('href');
+      }
+    }
+  }
+  function loadYsFocus() {
+    if (!window.fetch || location.protocol === 'file:') return Promise.resolve();
+    function get(url) {
+      return fetch(bustUrl(url), { cache: 'no-store' })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .catch(function () { return null; });
+    }
+    return Promise.all([
+      get(YS_FOCUS_URLS.metrics),
+      get(YS_FOCUS_URLS.weibo),
+      get(YS_FOCUS_URLS.hotsearch),
+      get(YS_FOCUS_URLS.douyin)
+    ]).then(function (res) {
+      renderYsFocus(res[0], res[1], res[2], res[3]);
+    });
   }
 
   function loadExternalData() {
@@ -6746,11 +6949,9 @@
           if (hasDiff && base) {
             var sign = diff > 0 ? '+' : (diff < 0 ? '-' : '');
             deltaEl.textContent = sign ? sign + topicDeltaText(diff) : '0';
-            deltaEl.title = '今日涨幅自 00:00 起：当前累计 − 当日首个 00:00 采样（' + topicStamp(base) + '）';
             deltaEl.classList.toggle('is-flat', diff === 0);
           } else {
             deltaEl.textContent = '-';
-            deltaEl.title = '今日涨幅自 00:00 起；当日暂无 00:00 基准采样，显示「-」';
             deltaEl.classList.add('is-flat');
           }
           deltaEl.hidden = false;
@@ -7830,6 +8031,7 @@
   loadMusic();
   loadHotrise();
   loadIqiyiRank();
+  loadYsFocus();
   loadThirdParty();
   loadDailyRecord();
 
@@ -7846,6 +8048,7 @@
         loadMusic(),
         loadHotrise(),
         loadIqiyiRank(),
+        loadYsFocus(),
         loadThirdParty(),
         loadDailyRecord(),
         loadGoals()
