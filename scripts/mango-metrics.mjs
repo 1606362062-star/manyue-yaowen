@@ -156,6 +156,47 @@ function episodeLabel(title) {
   const r = episodeRank(title);
   return r ? `第${r.no}期${r.part}` : '正片';
 }
+function bjToday() {
+  return new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+function updateInfo(it) {
+  const t1 = String(it.t1 || '').trim();
+  const t3 = String(it.t3 || '').trim();
+  const all = t1 + ' ' + t3;
+  const special = all.match(/(超前营业|加更版)(?:第)?\s*(\d+)\s*期/);
+  const main = episodeRank(t1);
+  const isSpecial = Boolean(special);
+  const label = isSpecial
+    ? `${special[1]}第${special[2]}期`
+    : (main ? episodeLabel(t1) : '');
+  const split = t1.split('：');
+  const text = split.length > 1 ? split.slice(1).join('：').trim() : t1;
+  const date = String(it.t2 || '').match(/^\d{4}-\d{2}-\d{2}/);
+  return {
+    label,
+    text: text || t1,
+    title: t1,
+    date: date ? date[0] : '',
+    url: `https://www.mgtv.com/b/${ALBUM_ID}/${it.video_id}.html`,
+    videoId: String(it.video_id),
+    kind: isSpecial ? 'special' : (main ? 'main' : 'preview')
+  };
+}
+async function collectUpdates() {
+  const data = await get(masterUrl({ filterpre: 'false' }), { headers: { origin: 'https://www.mgtv.com' } });
+  const list = ((data && data.data && data.data.list) || [])
+    .filter((it) => it && it.video_id && /^\d{4}-\d{2}-\d{2}/.test(String(it.t2 || '')));
+  const day = (it) => String(it.t2).slice(0, 10);
+  const today = bjToday();
+  const past = list.filter((it) => day(it) <= today)
+    .sort((a, b) => day(b).localeCompare(day(a)) || Number(b.video_id) - Number(a.video_id));
+  const future = list.filter((it) => day(it) > today)
+    .sort((a, b) => day(a).localeCompare(day(b)) || Number(a.video_id) - Number(b.video_id));
+  return {
+    latest: past.length ? updateInfo(past[0]) : null,
+    next: future.length ? updateInfo(future[0]) : null
+  };
+}
 
 async function collectEpisodes() {
   const seed = await get(masterUrl(), { headers: { origin: 'https://www.mgtv.com' } });
@@ -320,8 +361,19 @@ async function main() {
     status: 'pending',
     selectorLabel: '期数',
     note: '',
+    latest: prevSsBx ? prevSsBx.latest || null : null,
+    next: prevSsBx && prevSsBx.next && String(prevSsBx.next.date || '') >= bjToday()
+      ? prevSsBx.next
+      : null,
     episodes: []
   };
+
+  let updates = null;
+  try {
+    updates = await collectUpdates();
+  } catch (e) {
+    log('节目动态获取失败：' + e.message);
+  }
 
   try {
     const episodes = await collectEpisodes();
@@ -341,6 +393,14 @@ async function main() {
       ssbx.note = prevSsBx.note || ssbx.note;
     }
     log('节目获取失败：' + e.message);
+  }
+
+  if (updates) {
+    const newestMain = ssbx.episodes[0];
+    ssbx.latest = updates.latest && (!newestMain || updates.latest.videoId !== newestMain.tvId)
+      ? updates.latest
+      : null;
+    ssbx.next = updates.next;
   }
 
   const danmakuAgg = sumBy(ssbx.episodes, 'danmaku');

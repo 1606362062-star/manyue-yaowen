@@ -3135,6 +3135,13 @@
   body.theme-b .goal-note { margin-top: 9px; }
   body.theme-b .goals-flat { margin-top: 0; padding-top: 0; border-top: 0; }
   body.theme-b .goal-sub { margin: 4px 0 0; color: #8b8e93; font-size: 9.5px; line-height: 1.55; }
+  body.theme-b .goal-updates { display: grid; gap: 6px; margin: 8px 0 4px; }
+  body.theme-b .goal-update { display: flex; align-items: center; gap: 7px; padding: 6px 8px; border: 1px solid rgba(198, 200, 204, .55); border-radius: 9px; background: rgba(255, 255, 255, .55); color: #3c3f43; text-decoration: none; font-size: 9.5px; line-height: 1.5; }
+  body.theme-b .goal-update-tag { flex: none; padding: 1px 6px; border-radius: 999px; background: #2f3236; color: #fff; font-size: 8px; letter-spacing: .02em; }
+  body.theme-b .goal-update.is-next .goal-update-tag { border: 1px solid rgba(122, 125, 130, .4); background: transparent; color: #6f7277; }
+  body.theme-b .goal-update-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.theme-b .goal-update-text b { font-weight: 600; }
+  body.theme-b .goal-update-arrow { flex: none; color: #6f7277; font-size: 8.5px; }
   body.theme-b .goal-metrics { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 8px 0 2px; color: #5d6064; font-size: 10px; line-height: 1.6; }
   body.theme-b .goal-metrics b { color: #2a2c30; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
   body.theme-b .goal-metrics i { font-style: normal; color: #2a2c30; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -5398,6 +5405,37 @@
     var epKey = episode ? String(episode.key || episode.label || '') : '';
     return (goal.id || '') + '|' + epKey + '|' + taskId;
   }
+  function goalUpdateTag(date) {
+    var s = String(date || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return '';
+    var dayKey = function (d) {
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    };
+    var now = new Date();
+    if (s === dayKey(now)) return '今天';
+    if (s === dayKey(new Date(now.getTime() + 86400000))) return '明天';
+    return s.slice(5).replace('-', '/');
+  }
+  function goalUpdateRow(item, kind) {
+    if (!item || !/^https?:\/\//i.test(String(item.url || ''))) return '';
+    var tag = goalUpdateTag(item.date) || (kind === 'next' ? '待更新' : '最新');
+    var label = String(item.label || '');
+    var text = String(item.text || item.title || '');
+    var body = label && text && label !== text
+      ? '<b>' + esc(label) + '</b> · ' + esc(text)
+      : esc(label || text);
+    return '<a class="goal-update' + (kind === 'next' ? ' is-next' : '') + '" href="' + esc(String(item.url)) + '" target="_blank" rel="noopener">' +
+      '<span class="goal-update-tag">' + esc(tag) + '</span>' +
+      '<span class="goal-update-text">' + body + '</span>' +
+      '<span class="goal-update-arrow">' + (kind === 'next' ? '预告 ↗' : '去看看 ↗') + '</span>' +
+    '</a>';
+  }
+  function goalUpdatesHtml(metric) {
+    if (!metric) return '';
+    var rows = goalUpdateRow(metric.latest, 'latest') + goalUpdateRow(metric.next, 'next');
+    if (!rows) return '';
+    return '<div class="goal-updates" aria-label="节目动态">' + rows + '</div>';
+  }
   function goalTaskHtml(goal, episode, episodeUrl, tasks) {
     if (!tasks.length) return '';
     var map = loadGoalTasks();
@@ -5408,7 +5446,7 @@
       if (checked) done++;
       var actions = '';
       if (/^https?:\/\//i.test(String(task.jump || ''))) {
-        actions += '<a href="' + esc(String(task.jump)) + '" target="_blank" rel="noopener">跳转</a>';
+        actions += '<a href="' + esc(String(task.jump)) + '" target="_blank" rel="noopener">去这里</a>';
       }
       (Array.isArray(task.links) ? task.links : []).forEach(function (link) {
         if (link && /^https?:\/\//i.test(String(link.url || ''))) {
@@ -5417,7 +5455,7 @@
       });
       var steps = Array.isArray(task.steps) ? task.steps.filter(function (s) { return s; }) : [];
       if (steps.length) {
-        actions += '<button type="button" class="goal-task-how" aria-expanded="false">教程</button>';
+        actions += '<button type="button" class="goal-task-how" aria-expanded="false">怎么做</button>';
       }
       return '<li class="goal-task">' +
         '<div class="goal-task-main">' +
@@ -5430,10 +5468,10 @@
     var watchUrl = episodeUrl || (/^https?:\/\//i.test(String(goal.link || '')) ? String(goal.link) : '');
     var epLabel = episode && episode.label ? String(episode.label) : '';
     var watch = watchUrl
-      ? '<a class="goal-watch" href="' + esc(watchUrl) + '" target="_blank" rel="noopener"><span>' + esc((goal.platform || '') + epLabel + '正片完整观看直达') + '</span><span class="goal-watch-arrow">观看 ↗</span></a>'
+      ? '<a class="goal-watch" href="' + esc(watchUrl) + '" target="_blank" rel="noopener"><span>' + esc(epLabel ? epLabel + '正片 · 点开就能看' : '正片 · 点开就能看') + '</span><span class="goal-watch-arrow">观看 ↗</span></a>'
       : '';
-    return '<section class="goal-tasks" aria-label="本期任务">' +
-      '<div class="goal-tasks-head"><h5>本期任务</h5><span class="goal-tasks-count">' + done + ' / ' + tasks.length + '</span></div>' +
+    return '<section class="goal-tasks" aria-label="这期可以做的事">' +
+      '<div class="goal-tasks-head"><h5>这期可以做这些</h5><span class="goal-tasks-count">' + done + ' / ' + tasks.length + '</span></div>' +
       watch +
       '<ul class="goal-task-list">' + items + '</ul>' +
       '</section>';
@@ -5493,6 +5531,7 @@
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
         selector +
         episode +
+        goalUpdatesHtml(metric) +
         tasksHtml +
         barsHtml +
         totalLine +
