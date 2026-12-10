@@ -1091,6 +1091,7 @@
   .cal-cell.is-past.is-selected { background: transparent; border-color: #c9ced5; box-shadow: none; }
   .cal-cell.is-past:hover { background: #f7f8f9; }
   .day-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-height: 18px; }
+  .day-wolf { flex: none; font-size: 10px; line-height: 1; opacity: .85; }
   .day-num { width: 20px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 999px; font-size: 11.5px; line-height: 1; font-variant-numeric: tabular-nums; }
   .cal-major { font-size: 7px; color: #a8adb5; font-weight: 400; line-height: 1; letter-spacing: 0.02em; }
   .event-stack { display: flex; flex-direction: column; gap: 1.5px; min-width: 0; }
@@ -3354,6 +3355,16 @@
     color: #3c3f43 !important; font-size: 10.5px !important; cursor: pointer;
   }
   body.theme-b .goal-admin-check input { width: 15px; height: 15px; margin: 0; accent-color: #2a2c30; }
+  body.theme-b .goal-task-tutorial-box { margin: 2px 0 6px; padding: 10px; border: 1px dashed rgba(198, 200, 204, .9); border-radius: 10px; background: rgba(141, 150, 162, .06); }
+  body.theme-b .goal-task-tutorial-box[hidden] { display: none; }
+  body.theme-b .goal-task-tutorial-box label { display: block; color: #5d6064; font-size: 10px; line-height: 1.5; }
+  body.theme-b .goal-task-tutorial-box input[type="file"] { width: 100%; margin-top: 5px; color: #5d6064; font-family: inherit; font-size: 10px; }
+  body.theme-b .goal-admin-tutorial-note { margin: 6px 0 0; color: #9a9da2; font-size: 9px; line-height: 1.5; }
+  body.theme-b .goal-admin-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  body.theme-b .goal-admin-thumbs figure { position: relative; width: 64px; margin: 0; }
+  body.theme-b .goal-admin-thumbs img { display: block; width: 64px; height: 64px; object-fit: cover; border: 1px solid rgba(198, 200, 204, .9); border-radius: 8px; background: #fff; }
+  body.theme-b .goal-admin-thumbs button { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; padding: 0; border: 1px solid #fff; border-radius: 50%; background: #2a2c30; color: #fff; font-size: 12px; line-height: 1; cursor: pointer; }
+  body.theme-b .goal-admin-thumbs-empty { margin: 0; color: #9a9da2; font-size: 9.5px; }
   body.theme-b .goal-admin-session {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 9px 12px; border: 1px solid rgba(198, 200, 204, .55);
@@ -4518,6 +4529,12 @@
         <label>链接<input type="url" id="goalTaskUrl" placeholder="https://（可留空）" /></label>
         <label>按钮文字<input type="text" id="goalTaskAction" maxlength="16" placeholder="不填就用「去这里」" /></label>
         <label>怎么做（一行一步，可留空）<textarea id="goalTaskSteps" rows="3" maxlength="800" placeholder="打开链接，投完回来打个勾"></textarea></label>
+        <label class="goal-admin-check"><input type="checkbox" id="goalTaskTutorial" /> 附带教程图片（前台显示「查看教程」）</label>
+        <div class="goal-task-tutorial-box" id="goalTaskTutorialBox" hidden>
+          <label>教程图片（可多选，单张 ≤5MB）<input type="file" id="goalTaskImages" accept="image/jpeg,image/png,image/webp,image/gif" multiple /></label>
+          <div class="goal-admin-thumbs" id="goalTaskThumbs"></div>
+          <p class="goal-admin-tutorial-note">保存时自动上传；图片会按顺序显示在「查看教程」里。</p>
+        </div>
         <div class="goal-admin-grid">
           <label>开始时间<input type="datetime-local" id="goalTaskStart" /></label>
           <label>结束时间<input type="datetime-local" id="goalTaskEnd" /></label>
@@ -5945,6 +5962,17 @@
     var state = goalDbWindowState(row, now);
     return state === 'live';
   }
+  function goalTaskImages(value) {
+    var list = value;
+    if (typeof list === 'string') {
+      try { list = JSON.parse(list); } catch (e) { list = []; }
+    }
+    if (!Array.isArray(list)) return [];
+    return list.map(function (item) {
+      var src = typeof item === 'string' ? item : (item && (item.src || item.url)) || '';
+      return /^https?:\/\//i.test(String(src)) ? String(src) : '';
+    }).filter(function (src) { return !!src; });
+  }
   function goalDbTask(row) {
     var steps = String(row && row.steps || '').split(/\r?\n/).map(function (line) {
       return line.trim();
@@ -5956,6 +5984,7 @@
       jump: String(row.url || ''),
       action: String(row.action_label || ''),
       steps: steps,
+      images: goalTaskImages(row.images),
       bold: row.is_bold === true,
       red: row.is_red === true,
       checkin: row.is_checkin !== false,
@@ -6065,6 +6094,13 @@
       var steps = Array.isArray(task.steps) ? task.steps.filter(function (s) { return s; }) : [];
       if (steps.length) {
         actions += '<button type="button" class="goal-task-how" aria-expanded="false">怎么做</button>';
+      }
+      var images = Array.isArray(task.images) ? task.images.filter(function (src) { return !!src; }) : [];
+      if (images.length) {
+        var tutorialName = (task.label || '任务') + ' · 教程';
+        var tutorialImages = images.map(function (src) { return { src: src, alt: tutorialName + ' 图' }; });
+        actions += '<button type="button" class="goal-task-tutorial" data-routine-images="' +
+          esc(JSON.stringify(tutorialImages)) + '" data-routine-title="' + esc(tutorialName) + '">查看教程</button>';
       }
       var text = '<span class="goal-task-text' + (task.bold ? ' is-bold' : '') + (task.red ? ' is-red' : '') + '">' + esc(task.label) + (task.badge ? '<span class="goal-task-badge" title="' + esc(task.badgeTitle || '') + '">' + esc(task.badge) + '</span>' : '') + '</span>';
       var check = checkin
@@ -6273,12 +6309,15 @@
         var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
         var steps = String(row.steps || '').replace(/\s*\r?\n\s*/g, ' · ').trim();
         var windowText = goalDbWindowLabel(row);
+        var images = goalTaskImages(row.images);
+        var tutorialName = String(row.title || '任务') + ' · 教程';
         return '<li class="routine-item routine-item-dynamic" data-routine-db-id="' + esc(String(row.id || '')) + '" data-routine-weight="' + (Number(row.sort_order) || 0) + '">' +
           '<div class="routine-row">' +
           (row.is_checkin === false
             ? '<span class="routine-dot is-static" aria-hidden="true"></span>'
             : '<button class="routine-dot" type="button" data-routine-check="db:' + esc(String(row.id || '')) + '" aria-label="打卡：' + esc(String(row.title || '')) + '" aria-pressed="false"></button>') +
           '<span class="routine-name' + (row.is_bold === true ? ' is-bold' : '') + (row.is_red === true ? ' is-red' : '') + '">' + esc(String(row.title || '')) + '</span>' +
+          (images.length ? '<button class="routine-cta" type="button" data-routine-images="' + esc(JSON.stringify(images.map(function (src) { return { src: src, alt: tutorialName + ' 图' }; }))) + '" data-routine-title="' + esc(tutorialName) + '" aria-haspopup="dialog">查看教程</button>' : '') +
           (url ? '<a class="routine-cta" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(String(row.action_label || '去完成')) + '</a>' : '') +
           '</div>' +
           (steps ? '<p class="routine-dynamic-note">' + esc(steps) + '</p>' : '') +
@@ -6651,6 +6690,9 @@
     if (title.indexOf('宇宙闪烁') >= 0) return 'ys2';
     return 'other';
   }
+  function isMainEpisode(event) {
+    return !!event && event.type === 'variety' && subtypeOf(event) === '正片';
+  }
   function subtypeOf(event) {
     if (event.type === 'festival') return '节日';
     var title = String(event.title || '');
@@ -6765,6 +6807,7 @@
       var isPast = dateStr < todayKey;
       var isSelected = dateStr === state.selected;
       var dim = state.filter !== 'all' && evs.length === 0;
+      var hasMain = evs.some(isMainEpisode);
       var max = maxVisibleLabels();
       var cell = document.createElement('div');
       cell.className = 'cal-cell' +
@@ -6779,7 +6822,8 @@
       cell.dataset.date = dateStr;
       cell.setAttribute('aria-label',
         (state.viewMonth + 1) + '月' + d + '日' +
-        (evs.length ? '，' + evs.map(function (event) { return event.title; }).join('，') : '，无安排')
+        (evs.length ? '，' + evs.map(function (event) { return event.title; }).join('，') : '，无安排') +
+        (hasMain ? '，正片播出' : '')
       );
 
       var labels = evs.slice(0, max).map(function (event) {
@@ -6792,7 +6836,9 @@
         ? '<span class="event-more" title="还有 ' + (evs.length - max) + ' 条，点日期查看">+' + (evs.length - max) + '</span>'
         : '';
       cell.innerHTML =
-        '<span class="day-top"><span class="day-num">' + d + '</span></span>' +
+        '<span class="day-top"><span class="day-num">' + d + '</span>' +
+        (hasMain ? '<span class="day-wolf" aria-hidden="true" title="正片播出">🐺</span>' : '') +
+        '</span>' +
         '<span class="event-stack">' + labels + more + '</span>';
 
       cell.addEventListener('click', (function (dateKey) {
@@ -8910,11 +8956,13 @@
     var form = antiEl('antiUploadForm');
     if (form && form.scrollIntoView) form.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-  function antiUploadImage(file) {
+  function antiUploadImage(file, bucket, prefix) {
+    bucket = bucket || ANTI_BUCKET;
+    prefix = prefix || 'anti';
     var extMatch = String(file.name || '').match(/\.([a-z0-9]{2,5})$/i);
     var ext = extMatch ? extMatch[1].toLowerCase() : 'jpg';
-    var objectPath = 'anti-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-    return fetch(ANTI_CONFIG.url + '/storage/v1/object/' + ANTI_BUCKET + '/' + objectPath, {
+    var objectPath = prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    return fetch(ANTI_CONFIG.url + '/storage/v1/object/' + bucket + '/' + objectPath, {
       method: 'POST',
       headers: {
         apikey: ANTI_CONFIG.key,
@@ -8925,7 +8973,7 @@
       body: file
     }).then(function (response) {
       if (response.ok) {
-        return ANTI_CONFIG.url + '/storage/v1/object/public/' + ANTI_BUCKET + '/' + objectPath;
+        return ANTI_CONFIG.url + '/storage/v1/object/public/' + bucket + '/' + objectPath;
       }
       return response.text().then(function (text) {
         var message = text;
@@ -9379,6 +9427,7 @@
   var goalEditingId = '';
   var goalDbLoadSeq = 0;
   var goalAdminReturnFocus = null;
+  var goalEditImages = [];
 
   function goalAdminEl(id) { return document.getElementById(id); }
   function goalAdminStatus(message, kind) {
@@ -9494,7 +9543,8 @@
       var meta = (GOAL_GOAL_LABELS[row.goal_id] || row.goal_id || '未分组') +
         ' · 排序 ' + (Number(row.sort_order) || 0) + ' · ' + goalDbWindowLabel(row) +
         (row.is_bold === true ? ' · 加粗' : '') + (row.is_red === true ? ' · 标红' : '') +
-        (row.is_checkin === false ? ' · 不打卡' : '');
+        (row.is_checkin === false ? ' · 不打卡' : '') +
+        (goalTaskImages(row.images).length ? ' · 教程 ' + goalTaskImages(row.images).length + ' 张' : '');
       return '<article class="goal-admin-item' + (row.active === false ? ' is-off' : '') + '" data-goal-row="' + esc(id) + '">' +
         '<div class="goal-admin-item-top"><strong>' + esc(String(row.title || '未命名任务')) +
           '</strong><span class="goal-admin-state ' + state.kind + '">' + state.label + '</span></div>' +
@@ -9508,6 +9558,40 @@
       '</article>';
     }).join('');
   }
+  function goalTutorialSync() {
+    var box = goalAdminEl('goalTaskTutorialBox');
+    var check = goalAdminEl('goalTaskTutorial');
+    if (box) box.hidden = !(check && check.checked);
+  }
+  function goalClearImages() {
+    goalEditImages.forEach(function (item) {
+      if (item && item.preview && String(item.src).indexOf('blob:') === 0) URL.revokeObjectURL(item.src);
+    });
+    goalEditImages = [];
+  }
+  function goalRenderThumbs() {
+    var box = goalAdminEl('goalTaskThumbs');
+    if (!box) return;
+    if (!goalEditImages.length) {
+      box.innerHTML = '<p class="goal-admin-thumbs-empty">还没有教程图片，选几张吧。</p>';
+      return;
+    }
+    box.innerHTML = goalEditImages.map(function (item, index) {
+      return '<figure><img src="' + esc(item.src) + '" alt="教程图 ' + (index + 1) + '" />' +
+        '<button type="button" data-goal-image-remove="' + index + '" aria-label="移除这张教程图">×</button></figure>';
+    }).join('');
+  }
+  function goalSetImages(urls) {
+    goalClearImages();
+    goalEditImages = (urls || []).map(function (src) { return { src: src }; });
+    goalRenderThumbs();
+  }
+  function goalUploadImages(enabled) {
+    if (!enabled || !goalEditImages.length) return Promise.resolve([]);
+    return Promise.all(goalEditImages.map(function (item) {
+      return item.file ? antiUploadImage(item.file, 'goal-task-images', 'task') : Promise.resolve(item.src);
+    }));
+  }
   function goalAdminResetForm() {
     var form = goalAdminEl('goalTaskForm');
     if (form) form.reset();
@@ -9518,6 +9602,10 @@
     if (goalAdminEl('goalTaskCheckin')) goalAdminEl('goalTaskCheckin').checked = true;
     if (goalAdminEl('goalTaskBold')) goalAdminEl('goalTaskBold').checked = false;
     if (goalAdminEl('goalTaskRed')) goalAdminEl('goalTaskRed').checked = false;
+    if (goalAdminEl('goalTaskTutorial')) goalAdminEl('goalTaskTutorial').checked = false;
+    goalClearImages();
+    goalRenderThumbs();
+    goalTutorialSync();
     var btn = goalAdminEl('goalTaskSubmitBtn');
     if (btn) { btn.disabled = false; btn.textContent = '保存任务'; }
     var cancel = goalAdminEl('goalTaskCancelEditBtn');
@@ -9539,6 +9627,9 @@
     if (goalAdminEl('goalTaskCheckin')) goalAdminEl('goalTaskCheckin').checked = row.is_checkin !== false;
     if (goalAdminEl('goalTaskBold')) goalAdminEl('goalTaskBold').checked = row.is_bold === true;
     if (goalAdminEl('goalTaskRed')) goalAdminEl('goalTaskRed').checked = row.is_red === true;
+    goalSetImages(goalTaskImages(row.images));
+    if (goalAdminEl('goalTaskTutorial')) goalAdminEl('goalTaskTutorial').checked = goalEditImages.length > 0;
+    goalTutorialSync();
     var btn = goalAdminEl('goalTaskSubmitBtn');
     if (btn) { btn.disabled = false; btn.textContent = '保存修改'; }
     var cancel = goalAdminEl('goalTaskCancelEditBtn');
@@ -9717,6 +9808,40 @@
       });
     }
 
+    var tutorialCheck = goalAdminEl('goalTaskTutorial');
+    if (tutorialCheck) tutorialCheck.addEventListener('change', goalTutorialSync);
+    var imageInput = goalAdminEl('goalTaskImages');
+    if (imageInput) {
+      imageInput.addEventListener('change', function () {
+        Array.prototype.forEach.call(imageInput.files || [], function (file) {
+          if (!/^image\/(jpeg|png|webp|gif)$/i.test(file.type)) {
+            goalAdminStatus('只支持 JPG / PNG / WebP / GIF 图片。', 'err');
+            return;
+          }
+          if (file.size > 5 * 1024 * 1024) {
+            goalAdminStatus('「' + file.name + '」超过 5MB，压缩后再传。', 'err');
+            return;
+          }
+          goalEditImages.push({ src: URL.createObjectURL(file), file: file, preview: true });
+        });
+        imageInput.value = '';
+        goalRenderThumbs();
+      });
+    }
+    var thumbBox = goalAdminEl('goalTaskThumbs');
+    if (thumbBox) {
+      thumbBox.addEventListener('click', function (event) {
+        var button = event.target.closest ? event.target.closest('[data-goal-image-remove]') : null;
+        if (!button) return;
+        var index = Number(button.getAttribute('data-goal-image-remove'));
+        var item = goalEditImages[index];
+        if (item && item.preview && String(item.src).indexOf('blob:') === 0) URL.revokeObjectURL(item.src);
+        goalEditImages.splice(index, 1);
+        goalRenderThumbs();
+      });
+    }
+    goalTutorialSync();
+    goalRenderThumbs();
     var taskForm = goalAdminEl('goalTaskForm');
     if (taskForm) {
       taskForm.addEventListener('submit', function (event) {
@@ -9735,9 +9860,12 @@
         if (start && isNaN(start.getTime())) { goalAdminStatus('开始时间格式不对。', 'err'); return; }
         if (end && isNaN(end.getTime())) { goalAdminStatus('结束时间格式不对。', 'err'); return; }
         if (start && end && end <= start) { goalAdminStatus('结束时间要晚于开始时间。', 'err'); return; }
+        var wantTutorial = !!(goalAdminEl('goalTaskTutorial') || {}).checked;
+        if (wantTutorial && !goalEditImages.length) { goalAdminStatus('勾选了「查看教程」，但还没有选择教程图片。', 'err'); return; }
         var btn = goalAdminEl('goalTaskSubmitBtn');
         if (btn) { btn.disabled = true; btn.textContent = goalEditingId ? '保存中…' : '发布中…'; }
         goalAdminStatus(goalEditingId ? '正在保存修改…' : '正在发布任务…');
+        if (wantTutorial && goalEditImages.some(function (item) { return !!item.file; })) goalAdminStatus('正在上传教程图片…');
         var payload = {
           goal_id: (goalAdminEl('goalTaskGoal') || {}).value || 'ssbx',
           title: title,
@@ -9757,6 +9885,7 @@
         var endpoint = GOAL_TASKS_URL + (isEdit ? '?id=eq.' + encodeURIComponent(goalEditingId) : '');
         var checkinDropped = false;
         var styleDropped = false;
+        var imagesDropped = false;
         function sendTask(body) {
           return fetch(endpoint, {
             method: isEdit ? 'PATCH' : 'POST',
@@ -9772,24 +9901,36 @@
             return response.json().catch(function () { return null; });
           });
         }
-        sendTask(payload).catch(function (error) {
-          if (!/is_checkin|is_bold|is_red|PGRST204|column .* does not exist/i.test(String(error && error.message || ''))) throw error;
-          checkinDropped = true;
-          var withoutCheckin = Object.assign({}, payload);
-          delete withoutCheckin.is_checkin;
-          return sendTask(withoutCheckin).catch(function (error2) {
-            if (!/is_bold|is_red|PGRST204|column .* does not exist/i.test(String(error2 && error2.message || ''))) throw error2;
-            styleDropped = true;
-            var legacy = Object.assign({}, withoutCheckin);
-            delete legacy.is_bold;
-            delete legacy.is_red;
-            return sendTask(legacy);
+        payload.images = [];
+        function sendWithColumnFallback(body, depth) {
+          return sendTask(body).catch(function (error) {
+            var message = String(error && error.message || '');
+            if (!/PGRST204|column .* does not exist|Could not find the .* column/i.test(message)) throw error;
+            var match = message.match(/Could not find the '([a-z0-9_]+)' column/i);
+            var field = match ? match[1] : '';
+            if (!field || !(field in body)) {
+              field = ['images', 'is_checkin', 'is_red', 'is_bold'].filter(function (name) { return name in body; })[0] || '';
+            }
+            if (!field || depth > 4) throw error;
+            if (field === 'images') imagesDropped = true;
+            else if (field === 'is_checkin') checkinDropped = true;
+            else if (field === 'is_bold' || field === 'is_red') styleDropped = true;
+            var next = Object.assign({}, body);
+            delete next[field];
+            return sendWithColumnFallback(next, depth + 1);
           });
+        }
+        goalUploadImages(wantTutorial).then(function (imageUrls) {
+          payload.images = imageUrls;
+          goalAdminStatus(isEdit ? '正在保存修改…' : '正在发布任务…');
+          return sendWithColumnFallback(payload, 0);
         }).then(function () {
           goalAdminResetForm();
-          var note = '';
-          if (styleDropped) note = '；加粗/标红/可打卡需先执行最新迁移 SQL';
-          else if (checkinDropped) note = '；可打卡设置需先执行最新迁移 SQL';
+          var notes = [];
+          if (styleDropped) notes.push('加粗/标红需先执行最新迁移 SQL');
+          if (checkinDropped) notes.push('可打卡设置需先执行最新迁移 SQL');
+          if (imagesDropped) notes.push('教程图片需先执行最新迁移 SQL');
+          var note = notes.length ? '；' + notes.join('；') : '';
           goalAdminStatus((isEdit ? '修改已保存，前台已刷新' : '任务已发布，前台已刷新') + note + '。', 'ok');
           return loadGoalDbTasks();
         }).catch(function (error) {
@@ -9974,10 +10115,10 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('[data-routine-images], [data-routine-src]'), function (btn) {
-    btn.addEventListener('click', function () {
-      openViewer(readImages(btn), btn.getAttribute('data-routine-title'));
-    });
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest ? event.target.closest('[data-routine-images], [data-routine-src]') : null;
+    if (!btn) return;
+    openViewer(readImages(btn), btn.getAttribute('data-routine-title'));
   });
   close.addEventListener('click', closeViewer);
   viewer.addEventListener('click', function (event) {
