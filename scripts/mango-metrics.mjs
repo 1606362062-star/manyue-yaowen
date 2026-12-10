@@ -385,51 +385,43 @@ function previousFor(prevItem, vid) {
   return prevItem.episodes.find((ep) => ep && ep.tvId === vid) || null;
 }
 
-async function collectEpisode(ep, prevItem) {
-  const prev = previousFor(prevItem, ep.tvId);
+async function collectMetrics(vid, durationSec, prev, notes) {
   const item = {
-    key: ep.tvId,
-    tvId: ep.tvId,
-    kind: 'episode',
-    group: 'main',
-    label: episodeLabel(ep.title),
-    title: ep.title,
-    pageUrl: ep.pageUrl,
-    durationSec: ep.duration,
-    date: ep.date || '',
     danmaku: prev ? asNumber(prev.danmaku) : null,
     comments: prev ? asNumber(prev.comments) : null,
     capturedAt: prev ? prev.capturedAt || null : null,
     danmakuCapturedAt: prev ? prev.danmakuCapturedAt || null : null,
     commentCapturedAt: prev ? prev.commentCapturedAt || null : null,
     commentCheckedAt: prev ? prev.commentCheckedAt || null : null,
-    commentBlockedUntil: prev ? prev.commentBlockedUntil || null : null,
-    note: ''
+    commentBlockedUntil: prev ? prev.commentBlockedUntil || null : null
   };
-  const notes = [];
 
+  const knownDuration = Number(durationSec) > 0;
   const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, DANMAKU_TTL);
-  if (danmakuFresh) {
-    log(ep.tvId, '弹幕量仍在 6 小时窗口内，跳过');
+  if (!knownDuration) {
+    if (item.danmaku === null) notes.push('时长未知，弹幕暂未统计');
+    log(vid, '时长未知，跳过弹幕量');
+  } else if (danmakuFresh) {
+    log(vid, '弹幕量仍在 6 小时窗口内，跳过');
   } else {
     try {
-      const result = await fetchDanmakuTotal(ep.tvId, ep.duration);
+      const result = await fetchDanmakuTotal(vid, durationSec);
       item.danmaku = result.total;
       item.danmakuCapturedAt = nowIso();
-      if (result.truncated) notes.push(`弹幕窗口较多，已统计前 ${result.windows} 分钟`);
+      if (result.truncated) notes.push('弹幕窗口较多，已统计前 ' + result.windows + ' 分钟');
     } catch (e) {
       notes.push('弹幕量暂未获取');
-      log(ep.tvId, '弹幕失败：' + e.message);
+      log(vid, '弹幕失败：' + e.message);
     }
   }
 
   const blocked = item.commentBlockedUntil && Date.parse(item.commentBlockedUntil) > Date.now();
   const commentFresh = item.comments !== null && recent(item.commentCapturedAt, COMMENT_TTL);
   if (blocked || commentFresh) {
-    log(ep.tvId, '评论量在退避/节流窗口内，跳过');
+    log(vid, '评论量在退避/节流窗口内，跳过');
   } else {
     try {
-      const total = await fetchCommentCount(ep.tvId);
+      const total = await fetchCommentCount(vid);
       if (total !== null) {
         item.comments = total;
         item.commentCapturedAt = nowIso();
@@ -444,7 +436,7 @@ async function collectEpisode(ep, prevItem) {
         item.commentBlockedUntil = new Date(Date.now() + COMMENT_BLOCK_TTL).toISOString();
       }
       notes.push('评论量暂未获取');
-      log(ep.tvId, '评论失败：' + e.message);
+      log(vid, '评论失败：' + e.message);
     }
   }
 
@@ -453,6 +445,29 @@ async function collectEpisode(ep, prevItem) {
   item.note = Array.from(new Set(notes)).join('；');
   item.capturedAt = maxIso(item.danmakuCapturedAt, item.commentCapturedAt);
   return item;
+}
+
+async function collectEpisode(ep, prevItem) {
+  const prev = previousFor(prevItem, ep.tvId);
+  const metrics = await collectMetrics(ep.tvId, ep.duration, prev, []);
+  return {
+    key: ep.tvId,
+    tvId: ep.tvId,
+    kind: 'episode',
+    group: 'main',
+    label: episodeLabel(ep.title),
+    title: ep.title,
+    pageUrl: ep.pageUrl,
+    durationSec: ep.duration,
+    date: ep.date || '',
+    ...metrics
+  };
+}
+
+async function collectClip(clip, prevItem) {
+  const prev = previousFor(prevItem, clip.tvId);
+  const metrics = await collectMetrics(clip.tvId, clip.durationSec, prev, []);
+  return { ...clip, ...metrics };
 }
 
 function sumBy(list, field) {
@@ -501,7 +516,9 @@ async function main() {
     for (const ep of catalog.main) {
       ssbx.episodes.push(await collectEpisode(ep, prevSsBx));
     }
-    ssbx.episodes.push(...catalog.pure, ...catalog.special, ...catalog.extra, ...catalog.companion, ...catalog.tidbits);
+    for (const clip of [...catalog.pure, ...catalog.special, ...catalog.extra, ...catalog.companion, ...catalog.tidbits]) {
+      ssbx.episodes.push(await collectClip(clip, prevSsBx));
+    }
     ssbx.status = ssbx.episodes.length ? 'ok' : 'error';
     ssbx.note = ssbx.episodes.length
       ? (catalog.main.length ? '' : '暂未找到正片，先展示其他内容；数值保持「-」。')
