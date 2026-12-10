@@ -3814,7 +3814,7 @@
         <div class="notify-row">
           <div class="notify-main">
             <span class="notify-label" id="letters-title">月亮来信</span>
-            <p class="notify-text" id="letterNotifyText">刘耀文本人 · 2 小时前：发微博了</p>
+            <p class="notify-text" id="letterNotifyText"><b>刘耀文</b> · 2 小时前：发微博了</p>
             <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span><span id="letterNotifyMeta"> · 每 30 分钟同步</span></p>
           </div>
           <div class="notify-actions">
@@ -3831,7 +3831,7 @@
           <ul class="letter-list" id="letterList">
             <li class="letter" data-letter="liuyaowen">
               <div class="letter-main">
-                <span class="letter-source">刘耀文本人</span><span class="letter-time">2 小时前</span>
+                <span class="letter-source"><b>刘耀文</b></span><span class="letter-time">2 小时前</span>
                 <p class="letter-text">发微博了</p>
               </div>
               <div class="letter-actions">
@@ -6373,8 +6373,9 @@
       });
       var unreadLive = live.filter(function (item) { return !read[item.id]; });
       var latest = unreadLive.length ? unreadLive[0] : live[0];
-      letterNotifyText.textContent = latest.name + ' · ' + fmtPostTime(latest.latest.published_at) +
-        '：' + shortText(latest.latest.text, 52);
+      var shownName = latest.name === '刘耀文本人' ? '刘耀文' : latest.name;
+      letterNotifyText.innerHTML = '<b>' + esc(shownName) + '</b> · ' + esc(fmtPostTime(latest.latest.published_at)) +
+        '：' + esc(shortText(latest.latest.text, 52));
       letterNotifyUnread.textContent = unreadLive.length ? unreadLive.length + ' 条未读' : '全部已读';
       return;
     }
