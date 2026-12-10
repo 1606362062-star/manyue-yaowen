@@ -13,7 +13,7 @@
  *
  * 同一日期重复运行时按「非空覆盖」合并，不会产生重复行；
  * manual-record.json 里的值优先于自动抓取，并可补录历史日期。
- * 由 .github/workflows/daily-record.yml 每天北京时间 03:00 触发。
+ * 由 .github/workflows/daily-record.yml 每天北京时间 00:00 触发。
  *
  * 用法：
  *   node scripts/daily-record.mjs --verbose

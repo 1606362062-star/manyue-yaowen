@@ -3,8 +3,8 @@ name: Daily record
 on:
   workflow_dispatch:
   schedule:
-    # 每天北京时间 03:00（UTC 19:00）
-    - cron: '0 19 * * *'
+    # 每天北京时间 00:00（UTC 16:00）
+    - cron: '0 16 * * *'
 
 permissions:
   contents: write

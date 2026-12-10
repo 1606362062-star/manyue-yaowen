@@ -5,7 +5,7 @@
  *
  * 调度：cron-keeper 每 5 分钟派发本工作流一次。
  * 频率：热度 5 分钟、微博套件/反黑 30 分钟、抖音话题 1 小时、
- *       正片热度跟随播出窗口、歌曲每日、每日记录每日 03:00（北京时间）。
+ *       正片热度跟随播出窗口、歌曲每日、每日记录每日 00:00（北京时间）。
  *
  * 用法：
  *   node scripts/collect-sync.mjs            # 只跑到期的来源
@@ -58,7 +58,7 @@ function run(name, script, args = [], timeoutSec = 180) {
 const suiteDue = FORCE || ageMin('weibo.json', ['meta.checked_at']) > 25;
 const topicDue = FORCE || ageMin('topic-plays.json', ['meta.last_ok_at', 'meta.updated_at']) > 50;
 const musicDue = FORCE || (hour >= 20 && ageMin('music-platforms.json', ['meta.updated_at']) > 23 * 60);
-const dailyDue = FORCE || (hour >= 19 && ageMin('daily-record.json', ['updatedAt']) > 23 * 60);
+const dailyDue = FORCE || (hour >= 16 && ageMin('daily-record.json', ['updatedAt']) > 23 * 60);
 const maoyanVarietyDue = FORCE || ageMin('maoyan-variety.json', ['meta.checked_at']) > 6 * 60;
 
 console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue);
