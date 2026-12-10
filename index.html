@@ -551,6 +551,39 @@
   }
 
   .task-card { padding: 14px; }
+
+  /* ---------- Routine tasks ---------- */
+  .routine-card { padding: 14px; }
+  .routine-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .routine-head h3 { margin: 0; font-size: 16px; line-height: 1.3; letter-spacing: .02em; }
+  .routine-sub { margin: 4px 0 0; font-size: 10px; line-height: 1.5; color: var(--site-muted); }
+  .routine-badge { flex: none; padding: 3px 8px; border: 1px solid #f0cdd6; border-radius: 999px; background: var(--pink-soft); color: var(--pink-ink); font-size: 9px; line-height: 1.6; white-space: nowrap; }
+  .routine-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 9px; }
+  .routine-item { min-width: 0; padding: 11px 12px; border: 1px solid var(--site-border); border-radius: 16px; background: rgba(255, 255, 255, .58); }
+  .routine-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .routine-dot { flex: none; width: 13px; height: 13px; border: 1.5px solid #b9bec5; border-radius: 50%; background: #fff; }
+  .routine-item.is-active .routine-dot { border-color: var(--pink-ink); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 9px var(--pink); }
+  .routine-name { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--site-fg); }
+  .routine-tag, .routine-cta { flex: none; padding: 2px 7px; border-radius: 999px; font-size: 8.5px; line-height: 1.6; white-space: nowrap; }
+  .routine-tag { border: 1px solid #f0cdd6; background: var(--pink-soft); color: var(--pink-ink); }
+  .routine-cta { border: 1px solid var(--site-border); background: #fff; color: var(--site-muted); }
+  .routine-cta.is-pending { border-style: dashed; color: #9a9da2; background: rgba(255, 255, 255, .5); }
+  .routine-figure { margin: 10px 0 0; }
+  .routine-figure a { display: block; overflow: hidden; border: 1px solid rgba(198, 200, 204, .55); border-radius: 14px; background: #fff; }
+  .routine-figure img { display: block; width: 100%; height: auto; }
+  .routine-figure a:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .routine-figure figcaption { margin-top: 6px; font-size: 8.5px; line-height: 1.5; color: var(--site-muted); text-align: center; }
+  .routine-rules { margin: 8px 0 0; font-size: 9px; line-height: 1.65; color: var(--site-muted); }
+  .routine-rules b { color: var(--pink-ink); font-weight: 600; }
+  .routine-item.is-muted { border-style: dashed; background: rgba(255, 255, 255, .35); }
+  .routine-item.is-muted .routine-dot { border-color: #ccd1d7; }
+  .routine-item.is-muted .routine-name { font-weight: 500; color: #9a9da2; }
+  .routine-foot { margin: 10px 1px 0; font-size: 8.5px; line-height: 1.6; color: #9a9da2; }
+  @media (min-width: 720px) {
+    .routine-card { padding: 18px; }
+    .routine-figure { max-width: 520px; margin-left: auto; margin-right: auto; }
+  }
+
   .checkin {
     display: flex;
     align-items: center;
@@ -3723,6 +3756,7 @@
         <div class="segmented" role="tablist" aria-label="任务板块">
           <button type="button" role="tab" id="task-tab-goals" aria-controls="task-panel-goals" aria-selected="true" data-panel-key="goals">外务任务</button>
           <button type="button" role="tab" id="task-tab-daily" aria-controls="task-panel-daily" aria-selected="false" data-panel-key="daily">日常数据</button>
+          <button type="button" role="tab" id="task-tab-routine" aria-controls="task-panel-routine" aria-selected="false" data-panel-key="routine">常规任务</button>
         </div>
 
         <div class="tab-panel" id="task-panel-goals" role="tabpanel" aria-labelledby="task-tab-goals">
@@ -3758,6 +3792,60 @@
               <span id="taskProgress">今日任务 0 / 1</span>
             </div>
           </div>
+        </div>
+
+        <div class="tab-panel" id="task-panel-routine" role="tabpanel" aria-labelledby="task-tab-routine" hidden>
+          <section class="card routine-card" aria-labelledby="routineTitle">
+            <div class="routine-head">
+              <div>
+                <h3 id="routineTitle">常规任务</h3>
+                <p class="routine-sub">每天花几分钟，为超话助力</p>
+              </div>
+              <span class="routine-badge">每日坚持</span>
+            </div>
+
+            <ul class="routine-list">
+              <li class="routine-item is-active">
+                <div class="routine-row">
+                  <span class="routine-dot" aria-hidden="true"></span>
+                  <span class="routine-name">超like 养成计划</span>
+                  <span class="routine-tag">近 7 天 ≥80 分</span>
+                </div>
+                <figure class="routine-figure">
+                  <a href="./assets/superlike-guide.jpg" target="_blank" rel="noopener" aria-label="查看超like养成计划做法大图">
+                    <img src="./assets/superlike-guide.jpg" alt="超like怎么做：近7天超话经验值达到80分自动点亮超like头衔；每日签到加4至8分，首评4条共8分，转发2条共2分，浏览40条共4分。" width="1075" height="1075" loading="lazy" />
+                  </a>
+                  <figcaption>超like怎么做？·（例图）点击看大图</figcaption>
+                </figure>
+                <p class="routine-rules">每日基础：<b>签到 +4~8</b> · <b>首评 4 条 +8</b> · <b>转发 2 条 +2</b> · <b>浏览 40 条 +4</b>；近 7 天经验值 ≥80 分点亮超like头衔。</p>
+              </li>
+
+              <li class="routine-item">
+                <div class="routine-row">
+                  <span class="routine-dot" aria-hidden="true"></span>
+                  <span class="routine-name">成为刘耀文巅峰制作人</span>
+                  <span class="routine-cta is-pending" title="链接待补充，暂不跳转">待补链接</span>
+                </div>
+              </li>
+
+              <li class="routine-item">
+                <div class="routine-row">
+                  <span class="routine-dot" aria-hidden="true"></span>
+                  <span class="routine-name">成为桃桃鉴定官</span>
+                  <span class="routine-cta is-pending" title="链接待补充，暂不跳转">教程待补</span>
+                </div>
+              </li>
+
+              <li class="routine-item is-muted">
+                <div class="routine-row">
+                  <span class="routine-dot" aria-hidden="true"></span>
+                  <span class="routine-name">待追加。。。</span>
+                </div>
+              </li>
+            </ul>
+
+            <p class="routine-foot">链接待补充的入口暂不跳转；补齐任务链接、配图与说明后再开放。</p>
+          </section>
         </div>
 
         <section class="accounts-section" aria-labelledby="accountsTitle">
