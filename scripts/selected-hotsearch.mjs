@@ -114,8 +114,8 @@ function siteMaoyanRank(show, siteData) {
     if (parsed) {
       return {
         ...parsed,
-        source: row.source || '猫眼专业版',
-        source_url: row.source_url || 'https://weibo.com/u/5585973943'
+        source: '猫眼专业版 · 综艺热度',
+        source_url: 'https://piaofang.maoyan.com/dashboard/web-heat'
       };
     }
   }
