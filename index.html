@@ -2688,6 +2688,7 @@
     transition: width .2s ease;
   }
   body.theme-b .data-switch-btn:hover { color: #3b3e43; background: rgba(255, 255, 255, .5); }
+  body.theme-b .task-switch { margin: 2px 0 14px; }
   body.theme-b .data-switch-btn.is-active {
     background: transparent;
     color: #1f2226;
@@ -3965,9 +3966,9 @@
           </div>
         </div>
 
-        <div class="segmented" role="tablist" aria-label="任务板块">
-          <button type="button" role="tab" id="task-tab-goals" aria-controls="task-panel-goals" aria-selected="true" data-panel-key="goals">外务任务</button>
-          <button type="button" role="tab" id="task-tab-routine" aria-controls="task-panel-routine" aria-selected="false" data-panel-key="routine">常规任务</button>
+        <div class="data-switch task-switch" role="tablist" aria-label="任务板块">
+          <button type="button" class="data-switch-btn is-active" role="tab" id="task-tab-goals" aria-controls="task-panel-goals" aria-selected="true" data-panel-key="goals">外务任务</button>
+          <button type="button" class="data-switch-btn" role="tab" id="task-tab-routine" aria-controls="task-panel-routine" aria-selected="false" data-panel-key="routine">常规任务</button>
         </div>
 
         <div class="tab-panel" id="task-panel-goals" role="tabpanel" aria-labelledby="task-tab-goals">
@@ -6369,13 +6370,14 @@
   }, 60 * 1000);
 
   /* ---------- Tabs ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('.segmented'), function (group) {
+  Array.prototype.forEach.call(document.querySelectorAll('.segmented, .task-switch'), function (group) {
     var tabs = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         tabs.forEach(function (t) {
           var on = t === tab;
           t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.classList.toggle('is-active', on);
           t.tabIndex = on ? 0 : -1;
           var panel = document.getElementById(t.getAttribute('aria-controls'));
           if (panel) panel.hidden = !on;
