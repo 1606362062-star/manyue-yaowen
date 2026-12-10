@@ -1618,12 +1618,12 @@
   .theme-a .dot-offline { background: #b8b2a6; }
   .theme-a .dot-sale { background: #c9c4b6; }
   .theme-a .dot-birthday { background: #6f757e; }
-  .theme-a .dot.kind-ys2 { background: #bda3ab; }
-  .theme-a .dot.kind-ss { background: #9db0c3; }
+  .theme-a .dot.kind-ys2 { background: #7fae8b; }
+  .theme-a .dot.kind-ss { background: #cdaa55; }
   .theme-a .dot.kind-festival,
   .theme-a .dot.kind-other { background: #c3c6ca; }
-  .theme-a .event-pill.kind-ys2::before { background: #c9aab3; }
-  .theme-a .event-pill.kind-ss::before { background: #a6b8ca; }
+  .theme-a .event-pill.kind-ys2::before { background: #94bd9e; }
+  .theme-a .event-pill.kind-ss::before { background: #d8b966; }
 
   .theme-a .day-detail {
     margin-top: 12px;
@@ -2428,12 +2428,12 @@
   body.theme-b .dot-sale { background: #b3a482; }
   body.theme-b .dot-birthday { background: #8b7fa0; }
   body.theme-b .dot-festival { background: #9b9ea3; }
-  body.theme-b .dot.kind-ys2 { background: #c47b8c; }
-  body.theme-b .dot.kind-ss { background: #7896bc; }
+  body.theme-b .dot.kind-ys2 { background: #5f9e6e; }
+  body.theme-b .dot.kind-ss { background: #c8a03c; }
   body.theme-b .dot.kind-festival { background: #babcc0; }
   body.theme-b .dot.kind-other { background: #c3c5c8; }
-  body.theme-b .event-pill.kind-ys2 { background: #f3d5dd; color: #7c3f4d; }
-  body.theme-b .event-pill.kind-ss { background: #d6e3f2; color: #3b5472; }
+  body.theme-b .event-pill.kind-ys2 { background: #ddf0e1; color: #2f6b40; }
+  body.theme-b .event-pill.kind-ss { background: #f8eed2; color: #7a5a13; }
   body.theme-b .event-pill.kind-festival { background: #e6e8ea; color: #4c4f54; }
   body.theme-b .event-pill.kind-other { background: #e1e4e7; color: #484b50; }
   body.theme-b .major-mark { color: #8f9298; }
@@ -2456,8 +2456,8 @@
   body.theme-b .type-variety { color: #4f5257; border-color: #dfe1e4; background: #eceef0; }
   body.theme-b .type-festival { color: #6f7276; border-color: #e6e7e9; background: #f4f5f6; }
   body.theme-b .type-birthday { color: #55585d; border-color: #e2e3e6; background: #eef0f2; }
-  body.theme-b .type-chip.kind-ys2 { color: #8d5563; border-color: #f0d7de; background: #fbeef1; }
-  body.theme-b .type-chip.kind-ss { color: #4d6483; border-color: #d9e4f1; background: #f0f5fb; }
+  body.theme-b .type-chip.kind-ys2 { color: #33704a; border-color: #cfe6d5; background: #eef8f0; }
+  body.theme-b .type-chip.kind-ss { color: #7d5f16; border-color: #ebdcb6; background: #fdf7e7; }
   body.theme-b .type-chip.kind-festival { color: #6f7276; border-color: #e6e7e9; background: #f4f5f6; }
   body.theme-b .type-chip.kind-other { color: #66696e; border-color: #e5e6e8; background: #f3f4f5; }
   body.theme-b .entry-link,
@@ -3168,6 +3168,7 @@
     font-size: 13px;
   }
   body.theme-b .anti-form textarea { resize: vertical; min-height: 66px; }
+  body.theme-b .anti-form textarea#goalTaskNote { min-height: 34px; height: 34px; overflow-y: hidden; resize: none; }
   body.theme-b .anti-form input:focus,
   body.theme-b .anti-form textarea:focus { outline: 2px solid rgba(34, 36, 39, .25); outline-offset: 1px; }
   body.theme-b .anti-form .btn { margin-top: 2px; }
@@ -3359,6 +3360,11 @@
     color: #fff; font-size: 10.5px; line-height: 1.6;
   }
   body.theme-b .goal-task-actions a:hover { background: #17181a; border-color: #17181a; color: #fff; }
+  body.theme-b .goal-task-actions a .goal-task-arrow { margin-left: 3px; font-size: 9.5px; opacity: .85; }
+  body.theme-b .goal-task-actions a.goal-task-jump.is-icon {
+    width: 21px; height: 21px; padding: 0; justify-content: center;
+    border-radius: 50%; font-size: 11px; line-height: 1;
+  }
   body.theme-b .goal-task-actions button {
     padding: 2px 8px; border: 1px solid rgba(47, 50, 54, .45); border-radius: 999px;
     background: #fff; color: #3c3f43; font-size: 10.5px; line-height: 1.6;
@@ -4745,7 +4751,7 @@
         </div>
         <label>任务标题<input type="text" id="goalTaskTitle" maxlength="120" placeholder="例如：今晚 20:30 金曲票" required /></label>
         <label>链接<input type="url" id="goalTaskUrl" placeholder="https://（可留空）" /></label>
-        <label>按钮文字<input type="text" id="goalTaskAction" maxlength="16" placeholder="不填就用「去这里」" /></label>
+        <label>按钮文字<input type="text" id="goalTaskAction" maxlength="16" placeholder="不填就显示箭头按钮" /></label>
         <label>怎么做（一行一步，可留空）<textarea id="goalTaskSteps" rows="3" maxlength="800" placeholder="打开链接，投完回来打个勾"></textarea></label>
         <label>任务说明（可留空，前台显示 ? 圆圈，点开可见）<textarea id="goalTaskNote" rows="2" maxlength="300" placeholder="这段是干嘛的、为什么值得做"></textarea></label>
         <label class="goal-admin-check"><input type="checkbox" id="goalTaskTutorial" /> 附带教程图片（前台显示「查看教程」）</label>
@@ -6454,8 +6460,12 @@
         if (checked) done++;
       }
       var actions = '';
-      if (/^https?:\/\//i.test(String(task.jump || ''))) {
-        actions += '<a href="' + esc(String(task.jump)) + '" target="_blank" rel="noopener">' + esc(task.action || '去这里') + '</a>';
+      var jumpUrl = String(task.jump || '');
+      if (/^https?:\/\//i.test(jumpUrl)) {
+        var jumpLabel = String(task.action || '').trim();
+        actions += jumpLabel
+          ? '<a class="goal-task-jump" href="' + esc(jumpUrl) + '" target="_blank" rel="noopener" title="' + esc(jumpLabel) + '">' + esc(jumpLabel) + '<span class="goal-task-arrow" aria-hidden="true">↗</span></a>'
+          : '<a class="goal-task-jump is-icon" href="' + esc(jumpUrl) + '" target="_blank" rel="noopener" title="打开链接" aria-label="打开链接">↗</a>';
       }
       (Array.isArray(task.links) ? task.links : []).forEach(function (link) {
         if (link && /^https?:\/\//i.test(String(link.url || ''))) {
@@ -10276,6 +10286,15 @@
       return item.file ? antiUploadImage(item.file, 'goal-task-images', 'task') : Promise.resolve(item.src);
     }));
   }
+  function goalNoteAutoSize() {
+    var el = goalAdminEl('goalTaskNote');
+    if (!el) return;
+    var max = 168;
+    el.style.height = '0px';
+    var next = Math.max(36, Math.min(el.scrollHeight, max));
+    el.style.height = next + 'px';
+    el.style.overflowY = el.scrollHeight > max ? 'auto' : 'hidden';
+  }
   function goalAdminResetForm() {
     var form = goalAdminEl('goalTaskForm');
     if (form) form.reset();
@@ -10294,6 +10313,7 @@
     if (btn) { btn.disabled = false; btn.textContent = '保存任务'; }
     var cancel = goalAdminEl('goalTaskCancelEditBtn');
     if (cancel) cancel.hidden = true;
+    goalNoteAutoSize();
   }
   function goalAdminStartEdit(id) {
     var row = goalDbRows.filter(function (item) { return String(item.id) === String(id); })[0];
@@ -10305,6 +10325,7 @@
     if (goalAdminEl('goalTaskAction')) goalAdminEl('goalTaskAction').value = row.action_label || '';
     if (goalAdminEl('goalTaskSteps')) goalAdminEl('goalTaskSteps').value = row.steps || '';
     if (goalAdminEl('goalTaskNote')) goalAdminEl('goalTaskNote').value = row.note || '';
+    goalNoteAutoSize();
     if (goalAdminEl('goalTaskStart')) goalAdminEl('goalTaskStart').value = antiLocalValue(row.starts_at);
     if (goalAdminEl('goalTaskEnd')) goalAdminEl('goalTaskEnd').value = antiLocalValue(row.ends_at);
     if (goalAdminEl('goalTaskResetStart')) goalAdminEl('goalTaskResetStart').value = row.reset_start || '';
@@ -10495,6 +10516,11 @@
       });
     }
 
+    var noteInput = goalAdminEl('goalTaskNote');
+    if (noteInput) {
+      noteInput.addEventListener('input', goalNoteAutoSize);
+      goalNoteAutoSize();
+    }
     var tutorialCheck = goalAdminEl('goalTaskTutorial');
     if (tutorialCheck) tutorialCheck.addEventListener('change', goalTutorialSync);
     var imageInput = goalAdminEl('goalTaskImages');
