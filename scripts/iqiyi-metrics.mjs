@@ -33,6 +33,7 @@ const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
 const HEAT_KEEP_MS = 3 * 365 * 24 * 60 * 60 * 1000;
 const HEAT_MAX_POINTS = 6000;
 const MAX_DANMAKU_PAGES = 24;
+const DANMAKU_PAGE_CAP = 80;
 const MAX_ITEMS = 8;
 const FOCUS_NAME = '刘耀文';
 // 正片未上线时，只保留刘耀文相关的公开物料；这条是爱奇艺公开的宇闪2路透。
@@ -235,7 +236,8 @@ function prevuesOf(album) {
   return (album.prevues || []).map((p) => {
     const title = String(p.title || '').trim();
     const tvid = ((p.playUrl || '').match(/tvid=(\d+)/) || [])[1] || '';
-    return { tvid, title };
+    const durationSec = Number(p.duration) > 0 ? Math.round(Number(p.duration) / 1000) : 0;
+    return { tvid, title, durationSec };
   }).filter((p) => p.tvid);
 }
 function clipLabel(title) {
@@ -244,6 +246,7 @@ function clipLabel(title) {
   if (ep) return ep[0].replace(/\s+/g, '');
   if (/^抢先看/.test(text)) return '抢先看';
   if (/^(高能回顾|高光回顾)/.test(text)) return '高能回顾';
+  if (/发布会/.test(text)) return '发布会';
   if (/^宣传片/.test(text)) return '宣传片';
   if (/路透/.test(text)) return '路透';
   if (/^侧拍/.test(text)) return '侧拍';
@@ -255,6 +258,7 @@ function clipGroup(title) {
   if (/^第\s*\d+\s*期预告/.test(text)) return 'trailer';
   if (/^抢先看/.test(text)) return 'preview';
   if (/^(高能回顾|高光回顾)/.test(text)) return 'recap';
+  if (/发布会/.test(text)) return 'press';
   if (/^宣传片/.test(text)) return 'promo';
   return 'material';
 }
@@ -269,7 +273,7 @@ function buildCandidates(album, baseRows) {
     });
   }
 
-  // 没有正片时：预告片、抢先看、高能回顾、宣传片照常展示；
+  // 没有正片时：预告片、抢先看、高能回顾、发布会、宣传片照常展示；
   // 只有「物料」分组按刘耀文过滤，避免混入其他嘉宾的路透/侧拍。
   const prevues = prevuesOf(album);
   const picks = [];
@@ -283,10 +287,11 @@ function buildCandidates(album, baseRows) {
       group,
       label: clipLabel(prevue.title),
       title: prevue.title,
+      durationSec: prevue.durationSec || 0,
       pageUrl: ALBUM_URL
     });
   }
-  ['trailer', 'preview', 'recap', 'promo'].forEach((group) => {
+  ['trailer', 'preview', 'recap', 'press', 'promo'].forEach((group) => {
     add(prevues.find((p) => clipGroup(p.title) === group), group);
   });
   prevues
@@ -343,13 +348,15 @@ function parseProtoFields(bytes) {
   }
   return fields;
 }
-async function fetchDanmaku(tvId) {
+async function fetchDanmaku(tvId, durationSec) {
   let sum = 0;
   let valid = 0;
   let items = 0;
   let pages = 0;
   let truncated = false;
-  for (let page = 1; page <= MAX_DANMAKU_PAGES; page++) {
+  const wanted = Math.ceil((Number(durationSec) || 0) / 60) + 4;
+  const maxPages = Math.min(DANMAKU_PAGE_CAP, Math.max(MAX_DANMAKU_PAGES, wanted));
+  for (let page = 1; page <= maxPages; page++) {
     const padded = '0000' + tvId;
     const bulletPath = padded.slice(-4, -2) + '/' + padded.slice(-2);
     const sign = md5Hex(`${tvId}_60_${page}cbzuw1259a`).slice(-8);
@@ -379,7 +386,7 @@ async function fetchDanmaku(tvId) {
     if (Number.isFinite(pageValid)) valid += pageValid;
     items += pageItems;
     pages += 1;
-    if (page === MAX_DANMAKU_PAGES) truncated = true;
+    if (page === maxPages) truncated = true;
   }
   if (!pages) return null;
   const total = Math.max(sum, valid);
@@ -494,7 +501,7 @@ async function collectCandidate(candidate, prevItem) {
     log(key, '弹幕量仍在 6 小时窗口内，跳过');
   } else {
     try {
-      const result = await fetchDanmaku(key);
+      const result = await fetchDanmaku(key, candidate.durationSec);
       if (result !== null) {
         item.danmaku = result.total;
         item.danmakuCapturedAt = nowIso();
@@ -578,7 +585,7 @@ async function main() {
     status: 'pending',
     focus: FOCUS_NAME,
     selectorLabel: '内容',
-    note: '数据取自宇宙闪烁请注意2节目页；正片未上线时，未播、番外、宣传片照常展示，物料只保留刘耀文相关公开内容',
+    note: '数据取自宇宙闪烁请注意2节目页；正片未上线时，未播、番外、发布会、宣传片照常展示，物料只保留刘耀文相关公开内容',
     episodes: []
   };
 
@@ -602,7 +609,7 @@ async function main() {
     ys2.selectorLabel = '内容';
     ys2.note = hasEpisodes
       ? ''
-      : '数据取自宇宙闪烁请注意2节目页；正片未上线时，未播、番外、宣传片照常展示，物料只保留刘耀文相关公开内容';
+      : '数据取自宇宙闪烁请注意2节目页；正片未上线时，未播、番外、发布会、宣传片照常展示，物料只保留刘耀文相关公开内容';
     if (!candidates.length) {
       ys2.status = 'empty';
       ys2.note = '暂无刘耀文相关公开物料；数值保持「-」。';

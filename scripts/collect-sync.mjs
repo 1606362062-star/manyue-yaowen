@@ -72,7 +72,7 @@ if (suiteDue) {
   run('hotsearch', 'scripts/hotsearch-snapshot.mjs', [], 120);
   run('rising', 'scripts/rising-hot-snapshot.mjs', [], 120);
   run('douyin', 'scripts/douyin-hot-snapshot.mjs', [], 180);
-  run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 180);
+  run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
   run('mango', 'scripts/mango-metrics.mjs', [], 180);
   run('iqiyi-rank', 'scripts/iqiyi-rank.mjs', [], 180);
   run('maoyan', 'scripts/maoyan-heat.mjs', [], 240);

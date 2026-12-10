@@ -3265,6 +3265,10 @@
   body.theme-b .goal-browser-tab:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
   body.theme-b .goal-browser-tabs.is-many { gap: 4px; }
   body.theme-b .goal-browser-tabs.is-many .goal-browser-tab { padding-left: 9px; padding-right: 9px; }
+  @media (max-width: 360px) {
+    body.theme-b .goal-browser-tabs.is-many { gap: 3px; }
+    body.theme-b .goal-browser-tabs.is-many .goal-browser-tab { padding-left: 5px; padding-right: 5px; font-size: 10.5px; }
+  }
   body.theme-b .goal-browser-kicker { display: block; margin-bottom: 3px; color: #8a8e93; font-size: 10.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.theme-b .goal-browser-title { display: block; font-size: 13px; line-height: 1.45; }
   body.theme-b .goal-browser-rail { display: flex; gap: 8px; margin-top: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -5080,8 +5084,8 @@
   function metricValue(value) {
     return typeof value === 'number' && isFinite(value) && value >= 0 ? goalFormat(value) : '-';
   }
-  var METRIC_GROUPS = ['main', 'pure', 'unreleased', 'extra', 'promo', 'special', 'companion', 'tidbits', 'material'];
-  var METRIC_GROUP_LABELS = { main: '正片', pure: '纯享', unreleased: '未播', extra: '番外', promo: '宣传片', special: '超前营业', companion: '陪录', tidbits: '花絮', material: '物料' };
+  var METRIC_GROUPS = ['main', 'pure', 'unreleased', 'extra', 'press', 'promo', 'special', 'companion', 'tidbits', 'material'];
+  var METRIC_GROUP_LABELS = { main: '正片', pure: '纯享', unreleased: '未播', extra: '番外', press: '发布会', promo: '宣传片', special: '超前营业', companion: '陪录', tidbits: '花絮', material: '物料' };
   function metricGroup(ep) {
     if (!ep) return 'material';
     var group = String(ep.group || '').trim();
@@ -5090,7 +5094,7 @@
       pure: 'pure',
       trailer: 'unreleased', preview: 'unreleased', unreleased: 'unreleased',
       recap: 'extra', extra: 'extra',
-      promo: 'promo', special: 'special', companion: 'companion', tidbits: 'tidbits', material: 'material'
+      press: 'press', promo: 'promo', special: 'special', companion: 'companion', tidbits: 'tidbits', material: 'material'
     };
     if (aliases[group]) return aliases[group];
     if (ep.kind === 'episode') return 'main';
@@ -5099,6 +5103,7 @@
     if (/^第\s*\d+\s*期预告/.test(label) || /第\s*\d+\s*期预告/.test(text)) return 'unreleased';
     if (/^抢先看/.test(label) || /抢先看/.test(text)) return 'unreleased';
     if (/^(高能回顾|高光回顾)/.test(label) || /(高能回顾|高光回顾)/.test(text)) return 'extra';
+    if (/^发布会/.test(label) || /发布会/.test(text)) return 'press';
     if (/^宣传片/.test(label) || /宣传片/.test(text)) return 'promo';
     return 'material';
   }
@@ -5114,7 +5119,7 @@
     }
     var focus = String(metric.focus || '').trim();
     if (focus) {
-      /* 只过滤「物料」分组；正片 / 纯享 / 未播 / 番外 / 宣传片照常展示 */
+      /* 只过滤「物料」分组；正片 / 纯享 / 未播 / 番外 / 发布会 / 宣传片照常展示 */
       eps = eps.filter(function (ep) {
         if (metricGroup(ep) !== 'material') return true;
         return [ep.title, ep.label, ep.note].join(' ').indexOf(focus) !== -1;
@@ -5182,8 +5187,8 @@
     return '<label class="goal-episode"><span>' + esc(label) + '</span>' +
       '<select data-goal-episode="' + esc(goal.metric) + '">' + options + '</select></label>';
   }
-  /* 内容浏览：分组由节目配置，物料单独放；默认爱奇艺五组 */
-  var GOAL_BROWSER_GROUPS = ['main', 'pure', 'unreleased', 'extra', 'promo'];
+  /* 内容浏览：分组由节目配置，物料单独放；默认爱奇艺六组 */
+  var GOAL_BROWSER_GROUPS = ['main', 'pure', 'unreleased', 'extra', 'press', 'promo'];
   function metricBrowserGroups(metric) {
     var custom = metric && Array.isArray(metric.browserGroups) ? metric.browserGroups : null;
     var list = custom && custom.length ? custom : GOAL_BROWSER_GROUPS;
