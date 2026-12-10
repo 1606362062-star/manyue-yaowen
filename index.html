@@ -547,6 +547,7 @@
   .routine-card { padding: 14px; }
   .routine-head h3 { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: .02em; }
   .routine-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 9px; }
+  .routine-list:empty::after { content: "暂无常规任务，发布后会自动出现。"; padding: 2px 2px 4px; color: #9a9da2; font-size: 12px; line-height: 1.6; }
   .routine-item { min-width: 0; padding: 11px 12px; border: 1px solid var(--site-border); border-radius: 16px; background: rgba(255, 255, 255, .58); }
   .routine-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .routine-dot { flex: none; width: 15px; height: 15px; padding: 0; border: 1.5px solid #b9bec5; border-radius: 50%; background: #fff; cursor: pointer; -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; justify-content: center; }
@@ -3373,6 +3374,14 @@
     text-decoration: none; vertical-align: 1px;
   }
 
+  body.theme-b .task-flower {
+    flex: none; display: inline-flex; align-items: center; gap: 1px;
+    color: #cf7d95; line-height: 0;
+  }
+  body.theme-b .task-flower[hidden] { display: none; }
+  body.theme-b .task-flower svg { width: 12px; height: 12px; display: block; }
+  body.theme-b .routine-row .task-flower svg { width: 11px; height: 11px; }
+
   /* 任务管理入口 + 弹层 */
   body.theme-b .task-admin-entry {
     flex: none; padding: 5px 11px; border: 1px solid #d3d6db;
@@ -4128,33 +4137,7 @@
               <h3 id="routineTitle">常规任务</h3>
             </div>
 
-            <ul class="routine-list" id="routineList">
-              <li class="routine-item is-active" data-routine-weight="0">
-                <div class="routine-row">
-                  <button class="routine-dot" type="button" data-routine-check="static:superlike" aria-label="打卡：超like 养成计划" aria-pressed="false"></button>
-                  <span class="routine-name">超like 养成计划</span>
-                  <button class="routine-cta" type="button" data-routine-images='[{"src":"./assets/superlike-guide.jpg","alt":"超like怎么做长图","label":"超like 养成计划 · 教程长图"}]' data-routine-title="超like 养成计划 · 教程" aria-haspopup="dialog">查看教程</button>
-                  <a class="routine-cta" href="https://m.weibo.cn/p/100808b8be41fe83ba990678f3e11a63fbe041" target="_blank" rel="noopener">去超话</a>
-                </div>
-              </li>
-
-              <li class="routine-item" data-routine-weight="0">
-                <div class="routine-row">
-                  <button class="routine-dot" type="button" data-routine-check="static:producer" aria-label="打卡：成为刘耀文巅峰制作人" aria-pressed="false"></button>
-                  <span class="routine-name">成为刘耀文巅峰制作人</span>
-                  <a class="routine-cta" href="https://c6.y.qq.com/base/fcgi-bin/u?__=vsjSrLy8qI7U" target="_blank" rel="noopener">去完成</a>
-                </div>
-              </li>
-
-              <li class="routine-item" data-routine-weight="0">
-                <div class="routine-row">
-                  <button class="routine-dot" type="button" data-routine-check="static:taotao" aria-label="打卡：成为桃桃鉴定官" aria-pressed="false"></button>
-                  <span class="routine-name">成为桃桃鉴定官</span>
-                  <button class="routine-cta" type="button" data-routine-images='[{"src":"./assets/taotao-guide.jpg","alt":"桃桃鉴定官完整教程长图","label":"桃桃鉴定官 · 教程长图"},{"src":"./assets/taotao-group-qr.jpg","alt":"刘耀文0923星际勘测器群聊二维码","label":"扫码进群 · 刘耀文0923星际勘测器"}]' data-routine-title="桃桃鉴定官 · 教程与进群" aria-haspopup="dialog">查看教程</button>
-                </div>
-              </li>
-
-            </ul>
+            <ul class="routine-list" id="routineList"></ul>
           </section>
         </div>
 
@@ -6351,8 +6334,9 @@
           esc(JSON.stringify(tutorialImages)) + '" data-routine-title="' + esc(tutorialName) + '">查看教程</button>';
       }
       var text = '<span class="goal-task-text' + (task.bold ? ' is-bold' : '') + (task.red ? ' is-red' : '') + '">' + esc(task.label) + (task.badge ? '<span class="goal-task-badge" title="' + esc(task.badgeTitle || '') + '">' + esc(task.badge) + '</span>' : '') + '</span>';
+      var flower = checkin && String(task.id || '').indexOf('db:') === 0 ? flowerSlotHtml(String(task.id).slice(3)) : '';
       var check = checkin
-        ? '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '>' + text + '</label>'
+        ? '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '>' + text + flower + '</label>'
         : '<span class="goal-task-check is-static"><span class="goal-task-dot" aria-hidden="true"></span>' + text + '</span>';
       return '<li class="goal-task' + (checkin ? '' : ' is-readonly') + '">' +
         '<div class="goal-task-main">' +
@@ -6511,6 +6495,10 @@
         if (box.checked) map[key] = 1;
         else delete map[key];
         saveGoalTasks(map);
+        if (box.checked) {
+          var dbAt = key.indexOf('|db:');
+          if (dbAt >= 0) flowerAdd(key.slice(dbAt + 4));
+        }
         var card = box.closest('.goal-card');
         var count = card ? card.querySelector('.goal-tasks-count') : null;
         if (count) {
@@ -6532,6 +6520,7 @@
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
+    flowerSyncDom();
   }
   function routineWeight(item) {
     var weight = Number(item && item.getAttribute ? item.getAttribute('data-routine-weight') : 0);
@@ -6566,6 +6555,7 @@
             ? '<span class="routine-dot is-static" aria-hidden="true"></span>'
             : '<button class="routine-dot" type="button" data-routine-check="db:' + esc(String(row.id || '')) + '" aria-label="打卡：' + esc(String(row.title || '')) + '" aria-pressed="false"></button>') +
           '<span class="routine-name' + (row.is_bold === true ? ' is-bold' : '') + (row.is_red === true ? ' is-red' : '') + '">' + esc(String(row.title || '')) + '</span>' +
+          (row.is_checkin === false ? '' : flowerSlotHtml(String(row.id || ''))) +
           (images.length ? '<button class="routine-cta" type="button" data-routine-images="' + esc(JSON.stringify(images.map(function (src) { return { src: src, alt: tutorialName + ' 图' }; }))) + '" data-routine-title="' + esc(tutorialName) + '" aria-haspopup="dialog">查看教程</button>' : '') +
           (url ? '<a class="routine-cta" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(String(row.action_label || '去完成')) + '</a>' : '') +
           '</div>' +
@@ -6575,6 +6565,7 @@
       }).join(''));
     }
     sortRoutineItems(list);
+    flowerSyncDom();
     if (typeof renderUnfinished === 'function') renderUnfinished();
   }
   function goalRerenderDynamic() {
@@ -9854,6 +9845,135 @@
       throw new Error(fallback + '（HTTP ' + response.status + '）' + (detail ? '：' + detail : ''));
     });
   }
+  /* ---------- 任务火花：完成人数 → 花朵标识 ---------- */
+  /* 不显示具体人数：不足 50 人一朵小火花，50–99 人两朵中火花，100 人以上三朵大火花。 */
+  var FLOWER_CLIENT_KEY = 'manyue.flower.client.v1';
+  var FLOWER_SENT_KEY = 'manyue.flower.sent.v1';
+  var FLOWER_TIERS = [[100, 3], [50, 2], [1, 1]];
+  var FLOWER_LABELS = { 1: '小火花', 2: '中火花', 3: '大火花' };
+  var FLOWER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6.4" r="3.4" fill="currentColor"/><circle cx="12" cy="17.6" r="3.4" fill="currentColor"/><circle cx="6.4" cy="12" r="3.4" fill="currentColor"/><circle cx="17.6" cy="12" r="3.4" fill="currentColor"/><circle cx="12" cy="12" r="2.3" fill="#fff"/></svg>';
+  var flowerCounts = {};
+  var flowerClientCache = '';
+  var flowerLoading = false;
+  var flowerLoadFailed = false;
+
+  function flowerTaskId(value) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(value || '')) ? String(value) : '';
+  }
+  function flowerClient() {
+    if (flowerClientCache) return flowerClientCache;
+    var value = '';
+    try { value = localStorage.getItem(FLOWER_CLIENT_KEY) || ''; } catch (e) {}
+    if (!/^[0-9a-z-]{16,64}$/i.test(value)) {
+      value = '';
+      try {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') value = window.crypto.randomUUID();
+      } catch (e) {}
+      if (!value) {
+        var chars = '0123456789abcdef';
+        for (var i = 0; i < 32; i++) value += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      try { localStorage.setItem(FLOWER_CLIENT_KEY, value); } catch (e) {}
+    }
+    flowerClientCache = value;
+    return value;
+  }
+  function flowerSentSet() {
+    try { return JSON.parse(localStorage.getItem(FLOWER_SENT_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function flowerSaveSent(map) {
+    try { localStorage.setItem(FLOWER_SENT_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function flowerTier(count) {
+    var n = Number(count) || 0;
+    for (var i = 0; i < FLOWER_TIERS.length; i++) {
+      if (n >= FLOWER_TIERS[i][0]) return FLOWER_TIERS[i][1];
+    }
+    return 0;
+  }
+  function flowerSlotHtml(taskId) {
+    taskId = flowerTaskId(taskId);
+    if (!taskId) return '';
+    return '<span class="task-flower" data-flower-task="' + esc(taskId) + '" hidden></span>';
+  }
+  function flowerSyncDom() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-flower-task]'), function (slot) {
+      var taskId = slot.getAttribute('data-flower-task');
+      var tier = flowerTier(flowerCounts[taskId]);
+      if (!tier) {
+        slot.hidden = true;
+        slot.innerHTML = '';
+        slot.removeAttribute('title');
+        slot.removeAttribute('aria-label');
+        return;
+      }
+      var label = FLOWER_LABELS[tier] + ' · 已经有同好完成';
+      var html = '';
+      for (var i = 0; i < tier; i++) html += FLOWER_SVG;
+      slot.innerHTML = html;
+      slot.hidden = false;
+      slot.title = label;
+      slot.setAttribute('aria-label', label);
+    });
+  }
+  function flowerAdd(taskId) {
+    taskId = flowerTaskId(taskId);
+    if (!taskId || !antiConfigured() || !window.fetch) return;
+    var sent = flowerSentSet();
+    if (sent[taskId]) return;
+    sent[taskId] = 1;
+    flowerSaveSent(sent);
+    flowerCounts[taskId] = (Number(flowerCounts[taskId]) || 0) + 1;
+    flowerSyncDom();
+    fetch(ANTI_CONFIG.url + '/rest/v1/rpc/goal_task_flower', {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { apikey: ANTI_CONFIG.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_task: taskId, p_client: flowerClient() })
+    }).then(function (response) {
+      if (!response.ok) throw new Error('flower ' + response.status);
+    }).catch(function () {
+      var again = flowerSentSet();
+      delete again[taskId];
+      flowerSaveSent(again);
+      flowerCounts[taskId] = Math.max(0, (Number(flowerCounts[taskId]) || 1) - 1);
+      flowerSyncDom();
+    });
+  }
+  function loadGoalFlowerCounts() {
+    if (flowerLoading || flowerLoadFailed || !antiConfigured() || !window.fetch) return;
+    flowerLoading = true;
+    fetch(ANTI_CONFIG.url + '/rest/v1/rpc/goal_task_flower_counts', {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { apikey: ANTI_CONFIG.key, 'Content-Type': 'application/json' },
+      body: '{}'
+    }).then(function (response) {
+      if (!response.ok) throw new Error('flower counts ' + response.status);
+      return response.json();
+    }).then(function (rows) {
+      if (!Array.isArray(rows)) throw new Error('bad flower rows');
+      var next = {};
+      rows.forEach(function (row) {
+        var id = flowerTaskId(row && row.task_id);
+        var total = Number(row && row.total);
+        if (id && isFinite(total) && total > 0) next[id] = total;
+      });
+      flowerCounts = next;
+      flowerLoading = false;
+      flowerSyncDom();
+    }).catch(function () {
+      flowerLoading = false;
+      flowerLoadFailed = true;
+    });
+  }
+  document.addEventListener('manyue:task-checkin', function (event) {
+    var detail = event && event.detail || {};
+    var key = String(detail.key || '');
+    if (!detail.on || key.indexOf('db:') !== 0) return;
+    flowerAdd(key.slice(3));
+  });
+
   function loadGoalDbTasks() {
     if (!antiConfigured() || !window.fetch) {
       goalDbRows = [];
@@ -10362,10 +10482,12 @@
         goalDbVisibleSig = signature;
         goalRerenderDynamic();
       }
+      loadGoalFlowerCounts();
       if (!modal.hidden && antiSession) renderGoalTaskAdminList();
     }, 60000);
   }
   initGoalAdmin();
+  loadGoalFlowerCounts();
 
   snapshotTasks();
   renderRecords();
@@ -10462,6 +10584,9 @@
     else map[key] = 1;
     save(map);
     sync();
+    try {
+      document.dispatchEvent(new CustomEvent('manyue:task-checkin', { detail: { key: key, on: !!map[key] } }));
+    } catch (e) {}
   });
   new MutationObserver(sync).observe(list, { childList: true, subtree: true });
   sync();
