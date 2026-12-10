@@ -2917,8 +2917,26 @@
   body.theme-b .anti-item-time { margin-left: auto; color: #8b8e93; font-size: 9px; font-variant-numeric: tabular-nums; }
   body.theme-b .anti-item h4 { margin: 0; color: #26282c; font-size: 13px; font-weight: 600; line-height: 1.45; }
   body.theme-b .anti-item p { margin: 0; color: #7a7d82; font-size: 10.5px; line-height: 1.6; }
+  body.theme-b .anti-item-note { display: flex; align-items: flex-start; gap: 8px; }
+  body.theme-b .anti-item-note p { flex: 1; min-width: 0; }
+  body.theme-b .anti-copy-btn {
+    flex: none;
+    min-height: 26px;
+    padding: 3px 8px;
+    border: 1px solid rgba(198, 200, 204, .8);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .7);
+    color: #5f636a;
+    font-size: 9.5px;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  body.theme-b .anti-copy-btn:hover { border-color: #9a9da2; }
+  body.theme-b .anti-copy-btn.is-ok { color: #3f6b4f; border-color: rgba(76, 122, 91, .5); background: rgba(238, 247, 241, .9); }
+  body.theme-b .anti-copy-btn.is-err { color: #8a4a46; border-color: rgba(138, 74, 70, .4); }
   body.theme-b .anti-item a.anti-link { align-self: flex-start; margin-top: 2px; color: #4b4e52; font-size: 10px; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35); }
   body.theme-b .anti-item-image { margin-top: 4px; }
+  body.theme-b button.anti-item-image { width: -moz-fit-content; width: fit-content; max-width: 100%; max-width: 320px; padding: 0; border: 0; background: transparent; text-align: left; cursor: zoom-in; }
   body.theme-b .anti-item-image img { display: block; width: 100%; max-width: 320px; max-height: 260px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(198, 200, 204, .55); }
   body.theme-b .anti-item-actions { display: flex; gap: 8px; margin-top: 4px; }
   body.theme-b .anti-item-actions button {
@@ -2942,6 +2960,43 @@
   body.theme-b .anti-form-actions .btn { flex: 1; }
   body.theme-b .anti-form-actions .btn[hidden] { display: none !important; }
   body.theme-b .anti-empty { margin: 0; padding: 16px 0; color: #8b8e93; font-size: 10.5px; line-height: 1.6; }
+  body.theme-b .anti-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(18, 19, 21, .84);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+  body.theme-b .anti-viewer[hidden] { display: none; }
+  body.theme-b .anti-viewer img {
+    max-width: 100%;
+    max-height: 84vh;
+    border-radius: 12px;
+    object-fit: contain;
+    background: #141518;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .38);
+  }
+  body.theme-b .anti-viewer-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 50%;
+    background: rgba(30, 32, 35, .72);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  body.anti-viewer-open { overflow: hidden; }
   body.theme-b .anti-foot { margin-top: 10px; }
   body.theme-b .anti-admin-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
   body.theme-b .anti-admin-head .btn { min-height: 32px; padding: 6px 10px; font-size: 10.5px; }
@@ -4079,6 +4134,11 @@
       <button class="btn btn-ghost" id="noticeDismiss" type="button">今天不提醒</button>
     </div>
   </div>
+</div>
+
+<div class="anti-viewer" id="antiViewer" role="dialog" aria-modal="true" aria-label="查看配图大图" hidden>
+  <button class="anti-viewer-close" id="antiViewerClose" type="button" aria-label="关闭大图">×</button>
+  <img id="antiViewerImg" alt="配图大图" referrerpolicy="no-referrer" />
 </div>
 
 <script src="./supabase-config.js"></script>
@@ -7600,6 +7660,52 @@
       wrap.hidden = true;
     }
   }
+  var antiViewerReturnFocus = null;
+  function antiCopyText(text) {
+    function legacyCopy() {
+      return new Promise(function (resolve, reject) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      });
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(legacyCopy);
+    }
+    return legacyCopy();
+  }
+  function antiOpenViewer(url) {
+    var viewer = antiEl('antiViewer');
+    var img = antiEl('antiViewerImg');
+    if (!viewer || !img || !/^https?:\/\//i.test(String(url || ''))) return;
+    antiViewerReturnFocus = document.activeElement;
+    img.src = url;
+    viewer.hidden = false;
+    document.body.classList.add('anti-viewer-open');
+    var close = antiEl('antiViewerClose');
+    if (close) close.focus();
+  }
+  function antiCloseViewer() {
+    var viewer = antiEl('antiViewer');
+    var img = antiEl('antiViewerImg');
+    if (!viewer || viewer.hidden) return;
+    viewer.hidden = true;
+    if (img) img.removeAttribute('src');
+    document.body.classList.remove('anti-viewer-open');
+    if (antiViewerReturnFocus && antiViewerReturnFocus.focus) antiViewerReturnFocus.focus();
+    antiViewerReturnFocus = null;
+  }
   function antiResetForm() {
     var form = antiEl('antiUploadForm');
     if (form) form.reset();
@@ -7723,13 +7829,14 @@
       list.innerHTML = '<p class="anti-empty">暂无内容</p>';
     } else {
       var admin = !!antiSession;
-      list.innerHTML = items.map(function (item) {
+      list.innerHTML = items.map(function (item, index) {
         return '<article class="anti-item" data-anti-id="' + esc(item.id) + '">' +
           '<div class="anti-item-top"><span class="anti-platform">' + esc(item.platform || '-') + '</span>' +
           '<span class="anti-item-time">' + antiTime(item.created_at) + '</span></div>' +
           '<h4>' + esc(item.title) + '</h4>' +
-          (item.note ? '<p>' + esc(item.note) + '</p>' : '') +
-          (item.image_url ? '<div class="anti-item-image"><img src="' + esc(item.image_url) + '" alt="配图" loading="lazy" referrerpolicy="no-referrer" /></div>' : '') +
+          (item.note ? '<div class="anti-item-note"><p>' + esc(item.note) + '</p>' +
+            '<button type="button" class="anti-copy-btn" data-anti-copy="' + index + '">复制说明</button></div>' : '') +
+          (item.image_url ? '<button type="button" class="anti-item-image" data-anti-view="' + index + '" aria-label="查看配图大图"><img src="' + esc(item.image_url) + '" alt="配图" loading="lazy" referrerpolicy="no-referrer" /></button>' : '') +
           (item.url ? '<a class="anti-link" href="' + esc(item.url) + '" target="_blank" rel="noopener">查看原文 ↗</a>' : '') +
           (admin && item.id ? '<div class="anti-item-actions">' +
             '<button type="button" data-anti-edit="' + esc(item.id) + '">编辑</button>' +
@@ -7893,12 +8000,53 @@
       listBox.addEventListener('click', function (event) {
         var target = event.target;
         if (!target || !target.closest) return;
+        var viewBtn = target.closest('[data-anti-view]');
+        if (viewBtn) {
+          var viewItem = antiRows[Number(viewBtn.getAttribute('data-anti-view'))];
+          if (viewItem && viewItem.image_url) antiOpenViewer(viewItem.image_url);
+          return;
+        }
+        var copyBtn = target.closest('[data-anti-copy]');
+        if (copyBtn) {
+          var copyItem = antiRows[Number(copyBtn.getAttribute('data-anti-copy'))];
+          if (!copyItem || !copyItem.note) return;
+          var label = copyBtn.textContent;
+          copyBtn.disabled = true;
+          antiCopyText(copyItem.note).then(function () {
+            copyBtn.textContent = '已复制';
+            copyBtn.classList.remove('is-err');
+            copyBtn.classList.add('is-ok');
+          }, function () {
+            copyBtn.textContent = '复制失败';
+            copyBtn.classList.remove('is-ok');
+            copyBtn.classList.add('is-err');
+          }).then(function () {
+            setTimeout(function () {
+              copyBtn.textContent = label;
+              copyBtn.disabled = false;
+              copyBtn.classList.remove('is-ok', 'is-err');
+            }, 1600);
+          });
+          return;
+        }
         var editBtn = target.closest('[data-anti-edit]');
         if (editBtn) { antiStartEdit(editBtn.getAttribute('data-anti-edit')); return; }
         var delBtn = target.closest('[data-anti-del]');
         if (delBtn && antiSession) antiDelete(delBtn.getAttribute('data-anti-del'));
       });
     }
+
+    var viewer = antiEl('antiViewer');
+    var viewerClose = antiEl('antiViewerClose');
+    if (viewer) {
+      viewer.addEventListener('click', function (event) {
+        if (event.target === viewer) antiCloseViewer();
+      });
+    }
+    if (viewerClose) viewerClose.addEventListener('click', antiCloseViewer);
+    document.addEventListener('keydown', function (event) {
+      if ((event.key === 'Escape' || event.key === 'Esc') && viewer && !viewer.hidden) antiCloseViewer();
+    });
 
     var imageUrlInput = antiEl('antiImageUrl');
     if (imageUrlInput) {
