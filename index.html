@@ -9871,10 +9871,10 @@
     });
   }
   /* ---------- 任务火花：完成人数 → 花朵标识 ---------- */
-  /* 不显示具体人数：1–4 人一朵小火花，5–19 人两朵中火花，20 人以上三朵大火花。 */
+  /* 不显示具体人数：不足 50 人一朵小火花，50–99 人两朵中火花，100 人以上三朵大火花。 */
   var FLOWER_CLIENT_KEY = 'manyue.flower.client.v1';
   var FLOWER_SENT_KEY = 'manyue.flower.sent.v1';
-  var FLOWER_TIERS = [[20, 3], [5, 2], [1, 1]];
+  var FLOWER_TIERS = [[100, 3], [50, 2], [1, 1]];
   var FLOWER_LABELS = { 1: '小火花', 2: '中火花', 3: '大火花' };
   var FLOWER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6.4" r="3.4" fill="currentColor"/><circle cx="12" cy="17.6" r="3.4" fill="currentColor"/><circle cx="6.4" cy="12" r="3.4" fill="currentColor"/><circle cx="17.6" cy="12" r="3.4" fill="currentColor"/><circle cx="12" cy="12" r="2.3" fill="#fff"/></svg>';
   var flowerCounts = {};
