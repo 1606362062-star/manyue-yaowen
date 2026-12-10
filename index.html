@@ -3134,7 +3134,9 @@
   body.theme-b .goal-empty { margin: 0; padding: 14px 0; color: #8b8e93; font-size: 10.5px; }
   body.theme-b .goal-note { margin-top: 9px; }
   body.theme-b .goals-flat { margin-top: 0; padding-top: 0; border-top: 0; }
-  body.theme-b .goal-sub { margin: 4px 0 0; color: #8b8e93; font-size: 9.5px; line-height: 1.55; }
+  body.theme-b .goal-sub { display: flex; align-items: baseline; gap: 4px; margin: 4px 0 0; color: #8b8e93; font-size: 9.5px; line-height: 1.55; white-space: nowrap; overflow: hidden; }
+  body.theme-b .goal-sub a { display: flex; align-items: baseline; gap: 4px; min-width: 0; }
+  body.theme-b .goal-sub-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   body.theme-b .goal-updates { display: grid; gap: 6px; margin: 8px 0 4px; }
   body.theme-b .goal-update { display: flex; align-items: center; gap: 7px; padding: 6px 8px; border: 1px solid rgba(198, 200, 204, .55); border-radius: 9px; background: rgba(255, 255, 255, .55); color: #3c3f43; text-decoration: none; font-size: 9.5px; line-height: 1.5; }
   body.theme-b .goal-update-tag { flex: none; padding: 1px 6px; border-radius: 999px; background: #2f3236; color: #fff; font-size: 8px; letter-spacing: .02em; }
@@ -3180,6 +3182,7 @@
   body.theme-b .goal-watch:hover { background: #3b3e42; }
   body.theme-b .goal-watch-arrow { flex: none; color: #fff; font-size: 9px; opacity: .72; white-space: nowrap; }
   body.theme-b .goal-task-list { list-style: none; margin: 0; padding: 0; }
+  body.theme-b .goal-task-empty { margin: 0; color: #9a9da2; font-size: 9.5px; line-height: 1.6; }
   body.theme-b .goal-task { padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .9); }
   body.theme-b .goal-task:first-child { border-top: 0; padding-top: 2px; }
   body.theme-b .goal-task-main { display: flex; align-items: center; gap: 8px; }
@@ -4760,16 +4763,35 @@
   }
   function metricEpisodes(metric) {
     if (!metric) return [];
+    var eps = [];
     if (Array.isArray(metric.episodes) && metric.episodes.length) {
-      return metric.episodes.filter(function (ep) {
+      eps = metric.episodes.filter(function (ep) {
         return ep && (ep.tvId || typeof ep.danmaku === 'number' || typeof ep.comments === 'number');
       });
+    } else if (metric.tvId || typeof metric.danmaku === 'number' || typeof metric.comments === 'number') {
+      eps = [metric];
     }
-    if (metric.tvId || typeof metric.danmaku === 'number' || typeof metric.comments === 'number') return [metric];
-    return [];
+    var focus = String(metric.focus || '').trim();
+    if (!focus) return eps;
+    return eps.filter(function (ep) {
+      if (ep.kind && ep.kind !== 'clip') return true;
+      return [ep.title, ep.label, ep.note].join(' ').indexOf(focus) !== -1;
+    });
   }
   function episodeKey(ep, index) {
     return String((ep && (ep.key || ep.tvId)) || ('ep-' + index));
+  }
+  function goalEpisodeSum(eps, key) {
+    var total = 0;
+    var covered = 0;
+    (eps || []).forEach(function (ep) {
+      var value = ep && ep[key];
+      if (typeof value === 'number' && isFinite(value)) {
+        total += value;
+        covered += 1;
+      }
+    });
+    return covered ? total : null;
   }
   function pickEpisode(goal, metric) {
     var eps = metricEpisodes(metric);
@@ -4782,7 +4804,8 @@
     return { ep: eps[0], index: 0 };
   }
   function goalEpisodeSelect(goal, metric, eps, selectedIndex) {
-    if (!goal || !goal.metric || eps.length < 2) return '';
+    if (!goal || !goal.metric || !eps.length) return '';
+    if (eps.length < 2 && !(metric && metric.focus)) return '';
     var options = eps.map(function (ep, index) {
       var text = ep.label || ep.title || ('第 ' + (index + 1) + ' 期');
       return '<option value="' + esc(episodeKey(ep, index)) + '"' +
@@ -5741,7 +5764,6 @@
     return '<div class="goal-updates" aria-label="节目动态">' + rows + '</div>';
   }
   function goalTaskHtml(goal, episode, episodeUrl, tasks) {
-    if (!tasks.length) return '';
     var map = loadGoalTasks();
     var done = 0;
     var items = tasks.map(function (task) {
@@ -5771,13 +5793,18 @@
     }).join('');
     var watchUrl = episodeUrl || (/^https?:\/\//i.test(String(goal.link || '')) ? String(goal.link) : '');
     var epLabel = episode && episode.label ? String(episode.label) : '';
+    var isClip = !!(episode && episode.kind === 'clip');
+    var watchText = epLabel ? epLabel + (isClip ? ' · 点开就能看' : '正片 · 点开就能看') : '正片 · 点开就能看';
     var watch = watchUrl
-      ? '<a class="goal-watch" href="' + esc(watchUrl) + '" target="_blank" rel="noopener"><span>' + esc(epLabel ? epLabel + '正片 · 点开就能看' : '正片 · 点开就能看') + '</span><span class="goal-watch-arrow">观看 ↗</span></a>'
+      ? '<a class="goal-watch" href="' + esc(watchUrl) + '" target="_blank" rel="noopener"><span>' + esc(watchText) + '</span><span class="goal-watch-arrow">观看 ↗</span></a>'
       : '';
+    var count = tasks.length ? '<span class="goal-tasks-count">' + done + ' / ' + tasks.length + '</span>' : '';
+    var list = tasks.length
+      ? '<ul class="goal-task-list">' + items + '</ul>'
+      : '<p class="goal-task-empty">本期任务还在整理，先点开内容看看。</p>';
     return '<section class="goal-tasks" aria-label="这期可以做的事">' +
-      '<div class="goal-tasks-head"><h5>这期可以做这些</h5><span class="goal-tasks-count">' + done + ' / ' + tasks.length + '</span></div>' +
-      watch +
-      '<ul class="goal-task-list">' + items + '</ul>' +
+      '<div class="goal-tasks-head"><h5>这期可以做这些</h5>' + count + '</div>' +
+      watch + list +
       '</section>';
   }
   function renderGoals(data) {
@@ -5817,14 +5844,20 @@
       var episodeUrl = selected && /^https?:\/\//i.test(String(selected.pageUrl || '')) ? String(selected.pageUrl) : '';
       var episode = selected && selected.title
         ? '<p class="goal-sub">' + (episodeUrl
-            ? '<a href="' + esc(episodeUrl) + '" target="_blank" rel="noopener">' + esc(selected.title) + ' ↗</a>'
-            : esc(selected.title)) + '</p>'
+            ? '<a href="' + esc(episodeUrl) + '" target="_blank" rel="noopener" title="' + esc(selected.title) + '"><span class="goal-sub-text">' + esc(selected.title) + '</span> ↗</a>'
+            : '<span class="goal-sub-text" title="' + esc(selected.title) + '">' + esc(selected.title) + '</span>') + '</p>'
         : '';
       var captured = selected ? goalCaptured(selected.capturedAt) : '';
       var selector = goalEpisodeSelect(goal, metric, episodes, selectedIndex);
+      var focusName = metric && metric.focus ? String(metric.focus) : '';
+      var materialHint = focusName && !episodes.length
+        ? '<p class="goal-hint">暂无' + esc(focusName) + '相关物料，有新增会自动补上。</p>'
+        : '';
       var totalParts = [];
-      if (metric && typeof metric.danmakuTotal === 'number') totalParts.push('弹幕 ' + metricValue(metric.danmakuTotal));
-      if (metric && typeof metric.commentsTotal === 'number') totalParts.push('评论 ' + metricValue(metric.commentsTotal));
+      var danmakuSum = goalEpisodeSum(episodes, 'danmaku');
+      var commentsSum = goalEpisodeSum(episodes, 'comments');
+      if (danmakuSum !== null) totalParts.push('弹幕 ' + goalFormat(danmakuSum));
+      if (commentsSum !== null) totalParts.push('评论 ' + goalFormat(commentsSum));
       var totalLine = episodes.length > 1 && totalParts.length
         ? '<p class="goal-total">合计：' + totalParts.join(' · ') + '</p>'
         : '';
@@ -5839,6 +5872,7 @@
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
         selector +
         episode +
+        materialHint +
         goalUpdatesHtml(metric) +
         tasksHtml +
         barsHtml +

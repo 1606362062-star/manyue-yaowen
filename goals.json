@@ -46,61 +46,6 @@
           "base": 1000,
           "thumb": "./assets/goal-thumb-danmaku.png"
         }
-      ],
-      "tasks": [
-        {
-          "id": "mgtv-vote",
-          "label": "芒果TV 今日金曲票",
-          "jump": "https://www.mgtv.com/h/918293.html",
-          "steps": [
-            "打开芒果TV App，搜《声生不息·天涯共此时》，进节目页",
-            "找到「金曲榜 / 每日投票」，把今天的票投完",
-            "投完回来这里打个勾，今天这项就算完成"
-          ]
-        },
-        {
-          "id": "weibo-vote",
-          "label": "微博 今日金曲票",
-          "jump": "https://m.weibo.cn/search?containerid=100103type%3D1%26q%3D%E5%A3%B0%E7%94%9F%E4%B8%8D%E6%81%AF%20%E9%87%91%E6%9B%B2%E6%8A%95%E7%A5%A8",
-          "steps": [
-            "打开微博，搜「声生不息 金曲投票」",
-            "进官方投票页，用微博账号把今日票投掉",
-            "回来勾一下，顺手看看官微有没有新物料"
-          ]
-        },
-        {
-          "id": "hot-clip",
-          "label": "高能片段，多看一会儿",
-          "jump": "https://www.mgtv.com/h/918293.html",
-          "steps": [
-            "点开本期正片，拖到高能片段，完整看一遍",
-            "在片段里发条弹幕、点个赞，热度就上去了",
-            "看完回来勾选，别让这段白看"
-          ]
-        },
-        {
-          "id": "music",
-          "label": "本期音源，三个平台都听听",
-          "links": [
-            {
-              "name": "Q音",
-              "url": "https://y.qq.com/n/ryqq/search?w=%E5%A3%B0%E7%94%9F%E4%B8%8D%E6%81%AF%20%E5%A4%A9%E6%B6%AF%E5%85%B1%E6%AD%A4%E6%97%B6"
-            },
-            {
-              "name": "网易云",
-              "url": "https://music.163.com/#/search/m/?s=%E5%A3%B0%E7%94%9F%E4%B8%8D%E6%81%AF%20%E5%A4%A9%E6%B6%AF%E5%85%B1%E6%AD%A4%E6%97%B6&type=1"
-            },
-            {
-              "name": "酷狗",
-              "url": "https://www.kugou.com/yy/html/search.html#searchType=song&searchKeyWord=%E5%A3%B0%E7%94%9F%E4%B8%8D%E6%81%AF%20%E5%A4%A9%E6%B6%AF%E5%85%B1%E6%AD%A4%E6%97%B6"
-            }
-          ],
-          "steps": [
-            "在 Q音 / 网易云 / 酷狗 搜本期歌曲",
-            "收藏、留句话，再完整播一遍",
-            "三个平台都听完，回来勾上"
-          ]
-        }
       ]
     }
   ]
