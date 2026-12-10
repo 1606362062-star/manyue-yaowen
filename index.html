@@ -3978,8 +3978,9 @@
             <label>说明<textarea id="antiNote" rows="3" maxlength="500"></textarea></label>
             <label>时间<input type="datetime-local" id="antiTime" /></label>
             <label>配图<input type="file" id="antiImage" accept="image/jpeg,image/png,image/webp,image/gif" /></label>
+            <label>图片链接<input type="url" id="antiImageUrl" placeholder="https://…（没有上传空间时可直接贴图片地址）" /></label>
             <div class="anti-image-preview" id="antiImagePreviewWrap" hidden>
-              <img id="antiImagePreview" alt="配图预览" />
+              <img id="antiImagePreview" alt="配图预览" referrerpolicy="no-referrer" />
               <button type="button" class="btn btn-ghost" id="antiImageClearBtn">移除配图</button>
             </div>
             <div class="anti-form-actions">
@@ -7621,6 +7622,7 @@
     if (antiEl('antiNote')) antiEl('antiNote').value = item.note || '';
     if (antiEl('antiTime')) antiEl('antiTime').value = antiLocalValue(item.created_at);
     if (antiEl('antiImage')) antiEl('antiImage').value = '';
+    if (antiEl('antiImageUrl')) antiEl('antiImageUrl').value = item.image_url || '';
     antiSetPreview(item.image_url || '');
     var btn = antiEl('antiSubmitBtn');
     if (btn) { btn.textContent = '保存修改'; btn.disabled = false; }
@@ -7651,7 +7653,7 @@
         var message = text;
         try { message = JSON.parse(text).message || text; } catch (e) {}
         if (/bucket not found/i.test(message)) {
-          throw new Error('图片存储未初始化：请先在 Supabase 执行 supabase/migrations 里的存储 SQL。');
+          throw new Error('图片存储未初始化：可改用上方「图片链接」直接贴图片地址，或让站长执行 supabase/migrations 里的存储 SQL。');
         }
         if (response.status === 413) throw new Error('图片太大，请压缩到 5MB 以内再试。');
         if (response.status === 401 || response.status === 403) throw new Error('登录已失效或没有上传权限，请重新登录。');
@@ -7727,7 +7729,7 @@
           '<span class="anti-item-time">' + antiTime(item.created_at) + '</span></div>' +
           '<h4>' + esc(item.title) + '</h4>' +
           (item.note ? '<p>' + esc(item.note) + '</p>' : '') +
-          (item.image_url ? '<div class="anti-item-image"><img src="' + esc(item.image_url) + '" alt="配图" loading="lazy" /></div>' : '') +
+          (item.image_url ? '<div class="anti-item-image"><img src="' + esc(item.image_url) + '" alt="配图" loading="lazy" referrerpolicy="no-referrer" /></div>' : '') +
           (item.url ? '<a class="anti-link" href="' + esc(item.url) + '" target="_blank" rel="noopener">查看原文 ↗</a>' : '') +
           (admin && item.id ? '<div class="anti-item-actions">' +
             '<button type="button" data-anti-edit="' + esc(item.id) + '">编辑</button>' +
@@ -7898,6 +7900,25 @@
       });
     }
 
+    var imageUrlInput = antiEl('antiImageUrl');
+    if (imageUrlInput) {
+      imageUrlInput.addEventListener('input', function () {
+        var value = String(imageUrlInput.value || '').trim();
+        if (!value) {
+          antiSetPreview(antiEditingId ? antiEditingImage : '');
+          return;
+        }
+        if (!/^https?:\/\//i.test(value)) {
+          antiSetPreview('');
+          antiStatus('图片链接需以 http:// 或 https:// 开头。', 'err');
+          return;
+        }
+        if (imageInput) imageInput.value = '';
+        antiSetPreview(value);
+        antiStatus('将使用图片链接，不会上传文件。');
+      });
+    }
+
     var imageInput = antiEl('antiImage');
     if (imageInput) {
       imageInput.addEventListener('change', function () {
@@ -7913,6 +7934,7 @@
           imageInput.value = '';
           return;
         }
+        if (imageUrlInput) imageUrlInput.value = '';
         var reader = new FileReader();
         reader.onload = function () { antiSetPreview(String(reader.result || '')); };
         reader.readAsDataURL(file);
@@ -7923,6 +7945,7 @@
     if (clearImage) {
       clearImage.addEventListener('click', function () {
         if (imageInput) imageInput.value = '';
+        if (imageUrlInput) imageUrlInput.value = '';
         antiEditingImage = '';
         antiSetPreview('');
         antiStatus('已移除配图，保存后生效。');
@@ -7949,11 +7972,16 @@
         var url = antiEl('antiUrl').value.trim();
         var btn = antiEl('antiSubmitBtn');
         var file = imageInput && imageInput.files ? imageInput.files[0] : null;
+        var imageUrlText = imageUrlInput ? String(imageUrlInput.value || '').trim() : '';
+        if (imageUrlText && !/^https?:\/\//i.test(imageUrlText)) {
+          antiStatus('图片链接需以 http:// 或 https:// 开头，或清空后改用上传。', 'err');
+          return;
+        }
         btn.disabled = true;
         btn.textContent = isEdit ? '保存中…' : '发布中…';
-        antiStatus(file ? '正在上传配图…' : (isEdit ? '正在保存修改…' : '正在发布…'));
+        antiStatus(file ? '正在上传配图…' : (imageUrlText ? '正在保存图片链接…' : (isEdit ? '正在保存修改…' : '正在发布…')));
 
-        (file ? antiUploadImage(file) : Promise.resolve(antiEditingImage || '')).then(function (imageUrl) {
+        (file ? antiUploadImage(file) : Promise.resolve(imageUrlText || antiEditingImage || '')).then(function (imageUrl) {
           var payload = {
             title: title,
             platform: antiEl('antiPlatform').value.trim() || null,
