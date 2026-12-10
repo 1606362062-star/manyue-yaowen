@@ -3212,6 +3212,117 @@
   body.theme-b .goal-task-steps { margin: 7px 0 2px 23px; padding: 8px 10px; border-radius: 9px; background: rgba(141, 150, 162, .10); color: #5d6064; font-size: 9.5px; line-height: 1.65; }
   body.theme-b .goal-task-steps[hidden] { display: none; }
   body.theme-b .goal-task-steps ol { margin: 0; padding-left: 14px; }
+  body.theme-b .goal-task-badge {
+    display: inline-block; margin-left: 5px; padding: 0 5px;
+    border: 1px solid rgba(122, 125, 130, .35); border-radius: 999px;
+    color: #8a6a52; font-size: 8px; line-height: 1.6;
+    text-decoration: none; vertical-align: 1px;
+  }
+
+  /* 任务管理入口 + 弹层 */
+  body.theme-b .task-admin-entry {
+    flex: none; padding: 5px 11px; border: 1px solid rgba(198, 200, 204, .8);
+    border-radius: 999px; background: rgba(255, 255, 255, .6);
+    color: #5d6064; font: inherit; font-size: 9.5px; line-height: 1.6;
+    letter-spacing: .04em; cursor: pointer; -webkit-appearance: none; appearance: none;
+  }
+  body.theme-b .task-admin-entry:hover { border-color: #a9adb2; background: #fff; color: #2a2c30; }
+  body.theme-b .task-admin-entry:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
+
+  body.theme-b .routine-extra[hidden] { display: none !important; }
+  body.theme-b .routine-extra-count { color: #9a9da2; font-size: 9px; font-variant-numeric: tabular-nums; }
+  body.theme-b .routine-window { display: block; margin: 4px 0 0 21px; color: #9a9da2; font-size: 8.5px; line-height: 1.55; }
+  body.theme-b .routine-dynamic-note { margin: 6px 0 0 21px; color: #6f7277; font-size: 9.5px; line-height: 1.65; }
+
+  body.theme-b .goal-admin {
+    position: fixed; inset: 0; z-index: 1300; display: flex;
+    padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom));
+    background: rgba(18, 19, 21, .58);
+  }
+  body.theme-b .goal-admin[hidden] { display: none !important; }
+  body.theme-b .goal-admin-panel {
+    display: flex; flex-direction: column;
+    width: min(100%, 620px); max-height: calc(100vh - 24px); margin: auto;
+    overflow: hidden; border: 1px solid rgba(198, 200, 204, .6);
+    border-radius: 18px; background: #f7f8f9;
+    box-shadow: 0 22px 60px rgba(20, 21, 24, .34);
+  }
+  body.theme-b .goal-admin-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    padding: 14px 15px 12px; border-bottom: 1px solid rgba(198, 200, 204, .5); background: #fff;
+  }
+  body.theme-b .goal-admin-title { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  body.theme-b .goal-admin-title strong { color: #26282c; font-size: 16px; font-weight: 600; letter-spacing: .04em; }
+  body.theme-b .goal-admin-title span { color: #8b8e93; font-size: 9.5px; line-height: 1.5; }
+  body.theme-b .goal-admin-close {
+    flex: none; width: 30px; height: 30px; padding: 0;
+    border: 1px solid rgba(198, 200, 204, .8); border-radius: 50%;
+    background: rgba(255, 255, 255, .8); color: #5d6064;
+    font-size: 20px; line-height: 1; cursor: pointer;
+  }
+  body.theme-b .goal-admin-body { overflow: auto; padding: 13px 15px 18px; -webkit-overflow-scrolling: touch; }
+  body.theme-b .goal-admin-note {
+    margin: 0 0 12px; padding: 9px 11px; border-radius: 10px;
+    background: rgba(141, 150, 162, .1); color: #6f7277;
+    font-size: 9.5px; line-height: 1.65;
+  }
+  body.theme-b .goal-admin .anti-form {
+    padding: 12px; border: 1px solid rgba(198, 200, 204, .55);
+    border-radius: 12px; background: rgba(255, 255, 255, .82);
+  }
+  body.theme-b .goal-admin-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  body.theme-b .goal-admin .anti-form select {
+    width: 100%; padding: 8px 9px; border: 1px solid rgba(198, 200, 204, .9);
+    border-radius: 9px; background: #fff; color: #2a2c30;
+    font-family: inherit; font-size: 11px;
+  }
+  body.theme-b .goal-admin .anti-form select:focus { outline: 2px solid rgba(34, 36, 39, .25); outline-offset: 1px; }
+  body.theme-b .goal-admin-check {
+    flex-direction: row !important; align-items: center; gap: 7px !important;
+    color: #3c3f43 !important; font-size: 10.5px !important; cursor: pointer;
+  }
+  body.theme-b .goal-admin-check input { width: 15px; height: 15px; margin: 0; accent-color: #2a2c30; }
+  body.theme-b .goal-admin-session {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 12px; border: 1px solid rgba(198, 200, 204, .55);
+    border-radius: 11px; background: rgba(255, 255, 255, .75);
+  }
+  body.theme-b .goal-admin-session[hidden] { display: none; }
+  body.theme-b .goal-admin-session p { margin: 0; min-width: 0; color: #5d6064; font-size: 9.5px; line-height: 1.5; }
+  body.theme-b .goal-admin-session strong { color: #2a2c30; font-weight: 600; overflow-wrap: anywhere; }
+  body.theme-b .goal-admin-session .btn { flex: none; }
+  body.theme-b .goal-admin-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 16px 2px 7px; }
+  body.theme-b .goal-admin-list-head h3 { margin: 0; color: #2a2c30; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+  body.theme-b .goal-admin-list-head span { color: #9a9da2; font-size: 9px; font-variant-numeric: tabular-nums; }
+  body.theme-b .goal-admin-list { display: grid; gap: 7px; }
+  body.theme-b .goal-admin-empty { margin: 0; padding: 12px; border: 1px dashed rgba(198, 200, 204, .7); border-radius: 11px; color: #9a9da2; font-size: 9.5px; line-height: 1.6; text-align: center; }
+  body.theme-b .goal-admin-item {
+    padding: 10px 11px; border: 1px solid rgba(198, 200, 204, .55);
+    border-radius: 11px; background: #fff;
+  }
+  body.theme-b .goal-admin-item.is-off { background: rgba(255, 255, 255, .55); }
+  body.theme-b .goal-admin-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  body.theme-b .goal-admin-item-top strong { min-width: 0; color: #2a2c30; font-size: 11px; font-weight: 600; line-height: 1.5; }
+  body.theme-b .goal-admin-item.is-off .goal-admin-item-top strong { color: #8b8e93; }
+  body.theme-b .goal-admin-state { flex: none; padding: 1px 7px; border-radius: 999px; background: rgba(90, 140, 96, .12); color: #4d6b52; font-size: 8px; line-height: 1.7; white-space: nowrap; }
+  body.theme-b .goal-admin-state.is-wait { background: rgba(141, 150, 162, .12); color: #6f7277; }
+  body.theme-b .goal-admin-state.is-off { background: rgba(141, 150, 162, .12); color: #9a9da2; }
+  body.theme-b .goal-admin-state.is-end { background: rgba(138, 74, 70, .1); color: #8a4a46; }
+  body.theme-b .goal-admin-item-meta { margin: 4px 0 0; color: #9a9da2; font-size: 8.5px; line-height: 1.6; overflow-wrap: anywhere; }
+  body.theme-b .goal-admin-item-link { display: inline-block; margin-top: 3px; color: #5d6064; font-size: 8.5px; line-height: 1.6; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .3); }
+  body.theme-b .goal-admin-item-actions { display: flex; gap: 12px; margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(240, 241, 243, .9); }
+  body.theme-b .goal-admin-item-actions button {
+    padding: 0; border: 0; background: none; color: #6f7277;
+    font: inherit; font-size: 9px; line-height: 1.6; cursor: pointer;
+    border-bottom: 1px solid rgba(122, 125, 130, .3);
+  }
+  body.theme-b .goal-admin-item-actions button:hover { color: #2a2c30; }
+  body.theme-b .goal-admin-item-actions button[data-goal-del] { color: #8a4a46; }
+  body.goal-admin-open { overflow: hidden; }
+  @media (min-width: 720px) {
+    body.theme-b .goal-admin-panel { max-height: min(760px, calc(100vh - 40px)); }
+    body.theme-b .goal-admin-body { padding: 16px 20px 22px; }
+  }
   /* 爱奇艺热度曲线 */
   .goal-heat { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(198, 200, 204, .7); }
   .goal-heat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
@@ -3772,6 +3883,7 @@
           <div>
             <h2>任务打卡</h2>
           </div>
+          <button class="task-admin-entry" id="goalAdminBtn" type="button" aria-haspopup="dialog" aria-controls="goalAdmin">任务管理</button>
         </div>
 
         <div class="segmented" role="tablist" aria-label="任务板块">
@@ -3845,6 +3957,14 @@
                 </div>
               </li>
             </ul>
+          </section>
+
+          <section class="card routine-card routine-extra" id="routineExtra" aria-labelledby="routineExtraTitle" hidden>
+            <div class="routine-head">
+              <h3 id="routineExtraTitle">临时任务</h3>
+              <span class="routine-extra-count" id="routineExtraCount"></span>
+            </div>
+            <ul class="routine-list" id="routineDynamicList"></ul>
           </section>
         </div>
 
@@ -4259,6 +4379,70 @@
     </div>
     <div class="routine-viewer-body">
       <img id="routineViewerImg" alt="" />
+    </div>
+  </div>
+</div>
+
+<!-- 任务管理：复用反黑管理员账号，数据写在 Supabase goal_tasks -->
+<div class="goal-admin" id="goalAdmin" hidden>
+  <div class="goal-admin-panel" role="dialog" aria-modal="true" aria-labelledby="goalAdminTitle">
+    <div class="goal-admin-head">
+      <div class="goal-admin-title">
+        <strong id="goalAdminTitle">任务管理</strong>
+        <span id="goalAdminWho">管理员登录后可以增删改</span>
+      </div>
+      <button class="goal-admin-close" id="goalAdminClose" type="button" aria-label="关闭任务管理">×</button>
+    </div>
+
+    <div class="goal-admin-body">
+      <p class="goal-admin-note">任务会按上下架和时间窗自动出现或隐藏。没有开始 / 结束时间就长期显示；临时任务放到「常规任务」里。</p>
+
+      <form class="anti-form" id="goalAdminLoginForm" hidden>
+        <label>邮箱<input type="email" id="goalAdminEmail" autocomplete="username" required /></label>
+        <label>密码<input type="password" id="goalAdminPassword" autocomplete="current-password" required /></label>
+        <button class="btn btn-primary" type="submit" id="goalAdminLoginBtn">登录</button>
+      </form>
+
+      <div class="goal-admin-session" id="goalAdminSession" hidden>
+        <p>已登录：<strong id="goalAdminUserEmail">-</strong></p>
+        <button class="btn btn-ghost" type="button" id="goalAdminLogoutBtn">退出登录</button>
+      </div>
+
+      <form class="anti-form" id="goalTaskForm" hidden>
+        <div class="goal-admin-grid">
+          <label>放在哪里
+            <select id="goalTaskGoal">
+              <option value="ssbx">声生不息</option>
+              <option value="ys2">宇宙闪烁请注意2</option>
+              <option value="routine">常规任务（临时）</option>
+            </select>
+          </label>
+          <label>排序<input type="number" id="goalTaskSort" value="100" min="0" step="1" /></label>
+        </div>
+        <label>任务标题<input type="text" id="goalTaskTitle" maxlength="120" placeholder="例如：今晚 20:30 金曲票" required /></label>
+        <label>链接<input type="url" id="goalTaskUrl" placeholder="https://（可留空）" /></label>
+        <label>按钮文字<input type="text" id="goalTaskAction" maxlength="16" placeholder="不填就用「去这里」" /></label>
+        <label>怎么做（一行一步，可留空）<textarea id="goalTaskSteps" rows="3" maxlength="800" placeholder="打开链接，投完回来打个勾"></textarea></label>
+        <div class="goal-admin-grid">
+          <label>开始时间<input type="datetime-local" id="goalTaskStart" /></label>
+          <label>结束时间<input type="datetime-local" id="goalTaskEnd" /></label>
+        </div>
+        <label class="goal-admin-check"><input type="checkbox" id="goalTaskActive" checked /> 立即上架</label>
+        <div class="anti-form-actions">
+          <button class="btn btn-primary" type="submit" id="goalTaskSubmitBtn">保存任务</button>
+          <button class="btn btn-ghost" type="button" id="goalTaskCancelEditBtn" hidden>取消编辑</button>
+        </div>
+      </form>
+
+      <p class="anti-form-status" id="goalTaskStatus" role="status"></p>
+
+      <div class="goal-admin-list-head">
+        <h3>已有任务</h3>
+        <span id="goalTaskAdminCount">-</span>
+      </div>
+      <div class="goal-admin-list" id="goalTaskAdminList">
+        <p class="goal-admin-empty">登录后在这里管理任务。</p>
+      </div>
     </div>
   </div>
 </div>
@@ -5401,6 +5585,69 @@
   function saveGoalTasks(map) {
     try { localStorage.setItem(GOAL_TASK_KEY, JSON.stringify(map)); } catch (e) {}
   }
+  var goalDbRows = [];
+  var goalDbLoaded = false;
+  var goalDbError = '';
+  var goalDbVisibleSig = '';
+  function goalDbDate(value) {
+    if (!value) return null;
+    var d = new Date(value);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function goalDbWindowLabel(row) {
+    var start = goalDbDate(row && row.starts_at);
+    var end = goalDbDate(row && row.ends_at);
+    function short(d) {
+      return pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+    if (start && end) return short(start) + ' – ' + short(end);
+    if (start) return short(start) + ' 起';
+    if (end) return '到 ' + short(end);
+    return '长期';
+  }
+  function goalDbWindowState(row, now) {
+    now = now || new Date();
+    var start = goalDbDate(row && row.starts_at);
+    var end = goalDbDate(row && row.ends_at);
+    if (start && now < start) return 'wait';
+    if (end && now > end) return 'end';
+    return 'live';
+  }
+  function goalDbVisible(row, now) {
+    if (!row || row.active === false) return false;
+    var state = goalDbWindowState(row, now);
+    return state === 'live';
+  }
+  function goalDbTask(row) {
+    var steps = String(row && row.steps || '').split(/\r?\n/).map(function (line) {
+      return line.trim();
+    }).filter(function (line) { return !!line; });
+    var state = goalDbWindowState(row);
+    return {
+      id: 'db:' + String(row.id || ''),
+      label: String(row.title || ''),
+      jump: String(row.url || ''),
+      action: String(row.action_label || ''),
+      steps: steps,
+      badge: goalDbWindowLabel(row) === '长期' ? '' : '限时',
+      badgeTitle: goalDbWindowLabel(row) === '长期' ? '' : goalDbWindowLabel(row)
+    };
+  }
+  function goalDbForGoal(goalId) {
+    return goalDbRows.filter(function (row) {
+      return row && row.goal_id === goalId && String(row.title || '').trim() && goalDbVisible(row);
+    }).sort(function (a, b) {
+      return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
+    });
+  }
+  function goalDbSignature() {
+    var now = new Date();
+    return goalDbRows.filter(function (row) {
+      return row && row.title && goalDbVisible(row, now);
+    }).map(function (row) {
+      return String(row.id || '');
+    }).sort().join('|');
+  }
   function goalTaskKey(goal, episode, taskId) {
     var epKey = episode ? String(episode.key || episode.label || '') : '';
     return (goal.id || '') + '|' + epKey + '|' + taskId;
@@ -5446,7 +5693,7 @@
       if (checked) done++;
       var actions = '';
       if (/^https?:\/\//i.test(String(task.jump || ''))) {
-        actions += '<a href="' + esc(String(task.jump)) + '" target="_blank" rel="noopener">去这里</a>';
+        actions += '<a href="' + esc(String(task.jump)) + '" target="_blank" rel="noopener">' + esc(task.action || '去这里') + '</a>';
       }
       (Array.isArray(task.links) ? task.links : []).forEach(function (link) {
         if (link && /^https?:\/\//i.test(String(link.url || ''))) {
@@ -5459,7 +5706,7 @@
       }
       return '<li class="goal-task">' +
         '<div class="goal-task-main">' +
-        '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '><span class="goal-task-text">' + esc(task.label) + '</span></label>' +
+        '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '><span class="goal-task-text">' + esc(task.label) + (task.badge ? '<span class="goal-task-badge" title="' + esc(task.badgeTitle || '') + '">' + esc(task.badge) + '</span>' : '') + '</span></label>' +
         (actions ? '<span class="goal-task-actions">' + actions + '</span>' : '') +
         '</div>' +
         (steps.length ? '<div class="goal-task-steps" hidden><ol>' + steps.map(function (step) { return '<li>' + esc(step) + '</li>'; }).join('') + '</ol></div>' : '') +
@@ -5525,6 +5772,10 @@
         ? '<p class="goal-total">合计：' + totalParts.join(' · ') + '</p>'
         : '';
       var tasks = Array.isArray(goal.tasks) ? goal.tasks.filter(function (task) { return task && task.id && task.label; }) : [];
+      goalDbForGoal(goal.id).forEach(function (row) {
+        var extra = goalDbTask(row);
+        if (extra.id !== 'db:' && extra.label) tasks.push(extra);
+      });
       var tasksHtml = goalTaskHtml(goal, selected, episodeUrl, tasks);
       return '<article class="card goal-card">' +
         '<div class="goal-top"><h4 class="goal-name">' + esc(goal.name) + '</h4>' +
@@ -5578,6 +5829,39 @@
       });
     });
   }
+  function renderRoutineTasks() {
+    var wrap = document.getElementById('routineExtra');
+    var list = document.getElementById('routineDynamicList');
+    var count = document.getElementById('routineExtraCount');
+    if (!wrap || !list) return;
+    var rows = goalDbForGoal('routine').filter(function (row) { return String(row.title || '').trim(); });
+    if (!rows.length) {
+      wrap.hidden = true;
+      list.innerHTML = '';
+      if (count) count.textContent = '';
+      return;
+    }
+    wrap.hidden = false;
+    if (count) count.textContent = rows.length + ' 条';
+    list.innerHTML = rows.map(function (row) {
+      var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
+      var steps = String(row.steps || '').replace(/\s*\r?\n\s*/g, ' · ').trim();
+      var windowText = goalDbWindowLabel(row);
+      return '<li class="routine-item is-active routine-item-dynamic">' +
+        '<div class="routine-row">' +
+        '<span class="routine-dot" aria-hidden="true"></span>' +
+        '<span class="routine-name">' + esc(String(row.title || '')) + '</span>' +
+        (url ? '<a class="routine-cta" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(String(row.action_label || '去完成')) + '</a>' : '') +
+        '</div>' +
+        (steps ? '<p class="routine-dynamic-note">' + esc(steps) + '</p>' : '') +
+        (windowText !== '长期' ? '<span class="routine-window">' + esc(windowText) + '</span>' : '') +
+        '</li>';
+    }).join('');
+  }
+  function goalRerenderDynamic() {
+    if (goalsCache) renderGoals(goalsCache);
+    renderRoutineTasks();
+  }
   function loadGoals() {
     var list = document.getElementById('goalList');
     if (!window.fetch || location.protocol === 'file:') {
@@ -5611,6 +5895,7 @@
         broadcastHeat = results[3];
         teamBuildCache = results[4];
         renderGoals(results[0]);
+        renderRoutineTasks();
         xhRenderBoard();
         xhRenderTeamBuild(teamBuildCache);
       })
@@ -8398,6 +8683,429 @@
     });
   }
   initAntiBlack();
+
+  /* ---------- 任务管理：Supabase goal_tasks ---------- */
+  var GOAL_TASKS_URL = ANTI_CONFIG.url + '/rest/v1/goal_tasks';
+  var GOAL_TASKS_SELECT = 'id,goal_id,title,url,action_label,steps,starts_at,ends_at,sort_order,active,created_at,updated_at';
+  var GOAL_GOAL_LABELS = { ssbx: '声生不息', ys2: '宇宙闪烁请注意2', routine: '常规任务' };
+  var goalEditingId = '';
+  var goalDbLoadSeq = 0;
+  var goalAdminReturnFocus = null;
+
+  function goalAdminEl(id) { return document.getElementById(id); }
+  function goalAdminStatus(message, kind) {
+    var el = goalAdminEl('goalTaskStatus');
+    if (!el) return;
+    el.textContent = message || '';
+    el.className = 'anti-form-status' + (kind ? ' is-' + kind : '');
+  }
+  function goalAdminErrorText(response, fallback) {
+    return response.text().then(function (text) {
+      var detail = '';
+      try {
+        var body = JSON.parse(text);
+        detail = body.message || body.hint || body.details || '';
+      } catch (e) {}
+      if (/PGRST205|Could not find the table|relation .*goal_tasks.* does not exist/i.test(text)) {
+        throw new Error('任务表还没建好：请在 Supabase SQL Editor 执行 supabase/migrations/20261210130000_goal_tasks.sql，成功后刷新页面。');
+      }
+      if (/row-level security|permission denied|42501/i.test(text)) {
+        throw new Error('当前账号没有写入权限，请确认已登录管理员账号。');
+      }
+      if (response.status === 401) {
+        antiSaveSession(null);
+        throw new Error('登录已失效，请重新登录。');
+      }
+      if (response.status === 403) throw new Error('当前账号没有权限，请确认任务表的 RLS 已配置。');
+      if (response.status === 404) throw new Error('任务表还没建好，请先执行 supabase 里的迁移 SQL。');
+      throw new Error(fallback + '（HTTP ' + response.status + '）' + (detail ? '：' + detail : ''));
+    });
+  }
+  function loadGoalDbTasks() {
+    if (!antiConfigured() || !window.fetch) {
+      goalDbRows = [];
+      goalDbLoaded = true;
+      goalDbError = antiConfigured() ? '' : '未配置 Supabase，任务管理暂不可用。';
+      goalDbVisibleSig = '';
+      goalRerenderDynamic();
+      renderGoalTaskAdminList();
+      return Promise.resolve();
+    }
+    var seq = ++goalDbLoadSeq;
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 7000) : null;
+    var url = GOAL_TASKS_URL + '?select=' + encodeURIComponent(GOAL_TASKS_SELECT) +
+      '&order=sort_order.asc,created_at.asc';
+    return fetch(url, {
+      cache: 'no-store',
+      headers: { apikey: ANTI_CONFIG.key },
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      if (timer) clearTimeout(timer);
+      if (!response.ok) return goalAdminErrorText(response, '读取任务失败');
+      return response.json();
+    }).then(function (rows) {
+      if (seq !== goalDbLoadSeq) return;
+      if (!Array.isArray(rows)) throw new Error('任务数据格式不对。');
+      goalDbRows = rows;
+      goalDbLoaded = true;
+      goalDbError = '';
+      goalDbVisibleSig = goalDbSignature();
+      goalRerenderDynamic();
+      renderGoalTaskAdminList();
+    }).catch(function (error) {
+      if (timer) clearTimeout(timer);
+      if (seq !== goalDbLoadSeq) return;
+      goalDbRows = [];
+      goalDbLoaded = true;
+      goalDbError = error && error.message ? error.message : '读取任务失败。';
+      goalDbVisibleSig = '';
+      goalRerenderDynamic();
+      renderGoalTaskAdminList();
+    });
+  }
+  function goalAdminState(row) {
+    if (!row || row.active === false) return { label: '已下架', kind: 'is-off' };
+    var state = goalDbWindowState(row);
+    if (state === 'wait') return { label: '未开始', kind: 'is-wait' };
+    if (state === 'end') return { label: '已结束', kind: 'is-end' };
+    return { label: '上架中', kind: '' };
+  }
+  function renderGoalTaskAdminList() {
+    var list = goalAdminEl('goalTaskAdminList');
+    var count = goalAdminEl('goalTaskAdminCount');
+    if (!list) return;
+    if (count) count.textContent = goalDbLoaded && !goalDbError ? goalDbRows.length + ' 条' : '-';
+    if (!antiConfigured()) {
+      list.innerHTML = '<p class="goal-admin-empty">还没有配置 Supabase，暂时不能在线管理任务。</p>';
+      return;
+    }
+    if (!antiSession) {
+      list.innerHTML = '<p class="goal-admin-empty">登录管理员账号后，这里会列出全部任务。</p>';
+      return;
+    }
+    if (!goalDbLoaded) {
+      list.innerHTML = '<p class="goal-admin-empty">读取中…</p>';
+      return;
+    }
+    if (goalDbError) {
+      list.innerHTML = '<p class="goal-admin-empty">' + esc(goalDbError) + '</p>';
+      return;
+    }
+    if (!goalDbRows.length) {
+      list.innerHTML = '<p class="goal-admin-empty">还没有任务，上面新增一条吧。</p>';
+      return;
+    }
+    list.innerHTML = goalDbRows.map(function (row) {
+      var state = goalAdminState(row);
+      var id = String(row.id || '');
+      var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
+      var meta = (GOAL_GOAL_LABELS[row.goal_id] || row.goal_id || '未分组') +
+        ' · 排序 ' + (Number(row.sort_order) || 0) + ' · ' + goalDbWindowLabel(row);
+      return '<article class="goal-admin-item' + (row.active === false ? ' is-off' : '') + '" data-goal-row="' + esc(id) + '">' +
+        '<div class="goal-admin-item-top"><strong>' + esc(String(row.title || '未命名任务')) +
+          '</strong><span class="goal-admin-state ' + state.kind + '">' + state.label + '</span></div>' +
+        '<p class="goal-admin-item-meta">' + esc(meta) + '</p>' +
+        (url ? '<a class="goal-admin-item-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>' : '') +
+        '<div class="goal-admin-item-actions">' +
+          '<button type="button" data-goal-edit="' + esc(id) + '">编辑</button>' +
+          '<button type="button" data-goal-toggle="' + esc(id) + '">' + (row.active === false ? '上架' : '下架') + '</button>' +
+          '<button type="button" data-goal-del="' + esc(id) + '">删除</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+  function goalAdminResetForm() {
+    var form = goalAdminEl('goalTaskForm');
+    if (form) form.reset();
+    goalEditingId = '';
+    if (goalAdminEl('goalTaskGoal')) goalAdminEl('goalTaskGoal').value = 'ssbx';
+    if (goalAdminEl('goalTaskSort')) goalAdminEl('goalTaskSort').value = '100';
+    if (goalAdminEl('goalTaskActive')) goalAdminEl('goalTaskActive').checked = true;
+    var btn = goalAdminEl('goalTaskSubmitBtn');
+    if (btn) { btn.disabled = false; btn.textContent = '保存任务'; }
+    var cancel = goalAdminEl('goalTaskCancelEditBtn');
+    if (cancel) cancel.hidden = true;
+  }
+  function goalAdminStartEdit(id) {
+    var row = goalDbRows.filter(function (item) { return String(item.id) === String(id); })[0];
+    if (!row) return;
+    goalEditingId = String(row.id);
+    if (goalAdminEl('goalTaskGoal')) goalAdminEl('goalTaskGoal').value = row.goal_id || 'ssbx';
+    if (goalAdminEl('goalTaskTitle')) goalAdminEl('goalTaskTitle').value = row.title || '';
+    if (goalAdminEl('goalTaskUrl')) goalAdminEl('goalTaskUrl').value = row.url || '';
+    if (goalAdminEl('goalTaskAction')) goalAdminEl('goalTaskAction').value = row.action_label || '';
+    if (goalAdminEl('goalTaskSteps')) goalAdminEl('goalTaskSteps').value = row.steps || '';
+    if (goalAdminEl('goalTaskStart')) goalAdminEl('goalTaskStart').value = antiLocalValue(row.starts_at);
+    if (goalAdminEl('goalTaskEnd')) goalAdminEl('goalTaskEnd').value = antiLocalValue(row.ends_at);
+    if (goalAdminEl('goalTaskSort')) goalAdminEl('goalTaskSort').value = String(Number(row.sort_order) || 0);
+    if (goalAdminEl('goalTaskActive')) goalAdminEl('goalTaskActive').checked = row.active !== false;
+    var btn = goalAdminEl('goalTaskSubmitBtn');
+    if (btn) { btn.disabled = false; btn.textContent = '保存修改'; }
+    var cancel = goalAdminEl('goalTaskCancelEditBtn');
+    if (cancel) cancel.hidden = false;
+    goalAdminStatus('正在编辑「' + (row.title || '这条任务') + '」，改完点保存。');
+    var form = goalAdminEl('goalTaskForm');
+    if (form && form.scrollIntoView) form.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function goalAdminToggle(id) {
+    if (!antiSession) { goalAdminStatus('请先登录管理员账号。', 'err'); return; }
+    var row = goalDbRows.filter(function (item) { return String(item.id) === String(id); })[0];
+    if (!row) return;
+    goalAdminStatus(row.active === false ? '正在上架…' : '正在下架…');
+    fetch(GOAL_TASKS_URL + '?id=eq.' + encodeURIComponent(id), {
+      method: 'PATCH',
+      headers: {
+        apikey: ANTI_CONFIG.key,
+        Authorization: 'Bearer ' + antiSession.access_token,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify({ active: row.active === false, updated_at: new Date().toISOString() })
+    }).then(function (response) {
+      if (!response.ok) return goalAdminErrorText(response, '状态没有保存');
+      goalAdminStatus(row.active === false ? '已上架。' : '已下架，访客那边会立刻隐藏。', 'ok');
+      return loadGoalDbTasks();
+    }).catch(function (error) {
+      goalAdminStatus(error && error.message ? error.message : '操作失败，请稍后再试。', 'err');
+    });
+  }
+  function goalAdminDelete(id) {
+    if (!antiSession) { goalAdminStatus('请先登录管理员账号。', 'err'); return; }
+    var row = goalDbRows.filter(function (item) { return String(item.id) === String(id); })[0];
+    if (!row) return;
+    if (!window.confirm('确定删除「' + (row.title || '这条任务') + '」？删除后无法恢复。')) return;
+    goalAdminStatus('正在删除…');
+    fetch(GOAL_TASKS_URL + '?id=eq.' + encodeURIComponent(id), {
+      method: 'DELETE',
+      headers: {
+        apikey: ANTI_CONFIG.key,
+        Authorization: 'Bearer ' + antiSession.access_token,
+        Prefer: 'return=minimal'
+      }
+    }).then(function (response) {
+      if (!response.ok) return goalAdminErrorText(response, '删除失败');
+      if (goalEditingId === String(id)) goalAdminResetForm();
+      goalAdminStatus('已删除。', 'ok');
+      return loadGoalDbTasks();
+    }).catch(function (error) {
+      goalAdminStatus(error && error.message ? error.message : '删除失败，请稍后再试。', 'err');
+    });
+  }
+  function goalAdminSync() {
+    var login = goalAdminEl('goalAdminLoginForm');
+    var sessionBox = goalAdminEl('goalAdminSession');
+    var form = goalAdminEl('goalTaskForm');
+    var who = goalAdminEl('goalAdminWho');
+    var email = goalAdminEl('goalAdminUserEmail');
+    if (!login || !sessionBox || !form) return;
+    if (!antiConfigured()) {
+      login.hidden = true;
+      sessionBox.hidden = true;
+      form.hidden = true;
+      if (who) who.textContent = '还没有配置 Supabase';
+      renderGoalTaskAdminList();
+      return;
+    }
+    if (antiSession) {
+      login.hidden = true;
+      sessionBox.hidden = false;
+      form.hidden = false;
+      if (email) email.textContent = antiSession.email || '-';
+      if (who) who.textContent = '已登录 · 保存后自动刷新前台';
+    } else {
+      login.hidden = false;
+      sessionBox.hidden = true;
+      form.hidden = true;
+      if (who) who.textContent = '管理员登录后可以增删改';
+    }
+    renderGoalTaskAdminList();
+  }
+  function goalAdminOpen() {
+    var modal = goalAdminEl('goalAdmin');
+    if (!modal) return;
+    var fresh = antiLoadSession();
+    if (fresh) antiSession = fresh;
+    else if (antiSession) antiSaveSession(null);
+    goalAdminReturnFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('goal-admin-open');
+    goalAdminSync();
+    loadGoalDbTasks();
+    setTimeout(function () {
+      var target = antiSession ? goalAdminEl('goalTaskTitle') : goalAdminEl('goalAdminEmail');
+      if (!target) target = goalAdminEl('goalAdminClose');
+      if (target) target.focus();
+    }, 40);
+  }
+  function goalAdminClose() {
+    var modal = goalAdminEl('goalAdmin');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('goal-admin-open');
+    if (goalAdminReturnFocus && goalAdminReturnFocus.focus) goalAdminReturnFocus.focus();
+    goalAdminReturnFocus = null;
+  }
+  function initGoalAdmin() {
+    var entry = goalAdminEl('goalAdminBtn');
+    var modal = goalAdminEl('goalAdmin');
+    if (!entry || !modal) return;
+
+    entry.addEventListener('click', goalAdminOpen);
+    var close = goalAdminEl('goalAdminClose');
+    if (close) close.addEventListener('click', goalAdminClose);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) goalAdminClose();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !modal.hidden) goalAdminClose();
+    });
+
+    var loginForm = goalAdminEl('goalAdminLoginForm');
+    if (loginForm) {
+      loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!antiConfigured()) { goalAdminStatus('还没有配置 Supabase。', 'err'); return; }
+        var email = String((goalAdminEl('goalAdminEmail') || {}).value || '').trim();
+        var password = String((goalAdminEl('goalAdminPassword') || {}).value || '');
+        if (!email || !password) { goalAdminStatus('邮箱和密码都要填。', 'err'); return; }
+        var btn = goalAdminEl('goalAdminLoginBtn');
+        if (btn) { btn.disabled = true; btn.textContent = '登录中…'; }
+        goalAdminStatus('正在登录…');
+        fetch(ANTI_CONFIG.url + '/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          headers: { apikey: ANTI_CONFIG.key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: password })
+        }).then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (data) {
+            if (!response.ok || !data.access_token) {
+              throw new Error(data.error_description || data.msg || data.message || '账号或密码不对，登录没有成功。');
+            }
+            antiSaveSession({
+              access_token: data.access_token,
+              expires_at: Date.now() + (Number(data.expires_in) || 3600) * 1000,
+              email: (data.user && data.user.email) || email
+            });
+            loginForm.reset();
+            goalAdminStatus('登录成功，可以新增任务了。', 'ok');
+            goalAdminSync();
+            return loadGoalDbTasks();
+          });
+        }).catch(function (error) {
+          goalAdminStatus(error && error.message ? error.message : '登录失败，请稍后再试。', 'err');
+        }).then(function () {
+          if (btn) { btn.disabled = false; btn.textContent = '登录'; }
+        });
+      });
+    }
+
+    var logout = goalAdminEl('goalAdminLogoutBtn');
+    if (logout) {
+      logout.addEventListener('click', function () {
+        antiSaveSession(null);
+        goalAdminResetForm();
+        goalAdminStatus('已退出登录。');
+        goalAdminSync();
+        goalRerenderDynamic();
+      });
+    }
+
+    var cancelEdit = goalAdminEl('goalTaskCancelEditBtn');
+    if (cancelEdit) {
+      cancelEdit.addEventListener('click', function () {
+        goalAdminResetForm();
+        goalAdminStatus('已取消编辑。');
+      });
+    }
+
+    var taskForm = goalAdminEl('goalTaskForm');
+    if (taskForm) {
+      taskForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!antiSession) { goalAdminStatus('请先登录管理员账号。', 'err'); return; }
+        var title = String((goalAdminEl('goalTaskTitle') || {}).value || '').trim();
+        var url = String((goalAdminEl('goalTaskUrl') || {}).value || '').trim();
+        var action = String((goalAdminEl('goalTaskAction') || {}).value || '').trim();
+        var steps = String((goalAdminEl('goalTaskSteps') || {}).value || '').trim();
+        var startValue = String((goalAdminEl('goalTaskStart') || {}).value || '');
+        var endValue = String((goalAdminEl('goalTaskEnd') || {}).value || '');
+        if (!title) { goalAdminStatus('任务标题不能为空。', 'err'); return; }
+        if (url && !/^https?:\/\//i.test(url)) { goalAdminStatus('链接要以 http:// 或 https:// 开头。', 'err'); return; }
+        var start = startValue ? new Date(startValue) : null;
+        var end = endValue ? new Date(endValue) : null;
+        if (start && isNaN(start.getTime())) { goalAdminStatus('开始时间格式不对。', 'err'); return; }
+        if (end && isNaN(end.getTime())) { goalAdminStatus('结束时间格式不对。', 'err'); return; }
+        if (start && end && end <= start) { goalAdminStatus('结束时间要晚于开始时间。', 'err'); return; }
+        var btn = goalAdminEl('goalTaskSubmitBtn');
+        if (btn) { btn.disabled = true; btn.textContent = goalEditingId ? '保存中…' : '发布中…'; }
+        goalAdminStatus(goalEditingId ? '正在保存修改…' : '正在发布任务…');
+        var payload = {
+          goal_id: (goalAdminEl('goalTaskGoal') || {}).value || 'ssbx',
+          title: title,
+          url: url || null,
+          action_label: action || null,
+          steps: steps || null,
+          starts_at: start ? start.toISOString() : null,
+          ends_at: end ? end.toISOString() : null,
+          sort_order: Number((goalAdminEl('goalTaskSort') || {}).value) || 0,
+          active: !!(goalAdminEl('goalTaskActive') || {}).checked,
+          updated_at: new Date().toISOString()
+        };
+        var isEdit = !!goalEditingId;
+        var endpoint = GOAL_TASKS_URL + (isEdit ? '?id=eq.' + encodeURIComponent(goalEditingId) : '');
+        fetch(endpoint, {
+          method: isEdit ? 'PATCH' : 'POST',
+          headers: {
+            apikey: ANTI_CONFIG.key,
+            Authorization: 'Bearer ' + antiSession.access_token,
+            'Content-Type': 'application/json',
+            Prefer: 'return=representation'
+          },
+          body: JSON.stringify(payload)
+        }).then(function (response) {
+          if (!response.ok) return goalAdminErrorText(response, isEdit ? '修改没有保存成功' : '任务没有发布成功');
+          return response.json().catch(function () { return null; });
+        }).then(function () {
+          goalAdminResetForm();
+          goalAdminStatus(isEdit ? '修改已保存，前台已刷新。' : '任务已发布，前台已刷新。', 'ok');
+          return loadGoalDbTasks();
+        }).catch(function (error) {
+          goalAdminStatus(error && error.message ? error.message : '操作失败，请稍后再试。', 'err');
+        }).then(function () {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = goalEditingId ? '保存修改' : '保存任务';
+          }
+        });
+      });
+    }
+
+    var list = goalAdminEl('goalTaskAdminList');
+    if (list) {
+      list.addEventListener('click', function (event) {
+        var button = event.target.closest ? event.target.closest('button') : null;
+        if (!button) return;
+        var editId = button.getAttribute('data-goal-edit');
+        var toggleId = button.getAttribute('data-goal-toggle');
+        var deleteId = button.getAttribute('data-goal-del');
+        if (editId) goalAdminStartEdit(editId);
+        else if (toggleId) goalAdminToggle(toggleId);
+        else if (deleteId) goalAdminDelete(deleteId);
+      });
+    }
+
+    loadGoalDbTasks();
+    setInterval(function () {
+      if (document.hidden || !goalDbRows.length) return;
+      var signature = goalDbSignature();
+      if (signature !== goalDbVisibleSig) {
+        goalDbVisibleSig = signature;
+        goalRerenderDynamic();
+      }
+      if (!modal.hidden && antiSession) renderGoalTaskAdminList();
+    }, 60000);
+  }
+  initGoalAdmin();
 
   snapshotTasks();
   renderRecords();

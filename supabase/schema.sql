@@ -96,3 +96,57 @@ create policy "antiblack images admin delete"
   for delete
   to authenticated
   using (bucket_id = 'antiblack-images');
+
+-- ===== 任务管理（与 migrations/20261210130000_goal_tasks.sql 一致）=====
+
+create table if not exists public.goal_tasks (
+  id uuid default gen_random_uuid() primary key,
+  goal_id text not null default 'ssbx',
+  title text not null,
+  url text,
+  action_label text,
+  steps text,
+  starts_at timestamptz,
+  ends_at timestamptz,
+  sort_order integer not null default 100,
+  active boolean not null default true,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+alter table public.goal_tasks enable row level security;
+
+drop policy if exists "goal tasks public read" on public.goal_tasks;
+create policy "goal tasks public read"
+  on public.goal_tasks
+  for select
+  using (true);
+
+drop policy if exists "goal tasks admin insert" on public.goal_tasks;
+create policy "goal tasks admin insert"
+  on public.goal_tasks
+  for insert
+  to authenticated
+  with check (auth.role() = 'authenticated');
+
+drop policy if exists "goal tasks admin update" on public.goal_tasks;
+create policy "goal tasks admin update"
+  on public.goal_tasks
+  for update
+  to authenticated
+  using (auth.role() = 'authenticated')
+  with check (auth.role() = 'authenticated');
+
+drop policy if exists "goal tasks admin delete" on public.goal_tasks;
+create policy "goal tasks admin delete"
+  on public.goal_tasks
+  for delete
+  to authenticated
+  using (auth.role() = 'authenticated');
+
+grant select on table public.goal_tasks to anon, authenticated;
+grant insert, update, delete on table public.goal_tasks to authenticated;
+
+create index if not exists goal_tasks_public_idx
+  on public.goal_tasks (goal_id, active, sort_order);
+

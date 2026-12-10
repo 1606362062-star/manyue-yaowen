@@ -1,11 +1,13 @@
-# 反黑页 Supabase 配置
+# 反黑页 / 任务管理 Supabase 配置
 
 反黑页的公开列表优先读 Supabase 表 `antiblack_tasks`；未配置或请求失败时，自动回退读取同目录的 `antiblack.json`（由 GitHub Action 每 30 分钟从 Supabase 同步一次，见 `.github/workflows/antiblack-snapshot.yml`）。管理员通道用 Supabase Auth 邮箱密码登录，登录后才能发布、编辑、删除条目和上传配图。
+
+任务区的「任务管理」也复用同一个管理员账号，数据写在 `goal_tasks` 表：公开访客只读，登录后可新增、修改、删除和上下架；填了开始 / 结束时间的任务会在时间窗外自动隐藏。原有 `goals.json` 里的任务仍然保留，新增任务排在本期任务后面。
 
 ## 一次性配置步骤
 
 1. 在 [supabase.com](https://supabase.com/) 新建项目，等待数据库就绪。
-2. 打开 **SQL Editor**，把 `schema.sql` 全文粘贴执行（或依次执行 `migrations/` 下的两个文件）。它会建表、开启 RLS（所有人可读，只有已登录用户可增删改），并创建 `image_url` 字段和公开存储桶 `antiblack-images`。脚本是幂等的，重复执行不会报错。
+2. 打开 **SQL Editor**，把 `schema.sql` 全文粘贴执行（或依次执行 `migrations/` 下的文件）。它会建反黑表、任务表、开启 RLS（所有人可读，只有已登录用户可增删改），并创建 `image_url` 字段和公开存储桶 `antiblack-images`。脚本是幂等的，重复执行不会报错。任务管理对应 `migrations/20261210130000_goal_tasks.sql`。
 3. 打开 **Authentication → Users → Add user**，用邮箱和密码创建管理员账号。不要开启公开注册，页面也没有注册入口。
 4. 打开 **Project Settings → API**，复制 **Project URL** 和 **anon public key**。
 5. 把两个值填进站点根目录的 `supabase-config.js`：
