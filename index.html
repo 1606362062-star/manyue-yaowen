@@ -3229,8 +3229,6 @@
   body.theme-b .task-admin-entry:hover { border-color: #a9adb2; background: #fff; color: #2a2c30; }
   body.theme-b .task-admin-entry:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
 
-  body.theme-b .routine-extra[hidden] { display: none !important; }
-  body.theme-b .routine-extra-count { color: #9a9da2; font-size: 9px; font-variant-numeric: tabular-nums; }
   body.theme-b .routine-window { display: block; margin: 4px 0 0 21px; color: #9a9da2; font-size: 8.5px; line-height: 1.55; }
   body.theme-b .routine-dynamic-note { margin: 6px 0 0 21px; color: #6f7277; font-size: 9.5px; line-height: 1.65; }
 
@@ -3911,8 +3909,8 @@
               <h3 id="routineTitle">常规任务</h3>
             </div>
 
-            <ul class="routine-list">
-              <li class="routine-item is-active">
+            <ul class="routine-list" id="routineList">
+              <li class="routine-item is-active" data-routine-weight="0">
                 <div class="routine-row">
                   <span class="routine-dot" aria-hidden="true"></span>
                   <span class="routine-name">超like 养成计划</span>
@@ -3925,7 +3923,7 @@
                 </figure>
               </li>
 
-              <li class="routine-item">
+              <li class="routine-item" data-routine-weight="0">
                 <div class="routine-row">
                   <span class="routine-dot" aria-hidden="true"></span>
                   <span class="routine-name">成为刘耀文巅峰制作人</span>
@@ -3933,7 +3931,7 @@
                 </div>
               </li>
 
-              <li class="routine-item">
+              <li class="routine-item" data-routine-weight="0">
                 <div class="routine-row">
                   <span class="routine-dot" aria-hidden="true"></span>
                   <span class="routine-name">成为桃桃鉴定官</span>
@@ -3951,21 +3949,7 @@
                 </div>
               </li>
 
-              <li class="routine-item is-muted">
-                <div class="routine-row">
-                  <span class="routine-dot" aria-hidden="true"></span>
-                  <span class="routine-name">待补充</span>
-                </div>
-              </li>
             </ul>
-          </section>
-
-          <section class="card routine-card routine-extra" id="routineExtra" aria-labelledby="routineExtraTitle" hidden>
-            <div class="routine-head">
-              <h3 id="routineExtraTitle">临时任务</h3>
-              <span class="routine-extra-count" id="routineExtraCount"></span>
-            </div>
-            <ul class="routine-list" id="routineDynamicList"></ul>
           </section>
         </div>
 
@@ -4396,7 +4380,7 @@
     </div>
 
     <div class="goal-admin-body">
-      <p class="goal-admin-note">任务会按上下架和时间窗自动出现或隐藏。没有开始 / 结束时间就长期显示；临时任务放到「常规任务」里。</p>
+      <p class="goal-admin-note">任务会按上下架和时间窗自动出现或隐藏。没有开始 / 结束时间就长期显示。常规任务按排序值从小到大排，固定任务按 0 计，数字越小越靠前。</p>
 
       <form class="anti-form" id="goalAdminLoginForm" hidden>
         <label>邮箱<input type="email" id="goalAdminEmail" autocomplete="username" required /></label>
@@ -4418,7 +4402,7 @@
               <option value="routine">常规任务（临时）</option>
             </select>
           </label>
-          <label>排序<input type="number" id="goalTaskSort" value="100" min="0" step="1" /></label>
+          <label>排序（小在前）<input type="number" id="goalTaskSort" value="100" min="-999" step="1" /></label>
         </div>
         <label>任务标题<input type="text" id="goalTaskTitle" maxlength="120" placeholder="例如：今晚 20:30 金曲票" required /></label>
         <label>链接<input type="url" id="goalTaskUrl" placeholder="https://（可留空）" /></label>
@@ -5830,34 +5814,43 @@
       });
     });
   }
+  function routineWeight(item) {
+    var weight = Number(item && item.getAttribute ? item.getAttribute('data-routine-weight') : 0);
+    return isNaN(weight) ? 0 : weight;
+  }
+  function sortRoutineItems(list) {
+    Array.prototype.slice.call(list.children).filter(function (item) {
+      return item && item.classList && item.classList.contains('routine-item');
+    }).sort(function (a, b) {
+      return routineWeight(a) - routineWeight(b);
+    }).forEach(function (item) {
+      list.appendChild(item);
+    });
+  }
   function renderRoutineTasks() {
-    var wrap = document.getElementById('routineExtra');
-    var list = document.getElementById('routineDynamicList');
-    var count = document.getElementById('routineExtraCount');
-    if (!wrap || !list) return;
+    var list = document.getElementById('routineList');
+    if (!list) return;
+    Array.prototype.slice.call(list.querySelectorAll('[data-routine-db-id]')).forEach(function (item) {
+      item.remove();
+    });
     var rows = goalDbForGoal('routine').filter(function (row) { return String(row.title || '').trim(); });
-    if (!rows.length) {
-      wrap.hidden = true;
-      list.innerHTML = '';
-      if (count) count.textContent = '';
-      return;
+    if (rows.length) {
+      list.insertAdjacentHTML('beforeend', rows.map(function (row) {
+        var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
+        var steps = String(row.steps || '').replace(/\s*\r?\n\s*/g, ' · ').trim();
+        var windowText = goalDbWindowLabel(row);
+        return '<li class="routine-item routine-item-dynamic" data-routine-db-id="' + esc(String(row.id || '')) + '" data-routine-weight="' + (Number(row.sort_order) || 0) + '">' +
+          '<div class="routine-row">' +
+          '<span class="routine-dot" aria-hidden="true"></span>' +
+          '<span class="routine-name">' + esc(String(row.title || '')) + '</span>' +
+          (url ? '<a class="routine-cta" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(String(row.action_label || '去完成')) + '</a>' : '') +
+          '</div>' +
+          (steps ? '<p class="routine-dynamic-note">' + esc(steps) + '</p>' : '') +
+          (windowText !== '长期' ? '<span class="routine-window">' + esc(windowText) + '</span>' : '') +
+          '</li>';
+      }).join(''));
     }
-    wrap.hidden = false;
-    if (count) count.textContent = rows.length + ' 条';
-    list.innerHTML = rows.map(function (row) {
-      var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
-      var steps = String(row.steps || '').replace(/\s*\r?\n\s*/g, ' · ').trim();
-      var windowText = goalDbWindowLabel(row);
-      return '<li class="routine-item is-active routine-item-dynamic">' +
-        '<div class="routine-row">' +
-        '<span class="routine-dot" aria-hidden="true"></span>' +
-        '<span class="routine-name">' + esc(String(row.title || '')) + '</span>' +
-        (url ? '<a class="routine-cta" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(String(row.action_label || '去完成')) + '</a>' : '') +
-        '</div>' +
-        (steps ? '<p class="routine-dynamic-note">' + esc(steps) + '</p>' : '') +
-        (windowText !== '长期' ? '<span class="routine-window">' + esc(windowText) + '</span>' : '') +
-        '</li>';
-    }).join('');
+    sortRoutineItems(list);
   }
   function goalRerenderDynamic() {
     if (goalsCache) renderGoals(goalsCache);
