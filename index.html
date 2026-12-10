@@ -3123,6 +3123,7 @@
   body.theme-b .ght-table tbody tr:last-child td { border-bottom: 0; }
   body.theme-b .ght-table tr.is-mark td { background: rgba(141, 150, 162, .13); font-weight: 600; }
   body.theme-b .ght-table td.ght-empty { text-align: center; color: #9a9da2; font-size: 9px; white-space: normal; padding: 12px 8px; }
+  body.theme-b .ght-note { margin: 6px 0 0; color: #9a9da2; font-size: 8.5px; line-height: 1.5; }
 
   /* 数据页 · 综艺：节目切换 / 站内榜 / 第三方指数 */
   .pg-tabs { display: flex; gap: 4px; margin: 0 0 14px; padding: 4px; border-radius: 14px; background: rgba(141, 150, 162, .10); }
@@ -4277,11 +4278,12 @@
         ? '下一场 ' + (heatBj(next.t).getUTCMonth() + 1) + '月' + heatBj(next.t).getUTCDate() + '日 ' + heatClock(next.t) + ' · ' + esc(next.short || '正片')
         : '以官方上线时间为准';
       return '<div class="goal-heat-table">' +
-        '<p class="ght-title">开播热度数据（正片开播后每 10 分钟记录）</p>' +
+        '<p class="ght-title">开播热度数据</p>' +
         '<div class="ght-wrap"><table class="ght-table">' +
         '<thead><tr><th>时间</th><th>热度数值</th><th>较上一次增量</th><th>较开播累计增量</th></tr></thead>' +
         '<tbody><tr><td colspan="4" class="ght-empty">' + nextText + ' 开播后自动生成</td></tr></tbody>' +
         '</table></div>' +
+        '<p class="ght-note">表格每天都展示；仅正片播出日采集并更新文件</p>' +
         '</div>';
     }
     var first = points[0].v;
@@ -4306,6 +4308,7 @@
       '<thead><tr><th>时间</th><th>热度数值</th><th>较上一次增量</th><th>较开播累计增量</th></tr></thead>' +
       '<tbody>' + rows + '</tbody>' +
       '</table></div>' +
+      '<p class="ght-note">每天展示最近一场；仅正片播出日采集并更新文件</p>' +
       '</div>';
   }
   /* 下一场宇宙闪烁请注意2正片（北京时间） */
