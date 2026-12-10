@@ -3228,22 +3228,28 @@
   body.theme-b .goal-hint, body.theme-b .goal-total { margin: 6px 0 0; color: #8b8e93; font-size: 9px; line-height: 1.55; }
   body.theme-b .goal-total { color: #9a9da2; }
   /* 本期任务：正片直达 + 每日清单 */
-  body.theme-b .goal-tasks { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(198, 200, 204, .65); }
-  body.theme-b .goal-tasks-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  body.theme-b .goal-tasks-head h5 { margin: 0; color: #26282c; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
-  body.theme-b .goal-tasks-count { color: #9a9da2; font-size: 10px; font-variant-numeric: tabular-nums; }
+  body.theme-b .goal-tasks {
+    margin-top: 14px; padding: 12px 12px 10px;
+    border: 1px solid rgba(138, 106, 82, .22); border-radius: 12px;
+    background: linear-gradient(180deg, rgba(138, 106, 82, .075), rgba(138, 106, 82, .03));
+  }
+  body.theme-b .goal-tasks-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+  body.theme-b .goal-tasks-head h5 { display: flex; align-items: center; gap: 6px; margin: 0; color: #26282c; font-size: 13.5px; font-weight: 700; letter-spacing: .02em; }
+  body.theme-b .goal-tasks-head h5::before { content: ""; width: 3px; height: 12px; border-radius: 2px; background: #8a6a52; }
+  body.theme-b .goal-tasks-count { padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, .85); color: #6f7277; font-size: 10.5px; font-variant-numeric: tabular-nums; }
   body.theme-b .goal-watch {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    margin: 10px 0 0; padding: 9px 11px; border-radius: 11px;
-    background: #2a2c30; color: #fff;
+    margin: 10px 0 0; padding: 8px 11px; border-radius: 11px;
+    background: rgba(42, 44, 48, .05); color: #4a4e54;
+    border: 1px solid rgba(42, 44, 48, .08);
     font-size: 11.5px; font-weight: 500; line-height: 1.45;
     text-decoration: none;
   }
-  body.theme-b .goal-watch:hover { background: #3b3e42; }
-  body.theme-b .goal-watch-arrow { flex: none; color: #fff; font-size: 9px; opacity: .72; white-space: nowrap; }
+  body.theme-b .goal-watch:hover { background: rgba(42, 44, 48, .09); }
+  body.theme-b .goal-watch-arrow { flex: none; color: inherit; font-size: 9px; opacity: .55; white-space: nowrap; }
   body.theme-b .goal-task-list { list-style: none; margin: 0; padding: 0; }
   body.theme-b .goal-task-empty { margin: 0; color: #9a9da2; font-size: 10.5px; line-height: 1.6; }
-  body.theme-b .goal-task { padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .9); }
+  body.theme-b .goal-task { padding: 8px 0; border-top: 1px solid rgba(138, 106, 82, .14); }
   body.theme-b .goal-task:first-child { border-top: 0; padding-top: 2px; }
   body.theme-b .goal-task-main { display: flex; align-items: center; gap: 8px; }
   body.theme-b .goal-task-check { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; }
@@ -3260,7 +3266,7 @@
     transform: rotate(42deg);
   }
   body.theme-b .goal-task-check input:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
-  body.theme-b .goal-task-text { color: #3c3f43; font-size: 12px; line-height: 1.5; }
+  body.theme-b .goal-task-text { color: #2f3236; font-size: 12.5px; line-height: 1.5; }
   body.theme-b .goal-task-text.is-bold { font-weight: 700; }
   body.theme-b .goal-task-text.is-red { color: #b23a3a; }
   body.theme-b .goal-task-check.is-static { cursor: default; }
@@ -3845,7 +3851,6 @@
         <div class="hero-moon-img"><img src="./assets/moon.jpg" alt="" /></div>
       </div>
     </div>
-    <p class="lede">行程、来信、打卡与外务，按日历整理。</p>
   </header>
 
   <main class="views">
@@ -3902,7 +3907,6 @@
         <div class="section-head">
           <div>
             <h2 id="cal-title">行程日历</h2>
-            <p class="section-sub">点日期展开当天</p>
           </div>
         </div>
 
@@ -4024,7 +4028,6 @@
           <div class="section-head section-head-sm">
             <div>
               <h3 id="accountsTitle">官组账号</h3>
-              <p class="section-sub">点击直达对应微博官号</p>
             </div>
           </div>
           <div class="account-list">
@@ -4065,7 +4068,6 @@
           <div class="section-head section-head-sm">
             <div>
               <h3 id="lywTodayTitle">刘耀文 · 今日关注</h3>
-              <p class="section-sub">只保留命中「刘耀文」的词条</p>
             </div>
           </div>
           <div class="lyw-hot-grid" id="lywHotGrid">
@@ -4099,7 +4101,6 @@
           <div class="section-head section-head-sm">
             <div>
               <h3 id="hotriseTitle">实时上升热点</h3>
-              <p class="section-sub">命中「刘耀文」的热点</p>
             </div>
             <span class="tag" id="hotriseTag">读取中</span>
           </div>
@@ -6081,8 +6082,8 @@
     var list = tasks.length
       ? '<ul class="goal-task-list">' + items + '</ul>'
       : '<p class="goal-task-empty">任务还在整理，先看看最新内容。</p>';
-    return '<section class="goal-tasks" aria-label="可以做的任务">' +
-      '<div class="goal-tasks-head"><h5>可以做的任务</h5>' + count + '</div>' +
+    return '<section class="goal-tasks" aria-label="需要完成的任务">' +
+      '<div class="goal-tasks-head"><h5>需要完成的任务</h5>' + count + '</div>' +
       list +
       '</section>';
   }
