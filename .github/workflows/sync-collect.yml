@@ -48,7 +48,7 @@ jobs:
       - name: Commit changed data
         if: always()
         run: |
-          files="weibo.json hotsearch.json rising-hot.json douyin-hot.json iqiyi-metrics.json mango-metrics.json iqiyi-rank.json maoyan-heat.json third-party.json antiblack.json topic-plays.json ys2-broadcast-heat.json music-platforms.json daily-record.json daily-record-ys2.csv daily-record-ssbx.csv"
+          files="weibo.json hotsearch.json rising-hot.json douyin-hot.json iqiyi-metrics.json mango-metrics.json iqiyi-rank.json maoyan-heat.json maoyan-variety.json selected-hotsearch.json third-party.json antiblack.json topic-plays.json ys2-broadcast-heat.json music-platforms.json daily-record.json daily-record-ys2.csv daily-record-ssbx.csv"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- $files

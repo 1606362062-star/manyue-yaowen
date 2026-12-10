@@ -2738,6 +2738,10 @@
     font-size: 9.5px;
     text-decoration: none;
   }
+  body.theme-b .selected-hot-card .lyw-hot-body { align-items: flex-start; }
+  body.theme-b .selected-hot-card .lyw-empty-value { font-size: 26px; }
+  body.theme-b .selected-hot-card .lyw-card-detail + .lyw-card-detail { margin-top: -2px; }
+  body.theme-b .selected-hot-card .lyw-hot-heat { max-width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   body.theme-b .lyw-subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
   body.theme-b .lyw-subhead h4 { margin: 0; font-size: 12.5px; letter-spacing: .05em; color: #2d2f33; }
   body.theme-b .lyw-subhead span { font-size: 9.5px; color: #8b8e93; }
@@ -4106,6 +4110,39 @@
               <p class="tb-delta is-flat" data-role="delta">—</p>
             </div>
           </div>
+        </section>
+
+        <section class="lyw-today selected-hot" id="selectedHot" aria-labelledby="selectedHotTitle">
+          <div class="section-head section-head-sm">
+            <div>
+              <h3 id="selectedHotTitle">精选热搜</h3>
+              <p class="section-sub">声生不息 · 天涯共此时 / 宇宙闪烁请注意2 · 公开在榜词条 + 猫眼综艺榜</p>
+            </div>
+            <span class="tag" id="selectedHotTag">读取中</span>
+          </div>
+          <div class="lyw-hot-grid">
+            <article class="card lyw-card selected-hot-card" data-show-card="shengsheng">
+              <div class="lyw-card-top">
+                <span class="lyw-card-title">声生不息 · 天涯共此时</span>
+                <span class="lyw-card-date" data-show-role="date">—</span>
+              </div>
+              <div class="lyw-hot-body" data-show-role="body"><span class="lyw-empty-value">-</span></div>
+              <p class="lyw-card-detail" data-show-role="maoyan">猫眼读取中…</p>
+              <p class="lyw-card-detail" data-show-role="summary">—</p>
+              <a class="lyw-card-source" data-show-role="source" href="https://weibo.com/u/5585973943" target="_blank" rel="noopener">猫眼专业版 · 综艺榜 ↗</a>
+            </article>
+            <article class="card lyw-card selected-hot-card" data-show-card="yushan2">
+              <div class="lyw-card-top">
+                <span class="lyw-card-title">宇宙闪烁请注意2</span>
+                <span class="lyw-card-date" data-show-role="date">—</span>
+              </div>
+              <div class="lyw-hot-body" data-show-role="body"><span class="lyw-empty-value">-</span></div>
+              <p class="lyw-card-detail" data-show-role="maoyan">猫眼读取中…</p>
+              <p class="lyw-card-detail" data-show-role="summary">—</p>
+              <a class="lyw-card-source" data-show-role="source" href="https://weibo.com/u/5585973943" target="_blank" rel="noopener">猫眼专业版 · 综艺榜 ↗</a>
+            </article>
+          </div>
+          <p class="fine" id="selectedHotNote">只收两档综艺相关的公开在榜词条与猫眼综艺热度；未命中/未上榜显示「-」，不列全站热搜。</p>
         </section>
 
         <section class="hotrise" id="hotrise" aria-labelledby="hotriseTitle" hidden>
@@ -8505,6 +8542,134 @@
       .catch(function () {});
   }
 
+  /* ---------- 精选热搜：两档综艺 + 猫眼综艺榜 ---------- */
+  var SELECTED_HOT_URL = './selected-hotsearch.json';
+
+  function selectedHotShortDate(value) {
+    var s = String(value || '');
+    return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(5, 10) : '—';
+  }
+
+  function renderSelectedHotShow(show) {
+    var card = document.querySelector('[data-show-card="' + show.id + '"]');
+    if (!card) return;
+    var hot = Array.isArray(show.hot) ? show.hot : [];
+    var maoyan = show.maoyan || {};
+    var dateEl = card.querySelector('[data-show-role="date"]');
+    var bodyEl = card.querySelector('[data-show-role="body"]');
+    var maoyanEl = card.querySelector('[data-show-role="maoyan"]');
+    var summaryEl = card.querySelector('[data-show-role="summary"]');
+    var sourceEl = card.querySelector('[data-show-role="source"]');
+
+    var dates = [];
+    if (maoyan.date) dates.push(String(maoyan.date));
+    hot.forEach(function (item) { if (item.date) dates.push(String(item.date)); });
+    dates.sort();
+    if (dateEl) dateEl.textContent = dates.length ? selectedHotShortDate(dates[dates.length - 1]) : '—';
+
+    if (bodyEl) {
+      bodyEl.innerHTML = '';
+      if (hot.length) {
+        var ul = document.createElement('ul');
+        ul.className = 'lyw-hot-list';
+        hot.slice(0, 3).forEach(function (item) {
+          var li = document.createElement('li');
+          li.className = 'lyw-hot-item';
+          var rank = document.createElement('span');
+          rank.className = 'lyw-hot-rank';
+          rank.textContent = item.rank ? '#' + item.rank : '-';
+          var word = document.createElement('span');
+          word.className = 'lyw-hot-word';
+          word.textContent = item.word || '-';
+          word.title = item.word || '';
+          var meta = document.createElement('span');
+          meta.className = 'lyw-hot-heat';
+          meta.textContent = (item.platform_name || '') + (item.hot ? ' · ' + lywHeat(item.hot) : '');
+          li.appendChild(rank);
+          li.appendChild(word);
+          li.appendChild(meta);
+          ul.appendChild(li);
+        });
+        bodyEl.appendChild(ul);
+      } else {
+        var empty = document.createElement('span');
+        empty.className = 'lyw-empty-value';
+        empty.textContent = '-';
+        bodyEl.appendChild(empty);
+      }
+    }
+
+    if (maoyanEl) {
+      var line;
+      if (maoyan.status === 'ok' || maoyan.status === 'stale') {
+        line = '猫眼 ' + selectedHotShortDate(maoyan.date) +
+          (maoyan.rank ? ' · 第 ' + maoyan.rank : '') +
+          (maoyan.heat ? ' · 热度 ' + maoyan.heat : '') +
+          (maoyan.status === 'stale' ? '（沿用上次）' : '');
+      } else if (maoyan.status === 'unlisted') {
+        line = selectedHotShortDate(maoyan.date) + ' 未进猫眼综艺 TOP10';
+        if (maoyan.last_listed) {
+          line += ' · 上次 ' + selectedHotShortDate(maoyan.last_listed.date) + ' 第 ' + maoyan.last_listed.rank;
+        }
+      } else {
+        line = '猫眼暂不可用';
+      }
+      maoyanEl.textContent = line;
+    }
+
+    if (summaryEl) summaryEl.textContent = show.summary || '';
+    if (sourceEl) {
+      if (maoyan.source_url) sourceEl.href = maoyan.source_url;
+      sourceEl.textContent = '猫眼专业版 · 综艺榜 ↗';
+    }
+  }
+
+  function renderSelectedHot(data) {
+    var shows = Array.isArray(data && data.shows) ? data.shows : [];
+    if (!shows.length) throw new Error('selected hot empty');
+    shows.forEach(renderSelectedHotShow);
+    var tag = document.getElementById('selectedHotTag');
+    var hasListed = shows.some(function (show) {
+      return show.maoyan && (show.maoyan.status === 'ok' || show.maoyan.status === 'stale');
+    });
+    var hasHot = shows.some(function (show) { return show.hot && show.hot.length; });
+    if (tag) {
+      tag.className = 'tag' + (hasListed || hasHot ? ' tag-real' : '');
+      tag.textContent = hasHot ? '有在榜' : (hasListed ? '猫眼有排名' : '暂无在榜');
+    }
+    var note = document.getElementById('selectedHotNote');
+    if (note) note.textContent = (data.meta && data.meta.note) || '只收两档综艺相关的公开在榜词条与猫眼综艺热度；未命中/未上榜显示「-」。';
+  }
+
+  function renderSelectedHotUnavailable() {
+    var tag = document.getElementById('selectedHotTag');
+    if (tag) {
+      tag.className = 'tag';
+      tag.textContent = '暂不可用';
+    }
+    var note = document.getElementById('selectedHotNote');
+    if (note) note.textContent = '精选热搜暂不可用；保留「-」，其他板块不受影响。';
+  }
+
+  function loadSelectedHot() {
+    if (!window.fetch || location.protocol === 'file:') {
+      renderSelectedHotUnavailable();
+      return Promise.resolve();
+    }
+    return fetch(bustUrl(SELECTED_HOT_URL), { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('selected hot unavailable');
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.shows)) throw new Error('selected hot malformed');
+        renderSelectedHot(data);
+      })
+      .catch(function () {
+        renderSelectedHotUnavailable();
+      });
+  }
+
   /* ---------- 实时上升热点：关键词命中才显示 ---------- */
   var HOTSEARCH_URL = './hotsearch.json';
   var DOUYIN_HOT_URL = './douyin-hot.json';
@@ -9978,6 +10143,7 @@
   loadLywMetrics();
   loadTopics();
   loadMusic();
+  loadSelectedHot();
   loadHotrise();
   loadIqiyiRank();
   loadYsFocus();

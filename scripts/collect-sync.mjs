@@ -59,8 +59,9 @@ const suiteDue = FORCE || ageMin('weibo.json', ['meta.checked_at']) > 25;
 const topicDue = FORCE || ageMin('topic-plays.json', ['meta.last_ok_at', 'meta.updated_at']) > 50;
 const musicDue = FORCE || (hour >= 20 && ageMin('music-platforms.json', ['meta.updated_at']) > 23 * 60);
 const dailyDue = FORCE || (hour >= 19 && ageMin('daily-record.json', ['updatedAt']) > 23 * 60);
+const maoyanVarietyDue = FORCE || ageMin('maoyan-variety.json', ['meta.checked_at']) > 6 * 60;
 
-console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue);
+console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue);
 
 // 每次都跑：热度（脚本内部 8 分钟去重）、正片热度（脚本自身识别播出窗口）。
 run('heat', 'scripts/iqiyi-heat.mjs', [], 120);
@@ -79,6 +80,8 @@ if (suiteDue) {
   run('antiblack', 'scripts/antiblack-snapshot.mjs', [], 120);
 }
 
+if (maoyanVarietyDue) run('maoyan-variety', 'scripts/maoyan-variety-snapshot.mjs', [], 180);
+run('selected-hot', 'scripts/selected-hotsearch.mjs', [], 60);
 if (topicDue) run('topic-plays', 'scripts/topic-plays-snapshot.mjs', [], 240);
 if (musicDue) run('music', 'scripts/music-platforms.mjs', ['--verbose'], 600);
 if (dailyDue) run('daily-record', 'scripts/daily-record.mjs', [], 240);
