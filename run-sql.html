@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>任务火花 · 执行 SQL</title>
+<title>任务功能 · 执行 SQL</title>
 <style>
   :root {
     --bg: #f7f5f2;
@@ -191,8 +191,8 @@
 <body>
 <main>
   <p class="kicker">满月陪耀文 · 维护页</p>
-  <h1>执行「任务火花」SQL</h1>
-  <p class="lead">只需在 Supabase 执行一次。执行后回到站点刷新，任务旁边就会按完成人数出现小 / 中 / 大火花。</p>
+  <h1>执行「任务功能」SQL</h1>
+  <p class="lead">一次执行完火花和「重置日期范围」两组改动。执行后回到站点刷新即可。</p>
 
   <section class="card" aria-labelledby="howto">
     <ol class="steps" id="howto">
@@ -225,7 +225,17 @@
   </p>
 </main>
 
-<textarea id="sqlSource" hidden>-- 满月陪耀文 · 任务火花（完成人数 → 花朵标识）
+<textarea id="sqlSource" hidden>-- 满月陪耀文 · 任务重置日期范围
+-- 幂等，可重复执行。
+
+alter table public.goal_tasks
+  add column if not exists reset_start date,
+  add column if not exists reset_end date;
+
+comment on column public.goal_tasks.reset_start is '每日重置开始日期（含），为空表示不启用重置范围';
+comment on column public.goal_tasks.reset_end is '每日重置结束日期（含），为空表示不启用重置范围';
+
+-- 满月陪耀文 · 任务火花（完成人数 → 花朵标识）
 -- 在 Supabase SQL Editor 中执行；本文件幂等，可重复执行。
 --
 -- 设计说明：

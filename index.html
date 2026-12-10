@@ -3434,6 +3434,14 @@
     border-radius: 12px; background: rgba(255, 255, 255, .82);
   }
   body.theme-b .goal-admin-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  body.theme-b .goal-admin-date-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  body.theme-b .goal-admin-date-grid label { min-width: 0; }
+  body.theme-b .goal-admin .anti-form input[type="date"],
+  body.theme-b .goal-admin .anti-form input[type="datetime-local"] { min-width: 0; max-width: 100%; font-size: 12.5px; }
+  body.theme-b .goal-admin-field-note { margin: -3px 0 1px; color: #8b8e93; font-size: 10px; line-height: 1.6; }
+  @media (max-width: 520px) {
+    body.theme-b .goal-admin-date-grid { grid-template-columns: minmax(0, 1fr); }
+  }
   body.theme-b .goal-admin .anti-form select {
     width: 100%; padding: 8px 9px; border: 1px solid rgba(198, 200, 204, .9);
     border-radius: 9px; background: #fff; color: #2a2c30;
@@ -4714,10 +4722,15 @@
           <div class="goal-admin-thumbs" id="goalTaskThumbs"></div>
           <p class="goal-admin-tutorial-note">保存时自动上传；图片会按顺序显示在「查看教程」里。</p>
         </div>
-        <div class="goal-admin-grid">
+        <div class="goal-admin-date-grid">
           <label>开始时间<input type="datetime-local" id="goalTaskStart" /></label>
           <label>结束时间<input type="datetime-local" id="goalTaskEnd" /></label>
         </div>
+        <div class="goal-admin-date-grid">
+          <label>重置开始日期（选填）<input type="date" id="goalTaskResetStart" /></label>
+          <label>重置结束日期（选填）<input type="date" id="goalTaskResetEnd" /></label>
+        </div>
+        <p class="goal-admin-field-note">「重置日期范围」：在这段日期内，每天打开都会恢复为未打卡；范围之外打勾会保留。留空则和现在一样每天重置。</p>
         <div class="goal-admin-grid">
           <label class="goal-admin-check"><input type="checkbox" id="goalTaskBold" /> 标题加粗</label>
           <label class="goal-admin-check"><input type="checkbox" id="goalTaskRed" /> 标题标红</label>
@@ -4880,7 +4893,7 @@
           if (seen[key]) return;
           seen[key] = 1;
           statTotal += 1;
-          if (map[key]) statDone += 1;
+          if (goalTaskChecked(map[key], task.resetStart, task.resetEnd)) statDone += 1;
         });
         if (Array.isArray(goalDbRows)) {
           goalDbRows.forEach(function (row) {
@@ -4891,7 +4904,7 @@
             if (seen[key]) return;
             seen[key] = 1;
             statTotal += 1;
-            if (map[key]) statDone += 1;
+            if (goalTaskChecked(map[key], row.reset_start, row.reset_end)) statDone += 1;
           });
         }
       });
@@ -4963,13 +4976,37 @@
   /* ---------- 今日未完成 ---------- */
   var ROUTINE_TASK_KEY = 'manyue.routine.tasks.v1';
   var ROUTINE_TASK_DAY_KEY = ROUTINE_TASK_KEY + '.date';
+  function routineTodayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function routineCheckChecked(item, key, map) {
+    var entry = map[key];
+    if (!entry) return false;
+    var day = entry && typeof entry === 'object' ? String(entry.d || '') : '';
+    var start = item.getAttribute('data-reset-start') || '';
+    var end = item.getAttribute('data-reset-end') || '';
+    var today = routineTodayKey();
+    if (!start && !end) return day === today;
+    var inRange = (!start || today >= start) && (!end || today <= end);
+    return inRange ? day === today : true;
+  }
   function loadRoutineChecks() {
     try {
       var map = JSON.parse(localStorage.getItem(ROUTINE_TASK_KEY) || '{}') || {};
-      if (localStorage.getItem(ROUTINE_TASK_DAY_KEY) !== todayKey) {
-        map = {};
-        localStorage.setItem(ROUTINE_TASK_KEY, '{}');
-        localStorage.setItem(ROUTINE_TASK_DAY_KEY, todayKey);
+      var storedDay = localStorage.getItem(ROUTINE_TASK_DAY_KEY) || routineTodayKey();
+      var changed = false;
+      Object.keys(map).forEach(function (key) {
+        if (map[key] === 1 || map[key] === true) {
+          map[key] = { d: storedDay };
+          changed = true;
+        }
+      });
+      if (localStorage.getItem(ROUTINE_TASK_DAY_KEY) !== routineTodayKey()) {
+        localStorage.setItem(ROUTINE_TASK_DAY_KEY, routineTodayKey());
+      }
+      if (changed) {
+        try { localStorage.setItem(ROUTINE_TASK_KEY, JSON.stringify(map)); } catch (e) {}
       }
       return map;
     } catch (e) { return {}; }
@@ -4987,7 +5024,7 @@
         var key = goalTaskKey(goal, task.id);
         if (seen[key]) return;
         seen[key] = 1;
-        if (!map[key]) out.push({ label: String(task.label), group: group });
+        if (!goalTaskChecked(map[key], task.resetStart, task.resetEnd)) out.push({ label: String(task.label), group: group });
       });
       (Array.isArray(goalDbRows) ? goalDbRows : []).forEach(function (row) {
         if (!row || row.goal_id !== goal.id || !row.title) return;
@@ -4995,7 +5032,7 @@
         var key = goalTaskKey(goal, 'db:' + row.id);
         if (seen[key]) return;
         seen[key] = 1;
-        if (!map[key]) out.push({ label: String(row.title), group: group });
+        if (!goalTaskChecked(map[key], row.reset_start, row.reset_end)) out.push({ label: String(row.title), group: group });
       });
     });
     var routineMap = loadRoutineChecks();
@@ -5003,7 +5040,7 @@
       var dot = item.querySelector('[data-routine-check]');
       var nameEl = item.querySelector('.routine-name');
       if (!dot || !nameEl) return;
-      if (routineMap[dot.getAttribute('data-routine-check')]) return;
+      if (routineCheckChecked(item, dot.getAttribute('data-routine-check'), routineMap)) return;
       var label = String(nameEl.textContent || '').trim();
       if (!label) return;
       out.push({ label: label, group: '常规任务' });
@@ -6146,13 +6183,40 @@
   }
   var GOAL_TASK_KEY = 'manyue.goal.tasks.v1';
   var GOAL_TASK_DAY_KEY = GOAL_TASK_KEY + '.date';
+  function goalTodayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function goalTaskEntryDay(entry) {
+    if (!entry || entry === 1 || entry === true) return '';
+    return String(entry.d || '');
+  }
+  function goalTaskChecked(entry, resetStart, resetEnd) {
+    if (!entry) return false;
+    var day = goalTaskEntryDay(entry);
+    var start = String(resetStart || '');
+    var end = String(resetEnd || '');
+    var today = goalTodayKey();
+    if (!start && !end) return day === today;
+    var inRange = (!start || today >= start) && (!end || today <= end);
+    return inRange ? day === today : true;
+  }
   function loadGoalTasks() {
     try {
       var map = JSON.parse(localStorage.getItem(GOAL_TASK_KEY) || '{}') || {};
-      if (localStorage.getItem(GOAL_TASK_DAY_KEY) !== todayKey) {
-        map = {};
-        localStorage.setItem(GOAL_TASK_KEY, '{}');
-        localStorage.setItem(GOAL_TASK_DAY_KEY, todayKey);
+      var storedDay = localStorage.getItem(GOAL_TASK_DAY_KEY) || goalTodayKey();
+      var changed = false;
+      Object.keys(map).forEach(function (key) {
+        if (map[key] === 1 || map[key] === true) {
+          map[key] = { d: storedDay };
+          changed = true;
+        }
+      });
+      if (localStorage.getItem(GOAL_TASK_DAY_KEY) !== goalTodayKey()) {
+        localStorage.setItem(GOAL_TASK_DAY_KEY, goalTodayKey());
+      }
+      if (changed) {
+        try { localStorage.setItem(GOAL_TASK_KEY, JSON.stringify(map)); } catch (e) {}
       }
       return map;
     } catch (e) { return {}; }
@@ -6219,6 +6283,8 @@
       bold: row.is_bold === true,
       red: row.is_red === true,
       checkin: row.is_checkin !== false,
+      resetStart: String(row.reset_start || ''),
+      resetEnd: String(row.reset_end || ''),
       badge: goalDbWindowLabel(row) === '长期' ? '' : '限时',
       badgeTitle: goalDbWindowLabel(row) === '长期' ? '' : goalDbWindowLabel(row)
     };
@@ -6308,7 +6374,7 @@
     var items = tasks.map(function (task) {
       var key = goalTaskKey(goal, task.id);
       var checkin = task.checkin !== false;
-      var checked = checkin && !!map[key];
+      var checked = checkin && goalTaskChecked(map[key], task.resetStart, task.resetEnd);
       if (checkin) {
         checkinTotal++;
         if (checked) done++;
@@ -6492,7 +6558,7 @@
       box.addEventListener('change', function () {
         var map = loadGoalTasks();
         var key = box.getAttribute('data-goal-key');
-        if (box.checked) map[key] = 1;
+        if (box.checked) map[key] = { d: goalTodayKey() };
         else delete map[key];
         saveGoalTasks(map);
         if (box.checked) {
@@ -6549,7 +6615,7 @@
         var windowText = goalDbWindowLabel(row);
         var images = goalTaskImages(row.images);
         var tutorialName = String(row.title || '任务') + ' · 教程';
-        return '<li class="routine-item routine-item-dynamic" data-routine-db-id="' + esc(String(row.id || '')) + '" data-routine-weight="' + (Number(row.sort_order) || 0) + '">' +
+        return '<li class="routine-item routine-item-dynamic" data-routine-db-id="' + esc(String(row.id || '')) + '" data-routine-weight="' + (Number(row.sort_order) || 0) + '" data-reset-start="' + esc(String(row.reset_start || '')) + '" data-reset-end="' + esc(String(row.reset_end || '')) + '">' +
           '<div class="routine-row">' +
           (row.is_checkin === false
             ? '<span class="routine-dot is-static" aria-hidden="true"></span>'
@@ -10056,10 +10122,16 @@
       var state = goalAdminState(row);
       var id = String(row.id || '');
       var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
+      var resetRange = '';
+      if (row.reset_start || row.reset_end) {
+        var rs = row.reset_start ? String(row.reset_start).slice(5).replace('-', '/') : '';
+        var re = row.reset_end ? String(row.reset_end).slice(5).replace('-', '/') : '';
+        resetRange = rs && re ? ' · 重置 ' + rs + '–' + re : (rs ? ' · 重置 ' + rs + ' 起' : ' · 重置至 ' + re);
+      }
       var meta = (GOAL_GOAL_LABELS[row.goal_id] || row.goal_id || '未分组') +
         ' · 排序 ' + (Number(row.sort_order) || 0) + ' · ' + goalDbWindowLabel(row) +
         (row.is_bold === true ? ' · 加粗' : '') + (row.is_red === true ? ' · 标红' : '') +
-        (row.is_checkin === false ? ' · 不打卡' : '') +
+        (row.is_checkin === false ? ' · 不打卡' : '') + resetRange +
         (goalTaskImages(row.images).length ? ' · 教程 ' + goalTaskImages(row.images).length + ' 张' : '');
       return '<article class="goal-admin-item' + (row.active === false ? ' is-off' : '') + '" data-goal-row="' + esc(id) + '">' +
         '<div class="goal-admin-item-top"><strong>' + esc(String(row.title || '未命名任务')) +
@@ -10138,6 +10210,8 @@
     if (goalAdminEl('goalTaskSteps')) goalAdminEl('goalTaskSteps').value = row.steps || '';
     if (goalAdminEl('goalTaskStart')) goalAdminEl('goalTaskStart').value = antiLocalValue(row.starts_at);
     if (goalAdminEl('goalTaskEnd')) goalAdminEl('goalTaskEnd').value = antiLocalValue(row.ends_at);
+    if (goalAdminEl('goalTaskResetStart')) goalAdminEl('goalTaskResetStart').value = row.reset_start || '';
+    if (goalAdminEl('goalTaskResetEnd')) goalAdminEl('goalTaskResetEnd').value = row.reset_end || '';
     if (goalAdminEl('goalTaskSort')) goalAdminEl('goalTaskSort').value = String(Number(row.sort_order) || 0);
     if (goalAdminEl('goalTaskActive')) goalAdminEl('goalTaskActive').checked = row.active !== false;
     if (goalAdminEl('goalTaskCheckin')) goalAdminEl('goalTaskCheckin').checked = row.is_checkin !== false;
@@ -10376,6 +10450,10 @@
         if (start && isNaN(start.getTime())) { goalAdminStatus('开始时间格式不对。', 'err'); return; }
         if (end && isNaN(end.getTime())) { goalAdminStatus('结束时间格式不对。', 'err'); return; }
         if (start && end && end <= start) { goalAdminStatus('结束时间要晚于开始时间。', 'err'); return; }
+        var resetStartValue = String((goalAdminEl('goalTaskResetStart') || {}).value || '');
+        var resetEndValue = String((goalAdminEl('goalTaskResetEnd') || {}).value || '');
+        if ((resetStartValue && !resetEndValue) || (!resetStartValue && resetEndValue)) { goalAdminStatus('重置日期范围要开始和结束一起填。', 'err'); return; }
+        if (resetStartValue && resetEndValue && resetEndValue < resetStartValue) { goalAdminStatus('重置结束日期不能早于开始日期。', 'err'); return; }
         var wantTutorial = !!(goalAdminEl('goalTaskTutorial') || {}).checked;
         if (wantTutorial && !goalEditImages.length) { goalAdminStatus('勾选了「查看教程」，但还没有选择教程图片。', 'err'); return; }
         var btn = goalAdminEl('goalTaskSubmitBtn');
@@ -10390,6 +10468,8 @@
           steps: steps || null,
           starts_at: start ? start.toISOString() : null,
           ends_at: end ? end.toISOString() : null,
+          reset_start: resetStartValue || null,
+          reset_end: resetEndValue || null,
           sort_order: Number((goalAdminEl('goalTaskSort') || {}).value) || 0,
           active: !!(goalAdminEl('goalTaskActive') || {}).checked,
           updated_at: new Date().toISOString()
@@ -10402,6 +10482,7 @@
         var checkinDropped = false;
         var styleDropped = false;
         var imagesDropped = false;
+        var resetDropped = false;
         function sendTask(body) {
           return fetch(endpoint, {
             method: isEdit ? 'PATCH' : 'POST',
@@ -10425,12 +10506,13 @@
             var match = message.match(/Could not find the '([a-z0-9_]+)' column/i);
             var field = match ? match[1] : '';
             if (!field || !(field in body)) {
-              field = ['images', 'is_checkin', 'is_red', 'is_bold'].filter(function (name) { return name in body; })[0] || '';
+              field = ['images', 'is_checkin', 'is_red', 'is_bold', 'reset_start', 'reset_end'].filter(function (name) { return name in body; })[0] || '';
             }
-            if (!field || depth > 4) throw error;
+            if (!field || depth > 8) throw error;
             if (field === 'images') imagesDropped = true;
             else if (field === 'is_checkin') checkinDropped = true;
             else if (field === 'is_bold' || field === 'is_red') styleDropped = true;
+            else if (field === 'reset_start' || field === 'reset_end') resetDropped = true;
             var next = Object.assign({}, body);
             delete next[field];
             return sendWithColumnFallback(next, depth + 1);
@@ -10446,6 +10528,7 @@
           if (styleDropped) notes.push('加粗/标红需先执行最新迁移 SQL');
           if (checkinDropped) notes.push('可打卡设置需先执行最新迁移 SQL');
           if (imagesDropped) notes.push('教程图片需先执行最新迁移 SQL');
+          if (resetDropped) notes.push('重置日期范围需先执行最新迁移 SQL');
           var note = notes.length ? '；' + notes.join('；') : '';
           goalAdminStatus((isEdit ? '修改已保存，前台已刷新' : '任务已发布，前台已刷新') + note + '。', 'ok');
           return loadGoalDbTasks();
@@ -10545,14 +10628,34 @@
     var d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
+  function entryDay(entry) {
+    if (!entry || entry === 1 || entry === true) return '';
+    return String(entry.d || '');
+  }
+  function isChecked(item, key, map) {
+    var entry = map[key];
+    if (!entry) return false;
+    var day = entryDay(entry);
+    var start = item.getAttribute('data-reset-start') || '';
+    var end = item.getAttribute('data-reset-end') || '';
+    var today = todayStamp();
+    if (!start && !end) return day === today;
+    var inRange = (!start || today >= start) && (!end || today <= end);
+    return inRange ? day === today : true;
+  }
   function load() {
     try {
       var map = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
-      if (localStorage.getItem(DAY_KEY) !== todayStamp()) {
-        map = {};
-        localStorage.setItem(KEY, '{}');
-        localStorage.setItem(DAY_KEY, todayStamp());
-      }
+      var storedDay = localStorage.getItem(DAY_KEY) || todayStamp();
+      var changed = false;
+      Object.keys(map).forEach(function (key) {
+        if (map[key] === 1 || map[key] === true) {
+          map[key] = { d: storedDay };
+          changed = true;
+        }
+      });
+      if (localStorage.getItem(DAY_KEY) !== todayStamp()) localStorage.setItem(DAY_KEY, todayStamp());
+      if (changed) save(map);
       return map;
     } catch (e) { return {}; }
   }
@@ -10564,7 +10667,7 @@
     Array.prototype.forEach.call(list.querySelectorAll('.routine-item'), function (item) {
       var btn = item.querySelector('[data-routine-check]');
       if (!btn) return;
-      var on = !!map[btn.getAttribute('data-routine-check')];
+      var on = isChecked(item, btn.getAttribute('data-routine-check'), map);
       item.classList.toggle('is-done', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
@@ -10580,12 +10683,13 @@
     event.preventDefault();
     var key = btn.getAttribute('data-routine-check');
     var map = load();
-    if (map[key]) delete map[key];
-    else map[key] = 1;
+    var on = isChecked(item, key, map);
+    if (on) delete map[key];
+    else map[key] = { d: todayStamp() };
     save(map);
     sync();
     try {
-      document.dispatchEvent(new CustomEvent('manyue:task-checkin', { detail: { key: key, on: !!map[key] } }));
+      document.dispatchEvent(new CustomEvent('manyue:task-checkin', { detail: { key: key, on: !on } }));
     } catch (e) {}
   });
   new MutationObserver(sync).observe(list, { childList: true, subtree: true });
