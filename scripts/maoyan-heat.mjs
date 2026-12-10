@@ -10,7 +10,8 @@
  * 输出 maoyan-heat.json：
  *   meta  + list（前 10）+ programs（两个节目的命中情况）
  *
- * 找不到 Chrome 或抓取失败时保留旧文件，退出码 0（工作流 continue-on-error）。
+ * 找不到 Chrome 或抓取失败时重试一次；仍失败则保留旧文件，退出码 0
+ * （工作流 continue-on-error），页面以旧采样时间标注延迟。
  *
  * 用法：
  *   node scripts/maoyan-heat.mjs --verbose
@@ -219,8 +220,22 @@ function hm(ms) {
   return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
 }
 
+async function captureWithRetry() {
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      return await capture();
+    } catch (err) {
+      lastErr = err;
+      log('capture attempt', attempt, 'failed:', err && err.message ? err.message : err);
+      if (attempt < 2) await sleep(5000);
+    }
+  }
+  throw lastErr;
+}
+
 async function main() {
-  const json = await capture();
+  const json = await captureWithRetry();
   const list = slimList(json);
   if (list.length < 5) throw new Error('parsed too few rows: ' + list.length);
 

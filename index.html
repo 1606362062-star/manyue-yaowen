@@ -3506,7 +3506,9 @@
   .tp-name i { margin-left: 6px; color: #8b8e93; font-size: 9px; font-style: normal; }
   .tp-value { flex: none; color: #2a2c30; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .tp-value.is-empty { color: #b0b3b8; font-weight: 400; }
-  .tp-date { flex: none; min-width: 34px; text-align: right; color: #9a9da2; font-size: 8.5px; font-variant-numeric: tabular-nums; }
+  .tp-date { flex: none; min-width: 34px; text-align: right; color: #9a9da2; font-size: 8.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tp-date.is-stale { color: #8b6262; }
+  .tp-lag { flex: none; padding: 1px 5px; border-radius: 6px; color: #8b6262; font-size: 8.5px; line-height: 1.4; background: rgba(180, 130, 130, .1); border: 1px solid rgba(180, 130, 130, .35); white-space: nowrap; }
   .tp-empty { margin: 8px 0 2px; color: #9a9da2; font-size: 10px; line-height: 1.6; }
   /* 每日记录表 */
   body.theme-b .record-card { padding: 5px 3px; background: #fff; }
@@ -7196,10 +7198,20 @@
     list.innerHTML = items.map(function (row) {
       var value = tpValue(row);
       var date = String(row.date || '').slice(5, 10);
+      var stamp = '';
+      var lag = false;
+      if (row.key === 'maoyan' && row.date && row.time) {
+        var ts = Date.parse(String(row.date) + 'T' + String(row.time) + ':00+08:00');
+        if (isFinite(ts)) {
+          stamp = String(row.date).slice(5, 10) + ' ' + String(row.time);
+          lag = Date.now() - ts > 90 * 60 * 1000;
+        }
+      }
       return '<a class="tp-row" href="' + esc(row.url || '#') + '" target="_blank" rel="noopener">' +
         '<span class="tp-name">' + esc(row.source || '') + '<i>' + esc(row.board || '') + '</i></span>' +
         '<span class="tp-value' + (value ? '' : ' is-empty') + '">' + (value ? esc(value) : '未上榜') + '</span>' +
-        '<span class="tp-date">' + esc(date) + '</span>' +
+        (lag ? '<span class="tp-lag" title="该来源已超过 90 分钟未成功采集，页面保留上一次数据">数据延迟</span>' : '') +
+        '<span class="tp-date' + (lag ? ' is-stale' : '') + '"' + (stamp ? ' title="最近一次成功采集：' + esc(stamp) + '（北京时间）"' : '') + '>' + esc(stamp || date) + '</span>' +
       '</a>';
     }).join('');
     if (tag) tag.textContent = '';
@@ -7440,6 +7452,7 @@
     var rating = ratingKey ? ratings[ratingKey] : null;
 
     var metrics = data.lyw && Array.isArray(data.lyw.metrics) ? data.lyw.metrics : [];
+    var lywMeta = data.lyw && data.lyw.meta ? data.lyw.meta : null;
     var ssbxTopic = null;
     metrics.forEach(function (metric) {
       if (metric && metric.id === 'douyin_topic_ssbx') ssbxTopic = metric;
@@ -7513,7 +7526,11 @@
           total > 0 ? '弹幕 ' + spotCount(mango.danmakuTotal) + ' · 评论 ' + spotCount(mango.commentsTotal) : '芒果TV · 暂无数据');
         setSpotMetric(card, 'topic',
           ssbxTopic && ssbxTopic.display_value ? ssbxTopic.display_value : (ssbxTopic && isFinite(Number(ssbxTopic.value)) ? spotCount(ssbxTopic.value) : '待接入'),
-          ssbxTopic && ssbxTopic.date ? '#声生不息 · ' + ssbxTopic.date.slice(5) : '#声生不息');
+          ssbxTopic && ssbxTopic.date ? '#声生不息 · ' + ssbxTopic.date.slice(5) + ' 快照' : '#声生不息');
+        var topicSubEl = card.querySelector('[data-role="topic-sub"]');
+        if (topicSubEl && lywMeta && lywMeta.generated_at) {
+          topicSubEl.title = '人工快照生成于 ' + boardStamp(lywMeta.generated_at) + '（北京时间）';
+        }
       }
     });
   }
