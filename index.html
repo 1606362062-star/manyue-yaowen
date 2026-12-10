@@ -3369,19 +3369,20 @@
   body.theme-b .goal-task-steps ol { margin: 0; padding-left: 14px; }
   body.theme-b .goal-task-note-toggle,
   .routine-note-toggle {
-    flex: none; width: 15px; height: 15px; padding: 0; margin: 0;
+    flex: none; padding: 0; margin: 0; border: 0; background: none;
     display: inline-flex; align-items: center; justify-content: center;
-    border: 1px solid rgba(122, 125, 130, .5); border-radius: 50%;
-    background: rgba(255, 255, 255, .9); color: #7a7e84;
-    font-family: inherit; font-size: 10px; font-weight: 700; line-height: 1;
-    cursor: pointer; -webkit-appearance: none; appearance: none;
+    color: #7c8086; line-height: 0; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
   }
+  body.theme-b .goal-task-note-toggle svg,
+  .routine-note-toggle svg { width: 15px; height: 15px; display: block; }
+  .routine-note-toggle svg { width: 14px; height: 14px; }
   body.theme-b .goal-task-note-toggle:hover,
-  .routine-note-toggle:hover { border-color: #8a6a52; color: #8a6a52; }
+  .routine-note-toggle:hover { color: #8a6a52; }
   body.theme-b .goal-task-note-toggle:focus-visible,
-  .routine-note-toggle:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
+  .routine-note-toggle:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; border-radius: 50%; }
   body.theme-b .goal-task-note-toggle[aria-expanded="true"],
-  .routine-note-toggle[aria-expanded="true"] { background: #8a6a52; border-color: #8a6a52; color: #fff; }
+  .routine-note-toggle[aria-expanded="true"] { color: #8a6a52; }
   body.theme-b .goal-task-note {
     margin: 7px 0 2px 23px; padding: 8px 10px; border-radius: 9px;
     background: rgba(138, 106, 82, .10); color: #5d6064;
@@ -3404,20 +3405,15 @@
   }
 
   body.theme-b .task-flower {
-    flex: none; display: inline-flex; align-items: center; gap: 2px;
-    line-height: 0;
+    flex: none; display: inline-flex; align-items: center; gap: 1px;
+    font-size: 11px; line-height: 1;
   }
   body.theme-b .task-flower[hidden] { display: none; }
-  body.theme-b .task-flower svg { display: block; }
-  body.theme-b .task-flower.tier-1 { color: #d9aab9; }
-  body.theme-b .task-flower.tier-1 svg { width: 11px; height: 11px; }
-  body.theme-b .task-flower.tier-2 { color: #c95f7d; }
-  body.theme-b .task-flower.tier-2 svg { width: 14px; height: 14px; }
-  body.theme-b .task-flower.tier-3 { color: #e2693a; }
-  body.theme-b .task-flower.tier-3 svg { width: 17px; height: 17px; filter: drop-shadow(0 0 3px rgba(226, 105, 58, .45)); }
-  body.theme-b .routine-row .task-flower.tier-1 svg { width: 10px; height: 10px; }
-  body.theme-b .routine-row .task-flower.tier-2 svg { width: 13px; height: 13px; }
-  body.theme-b .routine-row .task-flower.tier-3 svg { width: 15px; height: 15px; }
+  body.theme-b .task-flower.tier-2 { font-size: 13.5px; }
+  body.theme-b .task-flower.tier-3 { font-size: 16.5px; }
+  body.theme-b .routine-row .task-flower { font-size: 10px; }
+  body.theme-b .routine-row .task-flower.tier-2 { font-size: 12.5px; }
+  body.theme-b .routine-row .task-flower.tier-3 { font-size: 15px; }
 
   /* 任务管理入口 + 弹层 */
   body.theme-b .task-admin-entry {
@@ -6442,7 +6438,7 @@
       var flower = checkin && String(task.id || '').indexOf('db:') === 0 ? flowerSlotHtml(String(task.id).slice(3)) : '';
       var noteText = String(task.note || '').trim();
       var noteButton = noteText
-        ? '<button type="button" class="goal-task-note-toggle" data-task-note aria-expanded="false" aria-label="这个任务有什么用" title="这个任务有什么用">?</button>'
+        ? '<button type="button" class="goal-task-note-toggle" data-task-note aria-expanded="false" aria-label="这个任务有什么用" title="这个任务有什么用">' + NOTE_ICON_SVG + '</button>'
         : '';
       var check = checkin
         ? '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '>' + text + flower + '</label>'
@@ -6666,7 +6662,7 @@
             ? '<span class="routine-dot is-static" aria-hidden="true"></span>'
             : '<button class="routine-dot" type="button" data-routine-check="db:' + esc(String(row.id || '')) + '" aria-label="打卡：' + esc(String(row.title || '')) + '" aria-pressed="false"></button>') +
           '<span class="routine-name' + (row.is_bold === true ? ' is-bold' : '') + (row.is_red === true ? ' is-red' : '') + '">' + esc(String(row.title || '')) + '</span>' +
-          (noteText ? '<button class="routine-note-toggle" type="button" data-task-note aria-expanded="false" aria-label="这个任务有什么用" title="这个任务有什么用">?</button>' : '') +
+          (noteText ? '<button class="routine-note-toggle" type="button" data-task-note aria-expanded="false" aria-label="这个任务有什么用" title="这个任务有什么用">' + NOTE_ICON_SVG + '</button>' : '') +
           (row.is_checkin === false ? '' : flowerSlotHtml(String(row.id || ''))) +
           (images.length ? '<button class="routine-cta" type="button" data-routine-images="' + esc(JSON.stringify(images.map(function (src) { return { src: src, alt: tutorialName + ' 图' }; }))) + '" data-routine-title="' + esc(tutorialName) + '" aria-haspopup="dialog">查看教程</button>' : '') +
           (url ? '<a class="routine-cta" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(String(row.action_label || '去完成')) + '</a>' : '') +
@@ -9964,11 +9960,8 @@
   var FLOWER_SENT_KEY = 'manyue.flower.sent.v1';
   var FLOWER_TIERS = [[100, 3], [50, 2], [1, 1]];
   var FLOWER_LABELS = { 1: '小火花', 2: '中火花', 3: '大火花' };
-  var FLOWER_SHAPES = {
-    1: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6.6" r="3.2" fill="currentColor"/><circle cx="12" cy="17.4" r="3.2" fill="currentColor"/><circle cx="6.6" cy="12" r="3.2" fill="currentColor"/><circle cx="17.4" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg>',
-    2: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5.6" r="2.9" fill="currentColor"/><circle cx="17.5" cy="8.8" r="2.9" fill="currentColor"/><circle cx="17.5" cy="15.2" r="2.9" fill="currentColor"/><circle cx="12" cy="18.4" r="2.9" fill="currentColor"/><circle cx="6.5" cy="15.2" r="2.9" fill="currentColor"/><circle cx="6.5" cy="8.8" r="2.9" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="#fff"/></svg>',
-    3: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z" fill="currentColor"/><circle cx="19.6" cy="4.4" r="1.3" fill="currentColor"/><circle cx="4.4" cy="19.6" r="1.1" fill="currentColor"/></svg>'
-  };
+  var FLOWER_ICON = '\ud83d\udd25\ufe0f';
+  var NOTE_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.9.35-1.2 1-1.2 1.9v.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.05" fill="currentColor"/></svg>';
   var flowerCounts = {};
   var flowerClientCache = '';
   var flowerLoading = false;
@@ -10027,7 +10020,7 @@
       }
       var label = FLOWER_LABELS[tier] + ' · 已经有同好完成';
       var html = '';
-      for (var i = 0; i < tier; i++) html += FLOWER_SHAPES[tier];
+      for (var i = 0; i < tier; i++) html += FLOWER_ICON;
       slot.className = 'task-flower tier-' + tier;
       slot.innerHTML = html;
       slot.hidden = false;
