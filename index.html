@@ -554,34 +554,45 @@
 
   /* ---------- Routine tasks ---------- */
   .routine-card { padding: 14px; }
-  .routine-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .routine-head h3 { margin: 0; font-size: 16px; line-height: 1.3; letter-spacing: .02em; }
-  .routine-sub { margin: 4px 0 0; font-size: 10px; line-height: 1.5; color: var(--site-muted); }
-  .routine-badge { flex: none; padding: 3px 8px; border: 1px solid #f0cdd6; border-radius: 999px; background: var(--pink-soft); color: var(--pink-ink); font-size: 9px; line-height: 1.6; white-space: nowrap; }
   .routine-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 9px; }
   .routine-item { min-width: 0; padding: 11px 12px; border: 1px solid var(--site-border); border-radius: 16px; background: rgba(255, 255, 255, .58); }
   .routine-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .routine-dot { flex: none; width: 13px; height: 13px; border: 1.5px solid #b9bec5; border-radius: 50%; background: #fff; }
   .routine-item.is-active .routine-dot { border-color: var(--pink-ink); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 9px var(--pink); }
   .routine-name { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--site-fg); }
-  .routine-tag, .routine-cta { flex: none; padding: 2px 7px; border-radius: 999px; font-size: 8.5px; line-height: 1.6; white-space: nowrap; }
-  .routine-tag { border: 1px solid #f0cdd6; background: var(--pink-soft); color: var(--pink-ink); }
-  .routine-cta { border: 1px solid var(--site-border); background: #fff; color: var(--site-muted); }
-  .routine-cta.is-pending { border-style: dashed; color: #9a9da2; background: rgba(255, 255, 255, .5); }
+  .routine-cta { flex: none; padding: 2px 8px; border: 1px solid var(--site-border); border-radius: 999px; background: #fff; color: var(--pink-ink); font: inherit; font-size: 8.5px; line-height: 1.7; white-space: nowrap; text-decoration: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .routine-cta:hover { border-color: #e7b8c5; background: var(--pink-soft); }
+  .routine-cta:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
   .routine-figure { margin: 10px 0 0; }
   .routine-figure a { display: block; overflow: hidden; border: 1px solid rgba(198, 200, 204, .55); border-radius: 14px; background: #fff; }
   .routine-figure img { display: block; width: 100%; height: auto; }
   .routine-figure a:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
-  .routine-figure figcaption { margin-top: 6px; font-size: 8.5px; line-height: 1.5; color: var(--site-muted); text-align: center; }
-  .routine-rules { margin: 8px 0 0; font-size: 9px; line-height: 1.65; color: var(--site-muted); }
-  .routine-rules b { color: var(--pink-ink); font-weight: 600; }
+  .routine-media { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: 8px; margin-top: 9px; }
+  .routine-media-card { position: relative; min-height: 108px; padding: 0; overflow: hidden; border: 1px solid rgba(198, 200, 204, .55); border-radius: 12px; background: #fff; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .routine-media-card img { display: block; width: 100%; height: 108px; object-fit: cover; object-position: top; }
+  .routine-media-card.is-qr img { padding: 8px; background: #fff; object-fit: contain; }
+  .routine-media-card span { position: absolute; left: 6px; bottom: 6px; padding: 2px 6px; border-radius: 999px; background: rgba(20, 21, 24, .72); color: #fff; font-size: 8px; line-height: 1.5; white-space: nowrap; }
+  .routine-media-card:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
   .routine-item.is-muted { border-style: dashed; background: rgba(255, 255, 255, .35); }
   .routine-item.is-muted .routine-dot { border-color: #ccd1d7; }
   .routine-item.is-muted .routine-name { font-weight: 500; color: #9a9da2; }
-  .routine-foot { margin: 10px 1px 0; font-size: 8.5px; line-height: 1.6; color: #9a9da2; }
+
+  .routine-viewer { position: fixed; inset: 0; z-index: 1200; display: flex; padding: 12px; background: rgba(18, 19, 21, .88); }
+  .routine-viewer[hidden] { display: none; }
+  .routine-viewer-panel { display: flex; flex-direction: column; width: min(100%, 600px); max-height: calc(100vh - 24px); margin: auto; overflow: hidden; border-radius: 16px; background: #141518; box-shadow: 0 18px 50px rgba(0, 0, 0, .42); }
+  .routine-viewer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, .1); background: #1a1c1f; color: #fff; }
+  .routine-viewer-head strong { min-width: 0; font-size: 11.5px; font-weight: 600; line-height: 1.4; }
+  .routine-viewer-actions { display: flex; align-items: center; gap: 9px; flex: none; }
+  .routine-viewer-open { color: #cfd3d8; font-size: 9.5px; text-decoration: underline; }
+  .routine-viewer-close { width: 30px; height: 30px; padding: 0; border: 1px solid rgba(255, 255, 255, .25); border-radius: 50%; background: rgba(30, 32, 35, .7); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+  .routine-viewer-body { overflow: auto; padding: 10px; background: #0d0e10; -webkit-overflow-scrolling: touch; }
+  .routine-viewer-body img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 8px; background: #fff; }
+  body.routine-viewer-open { overflow: hidden; }
   @media (min-width: 720px) {
     .routine-card { padding: 18px; }
     .routine-figure { max-width: 520px; margin-left: auto; margin-right: auto; }
+    .routine-viewer-panel { max-height: calc(100vh - 32px); }
   }
 
   .checkin {
@@ -3797,11 +3808,7 @@
         <div class="tab-panel" id="task-panel-routine" role="tabpanel" aria-labelledby="task-tab-routine" hidden>
           <section class="card routine-card" aria-labelledby="routineTitle">
             <div class="routine-head">
-              <div>
-                <h3 id="routineTitle">常规任务</h3>
-                <p class="routine-sub">每天花几分钟，为超话助力</p>
-              </div>
-              <span class="routine-badge">每日坚持</span>
+              <h3 id="routineTitle">常规任务</h3>
             </div>
 
             <ul class="routine-list">
@@ -3809,22 +3816,20 @@
                 <div class="routine-row">
                   <span class="routine-dot" aria-hidden="true"></span>
                   <span class="routine-name">超like 养成计划</span>
-                  <span class="routine-tag">近 7 天 ≥80 分</span>
+                  <a class="routine-cta" href="https://m.weibo.cn/p/100808b8be41fe83ba990678f3e11a63fbe041" target="_blank" rel="noopener">去超话</a>
                 </div>
                 <figure class="routine-figure">
-                  <a href="./assets/superlike-guide.jpg" target="_blank" rel="noopener" aria-label="查看超like养成计划做法大图">
+                  <a href="./assets/superlike-guide.jpg" target="_blank" rel="noopener" aria-label="查看超like养成计划大图" title="点击查看大图">
                     <img src="./assets/superlike-guide.jpg" alt="超like怎么做：近7天超话经验值达到80分自动点亮超like头衔；每日签到加4至8分，首评4条共8分，转发2条共2分，浏览40条共4分。" width="1075" height="1075" loading="lazy" />
                   </a>
-                  <figcaption>超like怎么做？·（例图）点击看大图</figcaption>
                 </figure>
-                <p class="routine-rules">每日基础：<b>签到 +4~8</b> · <b>首评 4 条 +8</b> · <b>转发 2 条 +2</b> · <b>浏览 40 条 +4</b>；近 7 天经验值 ≥80 分点亮超like头衔。</p>
               </li>
 
               <li class="routine-item">
                 <div class="routine-row">
                   <span class="routine-dot" aria-hidden="true"></span>
                   <span class="routine-name">成为刘耀文巅峰制作人</span>
-                  <span class="routine-cta is-pending" title="链接待补充，暂不跳转">待补链接</span>
+                  <a class="routine-cta" href="https://c6.y.qq.com/base/fcgi-bin/u?__=vsjSrLy8qI7U" target="_blank" rel="noopener">去完成</a>
                 </div>
               </li>
 
@@ -3832,19 +3837,27 @@
                 <div class="routine-row">
                   <span class="routine-dot" aria-hidden="true"></span>
                   <span class="routine-name">成为桃桃鉴定官</span>
-                  <span class="routine-cta is-pending" title="链接待补充，暂不跳转">教程待补</span>
+                  <button class="routine-cta" type="button" data-routine-src="./assets/taotao-guide.jpg" data-routine-title="桃桃鉴定官 · 完整教程" aria-haspopup="dialog">教程</button>
+                </div>
+                <div class="routine-media">
+                  <button class="routine-media-card" type="button" data-routine-src="./assets/taotao-guide.jpg" data-routine-title="桃桃鉴定官 · 完整教程" aria-label="查看桃桃鉴定官完整教程长图" aria-haspopup="dialog">
+                    <img src="./assets/taotao-guide.jpg" alt="" loading="lazy" />
+                    <span>教程长图</span>
+                  </button>
+                  <button class="routine-media-card is-qr" type="button" data-routine-src="./assets/taotao-group-qr.jpg" data-routine-title="扫码进群 · 刘耀文0923星际勘测器" aria-label="查看刘耀文0923星际勘测器群聊二维码" aria-haspopup="dialog">
+                    <img src="./assets/taotao-group-qr.jpg" alt="刘耀文0923星际勘测器群聊二维码" loading="lazy" />
+                    <span>扫码进群</span>
+                  </button>
                 </div>
               </li>
 
               <li class="routine-item is-muted">
                 <div class="routine-row">
                   <span class="routine-dot" aria-hidden="true"></span>
-                  <span class="routine-name">待追加。。。</span>
+                  <span class="routine-name">待补充</span>
                 </div>
               </li>
             </ul>
-
-            <p class="routine-foot">链接待补充的入口暂不跳转；补齐任务链接、配图与说明后再开放。</p>
           </section>
         </div>
 
@@ -4246,6 +4259,21 @@
 <div class="anti-viewer" id="antiViewer" role="dialog" aria-modal="true" aria-label="查看配图大图" hidden>
   <button class="anti-viewer-close" id="antiViewerClose" type="button" aria-label="关闭大图">×</button>
   <img id="antiViewerImg" alt="配图大图" referrerpolicy="no-referrer" />
+</div>
+
+<div class="routine-viewer" id="routineViewer" hidden>
+  <div class="routine-viewer-panel" role="dialog" aria-modal="true" aria-labelledby="routineViewerTitle">
+    <div class="routine-viewer-head">
+      <strong id="routineViewerTitle">教程</strong>
+      <div class="routine-viewer-actions">
+        <a class="routine-viewer-open" id="routineViewerOpen" href="#" target="_blank" rel="noopener">打开原图</a>
+        <button class="routine-viewer-close" id="routineViewerClose" type="button" aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="routine-viewer-body">
+      <img id="routineViewerImg" alt="" />
+    </div>
+  </div>
 </div>
 
 <script src="./supabase-config.js"></script>
@@ -8352,6 +8380,52 @@
     });
   })();
 
+})();
+</script>
+<script>
+(function () {
+  var viewer = document.getElementById('routineViewer');
+  if (!viewer) return;
+  var img = document.getElementById('routineViewerImg');
+  var title = document.getElementById('routineViewerTitle');
+  var open = document.getElementById('routineViewerOpen');
+  var close = document.getElementById('routineViewerClose');
+  var body = viewer.querySelector('.routine-viewer-body');
+  var lastFocus = null;
+
+  function openViewer(src, name) {
+    if (!src) return;
+    lastFocus = document.activeElement;
+    img.src = src;
+    img.alt = name || '教程大图';
+    title.textContent = name || '教程';
+    open.href = src;
+    viewer.hidden = false;
+    document.body.classList.add('routine-viewer-open');
+    body.scrollTop = 0;
+    close.focus();
+  }
+
+  function closeViewer() {
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    document.body.classList.remove('routine-viewer-open');
+    img.removeAttribute('src');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-routine-src]'), function (btn) {
+    btn.addEventListener('click', function () {
+      openViewer(btn.getAttribute('data-routine-src'), btn.getAttribute('data-routine-title'));
+    });
+  });
+  close.addEventListener('click', closeViewer);
+  viewer.addEventListener('click', function (event) {
+    if (event.target === viewer) closeViewer();
+  });
+  document.addEventListener('keydown', function (event) {
+    if ((event.key === 'Escape' || event.key === 'Esc') && !viewer.hidden) closeViewer();
+  });
 })();
 </script>
 </body>
