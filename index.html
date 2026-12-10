@@ -2996,7 +2996,26 @@
   body.theme-b .anti-copy-btn:hover { border-color: #9a9da2; }
   body.theme-b .anti-copy-btn.is-ok { color: #3f6b4f; border-color: rgba(76, 122, 91, .5); background: rgba(238, 247, 241, .9); }
   body.theme-b .anti-copy-btn.is-err { color: #8a4a46; border-color: rgba(138, 74, 70, .4); }
-  body.theme-b .anti-item a.anti-link { align-self: flex-start; margin-top: 2px; color: #4b4e52; font-size: 10px; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35); }
+  body.theme-b .anti-item a.anti-link {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    margin-top: 6px;
+    padding: 9px 16px;
+    border: 1px solid #26282c;
+    border-radius: 12px;
+    background: #26282c;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-decoration: none;
+  }
+  body.theme-b .anti-item a.anti-link:hover { background: #3a3d41; border-color: #3a3d41; }
+  body.theme-b .anti-item a.anti-link:active { transform: translateY(1px); }
   body.theme-b .anti-item-image { margin-top: 4px; }
   body.theme-b button.anti-item-image { width: -moz-fit-content; width: fit-content; max-width: 100%; max-width: 320px; padding: 0; border: 0; background: transparent; text-align: left; cursor: zoom-in; }
   body.theme-b .anti-item-image img { display: block; width: 100%; max-width: 320px; max-height: 260px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(198, 200, 204, .55); }
@@ -8989,7 +9008,7 @@
           (item.note ? '<div class="anti-item-note"><p>' + esc(item.note) + '</p>' +
             '<button type="button" class="anti-copy-btn" data-anti-copy="' + index + '">复制说明</button></div>' : '') +
           (imageUrl ? '<button type="button" class="anti-item-image" data-anti-view="' + index + '" aria-label="查看配图大图"><img src="' + esc(imageUrl) + '" alt="配图" loading="lazy" referrerpolicy="no-referrer" /></button>' : '') +
-          (itemUrl ? '<a class="anti-link" href="' + esc(itemUrl) + '" target="_blank" rel="noopener">查看原文 ↗</a>' : '') +
+          (itemUrl ? '<a class="anti-link" href="' + esc(itemUrl) + '" target="_blank" rel="noopener">一键跳转 ↗</a>' : '') +
           (admin && item.id ? '<div class="anti-item-actions">' +
             '<button type="button" data-anti-edit="' + esc(item.id) + '">编辑</button>' +
             '<button type="button" data-anti-del="' + esc(item.id) + '">删除</button></div>' : '') +
