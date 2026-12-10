@@ -3923,13 +3923,14 @@
             <article class="board-card">
               <div class="board-head">
                 <div>
-                  <h4>CVB / 酷云</h4>
+                  <h4>酷云 EYE</h4>
+                  <p class="board-sub">直播关注度：整期平均 · 分钟峰值 · 秒级峰值</p>
                 </div>
               </div>
               <div class="record-scroll">
                 <table class="record-table rating-table" id="ssRatingTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
               </div>
-              <p class="record-note">CVB 视听大数据、酷云 EYE 关注度（整期均值 / 峰值 分 / 峰值 秒），按期填入</p>
+              <p class="record-note">三个数值均来自酷云 EYE，分别对应直播收视、峰值（分）、峰值（秒）；CVB 暂未获取，不与酷云数据混填</p>
             </article>
 
             <div class="data-section-label"><h3>第三方指数</h3><span id="ssThirdPartyTag">读取中</span></div>
@@ -6613,7 +6614,7 @@
       var shown = item.date ? new Date(String(item.date) + 'T00:00:00') : d;
       body += '<tr><td class="record-ep">' + name + '</td>' +
         '<td class="rating-date">' + (shown.getMonth() + 1) + '-' + (shown.getDate() < 10 ? '0' : '') + shown.getDate() + '</td>' +
-        ratingCell(item.cvb) + ratingCell(item.kuyun) +
+        ratingCell(item.kuyun) +
         ratingCell(item.peak_min) + ratingCell(item.peak_sec) + '</tr>';
     }
     if (!body) {
@@ -6621,8 +6622,7 @@
       return;
     }
     table.innerHTML = '<thead><tr><th>期数</th><th>播出</th>' +
-      '<th title="CVB 视听大数据 收视率">CVB</th>' +
-      '<th title="酷云 EYE 直播关注度（整期平均）">酷云</th>' +
+      '<th title="酷云 EYE 直播关注度（整期平均）">直播收视</th>' +
       '<th title="酷云 EYE 峰值关注度（分钟）">峰值/分</th>' +
       '<th title="酷云 EYE 峰值关注度（秒）">峰值/秒</th></tr></thead>' +
       '<tbody>' + body + '</tbody>';
