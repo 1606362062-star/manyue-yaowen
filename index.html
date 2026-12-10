@@ -3516,8 +3516,11 @@
   .tp-empty { margin: 8px 0 2px; color: #9a9da2; font-size: 10px; line-height: 1.6; }
   /* 每日记录表 */
   body.theme-b .record-card { padding: 5px 3px; background: #fff; }
-  body.theme-b .record-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  body.theme-b .record-scroll::-webkit-scrollbar { display: none; }
+  body.theme-b .record-scroll { max-height: 352px; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(180, 183, 188, .55) transparent; }
+  body.theme-b .record-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+  body.theme-b .record-scroll::-webkit-scrollbar-thumb { background: rgba(180, 183, 188, .5); border-radius: 999px; }
+  body.theme-b .record-scroll::-webkit-scrollbar-track { background: transparent; }
+  body.theme-b .record-table thead { position: sticky; top: 0; z-index: 3; }
   body.theme-b .record-table { border-collapse: collapse; width: 100%; font-size: 11.5px; font-variant-numeric: tabular-nums; }
   body.theme-b .record-table th,
   body.theme-b .record-table td { padding: 6px 6px; text-align: center; white-space: nowrap; border: 1px solid rgba(198, 200, 204, .62); }
@@ -3528,9 +3531,6 @@
   body.theme-b .record-table td.is-group-start { border-left-color: rgba(168, 172, 178, .8); }
   body.theme-b .record-table td.record-ep { color: #3c3f43; font-size: 9.5px; font-weight: 600; vertical-align: top; }
   body.theme-b .record-note { margin: 6px 6px 0; color: #a0a3a8; font-size: 8.5px; line-height: 1.6; }
-  body.theme-b .record-scroll.is-collapsed { max-height: 342px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
-  body.theme-b .record-more { display: block; margin: 8px auto 2px; padding: 3px 12px; border: 1px solid rgba(198, 200, 204, .9); border-radius: 999px; background: #fff; color: #5c5f63; font-size: 9.5px; line-height: 1.6; }
-  body.theme-b .record-more:active { background: #f4f5f6; }
   body.theme-b .rating-table td.rating-date { color: #6f7277; font-size: 9.5px; }
   body.theme-b .rating-table td.record-ep { font-weight: 600; }
   body.theme-b .record-table tbody td { color: #24262a; }
@@ -4179,7 +4179,7 @@
                 <table class="record-table" id="ysRecordTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
               </div>
               <p class="record-note">自动：站内峰值（每天取最高采样）</p>
-              <p class="record-foot"><a href="./daily-record.csv" download="宇宙闪烁请注意2-每日记录.csv">下载表格 CSV ↗</a></p>
+              <p class="record-foot"><a href="./daily-record-ys2.csv" download="宇宙闪烁请注意2-每日记录.csv">下载表格 CSV ↗</a></p>
             </article>
           </div>
 
@@ -4236,7 +4236,7 @@
                 <table class="record-table" id="ssRecordTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
               </div>
               <p class="record-note">云合 / 灯塔 / 猫眼：手动记录合并进每日表；猫眼为节目页当日累计热度</p>
-              <p class="record-foot"><a href="./daily-record.csv" download="声生不息·天涯共此时-每日记录.csv">下载表格 CSV ↗</a></p>
+              <p class="record-foot"><a href="./daily-record-ssbx.csv" download="声生不息·天涯共此时-每日记录.csv">下载表格 CSV ↗</a></p>
             </article>
           </div>
 
@@ -7426,24 +7426,6 @@
     }).join('');
     table.innerHTML = head + '<tbody>' + body + '</tbody>';
 
-    var scroll = table.closest('.record-scroll');
-    if (scroll) {
-      var card = scroll.parentNode;
-      var oldBtn = card.querySelector('.record-more');
-      if (oldBtn) oldBtn.remove();
-      scroll.classList.toggle('is-collapsed', rows.length > 10);
-      if (rows.length > 10) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'record-more';
-        btn.textContent = '展开全部 ' + rows.length + ' 天';
-        btn.addEventListener('click', function () {
-          scroll.classList.remove('is-collapsed');
-          btn.remove();
-        });
-        card.insertBefore(btn, scroll.nextSibling);
-      }
-    }
   }
 
   function renderDailyRecord(data) {

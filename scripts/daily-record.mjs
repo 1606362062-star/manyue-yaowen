@@ -31,14 +31,6 @@ const log = (...p) => { if (VERBOSE) console.log('[daily-record]', ...p); };
 
 const KEEP_DAYS = 366;
 
-// CSV 列顺序：节目 / 日期 + 各指标（两个节目共用一张表，缺的留空）
-const CSV_COLUMNS = [
-  ['yunhe_rank', '云合排名'],
-  ['dengta_rank', '灯塔排名'],
-  ['maoyan_heat', '猫眼热度'],
-  ['heat_max', '站内峰值']
-];
-
 const PROGRAMS = {
   ys2: {
     name: '宇宙闪烁请注意2',
@@ -289,19 +281,42 @@ function main() {
   };
   fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n');
 
+  // 导出格式与页面表格一致：期数 / 日期 + 各指标；排名 #n、热度千分位、缺失记 —、按日期倒序
   const csvCell = (v) => {
     const s = v === null || v === undefined ? '' : String(v);
     return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   };
-  const lines = [['节目', '日期', '期数'].concat(CSV_COLUMNS.map((col) => col[1])).join(',')];
+  const CSV_GROUPS = {
+    ys2: [['yunhe_rank', '云合排名'], ['dengta_rank', '灯塔排名'], ['maoyan_heat', '猫眼热度'], ['heat_max', '站内峰值']],
+    ssbx: [['yunhe_rank', '云合排名'], ['dengta_rank', '灯塔排名'], ['maoyan_heat', '猫眼热度']]
+  };
+  const CSV_INT_KEYS = { maoyan_heat: 1, heat_max: 1 };
+  const CSV_RANK_KEYS = { yunhe_rank: 1, dengta_rank: 1 };
+  const csvValue = (key, value) => {
+    if (value === null || value === undefined || value === '') return '—';
+    if (CSV_INT_KEYS[key] && isFinite(Number(value))) return Number(value).toLocaleString('en-US');
+    if (CSV_RANK_KEYS[key] && /^\d+$/.test(String(value))) return '#' + value;
+    return String(value);
+  };
   for (const key of Object.keys(programs)) {
-    const program = programs[key];
-    for (const row of program.rows) {
+    const group = CSV_GROUPS[key] || [];
+    const rows = programs[key].rows
+      .filter((row) => row && String(row.date) < date)
+      .filter((row) => group.some(([col]) => {
+        const v = row.values ? row.values[col] : null;
+        return v !== null && v !== undefined && v !== '';
+      }))
+      .slice()
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const lines = [['期数', '日期'].concat(group.map(([, label]) => label)).join(',')];
+    for (const row of rows) {
       const values = row.values || {};
-      lines.push([program.name, row.date, row.episode || ''].concat(CSV_COLUMNS.map((col) => values[col[0]])).map(csvCell).join(','));
+      lines.push([row.episode || '未播出', row.date].concat(group.map(([col]) => csvValue(col, values[col]))).map(csvCell).join(','));
     }
+    fs.writeFileSync(path.resolve(ROOT, 'daily-record-' + key + '.csv'), '\ufeff' + lines.join('\n') + '\n');
   }
-  fs.writeFileSync(OUT_CSV, '\ufeff' + lines.join('\n') + '\n');
+  // 旧的合并 CSV 已被按节目导出的两个文件取代
+  fs.rmSync(OUT_CSV, { force: true });
 
   appendTopics(files.metrics, manual);
 
