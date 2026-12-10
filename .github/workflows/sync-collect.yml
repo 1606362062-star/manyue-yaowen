@@ -49,16 +49,22 @@ jobs:
         if: always()
         run: |
           files="weibo.json hotsearch.json rising-hot.json douyin-hot.json iqiyi-metrics.json mango-metrics.json iqiyi-rank.json maoyan-heat.json third-party.json antiblack.json topic-plays.json ys2-broadcast-heat.json music-platforms.json daily-record.json daily-record-ys2.csv daily-record-ssbx.csv"
-          if git diff --quiet -- $files; then
-            echo "No content change; nothing to commit."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- $files
+          if git diff --cached --quiet; then
+            echo "No content change; nothing to commit."
+            exit 0
+          fi
           git commit -m "Sync data snapshots [skip ci]"
-          for i in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push; then
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git merge -X ours --no-edit origin/main; then
+              git merge --abort 2>/dev/null || true
+              sleep 5
+              continue
+            fi
+            if git push origin HEAD:main; then
               exit 0
             fi
             sleep 5
