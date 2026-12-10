@@ -2488,23 +2488,11 @@
   body.theme-b .entry-link,
   body.theme-b .letter-go,
   body.theme-b .variety-link,
-  body.theme-b .notice-item-link {
-    display: inline-flex; align-items: center; gap: 3px;
-    padding: 3px 9px; border: 1px solid #2f3236; border-radius: 999px;
-    background: #2f3236; color: #fff;
-    font-size: 10px; font-weight: 500; line-height: 1.5;
-    text-decoration: none; white-space: nowrap;
-  }
-  body.theme-b .entry-link { margin-left: auto; }
-  body.theme-b .notice-item-link { margin-top: 5px; }
-  body.theme-b .entry-link::after,
-  body.theme-b .letter-go::after,
-  body.theme-b .variety-link::after,
-  body.theme-b .notice-item-link::after { content: "↗"; font-size: 8px; opacity: .7; }
+  body.theme-b .notice-item-link { color: #4a4c50; border-bottom-color: #c9ccd1; }
   body.theme-b .entry-link:hover,
   body.theme-b .letter-go:hover,
   body.theme-b .variety-link:hover,
-  body.theme-b .notice-item-link:hover { background: #17181a; border-color: #17181a; color: #fff; }
+  body.theme-b .notice-item-link:hover { border-bottom-color: #6f7278; }
   body.theme-b .major-card {
     border: 1px solid rgba(255, 255, 255, .9);
     background: rgba(255, 255, 255, .55);
@@ -2750,8 +2738,9 @@
     font-size: 9.5px;
     text-decoration: none;
   }
-  body.theme-b .selected-hot-card .lyw-hot-body { align-items: flex-start; }
-  body.theme-b .selected-hot-card .lyw-empty-value { font-size: 26px; }
+  body.theme-b .selected-hot-card .lyw-hot-body { min-height: 18px; align-items: baseline; gap: 8px; }
+  body.theme-b .selected-hot-card .lyw-empty-value { font-size: 20px; }
+  body.theme-b .selected-hot-empty-text { color: #8b8e93; font-size: 10px; line-height: 1.5; }
   body.theme-b .selected-hot-card .lyw-card-detail + .lyw-card-detail { margin-top: -2px; }
   body.theme-b .selected-hot-card .lyw-hot-heat { max-width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   body.theme-b .lyw-subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
@@ -3158,15 +3147,13 @@
   body.theme-b .acct-desc { font-size: 8.5px; color: #9a9da2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.theme-b .acct-cta {
     flex: none; display: inline-flex; align-items: center; gap: 2px;
-    padding: 2px 8px; border-radius: 999px;
-    font-size: 9px; color: #fff;
-    background: #2f3236;
-    border: 1px solid #2f3236;
+    padding: 2px 7px; border-radius: 999px;
+    font-size: 9px; color: #3f4347;
+    background: rgba(141, 150, 162, .10);
+    border: 1px solid rgba(198, 200, 204, .55);
   }
-  body.theme-b .acct-cta i { font-style: normal; font-size: 8px; color: #fff; opacity: .7; }
+  body.theme-b .acct-cta i { font-style: normal; font-size: 8px; color: #8d96a2; }
   body.theme-b .acct-cta.is-muted { color: #b9bcc1; background: transparent; border-color: rgba(198, 200, 204, .4); }
-  body.theme-b .routine-cta { border-color: #2f3236; background: #2f3236; color: #fff; }
-  body.theme-b .routine-cta:hover { border-color: #17181a; background: #17181a; color: #fff; }
 
   /* 重点任务 · 阶梯目标 */
   body.theme-b .goals { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(198, 200, 204, .45); }
@@ -3200,11 +3187,7 @@
   body.theme-b .goal-update.is-next .goal-update-tag { border: 1px solid rgba(122, 125, 130, .4); background: transparent; color: #6f7277; }
   body.theme-b .goal-update-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   body.theme-b .goal-update-text b { font-weight: 600; }
-  body.theme-b .goal-update-arrow {
-    flex: none; padding: 1px 7px; border-radius: 999px;
-    background: #2f3236; color: #fff; font-size: 8.5px; line-height: 1.6;
-  }
-  body.theme-b .goal-update.is-next .goal-update-arrow { background: transparent; color: #6f7277; border: 1px solid rgba(122, 125, 130, .4); }
+  body.theme-b .goal-update-arrow { flex: none; color: #6f7277; font-size: 8.5px; }
   body.theme-b .goal-metrics { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 8px 0 2px; color: #5d6064; font-size: 10px; line-height: 1.6; }
   body.theme-b .goal-metrics b { color: #2a2c30; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
   body.theme-b .goal-metrics i { font-style: normal; color: #2a2c30; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -3306,17 +3289,6 @@
   }
   body.theme-b .goal-task-actions a:hover,
   body.theme-b .goal-task-actions button:hover { color: #2a2c30; border-bottom-color: #8b8e93; }
-  body.theme-b .goal-task-actions a {
-    display: inline-flex; align-items: center; padding: 2px 8px;
-    border: 1px solid #2f3236; border-radius: 999px; background: #2f3236;
-    color: #fff; font-size: 9.5px; line-height: 1.6;
-  }
-  body.theme-b .goal-task-actions a:hover { background: #17181a; border-color: #17181a; color: #fff; }
-  body.theme-b .goal-task-actions button {
-    padding: 2px 8px; border: 1px solid rgba(47, 50, 54, .45); border-radius: 999px;
-    background: #fff; color: #3c3f43; font-size: 9.5px; line-height: 1.6;
-  }
-  body.theme-b .goal-task-actions button:hover { border-color: #2f3236; color: #17181a; }
   body.theme-b .goal-task-steps { margin: 7px 0 2px 23px; padding: 8px 10px; border-radius: 9px; background: rgba(141, 150, 162, .10); color: #5d6064; font-size: 10.5px; line-height: 1.65; }
   body.theme-b .goal-task-steps[hidden] { display: none; }
   body.theme-b .goal-task-steps ol { margin: 0; padding-left: 14px; }
@@ -4157,7 +4129,6 @@
               </div>
               <div class="lyw-hot-body" data-show-role="body"><span class="lyw-empty-value">-</span></div>
               <p class="lyw-card-detail" data-show-role="maoyan">猫眼读取中…</p>
-              <p class="lyw-card-detail" data-show-role="summary">—</p>
               <a class="lyw-card-source" data-show-role="source" href="https://weibo.com/u/5585973943" target="_blank" rel="noopener">猫眼专业版 · 综艺榜 ↗</a>
             </article>
             <article class="card lyw-card selected-hot-card" data-show-card="yushan2">
@@ -4167,11 +4138,10 @@
               </div>
               <div class="lyw-hot-body" data-show-role="body"><span class="lyw-empty-value">-</span></div>
               <p class="lyw-card-detail" data-show-role="maoyan">猫眼读取中…</p>
-              <p class="lyw-card-detail" data-show-role="summary">—</p>
               <a class="lyw-card-source" data-show-role="source" href="https://weibo.com/u/5585973943" target="_blank" rel="noopener">猫眼专业版 · 综艺榜 ↗</a>
             </article>
           </div>
-          <p class="fine" id="selectedHotNote">只收两档综艺相关的公开在榜词条与猫眼综艺热度；未命中/未上榜显示「-」，不列全站热搜。</p>
+          <p class="fine" id="selectedHotNote">只收两档综艺相关的公开在榜词条与猫眼节目页热度；未命中/未上榜显示「-」，不列全站热搜。</p>
         </section>
 
         <section class="hotrise" id="hotrise" aria-labelledby="hotriseTitle" hidden>
@@ -8587,7 +8557,6 @@
     var dateEl = card.querySelector('[data-show-role="date"]');
     var bodyEl = card.querySelector('[data-show-role="body"]');
     var maoyanEl = card.querySelector('[data-show-role="maoyan"]');
-    var summaryEl = card.querySelector('[data-show-role="summary"]');
     var sourceEl = card.querySelector('[data-show-role="source"]');
 
     var dates = [];
@@ -8625,13 +8594,17 @@
         empty.className = 'lyw-empty-value';
         empty.textContent = '-';
         bodyEl.appendChild(empty);
+        var emptyText = document.createElement('span');
+        emptyText.className = 'selected-hot-empty-text';
+        emptyText.textContent = show.summary || '今日微博/抖音暂无在榜词条';
+        bodyEl.appendChild(emptyText);
       }
     }
 
     if (maoyanEl) {
       var line;
       if (maoyan.status === 'ok' || maoyan.status === 'stale') {
-        line = '猫眼 ' + selectedHotShortDate(maoyan.date) +
+        line = '猫眼节目页 ' + selectedHotShortDate(maoyan.date) +
           (maoyan.rank ? ' · 第 ' + maoyan.rank : '') +
           (maoyan.heat ? ' · 热度 ' + maoyan.heat : '') +
           (maoyan.status === 'stale' ? '（沿用上次）' : '');
@@ -8646,7 +8619,6 @@
       maoyanEl.textContent = line;
     }
 
-    if (summaryEl) summaryEl.textContent = show.summary || '';
     if (sourceEl) {
       if (maoyan.source_url) sourceEl.href = maoyan.source_url;
       sourceEl.textContent = '猫眼专业版 · 综艺榜 ↗';
@@ -8667,7 +8639,7 @@
       tag.textContent = hasHot ? '有在榜' : (hasListed ? '猫眼有排名' : '暂无在榜');
     }
     var note = document.getElementById('selectedHotNote');
-    if (note) note.textContent = (data.meta && data.meta.note) || '只收两档综艺相关的公开在榜词条与猫眼综艺热度；未命中/未上榜显示「-」。';
+    if (note) note.textContent = (data.meta && data.meta.note) || '只收两档综艺相关的公开在榜词条与猫眼节目页热度；未命中/未上榜显示「-」。';
   }
 
   function renderSelectedHotUnavailable() {

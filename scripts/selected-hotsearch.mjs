@@ -263,7 +263,7 @@ function main() {
       maoyan_board_date: maoyan && maoyan.meta ? maoyan.meta.board_date || null : null,
       hot_count: hotCount,
       maoyan_listed_count: listedCount,
-      note: '只收两档综艺相关的公开在榜词条与猫眼综艺热度；未命中/未上榜显示「-」，不列全站热搜，不补数。'
+      note: '只收两档综艺相关的公开在榜词条与猫眼节目页热度；未命中/未上榜显示「-」，不列全站热搜，不补数。'
     },
     shows
   };
@@ -276,7 +276,8 @@ function main() {
     old.meta && old.meta.status === payload.meta.status &&
     old.meta.hot_count === hotCount &&
     old.meta.maoyan_listed_count === listedCount &&
-    old.meta.maoyan_board_date === payload.meta.maoyan_board_date;
+    old.meta.maoyan_board_date === payload.meta.maoyan_board_date &&
+    old.meta.note === payload.meta.note;
   if (same) {
     console.log('selected hotsearch unchanged');
     return;
