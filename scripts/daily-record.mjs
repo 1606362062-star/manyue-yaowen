@@ -183,16 +183,10 @@ function appendTopics(metricsData, manual) {
     if (!isFinite(value) || value <= 0) return;
     const topic = file.topics[id] || (file.topics[id] = { name: '', platform: '', url: '', unit: '', samples: [] });
     const samples = Array.isArray(topic.samples) ? topic.samples : [];
-    const idx = samples.findIndex((s) => s && s.date === date);
-    if (idx >= 0) {
-      if (value > Number(samples[idx].value)) {
-        samples[idx] = { ...samples[idx], value, display: topicDisplay(value) };
-        changed = true;
-      }
-    } else {
-      samples.push({ t: date + 'T23:59:00+08:00', date, value, display: topicDisplay(value) });
-      changed = true;
-    }
+    // 每小时采样已覆盖该日期时不再改写，避免把当日 00:00 基准值覆盖成更晚的数值。
+    if (samples.some((s) => s && s.date === date)) return;
+    samples.push({ t: date + 'T23:59:00+08:00', date, value, display: topicDisplay(value) });
+    changed = true;
     samples.sort((a, b) => String(a.t || a.date).localeCompare(String(b.t || b.date)));
     topic.samples = samples.slice(-400);
   };

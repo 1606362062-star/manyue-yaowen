@@ -2719,6 +2719,8 @@
   body.theme-b .tb-delta { justify-self: end; margin: 0; padding: 2px 7px; border-radius: 6px; background: rgba(246, 122, 122, .16); color: #d05252; font-size: 10px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
   body.theme-b .tb-delta.is-flat { padding: 0; background: transparent; color: #b0b3b8; font-weight: 400; }
   body.theme-b .topic-row.is-empty .tb-value { color: #b9bcc1; }
+  body.theme-b .lyw-topic-note.is-stale { color: #b06a3b; font-weight: 600; }
+  body.theme-b .topic-foot { margin: 6px 2px 0; color: #a0a3a8; font-size: 8.5px; line-height: 1.6; }
 
   /* 音源 · 三平台歌曲榜 */
   body.theme-b .src-tabs { display: flex; gap: 6px; margin: 2px 0 10px; }
@@ -3599,15 +3601,16 @@
 
           <div class="lyw-topic-head">
             <span class="lyw-topic-label">话题播放量</span>
-            <span class="lyw-topic-note">抖音</span>
+            <span class="lyw-topic-note" id="lywTopicNote">抖音</span>
           </div>
           <div class="topic-board" id="lywTopicGrid">
-            <div class="topic-board-head"><span>话题</span><span>总量</span><span>今日涨幅</span></div>
+            <div class="topic-board-head"><span>话题</span><span>总量</span><span title="当前累计 − 当日 00:00 首个采样；无当日基准时显示 -">今日涨幅</span></div>
             <div class="topic-row" data-lyw-topic="douyin_liuyaowen">
               <div class="tb-name"><strong>#刘耀文</strong><span class="tb-sub">抖音 · 播放量</span><a class="tb-link" data-role="source" href="https://www.douyin.com/hashtag/1583093219756045" target="_blank" rel="noopener" title="抖音话题页">↗</a></div>
               <div class="tb-value-cell"><p class="tb-value" data-role="value">-</p><span class="tb-date" data-role="date">—</span></div>
               <p class="tb-delta is-flat" data-role="delta">—</p>
             </div>
+            <p class="topic-foot">今日涨幅 = 当前累计 − 当日 00:00 首个采样；无当日基准显示「-」，每小时更新。</p>
           </div>
         </section>
 
@@ -6021,14 +6024,32 @@
 
   var TOPIC_PLAYS_URL = './topic-plays.json';
   var lywTopicCount = 0;
-  function topicGapText(value) {
+  function topicTotalText(value) {
+    var n = Number(value);
+    if (!isFinite(n)) return '-';
+    if (n >= 1e8) return (n / 1e8).toFixed(2) + '亿';
+    if (n >= 1e4) return (n / 1e4).toFixed(1) + '万';
+    return String(Math.round(n));
+  }
+  function topicDeltaText(value) {
     var n = Math.abs(Number(value) || 0);
-    if (n >= 1e8) return (n / 1e8).toFixed(n >= 1e9 ? 1 : 2) + '亿';
-    if (n >= 1e4) {
-      var w = n / 1e4;
-      return (w >= 1000 ? String(Math.round(w)) : w.toFixed(1)) + '万';
-    }
-    return String(n);
+    if (n >= 1e8) return (n / 1e8).toFixed(2) + '亿';
+    if (n >= 1e4) return (n / 1e4).toFixed(n >= 1e6 ? 0 : 1) + '万';
+    return String(Math.round(n));
+  }
+  function topicFull(value) {
+    return Math.round(Number(value) || 0).toLocaleString('zh-CN');
+  }
+  function topicStamp(sample) {
+    if (!sample) return '—';
+    var match = String(sample.t || '').match(/^\d{4}-(\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+    if (match) return match[1] + ' ' + match[2];
+    return sample.date ? String(sample.date).slice(5) : '—';
+  }
+  function isDayStartSample(sample) {
+    if (!sample) return false;
+    if (sample.baseline === true) return true;
+    return /[T ]00:\d{2}/.test(String(sample.t || ''));
   }
   function renderTopics(data) {
     var topics = data && data.topics ? data.topics : {};
@@ -6038,26 +6059,37 @@
       if (!rows.length) return;
       var topic = topics[id] || {};
       var samples = (Array.isArray(topic.samples) ? topic.samples : []).filter(function (x) {
-        return x && (x.display || isFinite(Number(x.value)));
+        return x && isFinite(Number(x.value)) && Number(x.value) > 0;
       }).sort(function (a, b) {
         return String(a.t || a.date || '').localeCompare(String(b.t || b.date || ''));
       });
       var last = samples.length ? samples[samples.length - 1] : null;
       var lastDate = last ? String(last.date || '') : '';
-      var prevDay = null;
-      var firstToday = null;
-      for (var i = samples.length - 2; i >= 0; i--) {
-        var sample = samples[i];
-        if (!sample || sample.value == null) continue;
-        var sampleDate = String(sample.date || '');
-        if (lastDate && sampleDate && sampleDate < lastDate) { prevDay = sample; break; }
-        if (sampleDate && sampleDate === lastDate) firstToday = sample;
+      var base = null;
+      for (var i = 0; i < samples.length; i++) {
+        if (lastDate && String(samples[i].date || '') === lastDate && isDayStartSample(samples[i])) {
+          base = samples[i];
+          break;
+        }
       }
-      var base = prevDay || firstToday;
-      var lastVal = last && last.value != null ? Number(last.value) : NaN;
-      var baseVal = base && base.value != null ? Number(base.value) : NaN;
-      var diff = isFinite(lastVal) && isFinite(baseVal) ? lastVal - baseVal : 0;
+      var lastVal = last ? Number(last.value) : NaN;
+      var baseVal = base ? Number(base.value) : NaN;
+      var hasDiff = isFinite(lastVal) && isFinite(baseVal);
+      var diff = hasDiff ? lastVal - baseVal : NaN;
+      var stale = false;
+      if (last && last.t) {
+        var age = Date.now() - Date.parse(last.t);
+        stale = isFinite(age) && age > 3 * 3600 * 1000;
+      }
       if (last) shown++;
+      var noteEl = document.getElementById('lywTopicNote');
+      if (noteEl) {
+        noteEl.classList.toggle('is-stale', stale);
+        noteEl.textContent = !last ? '抖音 · 暂无数据' : (stale ? '抖音 · 数据延迟' : '抖音');
+        noteEl.title = !last
+          ? '暂无可用采样'
+          : (stale ? '最近采样已超过 3 小时，页面保留旧值，等待采集恢复' : '每小时更新');
+      }
       Array.prototype.forEach.call(rows, function (row) {
         var dateEl = row.querySelector('[data-role="date"]');
         var valueEl = row.querySelector('[data-role="value"]');
@@ -6065,17 +6097,26 @@
         var deltaEl = row.querySelector('[data-role="delta"]');
         var sourceEl = row.querySelector('[data-role="source"]');
         row.classList.toggle('is-empty', !last);
-        if (valueEl) valueEl.textContent = last ? (last.display ? String(last.display) : topicGapText(last.value)) : '-';
-        if (dateEl) dateEl.textContent = last && last.date ? String(last.date).slice(5) : '—';
+        if (valueEl) {
+          valueEl.textContent = last ? topicTotalText(lastVal) : '-';
+          valueEl.title = last ? topicFull(lastVal) + ' 次播放' : '';
+          valueEl.setAttribute('aria-label', last ? topicTotalText(lastVal) + '，完整值 ' + topicFull(lastVal) + ' 次播放' : '暂无数据');
+        }
+        if (dateEl) {
+          dateEl.textContent = last ? topicStamp(last) : '—';
+          dateEl.title = last ? '采样时间（北京时间）：' + topicStamp(last) : '';
+          dateEl.classList.toggle('is-stale', stale);
+        }
         if (detailEl) detailEl.textContent = '';
         if (deltaEl) {
-          if (diff > 0) {
-            deltaEl.textContent = '+' + topicGapText(diff);
-            deltaEl.title = '今日涨幅：最新值 − 昨日值；暂无昨日数据时以今日首个采样为基准';
-            deltaEl.classList.remove('is-flat');
+          if (hasDiff && base) {
+            var sign = diff > 0 ? '+' : (diff < 0 ? '-' : '');
+            deltaEl.textContent = sign ? sign + topicDeltaText(diff) : '0';
+            deltaEl.title = '今日涨幅自 00:00 起：当前累计 − 当日首个 00:00 采样（' + topicStamp(base) + '）';
+            deltaEl.classList.toggle('is-flat', diff === 0);
           } else {
-            deltaEl.textContent = '—';
-            deltaEl.title = '暂无对比数据';
+            deltaEl.textContent = '-';
+            deltaEl.title = '今日涨幅自 00:00 起；当日暂无 00:00 基准采样，显示「-」';
             deltaEl.classList.add('is-flat');
           }
           deltaEl.hidden = false;
