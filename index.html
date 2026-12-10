@@ -3769,7 +3769,6 @@
 
         <div class="segmented" role="tablist" aria-label="任务板块">
           <button type="button" role="tab" id="task-tab-goals" aria-controls="task-panel-goals" aria-selected="true" data-panel-key="goals">外务任务</button>
-          <button type="button" role="tab" id="task-tab-daily" aria-controls="task-panel-daily" aria-selected="false" data-panel-key="daily">日常数据</button>
           <button type="button" role="tab" id="task-tab-routine" aria-controls="task-panel-routine" aria-selected="false" data-panel-key="routine">常规任务</button>
         </div>
 
@@ -3784,28 +3783,6 @@
               <p class="goal-empty">读取中…</p>
             </div>
           </section>
-        </div>
-
-        <div class="tab-panel" id="task-panel-daily" role="tabpanel" aria-labelledby="task-tab-daily" hidden>
-          <div class="card task-card">
-            <div class="checkin">
-              <div class="streak-block">
-                <div class="streak-line">
-                  <span class="streak-num" id="streakNum">0</span>
-                  <span class="streak-unit">天连续</span>
-                </div>
-                <p class="checkin-hint" id="checkinHint" aria-live="polite">点击右侧按钮，开始今天的陪伴。</p>
-              </div>
-              <button class="btn btn-primary" id="checkinBtn" type="button">今日打卡</button>
-            </div>
-
-            <ul class="task-list" id="taskList">
-              <li><label><input type="checkbox" data-task="superlike" /> <span class="task-text">完成超like</span></label></li>
-            </ul>
-            <div class="task-foot">
-              <span id="taskProgress">今日任务 0 / 1</span>
-            </div>
-          </div>
         </div>
 
         <div class="tab-panel" id="task-panel-routine" role="tabpanel" aria-labelledby="task-tab-routine" hidden>
@@ -4416,7 +4393,7 @@
   }
   function renderProgress() {
     var done = boxes.filter(function (b) { return b.checked; }).length;
-    progress.textContent = '今日任务 ' + done + ' / ' + boxes.length;
+    if (progress) progress.textContent = '今日任务 ' + done + ' / ' + boxes.length;
     updateHeroStats();
   }
   function snapshotTasks() {
@@ -4468,6 +4445,7 @@
   }
   function renderCheckin() {
     var state = loadCheckin();
+    if (!streakNum || !btn || !hint) return;
     streakNum.textContent = state.streak;
     if (state.last === todayKey) {
       btn.textContent = '今日已打卡';
@@ -4482,7 +4460,7 @@
     }
     updateHeroStats();
   }
-  btn.addEventListener('click', function () {
+  if (btn) btn.addEventListener('click', function () {
     var state = loadCheckin();
     if (state.last === todayKey) return;
     var y = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
