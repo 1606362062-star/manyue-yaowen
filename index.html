@@ -484,6 +484,23 @@
   .letter.is-read { opacity: 0.52; }
   .letter-main { min-width: 0; }
   .letter-source { font-size: 13.5px; font-weight: 600; }
+  .letter-platform {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 17px;
+    margin-right: 5px;
+    padding: 0 6px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    line-height: 1.5;
+    vertical-align: 1px;
+    white-space: nowrap;
+  }
+  .platform-weibo { border: 1px solid #efbdb4; background: #fbe3de; color: #b03526; }
+  .platform-douyin { border: 1px solid #1f2124; background: #1f2124; color: #ffffff; }
   .letter-time { margin-left: 4px; font-size: 11.5px; color: var(--site-muted); }
   .letter-text { margin: 1px 0 0; font-size: 12.5px; color: var(--site-muted); line-height: 1.5; }
   .letter-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
@@ -2369,30 +2386,30 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, .9);
-    background: rgba(255, 255, 255, .6);
-    color: #5f6165;
+    border: 1px solid #d3d6db;
+    background: #eef0f3;
+    color: #3f4247;
     font-size: 14px;
   }
-  body.theme-b .icon-btn:hover { background: rgba(255, 255, 255, .9); border-color: #fff; }
+  body.theme-b .icon-btn:hover { background: #e1e4e8; border-color: #c1c5cb; }
   body.theme-b .today-btn {
-    border: 1px solid rgba(255, 255, 255, .9);
-    background: rgba(255, 255, 255, .55);
+    border: 1px solid #d3d6db;
+    background: #eef0f3;
     border-radius: 999px;
     padding: 4px 11px;
     font-size: 11px;
-    color: #5f6165;
+    color: #3f4247;
   }
-  body.theme-b .today-btn:hover { background: rgba(255, 255, 255, .9); }
+  body.theme-b .today-btn:hover { background: #e1e4e8; border-color: #c1c5cb; }
   body.theme-b .cal-filters { gap: 6px; padding-bottom: 9px; }
   body.theme-b .filter-chip {
     min-height: 26px;
     padding: 3px 10px;
     font-size: 11px;
     letter-spacing: .04em;
-    border: 1px solid rgba(255, 255, 255, .85);
-    background: rgba(255, 255, 255, .45);
-    color: #727478;
+    border: 1px solid #d3d6db;
+    background: #eef0f3;
+    color: #4d5055;
   }
   body.theme-b .filter-chip.is-active {
     background: #222427;
@@ -2401,7 +2418,7 @@
     font-weight: 500;
     box-shadow: 0 6px 14px rgba(34, 36, 39, .2);
   }
-  body.theme-b .cal-weekdays span { font-size: 10.5px; letter-spacing: .06em; color: #93969b; }
+  body.theme-b .cal-weekdays span { font-size: 10.5px; letter-spacing: .06em; color: #6b6e73; }
   body.theme-b .cal-grid { gap: 3px; }
   body.theme-b .cal-cell {
     min-height: 56px;
@@ -2409,11 +2426,11 @@
     gap: 2px;
     border-radius: 10px;
   }
-  body.theme-b .cal-cell.has-events { background: rgba(255, 255, 255, .55); }
+  body.theme-b .cal-cell.has-events { background: rgba(255, 255, 255, .72); }
   body.theme-b .cal-cell:hover { background: rgba(255, 255, 255, .78); }
   body.theme-b .cal-cell.is-selected { background: rgba(255, 255, 255, .9); border-color: rgba(255, 255, 255, .95); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9); }
   body.theme-b .cal-cell.is-selected:not(.is-today) .day-num { color: #2b2d30; font-weight: 600; box-shadow: inset 0 0 0 1.5px #7d8085; }
-  body.theme-b .day-num { width: 18px; height: 17px; font-size: 11px; color: #484a4e; }
+  body.theme-b .day-num { width: 18px; height: 17px; font-size: 11px; color: #333539; }
   body.theme-b .cal-cell.is-today {
     background: radial-gradient(circle at 50% 24%, rgba(255, 255, 255, .95), rgba(244, 245, 246, .55) 72%);
   }
@@ -2425,48 +2442,49 @@
     box-shadow: 0 0 0 3px rgba(255, 255, 255, .85), inset 0 0 0 1px #7d8085;
   }
   /* 已过日期：淡灰底 + 灰日期 + 褪色条目，与未来日期明确区分 */
-  body.theme-b .cal-cell.is-past { background: rgba(122, 126, 132, .07); }
-  body.theme-b .cal-cell.is-past.has-events { background: rgba(122, 126, 132, .10); }
-  body.theme-b .cal-cell.is-past .day-num { color: #a4a8ae; opacity: 1; }
-  body.theme-b .cal-cell.is-past .event-stack { opacity: .5; filter: grayscale(.35); }
-  body.theme-b .cal-cell.is-past:hover { background: rgba(122, 126, 132, .14); }
+  body.theme-b .cal-cell.is-past { background: rgba(122, 126, 132, .10); }
+  body.theme-b .cal-cell.is-past.has-events { background: rgba(122, 126, 132, .14); }
+  body.theme-b .cal-cell.is-past .day-num { color: #7f8388; opacity: 1; }
+  body.theme-b .cal-cell.is-past .event-stack { opacity: .74; filter: grayscale(.15); }
+  body.theme-b .cal-cell.is-past:hover { background: rgba(122, 126, 132, .18); }
   body.theme-b .cal-cell.is-past.is-selected { background: rgba(255, 255, 255, .82); border-color: rgba(255, 255, 255, .95); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9); }
   body.theme-b .event-pill {
     padding: 1px 4px;
     border-radius: 4px;
     font-size: 8.5px;
     line-height: 1.35;
-    font-weight: 500;
-    background: rgba(236, 238, 240, .95);
-    color: #56585c;
+    font-weight: 600;
+    background: #e4e7ea;
+    color: #3f4247;
+    box-shadow: inset 0 0 0 1px rgba(52, 55, 60, .06);
   }
-  body.theme-b .event-pill.type-schedule { background: rgba(240, 241, 242, .92); color: #65676b; }
-  body.theme-b .event-pill.type-variety { background: rgba(232, 234, 237, .95); color: #54575b; }
-  body.theme-b .event-pill.type-live { background: rgba(236, 239, 240, .95); color: #5f6366; }
-  body.theme-b .event-pill.type-offline { background: rgba(238, 236, 232, .95); color: #62605c; }
-  body.theme-b .event-pill.type-sale { background: rgba(234, 234, 232, .95); color: #5c5c58; }
-  body.theme-b .event-pill.type-birthday { background: rgba(222, 224, 227, .95); color: #4b4d51; }
-  body.theme-b .event-pill.type-festival { background: rgba(239, 240, 241, .9); color: #707276; }
+  body.theme-b .event-pill.type-schedule { background: #e4e7ea; color: #44474c; }
+  body.theme-b .event-pill.type-variety { background: #f2dde3; color: #7d4552; }
+  body.theme-b .event-pill.type-live { background: #dde7eb; color: #3f5661; }
+  body.theme-b .event-pill.type-offline { background: #e8e2d7; color: #564d3f; }
+  body.theme-b .event-pill.type-sale { background: #ede4d1; color: #5d5039; }
+  body.theme-b .event-pill.type-birthday { background: #e6dfef; color: #514461; }
+  body.theme-b .event-pill.type-festival { background: #e6e8ea; color: #4c4f54; }
   body.theme-b .event-pill.is-focused { outline: 1.5px solid #6f7885; }
   body.theme-b .event-more { font-size: 7.5px; color: #93969b; }
   body.theme-b .cal-major { color: #8f9298; }
-  body.theme-b .cal-legend { gap: 5px 11px; font-size: 10.5px; color: #7c7e82; }
+  body.theme-b .cal-legend { gap: 5px 11px; font-size: 10.5px; color: #5f6267; }
   body.theme-b .dot { width: 4px; height: 4px; }
-  body.theme-b .dot-schedule { background: #aeb0b4; }
-  body.theme-b .dot-variety { background: #b3b7bc; }
-  body.theme-b .dot-live { background: #c0c3c7; }
-  body.theme-b .dot-offline { background: #c6c3bd; }
-  body.theme-b .dot-sale { background: #c4c1bb; }
-  body.theme-b .dot-birthday { background: #909399; }
-  body.theme-b .dot-festival { background: #c3c5c8; }
-  body.theme-b .dot.kind-ys2 { background: #d89aa9; }
-  body.theme-b .dot.kind-ss { background: #93acc9; }
+  body.theme-b .dot-schedule { background: #8c9199; }
+  body.theme-b .dot-variety { background: #b07888; }
+  body.theme-b .dot-live { background: #8fa5af; }
+  body.theme-b .dot-offline { background: #a99d89; }
+  body.theme-b .dot-sale { background: #b3a482; }
+  body.theme-b .dot-birthday { background: #8b7fa0; }
+  body.theme-b .dot-festival { background: #9b9ea3; }
+  body.theme-b .dot.kind-ys2 { background: #c47b8c; }
+  body.theme-b .dot.kind-ss { background: #7896bc; }
   body.theme-b .dot.kind-festival { background: #babcc0; }
   body.theme-b .dot.kind-other { background: #c3c5c8; }
-  body.theme-b .event-pill.kind-ys2 { background: rgba(246, 223, 229, .96); color: #8d5563; }
-  body.theme-b .event-pill.kind-ss { background: rgba(222, 233, 246, .96); color: #4d6483; }
-  body.theme-b .event-pill.kind-festival { background: rgba(240, 240, 241, .9); color: #6f7175; }
-  body.theme-b .event-pill.kind-other { background: rgba(233, 234, 236, .95); color: #66696e; }
+  body.theme-b .event-pill.kind-ys2 { background: #f3d5dd; color: #7c3f4d; }
+  body.theme-b .event-pill.kind-ss { background: #d6e3f2; color: #3b5472; }
+  body.theme-b .event-pill.kind-festival { background: #e6e8ea; color: #4c4f54; }
+  body.theme-b .event-pill.kind-other { background: #e1e4e7; color: #484b50; }
   body.theme-b .major-mark { color: #8f9298; }
 
   body.theme-b .day-detail { border-top-color: rgba(198, 200, 204, .8); }
@@ -2528,12 +2546,12 @@
     font-size: 10px;
   }
   body.theme-b .mini-btn {
-    border: 1px solid rgba(255, 255, 255, .9);
-    background: rgba(255, 255, 255, .55);
+    border: 1px solid #d3d6db;
+    background: #eef0f3;
     border-radius: 999px;
-    color: #4a4c50;
+    color: #3f4247;
   }
-  body.theme-b .mini-btn:hover { background: rgba(255, 255, 255, .95); }
+  body.theme-b .mini-btn:hover { background: #e1e4e8; border-color: #c1c5cb; }
   body.theme-b .letters-panel { border-top-color: rgba(255, 255, 255, .9); }
   body.theme-b .letter { border-bottom-color: rgba(255, 255, 255, .9); }
   body.theme-b .letter-source { font-size: 13px; color: #26282b; }
@@ -2541,12 +2559,13 @@
   body.theme-b .letter-text { color: #3b3d41; }
   body.theme-b .letter.is-read { opacity: .55; }
   body.theme-b .letter-read {
-    border: 1px solid rgba(255, 255, 255, .95);
-    background: rgba(255, 255, 255, .6);
+    border: 1px solid #d3d6db;
+    background: #eef0f3;
     border-radius: 999px;
-    color: #6f7278;
+    color: #4a4d52;
   }
-  body.theme-b .letter-read[aria-pressed="true"] { border-color: #cfd2d6; background: rgba(255, 255, 255, .92); color: #3f4347; }
+  body.theme-b .letter-read:hover { background: #e1e4e8; border-color: #c1c5cb; }
+  body.theme-b .letter-read[aria-pressed="true"] { border-color: #bcd1c2; background: #e3eee6; color: #3f6349; }
   body.theme-b .letter-note { color: #7c7e82; }
 
   body.theme-b .segmented {
@@ -2562,13 +2581,25 @@
   }
   body.theme-b .checkin { border-bottom-color: rgba(255, 255, 255, .9); }
   body.theme-b .streak-num { color: #222427; }
+  body.theme-b .unfinished-card { padding: 12px 14px; }
+  body.theme-b .unfinished-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  body.theme-b .unfinished-title { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13.5px; font-weight: 700; letter-spacing: .02em; color: #26282c; }
+  body.theme-b .unfinished-title::before { content: ""; width: 3px; height: 12px; border-radius: 2px; background: #8a6a52; }
+  body.theme-b .unfinished-count { flex: none; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, .85); color: #6f7277; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+  body.theme-b .unfinished-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+  body.theme-b .unfinished-item { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; border-top: 1px solid rgba(138, 106, 82, .14); font-size: 12.5px; line-height: 1.5; color: #2f3236; }
+  body.theme-b .unfinished-item:first-child { border-top: 0; }
+  body.theme-b .unfinished-item::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: #c0a48d; transform: translateY(-1px); }
+  body.theme-b .unfinished-text { flex: 1 1 auto; min-width: 0; }
+  body.theme-b .unfinished-src { flex: none; color: #9a9da2; font-size: 10px; }
+  body.theme-b .unfinished-empty { margin: 0; padding: 6px 0 2px; color: #8b8e93; font-size: 12px; }
   body.theme-b .btn-primary { background: #222427; }
   body.theme-b .btn-primary:hover { background: #3a3d42; }
-  body.theme-b .btn-ghost { border-color: rgba(122, 125, 130, .35); background: rgba(255, 255, 255, .45); }
+  body.theme-b .btn-ghost { border-color: #d3d6db; background: #eef0f3; color: #3f4247; }
   body.theme-b .task-list li + li { border-top-color: rgba(255, 255, 255, .9); }
   body.theme-b .task-list input[type="checkbox"] { border-color: #c3c7cc; background: rgba(255, 255, 255, .8); }
   body.theme-b .task-list input[type="checkbox"]:checked { background: #2a2c30; border-color: #2a2c30; }
-  body.theme-b .account-actions .btn-ghost.is-marked { border-color: #c3c7cc; background: rgba(255, 255, 255, .8); color: #3f4347; }
+  body.theme-b .account-actions .btn-ghost.is-marked { border-color: #bcd1c2; background: #e3eee6; color: #3f6349; }
   body.theme-b .mark-status.has-mark { color: #3f4347; }
 
   body.theme-b .program-top h3 { font-size: 16px; }
@@ -3016,10 +3047,10 @@
     flex: none;
     min-height: 26px;
     padding: 3px 8px;
-    border: 1px solid rgba(198, 200, 204, .8);
+    border: 1px solid #d3d6db;
     border-radius: 8px;
-    background: rgba(255, 255, 255, .7);
-    color: #5f636a;
+    background: #eef0f3;
+    color: #4a4d52;
     font-size: 10.5px;
     line-height: 1.3;
     cursor: pointer;
@@ -3340,14 +3371,16 @@
 
   /* 任务管理入口 + 弹层 */
   body.theme-b .task-admin-entry {
-    flex: none; padding: 5px 11px; border: 1px solid rgba(198, 200, 204, .8);
-    border-radius: 999px; background: rgba(255, 255, 255, .6);
-    color: #5d6064; font: inherit; font-size: 10.5px; line-height: 1.6;
+    flex: none; padding: 5px 11px; border: 1px solid #d3d6db;
+    border-radius: 999px; background: #eef0f3;
+    color: #3f4247; font: inherit; font-size: 10.5px; line-height: 1.6;
     letter-spacing: .04em; cursor: pointer; -webkit-appearance: none; appearance: none;
   }
-  body.theme-b .task-admin-entry:hover { border-color: #a9adb2; background: #fff; color: #2a2c30; }
+  body.theme-b .task-admin-entry:hover { border-color: #c1c5cb; background: #e1e4e8; color: #26282c; }
   body.theme-b .task-admin-entry:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
 
+  body.theme-b .routine-cta { border-color: #d3d6db; background: #eef0f3; color: #3f4247; }
+  body.theme-b .routine-cta:hover { border-color: #c1c5cb; background: #e1e4e8; color: #26282c; }
   body.theme-b .routine-window { display: block; margin: 4px 0 0 21px; color: #9a9da2; font-size: 9px; line-height: 1.55; }
   body.theme-b .routine-dynamic-note { margin: 6px 0 0 21px; color: #6f7277; font-size: 10.5px; line-height: 1.65; }
 
@@ -3918,7 +3951,7 @@
         <div class="notify-row">
           <div class="notify-main">
             <span class="notify-label" id="letters-title">月亮来信</span>
-            <p class="notify-text" id="letterNotifyText"><b>刘耀文</b> · 2 小时前：发微博了</p>
+            <p class="notify-text" id="letterNotifyText"><span class="letter-platform platform-weibo">微博</span><b class="letter-name">刘耀文</b> · 2 小时前：发微博了</p>
             <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span><span id="letterNotifyMeta"> · 每 30 分钟同步</span></p>
           </div>
           <div class="notify-actions">
@@ -3933,9 +3966,9 @@
           </div>
 
           <ul class="letter-list" id="letterList">
-            <li class="letter" data-letter="liuyaowen">
+            <li class="letter" data-letter="liuyaowen" data-platform="weibo">
               <div class="letter-main">
-                <span class="letter-source"><b>刘耀文</b></span><span class="letter-time">2 小时前</span>
+                <span class="letter-source"><span class="letter-platform platform-weibo">微博</span><b class="letter-name">刘耀文</b></span><span class="letter-time">2 小时前</span>
                 <p class="letter-text">发微博了</p>
               </div>
               <div class="letter-actions">
@@ -3943,10 +3976,10 @@
                 <button class="letter-read" type="button" aria-pressed="false">标为已读</button>
               </div>
             </li>
-            <li class="letter" data-letter="douyin">
+            <li class="letter" data-letter="douyin" data-platform="douyin">
               <div class="letter-main">
-                <span class="letter-source"><b>刘耀文</b></span><span class="letter-time">检测中</span>
-                <p class="letter-text">抖音 · 读取中…</p>
+                <span class="letter-source"><span class="letter-platform platform-douyin">抖音</span><b class="letter-name">刘耀文</b></span><span class="letter-time">检测中</span>
+                <p class="letter-text">读取中…</p>
               </div>
               <div class="letter-actions">
                 <a class="letter-go" href="https://www.douyin.com/user/MS4wLjABAAAAGNwaRwRZkTvt_1K9FVSHBJQTgnI0x9SmsEgHCNbalMHp76J8nukEFqUofOY1BYXH" target="_blank" rel="noopener">去主页</a>
@@ -4013,17 +4046,14 @@
           <button class="task-admin-entry" id="goalAdminBtn" type="button" aria-haspopup="dialog" aria-controls="goalAdmin">任务管理</button>
         </div>
 
-        <div class="card checkin-card">
-          <div class="checkin">
-            <div class="streak-block">
-              <div class="streak-line">
-                <span class="streak-num" id="streakNum">0</span>
-                <span class="streak-unit">天连续</span>
-              </div>
-              <p class="checkin-hint" id="checkinHint" aria-live="polite">点击右侧按钮，开始今天的陪伴。</p>
-            </div>
-            <button class="btn btn-primary" id="checkinBtn" type="button">今日打卡</button>
+        <div class="card checkin-card unfinished-card">
+          <div class="unfinished-head">
+            <h3 class="unfinished-title">今日未完成</h3>
+            <span class="unfinished-count" id="unfinishedCount">读取中</span>
           </div>
+          <ul class="unfinished-list" id="unfinishedList" aria-live="polite">
+            <li class="unfinished-empty">读取中…</li>
+          </ul>
         </div>
 
         <div class="data-switch task-switch" role="tablist" aria-label="任务板块">
@@ -4107,11 +4137,11 @@
               <span class="acct-main"><span class="acct-name">文后音源组</span><span class="acct-desc">音源 / 打投</span></span>
               <span class="acct-cta">微博官号 <i>↗</i></span>
             </a>
-            <div class="acct-row is-pending">
+            <a class="acct-row" href="https://weibo.com/u/7683929495" target="_blank" rel="noopener" aria-label="打开反黑专项账号微博">
               <span class="acct-badge" aria-hidden="true">反</span>
-              <span class="acct-main"><span class="acct-name">反黑专项账号</span><span class="acct-desc">待补充</span></span>
-              <span class="acct-cta is-muted">暂未开通</span>
-            </div>
+              <span class="acct-main"><span class="acct-name">反黑专项账号</span><span class="acct-desc">反黑 / 举报</span></span>
+              <span class="acct-cta">微博官号 <i>↗</i></span>
+            </a>
           </div>
         </section>
       </div>
@@ -4687,6 +4717,7 @@
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
     if (name === 'records' && typeof renderRecords === 'function') renderRecords();
+    if (name === 'tasks' && typeof renderUnfinished === 'function') renderUnfinished();
   }
 
   tabButtons.forEach(function (button, index) {
@@ -4793,7 +4824,7 @@
     }
     if (heroTaskDone) heroTaskDone.textContent = statDone;
     if (heroTaskTotal) heroTaskTotal.textContent = statTotal;
-    if (heroStreak && streakNum) heroStreak.textContent = streakNum.textContent;
+    if (heroStreak) heroStreak.textContent = loadCheckin().streak;
     if (heroMonth && typeof state !== 'undefined' && state && typeof EVENTS !== 'undefined' && EVENTS) {
       var prefix = state.viewYear + '-' + pad(state.viewMonth + 1) + '-';
       var count = 0;
@@ -4841,9 +4872,8 @@
 
   /* ---------- Daily check-in ---------- */
   var CHECK_KEY = 'manyue.checkin.v1';
-  var streakNum = document.getElementById('streakNum');
-  var hint = document.getElementById('checkinHint');
-  var btn = document.getElementById('checkinBtn');
+  var unfinishedList = document.getElementById('unfinishedList');
+  var unfinishedCount = document.getElementById('unfinishedCount');
 
   function loadCheckin() {
     try {
@@ -4855,36 +4885,78 @@
   function saveCheckin(o) {
     try { localStorage.setItem(CHECK_KEY, JSON.stringify(o)); } catch (e) {}
   }
-  function renderCheckin() {
-    var state = loadCheckin();
-    if (!streakNum || !btn || !hint) return;
-    streakNum.textContent = state.streak;
-    if (state.last === todayKey) {
-      btn.textContent = '今日已打卡';
-      btn.disabled = true;
-      hint.textContent = '今天已记录，明天再来。';
-    } else {
-      btn.textContent = '今日打卡';
-      btn.disabled = false;
-      hint.textContent = state.streak > 0
-        ? '上次打卡在 ' + state.last + '，别断在今天。'
-        : '点击右侧按钮，开始今天的陪伴。';
-    }
-    updateHeroStats();
+
+  /* ---------- 今日未完成 ---------- */
+  var ROUTINE_TASK_KEY = 'manyue.routine.tasks.v1';
+  var ROUTINE_TASK_DAY_KEY = ROUTINE_TASK_KEY + '.date';
+  function loadRoutineChecks() {
+    try {
+      var map = JSON.parse(localStorage.getItem(ROUTINE_TASK_KEY) || '{}') || {};
+      if (localStorage.getItem(ROUTINE_TASK_DAY_KEY) !== todayKey) {
+        map = {};
+        localStorage.setItem(ROUTINE_TASK_KEY, '{}');
+        localStorage.setItem(ROUTINE_TASK_DAY_KEY, todayKey);
+      }
+      return map;
+    } catch (e) { return {}; }
   }
-  if (btn) btn.addEventListener('click', function () {
-    var state = loadCheckin();
-    if (state.last === todayKey) return;
-    var y = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
-    var isNext = state.last === keyOf(y.getFullYear(), y.getMonth(), y.getDate());
-    state.streak = isNext ? state.streak + 1 : 1;
-    state.total = (state.total || 0) + 1;
-    state.last = todayKey;
-    saveCheckin(state);
-    renderCheckin();
-    if (typeof renderRecords === 'function') renderRecords();
-  });
-  renderCheckin();
+  function collectUnfinishedTasks() {
+    var out = [];
+    var seen = {};
+    var map = loadGoalTasks();
+    var goals = goalsCache && Array.isArray(goalsCache.goals) ? goalsCache.goals : [];
+    goals.forEach(function (goal) {
+      if (!goal || !goal.id) return;
+      var group = goal.short || goal.name || '';
+      (Array.isArray(goal.tasks) ? goal.tasks : []).forEach(function (task) {
+        if (!task || !task.id || !task.label || task.checkin === false) return;
+        var key = goalTaskKey(goal, task.id);
+        if (seen[key]) return;
+        seen[key] = 1;
+        if (!map[key]) out.push({ label: String(task.label), group: group });
+      });
+      (Array.isArray(goalDbRows) ? goalDbRows : []).forEach(function (row) {
+        if (!row || row.goal_id !== goal.id || !row.title) return;
+        if (row.is_checkin === false || !goalDbVisible(row)) return;
+        var key = goalTaskKey(goal, 'db:' + row.id);
+        if (seen[key]) return;
+        seen[key] = 1;
+        if (!map[key]) out.push({ label: String(row.title), group: group });
+      });
+    });
+    var routineMap = loadRoutineChecks();
+    Array.prototype.forEach.call(document.querySelectorAll('#routineList .routine-item'), function (item) {
+      var dot = item.querySelector('[data-routine-check]');
+      var nameEl = item.querySelector('.routine-name');
+      if (!dot || !nameEl) return;
+      if (routineMap[dot.getAttribute('data-routine-check')]) return;
+      var label = String(nameEl.textContent || '').trim();
+      if (!label) return;
+      out.push({ label: label, group: '常规任务' });
+    });
+    return out;
+  }
+  function renderUnfinished() {
+    if (!unfinishedList) return;
+    var items = collectUnfinishedTasks();
+    if (unfinishedCount) unfinishedCount.textContent = items.length ? items.length + ' 项' : '已完成';
+    if (!items.length) {
+      unfinishedList.innerHTML = '<li class="unfinished-empty">今天的任务都完成了。</li>';
+      return;
+    }
+    unfinishedList.innerHTML = items.map(function (task) {
+      return '<li class="unfinished-item"><span class="unfinished-text">' + esc(task.label) + '</span>' +
+        (task.group ? '<span class="unfinished-src">' + esc(task.group) + '</span>' : '') + '</li>';
+    }).join('');
+  }
+  renderUnfinished();
+  (function observeUnfinished() {
+    var list = document.getElementById('routineList');
+    if (!list || !window.MutationObserver) return;
+    new MutationObserver(renderUnfinished).observe(list, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed']
+    });
+  })();
 
   /* ---------- 重点任务：阶梯目标 ---------- */
   var GOALS_URL = './goals.json';
@@ -5997,9 +6069,17 @@
       '</div></div>';
   }
   var GOAL_TASK_KEY = 'manyue.goal.tasks.v1';
+  var GOAL_TASK_DAY_KEY = GOAL_TASK_KEY + '.date';
   function loadGoalTasks() {
-    try { return JSON.parse(localStorage.getItem(GOAL_TASK_KEY) || '{}') || {}; }
-    catch (e) { return {}; }
+    try {
+      var map = JSON.parse(localStorage.getItem(GOAL_TASK_KEY) || '{}') || {};
+      if (localStorage.getItem(GOAL_TASK_DAY_KEY) !== todayKey) {
+        map = {};
+        localStorage.setItem(GOAL_TASK_KEY, '{}');
+        localStorage.setItem(GOAL_TASK_DAY_KEY, todayKey);
+      }
+      return map;
+    } catch (e) { return {}; }
   }
   function saveGoalTasks(map) {
     try { localStorage.setItem(GOAL_TASK_KEY, JSON.stringify(map)); } catch (e) {}
@@ -6346,6 +6426,7 @@
           count.textContent = done + ' / ' + all.length;
         }
         if (typeof updateHeroStats === 'function') updateHeroStats();
+        if (typeof renderUnfinished === 'function') renderUnfinished();
       });
     });
     Array.prototype.forEach.call(list.querySelectorAll('.goal-task-how'), function (btn) {
@@ -6401,10 +6482,12 @@
       }).join(''));
     }
     sortRoutineItems(list);
+    if (typeof renderUnfinished === 'function') renderUnfinished();
   }
   function goalRerenderDynamic() {
     if (goalsCache) renderGoals(goalsCache);
     renderRoutineTasks();
+    if (typeof renderUnfinished === 'function') renderUnfinished();
   }
   function loadGoals() {
     var list = document.getElementById('goalList');
@@ -6440,6 +6523,7 @@
         teamBuildCache = results[4];
         renderGoals(results[0]);
         renderRoutineTasks();
+        if (typeof renderUnfinished === 'function') renderUnfinished();
         xhRenderBoard();
         xhRenderTeamBuild(teamBuildCache);
       })
@@ -6540,7 +6624,14 @@
   }
   function letterNameHtml(name) {
     var n = String(name || '');
-    return (n === '刘耀文本人' || n === '刘耀文') ? '<b>刘耀文</b>' : esc(n);
+    return (n === '刘耀文本人' || n === '刘耀文') ? '<b class="letter-name">刘耀文</b>' : '<b class="letter-name">' + esc(n) + '</b>';
+  }
+  function letterPlatformHtml(platform) {
+    var key = platform === 'douyin' ? 'douyin' : 'weibo';
+    return '<span class="letter-platform platform-' + key + '">' + (key === 'douyin' ? '抖音' : '微博') + '</span>';
+  }
+  function letterSourceHtml(name, platform) {
+    return letterPlatformHtml(platform) + letterNameHtml(name);
   }
   function renderLetterNotify() {
     if (!letterNotifyText || !letterNotifyUnread) return;
@@ -6550,6 +6641,7 @@
       if (!item || item.status !== 'ok' || !item.latest) return;
       candidates.push({
         id: item.id,
+        platform: 'weibo',
         name: item.name === '刘耀文本人' ? '刘耀文' : item.name,
         time: item.latest.published_at || item.latest.published_iso || '',
         text: shortText(item.latest.text, 52)
@@ -6558,30 +6650,34 @@
     if (liveDouyin && liveDouyin.profile && liveDouyin.update && liveDouyin.update.has_new) {
       candidates.push({
         id: 'douyin',
+        platform: 'douyin',
         name: '刘耀文',
         time: liveDouyin.update.detected_at_bj || liveDouyin.update.detected_at || '',
-        text: '抖音更新了（作品 ' + liveDouyin.profile.aweme_count + '）'
+        text: '更新了（作品 ' + liveDouyin.profile.aweme_count + '）'
       });
     }
     if (candidates.length) {
       candidates.sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); });
       var unread = candidates.filter(function (item) { return !read[item.id]; });
       var latest = unread.length ? unread[0] : candidates[0];
-      letterNotifyText.innerHTML = '<b>' + esc(latest.name) + '</b> · ' + esc(fmtPostTime(latest.time)) +
-        '：' + esc(latest.text);
+      letterNotifyText.innerHTML = letterPlatformHtml(latest.platform) + letterNameHtml(latest.name) +
+        ' · ' + esc(fmtPostTime(latest.time)) + '：' + esc(latest.text);
       letterNotifyUnread.textContent = unread.length ? unread.length + ' 条未读' : '全部已读';
       return;
     }
     var unread = letterItems.filter(function (item) { return !read[item.dataset.letter]; });
     var fallback = unread.length ? unread[0] : letterItems[0];
     if (fallback) {
-      var source = fallback.querySelector('.letter-source');
+      var nameEl = fallback.querySelector('.letter-name');
       var time = fallback.querySelector('.letter-time');
       var text = fallback.querySelector('.letter-text');
+      var platform = fallback.dataset.platform || '';
+      var textValue = text && !text.hidden ? text.textContent : '';
       letterNotifyText.innerHTML =
-        (source ? letterNameHtml(source.textContent) : '月亮来信') +
+        letterPlatformHtml(platform) +
+        (nameEl ? letterNameHtml(nameEl.textContent) : '月亮来信') +
         (time ? ' · ' + esc(time.textContent) : '') +
-        (text ? '：' + esc(text.textContent) : '');
+        (textValue ? '：' + esc(textValue) : '');
     }
     letterNotifyUnread.textContent = unread.length ? unread.length + ' 条未读' : '全部已读';
   }
@@ -7195,9 +7291,12 @@
     var timeEl = row.querySelector('.letter-time');
     var textEl = row.querySelector('.letter-text');
     var linkEl = row.querySelector('.letter-go');
-    if (sourceEl && item.source) sourceEl.innerHTML = letterNameHtml(item.source);
+    if (sourceEl && item.source) sourceEl.innerHTML = letterSourceHtml(item.source, row.dataset.platform);
     if (timeEl) timeEl.textContent = item.updated_at ? ('更新于 ' + fmtUpdated(item.updated_at)) : (item.time || '时间未标注');
-    if (textEl) textEl.textContent = item.text || (item.has_update === false ? '暂无更新' : '');
+    if (textEl) {
+      textEl.textContent = item.text || '';
+      textEl.hidden = !textEl.textContent;
+    }
     if (linkEl && item.link) linkEl.href = item.link;
     row.classList.toggle('is-stale', item.has_update === false);
   }
@@ -7352,10 +7451,11 @@
       var textEl = row.querySelector('.letter-text');
       var linkEl = row.querySelector('.letter-go');
       var name = account.name || (sourceEl ? sourceEl.textContent : '');
-      if (sourceEl) sourceEl.innerHTML = letterNameHtml(name);
+      if (sourceEl) sourceEl.innerHTML = letterSourceHtml(name, row.dataset.platform);
       if (account.status === 'ok' && account.latest) {
         if (timeEl) timeEl.textContent = fmtPostTime(account.latest.published_at);
         if (textEl) {
+          textEl.hidden = false;
           textEl.textContent = shortText(account.latest.text, 90);
           textEl.title = String(account.latest.text || '');
         }
@@ -7364,6 +7464,7 @@
       } else if (account.latest) {
         if (timeEl) timeEl.textContent = '暂时无法读取 · 上次 ' + fmtPostTime(account.latest.published_at);
         if (textEl) {
+          textEl.hidden = false;
           textEl.textContent = shortText(account.latest.text, 90);
           textEl.title = String(account.latest.text || '');
         }
@@ -7373,6 +7474,7 @@
       } else {
         if (timeEl) timeEl.textContent = '暂时无法读取';
         if (textEl) {
+          textEl.hidden = false;
           textEl.textContent = '暂时无法读取时间线';
           textEl.title = '';
         }
@@ -7421,8 +7523,11 @@
       var stamp = hasNew
         ? ((data.update.detected_at_bj || data.update.detected_at) || '')
         : ((data.meta && (data.meta.checked_at_bj || data.meta.checked_at)) || '');
-      if (timeEl) timeEl.textContent = hasNew ? fmtPostTime(stamp) : (fmtPostTime(stamp) + ' 检测');
-      if (textEl) textEl.textContent = '抖音 · ' + (hasNew ? '更新了（作品 ' + count + '）' : '暂无新作品（作品 ' + count + '）');
+      if (timeEl) timeEl.textContent = hasNew ? fmtPostTime(stamp) : ('检查于 ' + fmtPostTime(stamp));
+      if (textEl) {
+        textEl.textContent = hasNew ? ('更新了（作品 ' + count + '）') : '';
+        textEl.hidden = !hasNew;
+      }
       if (linkEl && data.meta && data.meta.profile_url) linkEl.href = data.meta.profile_url;
       row.classList.remove('is-stale');
     }
@@ -10260,9 +10365,21 @@
   var list = document.getElementById('routineList');
   if (!list) return;
   var KEY = 'manyue.routine.tasks.v1';
+  var DAY_KEY = KEY + '.date';
+  function todayStamp() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
   function load() {
-    try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }
-    catch (e) { return {}; }
+    try {
+      var map = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+      if (localStorage.getItem(DAY_KEY) !== todayStamp()) {
+        map = {};
+        localStorage.setItem(KEY, '{}');
+        localStorage.setItem(DAY_KEY, todayStamp());
+      }
+      return map;
+    } catch (e) { return {}; }
   }
   function save(map) {
     try { localStorage.setItem(KEY, JSON.stringify(map)); } catch (e) {}
