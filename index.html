@@ -4990,11 +4990,15 @@
     var days = xhDays(all);
     var today = xhTodayKey();
     if (!xhState.selected || days.indexOf(xhState.selected) < 0) {
-      var pick = '';
-      for (var di = 0; di < days.length; di++) {
-        if (xhDayPoints(all, days[di]).length >= 2) { pick = days[di]; break; }
+      if (xhDayPoints(all, today).length) {
+        xhState.selected = today;
+      } else {
+        var pick = '';
+        for (var di = 0; di < days.length; di++) {
+          if (xhDayPoints(all, days[di]).length >= 2) { pick = days[di]; break; }
+        }
+        xhState.selected = pick || today;
       }
-      xhState.selected = pick || today;
     }
     if (days.indexOf(xhState.selected) < 0) xhState.selected = days[0] || today;
     var stats = xhStats(all);
