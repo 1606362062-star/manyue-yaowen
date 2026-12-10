@@ -6601,7 +6601,8 @@
 
 
   /* ---------- Calendar ---------- */
-  var YS2_NOTE = '以官方上线为准。';
+  var YS2_NOTE = '首周双更，后续排播以官方上线为准。';
+  var YS2_SCHEDULE_END = '2026-12-18';
   var YS2_LINK = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
   var SSBX_LINK = 'https://www.mgtv.com/h/918293.html';
   function ys2(date, time, label, short) {
@@ -6621,27 +6622,14 @@
     { date: '2026-12-17', type: 'variety', title: '声生不息·天涯共此时 超前营业', short: '超前', place: '芒果TV', note: '每周四超前营业。', link: SSBX_LINK, linkLabel: '去芒果节目页' },
     ys2('2026-12-18', '', '精彩抢先看', '抢先看'),
     { date: '2026-12-18', type: 'variety', title: '声生不息·天涯共此时 第五期', short: '第5期', place: '芒果TV / 湖南卫视', note: '官方排播表：第五期正片 + 直拍。', link: SSBX_LINK, linkLabel: '去芒果节目页', major: true },
-    ys2('2026-12-19', '12:00', '正片上集', '正片上'),
     { date: '2026-12-19', type: 'variety', title: '声生不息·天涯共此时 加更 / 舞台纯享版', short: '加更', place: '芒果TV', note: '每周六加更 / 舞台纯享版。', link: SSBX_LINK, linkLabel: '去芒果节目页' },
-    ys2('2026-12-20', '12:00', '正片下集', '正片下'),
     { date: '2026-12-20', type: 'variety', title: '声生不息·天涯共此时 特别企划', short: '企划', place: '芒果TV', note: '每周日特别企划。', link: SSBX_LINK, linkLabel: '去芒果节目页' },
-    ys2('2026-12-21', '', '衍生上线', '衍生'),
-    ys2('2026-12-22', '', '超长花絮', '花絮'),
-    ys2('2026-12-23', '', '游戏纯享', '游戏'),
-    ys2('2026-12-24', '', '花絮合集', '合集'),
     { date: '2026-12-24', type: 'festival', title: '平安夜', short: '平安夜', place: '节日', note: '12 月 24 日 · 平安夜。', link: '' },
     { date: '2026-12-24', type: 'variety', title: '声生不息·天涯共此时 超前营业', short: '超前', place: '芒果TV', note: '每周四超前营业。', link: SSBX_LINK, linkLabel: '去芒果节目页' },
-    ys2('2026-12-25', '', '精彩抢先看', '抢先看'),
     { date: '2026-12-25', type: 'festival', title: '圣诞节', short: '圣诞', place: '节日', note: '12 月 25 日 · 圣诞节。', link: '' },
     { date: '2026-12-25', type: 'variety', title: '声生不息·天涯共此时 第六期', short: '第6期', place: '芒果TV / 湖南卫视', note: '每周五正片 + 直拍。', link: SSBX_LINK, linkLabel: '去芒果节目页', major: true },
-    ys2('2026-12-26', '12:00', '正片上集', '正片上'),
     { date: '2026-12-26', type: 'variety', title: '声生不息·天涯共此时 加更 / 舞台纯享版', short: '加更', place: '芒果TV', note: '每周六加更 / 舞台纯享版。', link: SSBX_LINK, linkLabel: '去芒果节目页' },
-    ys2('2026-12-27', '12:00', '正片下集', '正片下'),
     { date: '2026-12-27', type: 'variety', title: '声生不息·天涯共此时 特别企划', short: '企划', place: '芒果TV', note: '每周日特别企划。', link: SSBX_LINK, linkLabel: '去芒果节目页' },
-    ys2('2026-12-28', '', '衍生上线', '衍生'),
-    ys2('2026-12-29', '', '超长花絮', '花絮'),
-    ys2('2026-12-30', '', '游戏纯享', '游戏'),
-    ys2('2026-12-31', '', '花絮合集', '合集'),
     { date: '2026-12-31', type: 'festival', title: '跨年夜', short: '跨年', place: '节日', note: '12 月 31 日 · 跨年夜。', link: '' },
     { date: '2026-12-31', type: 'variety', title: '声生不息·天涯共此时 超前营业', short: '超前', place: '芒果TV', note: '每周四超前营业。', link: SSBX_LINK, linkLabel: '去芒果节目页' },
     { date: '2027-01-01', type: 'festival', title: '元旦', short: '元旦', place: '节日', note: '1 月 1 日 · 元旦。', link: '' },
@@ -6889,6 +6877,7 @@
       if (!TYPE_LABEL[type]) type = 'schedule';
       if (type === 'schedule' || type === 'birthday') return;
       if (String(item.location || item.place || '').indexOf('节气') >= 0) return;
+      if (/宇宙闪烁/.test(String(item.title || '')) && String(item.date) > YS2_SCHEDULE_END) return;
       normalized.push({
         id: item.id || ('ext-' + item.date + '-' + index),
         date: String(item.date),
