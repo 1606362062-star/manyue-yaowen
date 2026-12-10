@@ -1,42 +1,42 @@
 {
   "meta": {
-    "checked_at": "2026-12-10T16:10:53.220Z",
+    "checked_at": "2026-12-10T16:44:04.187Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 20,
-    "previous_checked_at": "2026-12-10T15:54:41.803Z",
+    "previous_checked_at": "2026-12-10T16:10:53.220Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
+      "word": "夫妻长期凌晨1点睡觉先后患癌",
+      "hot": 1027648,
+      "label": "热",
+      "category": "民生新闻",
+      "onboard_time": 1796904440,
+      "rank_delta": 3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%AB%E5%A6%BB%E9%95%BF%E6%9C%9F%E5%87%8C%E6%99%A81%E7%82%B9%E7%9D%A1%E8%A7%89%E5%85%88%E5%90%8E%E6%82%A3%E7%99%8C%23"
+    },
+    {
+      "rank": 2,
       "word": "中央定调生育政策",
-      "hot": 1056093,
-      "label": "新",
+      "hot": 632968,
+      "label": "热",
       "category": "国内时政",
       "onboard_time": 1796913922,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E7%94%9F%E8%82%B2%E6%94%BF%E7%AD%96%23"
     },
     {
-      "rank": 2,
-      "word": "后会友期 无聊",
-      "hot": 779919,
-      "label": "新",
-      "category": "综艺",
-      "onboard_time": 1796914762,
-      "rank_delta": 4,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%20%E6%97%A0%E8%81%8A%23"
-    },
-    {
       "rank": 3,
       "word": "中国小镇遥控器硬控全球市场",
-      "hot": 587647,
+      "hot": 476045,
       "label": "",
       "category": "国内时政",
       "onboard_time": 1796906841,
@@ -46,96 +46,74 @@
     },
     {
       "rank": 4,
-      "word": "夫妻长期凌晨1点睡觉先后患癌",
-      "hot": 585386,
-      "label": "热",
-      "category": "民生新闻",
-      "onboard_time": 1796904440,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%AB%E5%A6%BB%E9%95%BF%E6%9C%9F%E5%87%8C%E6%99%A81%E7%82%B9%E7%9D%A1%E8%A7%89%E5%85%88%E5%90%8E%E6%82%A3%E7%99%8C%23"
+      "word": "爱吃苹果糖的人天塌了",
+      "hot": 284315,
+      "label": "新",
+      "category": "美食",
+      "onboard_time": 1796919739,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%88%B1%E5%90%83%E8%8B%B9%E6%9E%9C%E7%B3%96%E7%9A%84%E4%BA%BA%E5%A4%A9%E5%A1%8C%E4%BA%86%23"
     },
     {
       "rank": 5,
-      "word": "许飞在机场大厅哭到凌晨1点",
-      "hot": 565879,
+      "word": "后会友期 无聊",
+      "hot": 260232,
       "label": "",
-      "category": "剧集",
-      "onboard_time": 1796912662,
-      "rank_delta": 6,
+      "category": "综艺",
+      "onboard_time": 1796914762,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%9C%A8%E6%9C%BA%E5%9C%BA%E5%A4%A7%E5%8E%85%E5%93%AD%E5%88%B0%E5%87%8C%E6%99%A81%E7%82%B9%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%20%E6%97%A0%E8%81%8A%23"
     },
     {
       "rank": 6,
       "word": "适当提高退休人员基本养老金",
-      "hot": 565393,
+      "hot": 243204,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796905040,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E9%80%80%E4%BC%91%E4%BA%BA%E5%91%98%E5%9F%BA%E6%9C%AC%E5%85%BB%E8%80%81%E9%87%91%23"
     },
     {
       "rank": 7,
-      "word": "玛莎拉蒂鸿蒙智行",
-      "hot": 545202,
-      "label": "",
-      "category": "汽车",
-      "onboard_time": 1796913203,
-      "rank_delta": 10,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%9B%E8%8E%8E%E6%8B%89%E8%92%82%E9%B8%BF%E8%92%99%E6%99%BA%E8%A1%8C%23"
-    },
-    {
-      "rank": 8,
       "word": "小米1用户换小米18",
-      "hot": 543015,
+      "hot": 243078,
       "label": "",
       "category": "数码",
       "onboard_time": 1796912543,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E7%B1%B31%E7%94%A8%E6%88%B7%E6%8D%A2%E5%B0%8F%E7%B1%B318%23"
     },
     {
-      "rank": 9,
-      "word": "女子收420万彩礼离婚转移5套房",
-      "hot": 529795,
+      "rank": 8,
+      "word": "虞书欣演技",
+      "hot": 242683,
       "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1796904082,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%AD%90%E6%94%B6420%E4%B8%87%E5%BD%A9%E7%A4%BC%E7%A6%BB%E5%A9%9A%E8%BD%AC%E7%A7%BB5%E5%A5%97%E6%88%BF%23"
-    },
-    {
-      "rank": 10,
-      "word": "实施更加积极有效的财政政策",
-      "hot": 518488,
-      "label": "新",
-      "category": "国内时政",
-      "onboard_time": 1796916800,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AE%9E%E6%96%BD%E6%9B%B4%E5%8A%A0%E7%A7%AF%E6%9E%81%E6%9C%89%E6%95%88%E7%9A%84%E8%B4%A2%E6%94%BF%E6%94%BF%E7%AD%96%23"
-    },
-    {
-      "rank": 9,
-      "word": "女子收420万彩礼离婚转移5套房",
-      "hot": 408672,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1796904082,
-      "rank_delta": -1,
+      "category": "剧集",
+      "onboard_time": 1796908882,
+      "rank_delta": 11,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%AD%90%E6%94%B6420%E4%B8%87%E5%BD%A9%E7%A4%BC%E7%A6%BB%E5%A9%9A%E8%BD%AC%E7%A7%BB5%E5%A5%97%E6%88%BF%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E6%BC%94%E6%8A%80%23"
+    },
+    {
+      "rank": 9,
+      "word": "中央强调合理配置教育资源",
+      "hot": 242386,
+      "label": "新",
+      "category": "国内时政,教育",
+      "onboard_time": 1796916920,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%B8%AD%E5%A4%AE%E5%BC%BA%E8%B0%83%E5%90%88%E7%90%86%E9%85%8D%E7%BD%AE%E6%95%99%E8%82%B2%E8%B5%84%E6%BA%90%23"
     },
     {
       "rank": 10,
       "word": "甲亢哥为了踹倒机器人累惨了",
-      "hot": 407002,
+      "hot": 241955,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796910262,
@@ -145,129 +123,107 @@
     },
     {
       "rank": 11,
+      "word": "九尾告了白小纯粉丝",
+      "hot": 241814,
+      "label": "",
+      "category": "电竞",
+      "onboard_time": 1796914701,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%B9%9D%E5%B0%BE%E5%91%8A%E4%BA%86%E7%99%BD%E5%B0%8F%E7%BA%AF%E7%B2%89%E4%B8%9D%23"
+    },
+    {
+      "rank": 12,
       "word": "许飞单方面和厉娜断联了",
-      "hot": 510519,
+      "hot": 241489,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1796917702,
-      "rank_delta": 7,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%8D%95%E6%96%B9%E9%9D%A2%E5%92%8C%E5%8E%89%E5%A8%9C%E6%96%AD%E8%81%94%E4%BA%86%23"
     },
     {
-      "rank": 12,
-      "word": "马天宇看到热搜并不知道你们怎么了",
-      "hot": 394795,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1796910502,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E5%A4%A9%E5%AE%87%E7%9C%8B%E5%88%B0%E7%83%AD%E6%90%9C%E5%B9%B6%E4%B8%8D%E7%9F%A5%E9%81%93%E4%BD%A0%E4%BB%AC%E6%80%8E%E4%B9%88%E4%BA%86%23"
-    },
-    {
       "rank": 13,
-      "word": "谷江山 史泽鲲",
-      "hot": 361086,
-      "label": "",
-      "category": "动漫,艺人",
-      "onboard_time": 1796910982,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%B0%B7%E6%B1%9F%E5%B1%B1%20%E5%8F%B2%E6%B3%BD%E9%B2%B2%23"
+      "word": "虞书欣 宋亚轩",
+      "hot": 240863,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1796916321,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%20%E5%AE%8B%E4%BA%9A%E8%BD%A9%23"
     },
     {
       "rank": 14,
-      "word": "suk直播ob白小纯吃鸡",
-      "hot": 333423,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1796917281,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23suk%E7%9B%B4%E6%92%ADob%E7%99%BD%E5%B0%8F%E7%BA%AF%E5%90%83%E9%B8%A1%23"
-    },
-    {
-      "rank": 15,
       "word": "小米18国补后4999起",
-      "hot": 315843,
-      "label": "新",
+      "hot": 240636,
+      "label": "",
       "category": "数码",
       "onboard_time": 1796914342,
-      "rank_delta": -5,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E7%B1%B318%E5%9B%BD%E8%A1%A5%E5%90%8E4999%E8%B5%B7%23"
     },
     {
+      "rank": 15,
+      "word": "suk直播ob白小纯吃鸡",
+      "hot": 240436,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1796917281,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23suk%E7%9B%B4%E6%92%ADob%E7%99%BD%E5%B0%8F%E7%BA%AF%E5%90%83%E9%B8%A1%23"
+    },
+    {
       "rank": 16,
-      "word": "梁杰财老家已为其母备好救护车医生",
-      "hot": 315222,
+      "word": "谷江山 史泽鲲",
+      "hot": 239908,
       "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1796908942,
-      "rank_delta": 0,
+      "category": "动漫,艺人",
+      "onboard_time": 1796910982,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%A2%81%E6%9D%B0%E8%B4%A2%E8%80%81%E5%AE%B6%E5%B7%B2%E4%B8%BA%E5%85%B6%E6%AF%8D%E5%A4%87%E5%A5%BD%E6%95%91%E6%8A%A4%E8%BD%A6%E5%8C%BB%E7%94%9F%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%B0%B7%E6%B1%9F%E5%B1%B1%20%E5%8F%B2%E6%B3%BD%E9%B2%B2%23"
     },
     {
       "rank": 17,
-      "word": "曝韩汶栩结婚了",
-      "hot": 267430,
+      "word": "许飞在机场大厅哭到凌晨1点",
+      "hot": 239591,
       "label": "",
-      "category": "艺人",
-      "onboard_time": 1796912483,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E9%9F%A9%E6%B1%B6%E6%A0%A9%E7%BB%93%E5%A9%9A%E4%BA%86%23"
-    },
-    {
-      "rank": 18,
-      "word": "孙颖莎回应4比3胜陈幸同",
-      "hot": 259264,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1796916201,
-      "rank_delta": -6,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E5%9B%9E%E5%BA%944%E6%AF%943%E8%83%9C%E9%99%88%E5%B9%B8%E5%90%8C%23"
-    },
-    {
-      "rank": 17,
-      "word": "曝韩汶栩结婚了",
-      "hot": 294271,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1796912483,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E9%9F%A9%E6%B1%B6%E6%A0%A9%E7%BB%93%E5%A9%9A%E4%BA%86%23"
-    },
-    {
-      "rank": 18,
-      "word": "玛莎拉蒂鸿蒙智行",
-      "hot": 291009,
-      "label": "新",
-      "category": "汽车",
-      "onboard_time": 1796913203,
+      "category": "剧集",
+      "onboard_time": 1796912662,
       "rank_delta": -12,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%9B%E8%8E%8E%E6%8B%89%E8%92%82%E9%B8%BF%E8%92%99%E6%99%BA%E8%A1%8C%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%9C%A8%E6%9C%BA%E5%9C%BA%E5%A4%A7%E5%8E%85%E5%93%AD%E5%88%B0%E5%87%8C%E6%99%A81%E7%82%B9%23"
+    },
+    {
+      "rank": 18,
+      "word": "马天宇看到热搜并不知道你们怎么了",
+      "hot": 239272,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1796910502,
+      "rank_delta": -6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E5%A4%A9%E5%AE%87%E7%9C%8B%E5%88%B0%E7%83%AD%E6%90%9C%E5%B9%B6%E4%B8%8D%E7%9F%A5%E9%81%93%E4%BD%A0%E4%BB%AC%E6%80%8E%E4%B9%88%E4%BA%86%23"
     },
     {
       "rank": 19,
-      "word": "虞书欣演技",
-      "hot": 196192,
+      "word": "小米手表6",
+      "hot": 239117,
       "label": "",
-      "category": "剧集",
-      "onboard_time": 1796908882,
-      "rank_delta": -10,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E6%BC%94%E6%8A%80%23"
+      "category": "数码",
+      "onboard_time": 1796908100,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E7%B1%B3%E6%89%8B%E8%A1%A86%23"
     },
     {
       "rank": 20,
       "word": "纽约黑人小哥怒斥梁杰财遇害案凶手",
-      "hot": 195568,
+      "hot": 233818,
       "label": "新",
       "category": "海外新闻",
       "onboard_time": 1796916382,
@@ -279,128 +235,122 @@
   "top": [
     {
       "rank": 1,
-      "word": "中央定调生育政策",
-      "hot": 1056093,
-      "label": "新"
+      "word": "夫妻长期凌晨1点睡觉先后患癌",
+      "hot": 1027648,
+      "label": "热"
     },
     {
       "rank": 2,
-      "word": "后会友期 无聊",
-      "hot": 779919,
-      "label": "新"
+      "word": "中央定调生育政策",
+      "hot": 632968,
+      "label": "热"
     },
     {
       "rank": 3,
       "word": "中国小镇遥控器硬控全球市场",
-      "hot": 587647,
+      "hot": 476045,
       "label": ""
     },
     {
       "rank": 4,
-      "word": "夫妻长期凌晨1点睡觉先后患癌",
-      "hot": 585386,
-      "label": "热"
+      "word": "爱吃苹果糖的人天塌了",
+      "hot": 284315,
+      "label": "新"
     },
     {
       "rank": 5,
-      "word": "许飞在机场大厅哭到凌晨1点",
-      "hot": 565879,
+      "word": "后会友期 无聊",
+      "hot": 260232,
       "label": ""
     },
     {
       "rank": 6,
       "word": "适当提高退休人员基本养老金",
-      "hot": 565393,
+      "hot": 243204,
       "label": ""
     },
     {
       "rank": 7,
-      "word": "玛莎拉蒂鸿蒙智行",
-      "hot": 545202,
+      "word": "小米1用户换小米18",
+      "hot": 243078,
       "label": ""
     },
     {
       "rank": 8,
-      "word": "小米1用户换小米18",
-      "hot": 543015,
+      "word": "虞书欣演技",
+      "hot": 242683,
       "label": ""
     },
     {
       "rank": 9,
-      "word": "女子收420万彩礼离婚转移5套房",
-      "hot": 529795,
-      "label": ""
+      "word": "中央强调合理配置教育资源",
+      "hot": 242386,
+      "label": "新"
     },
     {
       "rank": 10,
-      "word": "实施更加积极有效的财政政策",
-      "hot": 518488,
-      "label": "新"
+      "word": "甲亢哥为了踹倒机器人累惨了",
+      "hot": 241955,
+      "label": ""
     },
     {
       "rank": 11,
-      "word": "许飞单方面和厉娜断联了",
-      "hot": 510519,
-      "label": "新"
+      "word": "九尾告了白小纯粉丝",
+      "hot": 241814,
+      "label": ""
     },
     {
       "rank": 12,
-      "word": "马天宇看到热搜并不知道你们怎么了",
-      "hot": 394795,
-      "label": ""
-    },
-    {
-      "rank": 13,
-      "word": "谷江山 史泽鲲",
-      "hot": 361086,
-      "label": ""
-    },
-    {
-      "rank": 14,
-      "word": "suk直播ob白小纯吃鸡",
-      "hot": 333423,
+      "word": "许飞单方面和厉娜断联了",
+      "hot": 241489,
       "label": "新"
     },
     {
-      "rank": 15,
+      "rank": 13,
+      "word": "虞书欣 宋亚轩",
+      "hot": 240863,
+      "label": "新"
+    },
+    {
+      "rank": 14,
       "word": "小米18国补后4999起",
-      "hot": 315843,
+      "hot": 240636,
+      "label": ""
+    },
+    {
+      "rank": 15,
+      "word": "suk直播ob白小纯吃鸡",
+      "hot": 240436,
       "label": "新"
     },
     {
       "rank": 16,
-      "word": "梁杰财老家已为其母备好救护车医生",
-      "hot": 315222,
+      "word": "谷江山 史泽鲲",
+      "hot": 239908,
       "label": ""
     },
     {
       "rank": 17,
-      "word": "曝韩汶栩结婚了",
-      "hot": 267430,
-      "label": ""
-    },
-    {
-      "rank": 17,
-      "word": "曝韩汶栩结婚了",
-      "hot": 294271,
+      "word": "许飞在机场大厅哭到凌晨1点",
+      "hot": 239591,
       "label": ""
     },
     {
       "rank": 18,
-      "word": "孙颖莎回应4比3胜陈幸同",
-      "hot": 259264,
-      "label": "新"
+      "word": "马天宇看到热搜并不知道你们怎么了",
+      "hot": 239272,
+      "label": ""
     },
     {
       "rank": 19,
-      "word": "虞书欣演技",
-      "hot": 196192,
+      "word": "小米手表6",
+      "hot": 239117,
       "label": ""
     },
     {
       "rank": 20,
       "word": "纽约黑人小哥怒斥梁杰财遇害案凶手",
-      "hot": 195568,
+      "hot": 233818,
       "label": "新"
     }
   ]
