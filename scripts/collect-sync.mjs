@@ -55,10 +55,10 @@ function run(name, script, args = [], timeoutSec = 180) {
 }
 
 // 微博套件同时刷新 hotsearch/rising/douyin/爱奇艺/芒果/榜单/猫眼/第三方，必须一起跑，保证同一时刻快照。
-const suiteDue = FORCE || ((min < 10 || (min >= 30 && min < 40)) && ageMin('weibo.json', ['meta.checked_at']) > 20);
-const topicDue = FORCE || (min < 10 && ageMin('topic-plays.json', ['meta.last_ok_at', 'meta.updated_at']) > 50);
-const musicDue = FORCE || (hour === 20 && min < 10 && ageMin('music-platforms.json', ['meta.updated_at']) > 60);
-const dailyDue = FORCE || (hour === 19 && min < 10 && ageMin('daily-record.json', ['updatedAt']) > 60);
+const suiteDue = FORCE || ageMin('weibo.json', ['meta.checked_at']) > 25;
+const topicDue = FORCE || ageMin('topic-plays.json', ['meta.last_ok_at', 'meta.updated_at']) > 50;
+const musicDue = FORCE || (hour >= 20 && ageMin('music-platforms.json', ['meta.updated_at']) > 23 * 60);
+const dailyDue = FORCE || (hour >= 19 && ageMin('daily-record.json', ['updatedAt']) > 23 * 60);
 
 console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue);
 
