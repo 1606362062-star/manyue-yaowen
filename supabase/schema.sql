@@ -1,6 +1,6 @@
 -- 满月陪耀文 · 反黑条目表
 -- 在 Supabase 项目的 SQL Editor 中执行即可；本文件幂等，可重复执行（策略先 drop if exists 再创建）。
--- 与 supabase/migrations/20261209120000_antiblack_tasks.sql 内容一致；
+-- 写权限已收口到唯一管理员 UID，见 migrations/20261210160000_admin_uid_rls.sql；
 -- Supabase GitHub Integration 自动部署时只用 migrations/ 下的文件。
 
 create extension if not exists pgcrypto;
@@ -29,7 +29,7 @@ create policy "antiblack admin insert"
   on public.antiblack_tasks
   for insert
   to authenticated
-  with check (auth.role() = 'authenticated');
+  with check (auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e');
 
 -- 只有已登录管理员可以修改
 drop policy if exists "antiblack admin update" on public.antiblack_tasks;
@@ -37,8 +37,8 @@ create policy "antiblack admin update"
   on public.antiblack_tasks
   for update
   to authenticated
-  using (auth.role() = 'authenticated')
-  with check (auth.role() = 'authenticated');
+  using (auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e')
+  with check (auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e');
 
 -- 只有已登录管理员可以删除
 drop policy if exists "antiblack admin delete" on public.antiblack_tasks;
@@ -46,7 +46,7 @@ create policy "antiblack admin delete"
   on public.antiblack_tasks
   for delete
   to authenticated
-  using (auth.role() = 'authenticated');
+  using (auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e');
 
 -- 表级权限：RLS 只控制行访问，表权限需要显式授予；本段可重复执行
 grant select on table public.antiblack_tasks to anon, authenticated;
@@ -80,22 +80,22 @@ create policy "antiblack images admin insert"
   on storage.objects
   for insert
   to authenticated
-  with check (bucket_id = 'antiblack-images');
+  with check (bucket_id = 'antiblack-images' and auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e');
 
 drop policy if exists "antiblack images admin update" on storage.objects;
 create policy "antiblack images admin update"
   on storage.objects
   for update
   to authenticated
-  using (bucket_id = 'antiblack-images')
-  with check (bucket_id = 'antiblack-images');
+  using (bucket_id = 'antiblack-images' and auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e')
+  with check (bucket_id = 'antiblack-images' and auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e');
 
 drop policy if exists "antiblack images admin delete" on storage.objects;
 create policy "antiblack images admin delete"
   on storage.objects
   for delete
   to authenticated
-  using (bucket_id = 'antiblack-images');
+  using (bucket_id = 'antiblack-images' and auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e');
 
 -- ===== 任务管理（与 migrations/20261210130000_goal_tasks.sql 一致）=====
 
@@ -127,22 +127,22 @@ create policy "goal tasks admin insert"
   on public.goal_tasks
   for insert
   to authenticated
-  with check (auth.role() = 'authenticated');
+  with check (auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e');
 
 drop policy if exists "goal tasks admin update" on public.goal_tasks;
 create policy "goal tasks admin update"
   on public.goal_tasks
   for update
   to authenticated
-  using (auth.role() = 'authenticated')
-  with check (auth.role() = 'authenticated');
+  using (auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e')
+  with check (auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e');
 
 drop policy if exists "goal tasks admin delete" on public.goal_tasks;
 create policy "goal tasks admin delete"
   on public.goal_tasks
   for delete
   to authenticated
-  using (auth.role() = 'authenticated');
+  using (auth.uid() = '3a0f9ab5-6502-4163-b169-ff638093aa1e');
 
 grant select on table public.goal_tasks to anon, authenticated;
 grant insert, update, delete on table public.goal_tasks to authenticated;

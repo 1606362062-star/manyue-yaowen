@@ -8660,14 +8660,16 @@
     } else {
       var admin = !!antiSession;
       list.innerHTML = items.map(function (item, index) {
+        var imageUrl = safeUrl(item.image_url);
+        var itemUrl = safeUrl(item.url);
         return '<article class="anti-item" data-anti-id="' + esc(item.id) + '">' +
           '<div class="anti-item-top"><span class="anti-platform">' + esc(item.platform || '-') + '</span>' +
           '<span class="anti-item-time">' + antiTime(item.created_at) + '</span></div>' +
           '<h4>' + esc(item.title) + '</h4>' +
           (item.note ? '<div class="anti-item-note"><p>' + esc(item.note) + '</p>' +
             '<button type="button" class="anti-copy-btn" data-anti-copy="' + index + '">复制说明</button></div>' : '') +
-          (item.image_url ? '<button type="button" class="anti-item-image" data-anti-view="' + index + '" aria-label="查看配图大图"><img src="' + esc(item.image_url) + '" alt="配图" loading="lazy" referrerpolicy="no-referrer" /></button>' : '') +
-          (item.url ? '<a class="anti-link" href="' + esc(item.url) + '" target="_blank" rel="noopener">查看原文 ↗</a>' : '') +
+          (imageUrl ? '<button type="button" class="anti-item-image" data-anti-view="' + index + '" aria-label="查看配图大图"><img src="' + esc(imageUrl) + '" alt="配图" loading="lazy" referrerpolicy="no-referrer" /></button>' : '') +
+          (itemUrl ? '<a class="anti-link" href="' + esc(itemUrl) + '" target="_blank" rel="noopener">查看原文 ↗</a>' : '') +
           (admin && item.id ? '<div class="anti-item-actions">' +
             '<button type="button" data-anti-edit="' + esc(item.id) + '">编辑</button>' +
             '<button type="button" data-anti-del="' + esc(item.id) + '">删除</button></div>' : '') +
