@@ -9111,6 +9111,11 @@
     return 'https://s.weibo.com/weibo?q=%23' + encodeURIComponent(word) + '%23';
   }
 
+  function weiboSearchAppUrl(word) {
+    var text = String(word || '').trim();
+    return text ? 'sinaweibo://searchall?q=' + encodeURIComponent(text) : '';
+  }
+
   function douyinWordUrl(word) {
     return 'https://www.douyin.com/search/' + encodeURIComponent(word);
   }
@@ -9146,12 +9151,18 @@
 
     var main = document.createElement('div');
     main.className = 'hotrise-main';
+    var webUrl = /^https?:\/\//i.test(String(item.url || '')) ? String(item.url) : hotsearchWordUrl(item.word);
+    var appUrl = weiboSearchAppUrl(item.word);
     var link = document.createElement('a');
     link.className = 'hotrise-word';
     link.textContent = item.word;
-    link.href = item.url;
-    link.target = '_blank';
-    link.rel = 'noopener';
+    link.href = appUrl || webUrl;
+    if (appUrl) {
+      link.setAttribute('data-weibo-web', webUrl);
+    } else {
+      link.target = '_blank';
+      link.rel = 'noopener';
+    }
     main.appendChild(link);
 
     var sub = document.createElement('span');
@@ -9183,11 +9194,15 @@
 
     var jump = document.createElement('a');
     jump.className = 'hotrise-jump';
-    jump.href = item.url;
-    jump.target = '_blank';
-    jump.rel = 'noopener';
+    jump.href = appUrl || webUrl;
+    if (appUrl) {
+      jump.setAttribute('data-weibo-web', webUrl);
+    } else {
+      jump.target = '_blank';
+      jump.rel = 'noopener';
+    }
     jump.textContent = '↗';
-    jump.setAttribute('aria-label', '打开热搜：' + item.word);
+    jump.setAttribute('aria-label', '在微博打开热搜：' + item.word);
 
     li.appendChild(rank);
     li.appendChild(main);
