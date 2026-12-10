@@ -558,10 +558,15 @@
   .routine-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 9px; }
   .routine-item { min-width: 0; padding: 11px 12px; border: 1px solid var(--site-border); border-radius: 16px; background: rgba(255, 255, 255, .58); }
   .routine-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .routine-dot { flex: none; width: 13px; height: 13px; border: 1.5px solid #b9bec5; border-radius: 50%; background: #fff; }
-  .routine-item.is-active .routine-dot { border-color: var(--pink-ink); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 9px var(--pink); }
-  .routine-name { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--site-fg); }
-  .routine-cta { flex: none; padding: 2px 8px; border: 1px solid var(--site-border); border-radius: 999px; background: #fff; color: var(--pink-ink); font: inherit; font-size: 8.5px; line-height: 1.7; white-space: nowrap; text-decoration: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .routine-dot { flex: none; width: 15px; height: 15px; padding: 0; border: 1.5px solid #b9bec5; border-radius: 50%; background: #fff; cursor: pointer; -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; justify-content: center; }
+  .routine-dot::after { content: ""; display: none; width: 4px; height: 7px; margin-top: -1px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(42deg); }
+  .routine-dot:hover { border-color: var(--pink-ink); }
+  .routine-dot:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .routine-item.is-active .routine-dot { border-color: var(--pink-ink); box-shadow: 0 0 0 3px var(--pink-soft); }
+  .routine-item.is-done .routine-dot { border-color: var(--pink-ink); background: var(--pink-ink); box-shadow: none; }
+  .routine-item.is-done .routine-dot::after { display: block; }
+  .routine-name { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--site-fg); cursor: pointer; }
+  .routine-cta { flex: none; padding: 3px 9px; border: 1px solid var(--site-border); border-radius: 999px; background: #fff; color: var(--pink-ink); font: inherit; font-size: 9.5px; line-height: 1.7; white-space: nowrap; text-decoration: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
   .routine-cta:hover { border-color: #e7b8c5; background: var(--pink-soft); }
   .routine-cta:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
   .routine-figure { margin: 10px 0 0; }
@@ -577,6 +582,9 @@
   .routine-item.is-muted { border-style: dashed; background: rgba(255, 255, 255, .35); }
   .routine-item.is-muted .routine-dot { border-color: #ccd1d7; }
   .routine-item.is-muted .routine-name { font-weight: 500; color: #9a9da2; }
+  .routine-name.is-bold { font-weight: 700; }
+  .routine-name.is-red { color: #b23a3a; }
+  .routine-item.is-done .routine-name { color: #9a9da2; text-decoration: line-through; text-decoration-color: #dcdfe4; }
 
   .routine-viewer { position: fixed; inset: 0; z-index: 1200; display: flex; padding: 12px; background: rgba(18, 19, 21, .88); }
   .routine-viewer[hidden] { display: none; }
@@ -588,6 +596,10 @@
   .routine-viewer-close { width: 30px; height: 30px; padding: 0; border: 1px solid rgba(255, 255, 255, .25); border-radius: 50%; background: rgba(30, 32, 35, .7); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
   .routine-viewer-body { overflow: auto; padding: 10px; background: #0d0e10; -webkit-overflow-scrolling: touch; }
   .routine-viewer-body img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 8px; background: #fff; }
+  .routine-viewer-item { margin: 0 0 10px; }
+  .routine-viewer-item:last-child { margin-bottom: 0; }
+  .routine-viewer-item a { display: block; }
+  .routine-viewer-item figcaption { margin: 6px 2px 0; color: #cfd3d8; font-size: 10px; line-height: 1.5; text-align: center; }
   body.routine-viewer-open { overflow: hidden; }
   @media (min-width: 720px) {
     .routine-card { padding: 18px; }
@@ -612,6 +624,8 @@
   }
   .streak-unit { font-size: 12px; color: var(--site-muted); }
   .checkin-hint { margin: 3px 0 0; font-size: 11px; color: var(--site-muted); line-height: 1.5; }
+  .checkin-card { padding: 12px 14px; margin: 0 0 12px; }
+  .checkin-card .checkin { padding-bottom: 0; border-bottom: 0; }
 
   .btn {
     appearance: none;
@@ -3192,55 +3206,57 @@
   /* 本期任务：正片直达 + 每日清单 */
   body.theme-b .goal-tasks { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(198, 200, 204, .65); }
   body.theme-b .goal-tasks-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  body.theme-b .goal-tasks-head h5 { margin: 0; color: #26282c; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
-  body.theme-b .goal-tasks-count { color: #9a9da2; font-size: 9px; font-variant-numeric: tabular-nums; }
+  body.theme-b .goal-tasks-head h5 { margin: 0; color: #26282c; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+  body.theme-b .goal-tasks-count { color: #9a9da2; font-size: 10px; font-variant-numeric: tabular-nums; }
   body.theme-b .goal-watch {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     margin: 10px 0 0; padding: 9px 11px; border-radius: 11px;
     background: #2a2c30; color: #fff;
-    font-size: 10.5px; font-weight: 500; line-height: 1.45;
+    font-size: 11.5px; font-weight: 500; line-height: 1.45;
     text-decoration: none;
   }
   body.theme-b .goal-watch:hover { background: #3b3e42; }
   body.theme-b .goal-watch-arrow { flex: none; color: #fff; font-size: 9px; opacity: .72; white-space: nowrap; }
   body.theme-b .goal-task-list { list-style: none; margin: 0; padding: 0; }
-  body.theme-b .goal-task-empty { margin: 0; color: #9a9da2; font-size: 9.5px; line-height: 1.6; }
+  body.theme-b .goal-task-empty { margin: 0; color: #9a9da2; font-size: 10.5px; line-height: 1.6; }
   body.theme-b .goal-task { padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .9); }
   body.theme-b .goal-task:first-child { border-top: 0; padding-top: 2px; }
   body.theme-b .goal-task-main { display: flex; align-items: center; gap: 8px; }
   body.theme-b .goal-task-check { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; }
   body.theme-b .goal-task-check input {
-    flex: none; width: 15px; height: 15px; margin: 0; position: relative;
+    flex: none; width: 17px; height: 17px; margin: 0; position: relative;
     border: 1px solid #c3c7cc; border-radius: 50%;
     background: rgba(255, 255, 255, .8);
     -webkit-appearance: none; appearance: none; cursor: pointer;
   }
   body.theme-b .goal-task-check input:checked { background: #2a2c30; border-color: #2a2c30; }
   body.theme-b .goal-task-check input:checked::after {
-    content: ""; position: absolute; left: 4.5px; top: 1.5px;
+    content: ""; position: absolute; left: 5px; top: 2px;
     width: 4px; height: 8px; border: solid #fff; border-width: 0 1.5px 1.5px 0;
     transform: rotate(42deg);
   }
   body.theme-b .goal-task-check input:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
-  body.theme-b .goal-task-text { color: #3c3f43; font-size: 10.5px; line-height: 1.5; }
+  body.theme-b .goal-task-text { color: #3c3f43; font-size: 12px; line-height: 1.5; }
+  body.theme-b .goal-task-text.is-bold { font-weight: 700; }
+  body.theme-b .goal-task-text.is-red { color: #b23a3a; }
   body.theme-b .goal-task-check input:checked + .goal-task-text { color: #b3b7bc; text-decoration: line-through; text-decoration-color: #dcdfe4; }
   body.theme-b .goal-task-actions { flex: none; display: flex; align-items: center; gap: 7px; }
   body.theme-b .goal-task-actions a,
   body.theme-b .goal-task-actions button {
     padding: 0; border: 0; background: none;
-    color: #6f7277; font-family: inherit; font-size: 9px; line-height: 1.6;
+    color: #6f7277; font-family: inherit; font-size: 10px; line-height: 1.6;
     text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35);
     cursor: pointer; -webkit-appearance: none; appearance: none;
   }
   body.theme-b .goal-task-actions a:hover,
   body.theme-b .goal-task-actions button:hover { color: #2a2c30; border-bottom-color: #8b8e93; }
-  body.theme-b .goal-task-steps { margin: 7px 0 2px 23px; padding: 8px 10px; border-radius: 9px; background: rgba(141, 150, 162, .10); color: #5d6064; font-size: 9.5px; line-height: 1.65; }
+  body.theme-b .goal-task-steps { margin: 7px 0 2px 23px; padding: 8px 10px; border-radius: 9px; background: rgba(141, 150, 162, .10); color: #5d6064; font-size: 10.5px; line-height: 1.65; }
   body.theme-b .goal-task-steps[hidden] { display: none; }
   body.theme-b .goal-task-steps ol { margin: 0; padding-left: 14px; }
   body.theme-b .goal-task-badge {
     display: inline-block; margin-left: 5px; padding: 0 5px;
     border: 1px solid rgba(122, 125, 130, .35); border-radius: 999px;
-    color: #8a6a52; font-size: 8px; line-height: 1.6;
+    color: #8a6a52; font-size: 9px; line-height: 1.6;
     text-decoration: none; vertical-align: 1px;
   }
 
@@ -3940,6 +3956,19 @@
           <button class="task-admin-entry" id="goalAdminBtn" type="button" aria-haspopup="dialog" aria-controls="goalAdmin">任务管理</button>
         </div>
 
+        <div class="card checkin-card">
+          <div class="checkin">
+            <div class="streak-block">
+              <div class="streak-line">
+                <span class="streak-num" id="streakNum">0</span>
+                <span class="streak-unit">天连续</span>
+              </div>
+              <p class="checkin-hint" id="checkinHint" aria-live="polite">点击右侧按钮，开始今天的陪伴。</p>
+            </div>
+            <button class="btn btn-primary" id="checkinBtn" type="button">今日打卡</button>
+          </div>
+        </div>
+
         <div class="segmented" role="tablist" aria-label="任务板块">
           <button type="button" role="tab" id="task-tab-goals" aria-controls="task-panel-goals" aria-selected="true" data-panel-key="goals">外务任务</button>
           <button type="button" role="tab" id="task-tab-routine" aria-controls="task-panel-routine" aria-selected="false" data-panel-key="routine">常规任务</button>
@@ -3967,20 +3996,16 @@
             <ul class="routine-list" id="routineList">
               <li class="routine-item is-active" data-routine-weight="0">
                 <div class="routine-row">
-                  <span class="routine-dot" aria-hidden="true"></span>
+                  <button class="routine-dot" type="button" data-routine-check="static:superlike" aria-label="打卡：超like 养成计划" aria-pressed="false"></button>
                   <span class="routine-name">超like 养成计划</span>
+                  <button class="routine-cta" type="button" data-routine-images='[{"src":"./assets/superlike-guide.jpg","alt":"超like怎么做长图","label":"超like 养成计划 · 教程长图"}]' data-routine-title="超like 养成计划 · 教程" aria-haspopup="dialog">查看教程</button>
                   <a class="routine-cta" href="https://m.weibo.cn/p/100808b8be41fe83ba990678f3e11a63fbe041" target="_blank" rel="noopener">去超话</a>
                 </div>
-                <figure class="routine-figure">
-                  <a href="./assets/superlike-guide.jpg" target="_blank" rel="noopener" aria-label="查看超like养成计划大图" title="点击查看大图">
-                    <img src="./assets/superlike-guide.jpg" alt="超like怎么做：近7天超话经验值达到80分自动点亮超like头衔；每日签到加4至8分，首评4条共8分，转发2条共2分，浏览40条共4分。" width="1075" height="1075" loading="lazy" />
-                  </a>
-                </figure>
               </li>
 
               <li class="routine-item" data-routine-weight="0">
                 <div class="routine-row">
-                  <span class="routine-dot" aria-hidden="true"></span>
+                  <button class="routine-dot" type="button" data-routine-check="static:producer" aria-label="打卡：成为刘耀文巅峰制作人" aria-pressed="false"></button>
                   <span class="routine-name">成为刘耀文巅峰制作人</span>
                   <a class="routine-cta" href="https://c6.y.qq.com/base/fcgi-bin/u?__=vsjSrLy8qI7U" target="_blank" rel="noopener">去完成</a>
                 </div>
@@ -3988,19 +4013,9 @@
 
               <li class="routine-item" data-routine-weight="0">
                 <div class="routine-row">
-                  <span class="routine-dot" aria-hidden="true"></span>
+                  <button class="routine-dot" type="button" data-routine-check="static:taotao" aria-label="打卡：成为桃桃鉴定官" aria-pressed="false"></button>
                   <span class="routine-name">成为桃桃鉴定官</span>
-                  <button class="routine-cta" type="button" data-routine-src="./assets/taotao-guide.jpg" data-routine-title="桃桃鉴定官 · 完整教程" aria-haspopup="dialog">教程</button>
-                </div>
-                <div class="routine-media">
-                  <button class="routine-media-card" type="button" data-routine-src="./assets/taotao-guide.jpg" data-routine-title="桃桃鉴定官 · 完整教程" aria-label="查看桃桃鉴定官完整教程长图" aria-haspopup="dialog">
-                    <img src="./assets/taotao-guide.jpg" alt="" loading="lazy" />
-                    <span>教程长图</span>
-                  </button>
-                  <button class="routine-media-card is-qr" type="button" data-routine-src="./assets/taotao-group-qr.jpg" data-routine-title="扫码进群 · 刘耀文0923星际勘测器" aria-label="查看刘耀文0923星际勘测器群聊二维码" aria-haspopup="dialog">
-                    <img src="./assets/taotao-group-qr.jpg" alt="刘耀文0923星际勘测器群聊二维码" loading="lazy" />
-                    <span>扫码进群</span>
-                  </button>
+                  <button class="routine-cta" type="button" data-routine-images='[{"src":"./assets/taotao-guide.jpg","alt":"桃桃鉴定官完整教程长图","label":"桃桃鉴定官 · 教程长图"},{"src":"./assets/taotao-group-qr.jpg","alt":"刘耀文0923星际勘测器群聊二维码","label":"扫码进群 · 刘耀文0923星际勘测器"}]' data-routine-title="桃桃鉴定官 · 教程与进群" aria-haspopup="dialog">查看教程</button>
                 </div>
               </li>
 
@@ -4461,9 +4476,7 @@
         <button class="routine-viewer-close" id="routineViewerClose" type="button" aria-label="关闭">×</button>
       </div>
     </div>
-    <div class="routine-viewer-body">
-      <img id="routineViewerImg" alt="" />
-    </div>
+    <div class="routine-viewer-body" id="routineViewerBody"></div>
   </div>
 </div>
 
@@ -4510,6 +4523,10 @@
         <div class="goal-admin-grid">
           <label>开始时间<input type="datetime-local" id="goalTaskStart" /></label>
           <label>结束时间<input type="datetime-local" id="goalTaskEnd" /></label>
+        </div>
+        <div class="goal-admin-grid">
+          <label class="goal-admin-check"><input type="checkbox" id="goalTaskBold" /> 标题加粗</label>
+          <label class="goal-admin-check"><input type="checkbox" id="goalTaskRed" /> 标题标红</label>
         </div>
         <label class="goal-admin-check"><input type="checkbox" id="goalTaskActive" checked /> 立即上架</label>
         <div class="anti-form-actions">
@@ -4652,10 +4669,38 @@
     var heroTaskTotal = document.getElementById('heroTaskTotal');
     var heroStreak = document.getElementById('heroStreak');
     var heroMonth = document.getElementById('heroMonth');
-    if (heroTaskDone && boxes) {
-      heroTaskDone.textContent = boxes.filter(function (b) { return b.checked; }).length;
+    var statDone = boxes.filter(function (b) { return b.checked; }).length;
+    var statTotal = boxes.length;
+    if (goalsCache && Array.isArray(goalsCache.goals) && goalsCache.goals.length) {
+      var map = loadGoalTasks();
+      var seen = {};
+      statDone = 0;
+      statTotal = 0;
+      goalsCache.goals.forEach(function (goal) {
+        if (!goal || !goal.id) return;
+        (Array.isArray(goal.tasks) ? goal.tasks : []).forEach(function (task) {
+          if (!task || !task.id || !task.label) return;
+          var key = goalTaskKey(goal, task.id);
+          if (seen[key]) return;
+          seen[key] = 1;
+          statTotal += 1;
+          if (map[key]) statDone += 1;
+        });
+        if (Array.isArray(goalDbRows)) {
+          goalDbRows.forEach(function (row) {
+            if (!row || row.goal_id !== goal.id || !row.title) return;
+            if (!goalDbVisible(row)) return;
+            var key = goalTaskKey(goal, 'db:' + row.id);
+            if (seen[key]) return;
+            seen[key] = 1;
+            statTotal += 1;
+            if (map[key]) statDone += 1;
+          });
+        }
+      });
     }
-    if (heroTaskTotal && boxes) heroTaskTotal.textContent = boxes.length;
+    if (heroTaskDone) heroTaskDone.textContent = statDone;
+    if (heroTaskTotal) heroTaskTotal.textContent = statTotal;
     if (heroStreak && streakNum) heroStreak.textContent = streakNum.textContent;
     if (heroMonth && typeof state !== 'undefined' && state && typeof EVENTS !== 'undefined' && EVENTS) {
       var prefix = state.viewYear + '-' + pad(state.viewMonth + 1) + '-';
@@ -5911,6 +5956,8 @@
       jump: String(row.url || ''),
       action: String(row.action_label || ''),
       steps: steps,
+      bold: row.is_bold === true,
+      red: row.is_red === true,
       badge: goalDbWindowLabel(row) === '长期' ? '' : '限时',
       badgeTitle: goalDbWindowLabel(row) === '长期' ? '' : goalDbWindowLabel(row)
     };
@@ -6015,7 +6062,7 @@
       }
       return '<li class="goal-task">' +
         '<div class="goal-task-main">' +
-        '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '><span class="goal-task-text">' + esc(task.label) + (task.badge ? '<span class="goal-task-badge" title="' + esc(task.badgeTitle || '') + '">' + esc(task.badge) + '</span>' : '') + '</span></label>' +
+        '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '><span class="goal-task-text' + (task.bold ? ' is-bold' : '') + (task.red ? ' is-red' : '') + '">' + esc(task.label) + (task.badge ? '<span class="goal-task-badge" title="' + esc(task.badgeTitle || '') + '">' + esc(task.badge) + '</span>' : '') + '</span></label>' +
         (actions ? '<span class="goal-task-actions">' + actions + '</span>' : '') +
         '</div>' +
         (steps.length ? '<div class="goal-task-steps" hidden><ol>' + steps.map(function (step) { return '<li>' + esc(step) + '</li>'; }).join('') + '</ol></div>' : '') +
@@ -6177,6 +6224,7 @@
           var done = Array.prototype.filter.call(all, function (item) { return item.checked; }).length;
           count.textContent = done + ' / ' + all.length;
         }
+        if (typeof updateHeroStats === 'function') updateHeroStats();
       });
     });
     Array.prototype.forEach.call(list.querySelectorAll('.goal-task-how'), function (btn) {
@@ -6217,8 +6265,8 @@
         var windowText = goalDbWindowLabel(row);
         return '<li class="routine-item routine-item-dynamic" data-routine-db-id="' + esc(String(row.id || '')) + '" data-routine-weight="' + (Number(row.sort_order) || 0) + '">' +
           '<div class="routine-row">' +
-          '<span class="routine-dot" aria-hidden="true"></span>' +
-          '<span class="routine-name">' + esc(String(row.title || '')) + '</span>' +
+          '<button class="routine-dot" type="button" data-routine-check="db:' + esc(String(row.id || '')) + '" aria-label="打卡：' + esc(String(row.title || '')) + '" aria-pressed="false"></button>' +
+          '<span class="routine-name' + (row.is_bold === true ? ' is-bold' : '') + (row.is_red === true ? ' is-red' : '') + '">' + esc(String(row.title || '')) + '</span>' +
           (url ? '<a class="routine-cta" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(String(row.action_label || '去完成')) + '</a>' : '') +
           '</div>' +
           (steps ? '<p class="routine-dynamic-note">' + esc(steps) + '</p>' : '') +
@@ -9264,7 +9312,7 @@
 
   /* ---------- 任务管理：Supabase goal_tasks ---------- */
   var GOAL_TASKS_URL = ANTI_CONFIG.url + '/rest/v1/goal_tasks';
-  var GOAL_TASKS_SELECT = 'id,goal_id,title,url,action_label,steps,starts_at,ends_at,sort_order,active,created_at,updated_at';
+  var GOAL_TASKS_SELECT = '*';
   var GOAL_GOAL_LABELS = { ssbx: '声生不息', ys2: '宇宙闪烁请注意2', routine: '常规任务' };
   var goalEditingId = '';
   var goalDbLoadSeq = 0;
@@ -9382,7 +9430,8 @@
       var id = String(row.id || '');
       var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
       var meta = (GOAL_GOAL_LABELS[row.goal_id] || row.goal_id || '未分组') +
-        ' · 排序 ' + (Number(row.sort_order) || 0) + ' · ' + goalDbWindowLabel(row);
+        ' · 排序 ' + (Number(row.sort_order) || 0) + ' · ' + goalDbWindowLabel(row) +
+        (row.is_bold === true ? ' · 加粗' : '') + (row.is_red === true ? ' · 标红' : '');
       return '<article class="goal-admin-item' + (row.active === false ? ' is-off' : '') + '" data-goal-row="' + esc(id) + '">' +
         '<div class="goal-admin-item-top"><strong>' + esc(String(row.title || '未命名任务')) +
           '</strong><span class="goal-admin-state ' + state.kind + '">' + state.label + '</span></div>' +
@@ -9403,6 +9452,8 @@
     if (goalAdminEl('goalTaskGoal')) goalAdminEl('goalTaskGoal').value = 'ssbx';
     if (goalAdminEl('goalTaskSort')) goalAdminEl('goalTaskSort').value = '100';
     if (goalAdminEl('goalTaskActive')) goalAdminEl('goalTaskActive').checked = true;
+    if (goalAdminEl('goalTaskBold')) goalAdminEl('goalTaskBold').checked = false;
+    if (goalAdminEl('goalTaskRed')) goalAdminEl('goalTaskRed').checked = false;
     var btn = goalAdminEl('goalTaskSubmitBtn');
     if (btn) { btn.disabled = false; btn.textContent = '保存任务'; }
     var cancel = goalAdminEl('goalTaskCancelEditBtn');
@@ -9421,6 +9472,8 @@
     if (goalAdminEl('goalTaskEnd')) goalAdminEl('goalTaskEnd').value = antiLocalValue(row.ends_at);
     if (goalAdminEl('goalTaskSort')) goalAdminEl('goalTaskSort').value = String(Number(row.sort_order) || 0);
     if (goalAdminEl('goalTaskActive')) goalAdminEl('goalTaskActive').checked = row.active !== false;
+    if (goalAdminEl('goalTaskBold')) goalAdminEl('goalTaskBold').checked = row.is_bold === true;
+    if (goalAdminEl('goalTaskRed')) goalAdminEl('goalTaskRed').checked = row.is_red === true;
     var btn = goalAdminEl('goalTaskSubmitBtn');
     if (btn) { btn.disabled = false; btn.textContent = '保存修改'; }
     var cancel = goalAdminEl('goalTaskCancelEditBtn');
@@ -9632,30 +9685,45 @@
           active: !!(goalAdminEl('goalTaskActive') || {}).checked,
           updated_at: new Date().toISOString()
         };
+        payload.is_bold = !!(goalAdminEl('goalTaskBold') || {}).checked;
+        payload.is_red = !!(goalAdminEl('goalTaskRed') || {}).checked;
         var isEdit = !!goalEditingId;
         var endpoint = GOAL_TASKS_URL + (isEdit ? '?id=eq.' + encodeURIComponent(goalEditingId) : '');
-        fetch(endpoint, {
-          method: isEdit ? 'PATCH' : 'POST',
-          headers: {
-            apikey: ANTI_CONFIG.key,
-            Authorization: 'Bearer ' + antiSession.access_token,
-            'Content-Type': 'application/json',
-            Prefer: 'return=representation'
-          },
-          body: JSON.stringify(payload)
-        }).then(function (response) {
-          if (!response.ok) return goalAdminErrorText(response, isEdit ? '修改没有保存成功' : '任务没有发布成功');
-          return response.json().catch(function () { return null; });
+        var styleDropped = false;
+        function sendTask(body) {
+          return fetch(endpoint, {
+            method: isEdit ? 'PATCH' : 'POST',
+            headers: {
+              apikey: ANTI_CONFIG.key,
+              Authorization: 'Bearer ' + antiSession.access_token,
+              'Content-Type': 'application/json',
+              Prefer: 'return=representation'
+            },
+            body: JSON.stringify(body)
+          }).then(function (response) {
+            if (!response.ok) return goalAdminErrorText(response, isEdit ? '修改没有保存成功' : '任务没有发布成功');
+            return response.json().catch(function () { return null; });
+          });
+        }
+        sendTask(payload).catch(function (error) {
+          if (!/is_bold|is_red|PGRST204|column .* does not exist/i.test(String(error && error.message || ''))) throw error;
+          styleDropped = true;
+          var legacy = Object.assign({}, payload);
+          delete legacy.is_bold;
+          delete legacy.is_red;
+          return sendTask(legacy);
         }).then(function () {
           goalAdminResetForm();
-          goalAdminStatus(isEdit ? '修改已保存，前台已刷新。' : '任务已发布，前台已刷新。', 'ok');
+          goalAdminStatus(styleDropped
+            ? '已保存，前台已刷新；加粗/标红需先执行最新迁移 SQL。'
+            : (isEdit ? '修改已保存，前台已刷新。' : '任务已发布，前台已刷新。'), 'ok');
           return loadGoalDbTasks();
         }).catch(function (error) {
           goalAdminStatus(error && error.message ? error.message : '操作失败，请稍后再试。', 'err');
         }).then(function () {
           if (btn) {
             btn.disabled = false;
-            btn.textContent = goalEditingId ? '保存修改' : '保存任务';
+            btn.textContent = isEdit ? '保存修改' : '保存任务';
           }
         });
       });
@@ -9735,22 +9803,89 @@
 </script>
 <script>
 (function () {
+  var list = document.getElementById('routineList');
+  if (!list) return;
+  var KEY = 'manyue.routine.tasks.v1';
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function save(map) {
+    try { localStorage.setItem(KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function sync() {
+    var map = load();
+    Array.prototype.forEach.call(list.querySelectorAll('.routine-item'), function (item) {
+      var btn = item.querySelector('[data-routine-check]');
+      if (!btn) return;
+      var on = !!map[btn.getAttribute('data-routine-check')];
+      item.classList.toggle('is-done', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('click', function (event) {
+    var item = event.target.closest ? event.target.closest('.routine-item') : null;
+    if (!item || !list.contains(item)) return;
+    var name = event.target.closest('.routine-name');
+    var dot = event.target.closest('[data-routine-check]');
+    if (!dot && !name) return;
+    var btn = dot || item.querySelector('[data-routine-check]');
+    if (!btn) return;
+    event.preventDefault();
+    var key = btn.getAttribute('data-routine-check');
+    var map = load();
+    if (map[key]) delete map[key];
+    else map[key] = 1;
+    save(map);
+    sync();
+  });
+  new MutationObserver(sync).observe(list, { childList: true, subtree: true });
+  sync();
+})();
+</script>
+<script>
+(function () {
   var viewer = document.getElementById('routineViewer');
   if (!viewer) return;
-  var img = document.getElementById('routineViewerImg');
   var title = document.getElementById('routineViewerTitle');
   var open = document.getElementById('routineViewerOpen');
   var close = document.getElementById('routineViewerClose');
-  var body = viewer.querySelector('.routine-viewer-body');
+  var body = document.getElementById('routineViewerBody');
   var lastFocus = null;
 
-  function openViewer(src, name) {
-    if (!src) return;
+  function escHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function readImages(btn) {
+    var raw = btn.getAttribute('data-routine-images');
+    if (raw) {
+      try {
+        var list = JSON.parse(raw);
+        if (Array.isArray(list)) {
+          return list.filter(function (item) {
+            return item && /^(https?:|\/|\.\/|\.\.\/)/i.test(String(item.src || ''));
+          });
+        }
+      } catch (e) {}
+    }
+    var src = btn.getAttribute('data-routine-src');
+    return src ? [{ src: src, alt: btn.getAttribute('data-routine-title') || '教程大图' }] : [];
+  }
+
+  function openViewer(images, name) {
+    if (!images || !images.length) return;
     lastFocus = document.activeElement;
-    img.src = src;
-    img.alt = name || '教程大图';
     title.textContent = name || '教程';
-    open.href = src;
+    open.href = images[0].src;
+    body.innerHTML = images.map(function (item) {
+      var label = item.label ? '<figcaption>' + escHtml(item.label) + '</figcaption>' : '';
+      return '<figure class="routine-viewer-item">' +
+        '<a href="' + escHtml(item.src) + '" target="_blank" rel="noopener">' +
+        '<img src="' + escHtml(item.src) + '" alt="' + escHtml(item.alt || name || '教程大图') + '" />' +
+        '</a>' + label + '</figure>';
+    }).join('');
     viewer.hidden = false;
     document.body.classList.add('routine-viewer-open');
     body.scrollTop = 0;
@@ -9761,13 +9896,13 @@
     if (viewer.hidden) return;
     viewer.hidden = true;
     document.body.classList.remove('routine-viewer-open');
-    img.removeAttribute('src');
+    body.innerHTML = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('[data-routine-src]'), function (btn) {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-routine-images], [data-routine-src]'), function (btn) {
     btn.addEventListener('click', function () {
-      openViewer(btn.getAttribute('data-routine-src'), btn.getAttribute('data-routine-title'));
+      openViewer(readImages(btn), btn.getAttribute('data-routine-title'));
     });
   });
   close.addEventListener('click', closeViewer);
