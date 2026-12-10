@@ -20,6 +20,7 @@ import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const MOBILE_UA = 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const OUT = path.resolve(process.cwd(), 'iqiyi-metrics.json');
 const SEARCH_KEY = '宇宙闪烁请注意第2季';
 const ALBUM_ID = '6206056351576301';
@@ -393,8 +394,8 @@ async function fetchDanmaku(tvId, durationSec) {
   return { total, sum, valid, items, pages, truncated };
 }
 
-/* ---------- 评论：第一页 totalCount ---------- */
-async function fetchComments(tvId) {
+/* ---------- 评论：分享页 entityInfo.comment_count（与 App 显示一致） ---------- */
+async function fetchCommentApi(tvId) {
   const url = 'https://sns-comment.iqiyi.com/v3/comment/get_comments.action?business_type=17&agent_type=1&content_id=' +
     encodeURIComponent(tvId) + '&page_size=10&page=1';
   const res = await get(url, {
@@ -411,6 +412,28 @@ async function fetchComments(tvId) {
   }
   const data = await res.json();
   return asNumber(data && data.data && data.data.totalCount);
+}
+async function fetchComments(tvId) {
+  try {
+    const url = 'https://m.iqiyi.com/mp/sharePlay.html?tvid=' + encodeURIComponent(tvId);
+    const res = await get(url, {
+      headers: {
+        'user-agent': MOBILE_UA,
+        referer: 'https://m.iqiyi.com/',
+        accept: 'text/html,application/xhtml+xml'
+      }
+    });
+    if (!res.ok) throw new Error('share HTTP ' + res.status);
+    const html = await res.text();
+    const at = html.indexOf('entityInfo');
+    const segment = at >= 0 ? html.slice(at, at + 6000) : html;
+    const match = segment.match(/comment_count(?:&quot;|")\s*:\s*\[\s*0\s*,\s*(\d+)/);
+    if (match) return Number(match[1]);
+    throw new Error('comment count not found');
+  } catch (e) {
+    log(tvId, '分享页评论数失败，改用评论接口：' + e.message);
+  }
+  return fetchCommentApi(tvId);
 }
 
 /* ---------- 站内热度：节目页公开值 ---------- */
