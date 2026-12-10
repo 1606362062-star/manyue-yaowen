@@ -1,0 +1,70 @@
+name: Sync collect
+
+# 统一采集入口：由 cron-keeper 每 5 分钟派发一次。
+# 脚本会按各来源的到期时间决定跑什么，单个来源失败不会影响其他来源；
+# 所有变动最后由本工作流一次性提交，保证同一轮数据的时间戳对齐。
+# 原有的各工作流 schedule 保留作兜底，手动 dispatch 也可以单独跑某个来源。
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Run every source once (manual check)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Collect due sources
+        id: collect
+        continue-on-error: true
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            node scripts/collect-sync.mjs --force
+          else
+            node scripts/collect-sync.mjs
+          fi
+
+      - name: Commit changed data
+        if: always()
+        run: |
+          files="weibo.json hotsearch.json rising-hot.json douyin-hot.json iqiyi-metrics.json mango-metrics.json iqiyi-rank.json maoyan-heat.json third-party.json antiblack.json topic-plays.json ys2-broadcast-heat.json music-platforms.json daily-record.json daily-record-ys2.csv daily-record-ssbx.csv"
+          if git diff --quiet -- $files; then
+            echo "No content change; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- $files
+          git commit -m "Sync data snapshots [skip ci]"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+
+      - name: Mark collection failures
+        if: steps.collect.outcome == 'failure'
+        run: exit 1

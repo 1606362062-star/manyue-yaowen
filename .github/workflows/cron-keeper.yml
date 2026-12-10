@@ -1,7 +1,7 @@
 name: Cron keeper
 
 # GitHub 自带 schedule 经常漏触发；这个任务一旦被触发，会在一次运行内持续约 5 个半小时，
-# 每 5 分钟派发一次 iqiyi-heat、每 30 分钟派发一次 weibo-snapshot。
+# 每 5 分钟派发一次 Sync collect（统一采集入口，内部按到期时间决定跑哪些来源）。
 # 使用仓库自带的 GITHUB_TOKEN（actions: write），不需要 PAT，也不依赖任何本机或第三方服务。
 # workflow_dispatch 是 GITHUB_TOKEN 的官方例外，触发后一定会产生新运行。
 
@@ -39,9 +39,6 @@ jobs:
             printf '%s dispatch %s -> %s\n' "$(date -u +%H:%M:%S)" "$1" "$code"
           }
           for i in $(seq 1 68); do
-            dispatch iqiyi-heat.yml
-            if [ "$((i % 6))" -eq 1 ]; then
-              dispatch weibo-snapshot.yml
-            fi
+            dispatch sync-collect.yml
             sleep 300
           done

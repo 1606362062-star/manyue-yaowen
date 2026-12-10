@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+/**
+ * 统一数据采集：一次运行按“到期时间”决定跑哪些来源，
+ * 单个来源失败不影响其他来源，最后交给工作流一次性提交。
+ *
+ * 调度：cron-keeper 每 5 分钟派发本工作流一次。
+ * 频率：热度 5 分钟、微博套件/反黑 30 分钟、抖音话题 1 小时、
+ *       正片热度跟随播出窗口、歌曲每日、每日记录每日 03:00（北京时间）。
+ *
+ * 用法：
+ *   node scripts/collect-sync.mjs            # 只跑到期的来源
+ *   node scripts/collect-sync.mjs --force    # 所有来源各跑一次（手动排查用）
+ */
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+
+const FORCE = process.argv.includes('--force');
+const now = new Date();
+const min = now.getUTCMinutes();
+const hour = now.getUTCHours();
+const failures = [];
+
+function readJson(file) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return null; }
+}
+
+function stampOf(file, paths) {
+  const data = readJson(file);
+  if (!data) return 0;
+  for (const p of paths) {
+    const value = p.split('.').reduce((obj, key) => (obj && obj[key] !== undefined ? obj[key] : undefined), data);
+    const t = value ? Date.parse(value) : NaN;
+    if (isFinite(t)) return t;
+  }
+  return 0;
+}
+
+function ageMin(file, paths) {
+  const t = stampOf(file, paths);
+  return t ? (Date.now() - t) / 60000 : Infinity;
+}
+
+function run(name, script, args = [], timeoutSec = 180) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const res = spawnSync('timeout', [String(timeoutSec), process.execPath, script, ...args], { stdio: 'inherit' });
+    if (res.status === 0) {
+      console.log('[ok] ' + name);
+      return true;
+    }
+    console.log('[fail] ' + name + ' attempt ' + attempt + ' status=' + res.status);
+    if (attempt < 2) spawnSync('sleep', ['12']);
+  }
+  failures.push(name);
+  return false;
+}
+
+// 微博套件同时刷新 hotsearch/rising/douyin/爱奇艺/芒果/榜单/猫眼/第三方，必须一起跑，保证同一时刻快照。
+const suiteDue = FORCE || ((min < 10 || (min >= 30 && min < 40)) && ageMin('weibo.json', ['meta.checked_at']) > 20);
+const topicDue = FORCE || (min < 10 && ageMin('topic-plays.json', ['meta.last_ok_at', 'meta.updated_at']) > 50);
+const musicDue = FORCE || (hour === 20 && min < 10 && ageMin('music-platforms.json', ['meta.updated_at']) > 60);
+const dailyDue = FORCE || (hour === 19 && min < 10 && ageMin('daily-record.json', ['updatedAt']) > 60);
+
+console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue);
+
+// 每次都跑：热度（脚本内部 8 分钟去重）、正片热度（脚本自身识别播出窗口）。
+run('heat', 'scripts/iqiyi-heat.mjs', [], 120);
+run('broadcast', 'scripts/broadcast-heat.mjs', [], 120);
+
+if (suiteDue) {
+  run('weibo', 'scripts/weibo-snapshot.mjs', [], 240);
+  run('hotsearch', 'scripts/hotsearch-snapshot.mjs', [], 120);
+  run('rising', 'scripts/rising-hot-snapshot.mjs', [], 120);
+  run('douyin', 'scripts/douyin-hot-snapshot.mjs', [], 180);
+  run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 180);
+  run('mango', 'scripts/mango-metrics.mjs', [], 180);
+  run('iqiyi-rank', 'scripts/iqiyi-rank.mjs', [], 180);
+  run('maoyan', 'scripts/maoyan-heat.mjs', [], 240);
+  run('third-party', 'scripts/third-party.mjs', [], 120);
+  run('antiblack', 'scripts/antiblack-snapshot.mjs', [], 120);
+}
+
+if (topicDue) run('topic-plays', 'scripts/topic-plays-snapshot.mjs', [], 240);
+if (musicDue) run('music', 'scripts/music-platforms.mjs', ['--verbose'], 600);
+if (dailyDue) run('daily-record', 'scripts/daily-record.mjs', [], 240);
+
+if (failures.length) {
+  console.log('[done] failures: ' + failures.join(', '));
+  process.exit(1);
+}
+console.log('[done] all selected sources ok');
