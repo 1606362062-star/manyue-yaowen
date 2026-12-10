@@ -2552,6 +2552,13 @@
   body.theme-b .unfinished-title::before { content: ""; width: 3px; height: 12px; border-radius: 2px; background: #8a6a52; }
   body.theme-b .unfinished-count { flex: none; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, .85); color: #6f7277; font-size: 10.5px; font-variant-numeric: tabular-nums; }
   body.theme-b .unfinished-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+  body.theme-b .unfinished-list.is-scroll {
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    padding-right: 3px; scrollbar-width: thin; scrollbar-color: rgba(138, 106, 82, .38) transparent;
+  }
+  body.theme-b .unfinished-list.is-scroll:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; border-radius: 8px; }
+  body.theme-b .unfinished-list.is-scroll::-webkit-scrollbar { width: 4px; }
+  body.theme-b .unfinished-list.is-scroll::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(138, 106, 82, .38); }
   body.theme-b .unfinished-item { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; border-top: 1px solid rgba(138, 106, 82, .14); font-size: 12.5px; line-height: 1.5; color: #2f3236; }
   body.theme-b .unfinished-item:first-child { border-top: 0; }
   body.theme-b .unfinished-item::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: #c0a48d; transform: translateY(-1px); }
@@ -5125,18 +5132,41 @@
     });
     return out;
   }
+  function unfinishedCap() {
+    if (!unfinishedList) return;
+    var rows = unfinishedList.querySelectorAll('.unfinished-item');
+    if (rows.length <= 5) {
+      unfinishedList.classList.remove('is-scroll');
+      unfinishedList.style.maxHeight = '';
+      unfinishedList.removeAttribute('tabindex');
+      unfinishedList.removeAttribute('aria-label');
+      return;
+    }
+    var first = rows[0].getBoundingClientRect().height;
+    if (!first) return;
+    var gap = parseFloat(getComputedStyle(unfinishedList).rowGap) || 0;
+    var height = gap * 4;
+    for (var i = 0; i < 5; i++) height += rows[i].getBoundingClientRect().height;
+    unfinishedList.style.maxHeight = Math.round(height) + 'px';
+    unfinishedList.classList.add('is-scroll');
+    unfinishedList.setAttribute('tabindex', '0');
+    unfinishedList.setAttribute('aria-label', '今日未完成，共 ' + rows.length + ' 项，可上下滚动查看');
+  }
   function renderUnfinished() {
     if (!unfinishedList) return;
     var items = collectUnfinishedTasks();
     if (unfinishedCount) unfinishedCount.textContent = items.length ? items.length + ' 项' : '已完成';
     if (!items.length) {
       unfinishedList.innerHTML = '<li class="unfinished-empty">今天的任务都完成了。</li>';
+      unfinishedCap();
       return;
     }
     unfinishedList.innerHTML = items.map(function (task) {
       return '<li class="unfinished-item"><span class="unfinished-text">' + esc(task.label) + '</span>' +
         (task.group ? '<span class="unfinished-src">' + esc(task.group) + '</span>' : '') + '</li>';
     }).join('');
+    unfinishedCap();
+    requestAnimationFrame(unfinishedCap);
   }
   renderUnfinished();
   (function observeUnfinished() {
@@ -5144,6 +5174,18 @@
     if (!list || !window.MutationObserver) return;
     new MutationObserver(renderUnfinished).observe(list, {
       childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed']
+    });
+  })();
+  (function trackUnfinishedViewport() {
+    if (window.IntersectionObserver && unfinishedList) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { if (entry.isIntersecting) unfinishedCap(); });
+      }, { threshold: 0.05 }).observe(unfinishedList);
+    }
+    var timer = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(timer);
+      timer = setTimeout(unfinishedCap, 120);
     });
   })();
 
