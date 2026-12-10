@@ -4308,7 +4308,7 @@
               <div class="hotrise-group-head"><strong>实时上升</strong><span>微博热搜</span></div>
               <ol class="hotrise-list" id="hotriseRisingList"></ol>
             </div>
-            <p class="fine hotrise-foot" id="hotriseFoot">来源：微博实时热搜 · 每 30 分钟更新</p>
+            <p class="fine hotrise-foot" id="hotriseFoot">来源：微博实时上升热点 · 每 30 分钟更新</p>
           </article>
         </section>
 
@@ -9245,7 +9245,7 @@
       list.appendChild(hotriseNode(item));
     });
     if (foot) {
-      foot.textContent = '来源：微博实时热搜 · 每 30 分钟更新';
+      foot.textContent = '来源：微博实时上升热点 · 每 30 分钟更新';
     }
   }
 
@@ -9369,18 +9369,13 @@
         var today = document.getElementById('lywToday');
         if (grid) grid.hidden = !(wCount || dCount);
         if (today) today.hidden = !(wCount || dCount || lywTopicCount);
-        var boards = [];
-        if (risingRows.length) boards.push('微博实时上升热点');
-        if (wCount) boards.push('微博热搜榜');
-        if (dCount) boards.push('抖音热榜');
-
         if (!risingRows.length) {
           hideHotrise();
           return;
         }
         renderHotrise(risingRows, {
           checked: latest ? new Date(latest).toISOString() : '',
-          boards: boards
+          boards: ['微博实时上升热点']
         }, shownKeywords);
       }).catch(function () {
         hideHotrise();
