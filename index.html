@@ -3464,6 +3464,9 @@
   .xh-switch input:checked + .xh-switch-track { background: #3c4045; }
   .xh-switch input:checked + .xh-switch-track::after { transform: translateX(11px); }
   .xh-switch input:focus-visible + .xh-switch-track { outline: 2px solid #b9bec5; outline-offset: 2px; }
+  .xh-compare { flex: none; padding: 3px 9px; border: 1px solid rgba(198, 200, 204, .8); border-radius: 999px; background: rgba(255, 255, 255, .6); color: #6f7277; font: inherit; font-size: 8.5px; line-height: 1.6; white-space: nowrap; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .xh-compare.is-on { border-color: #2f6fed; background: #fff; color: #2f6fed; font-weight: 600; }
+  .xh-compare:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; }
 
   .xh-legend { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 2px 0 3px; color: #6f7277; font-size: 8.5px; line-height: 1.6; }
   .xh-legend span { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
@@ -4700,7 +4703,7 @@
   var XH_MAX_DAYS = 14;
   var XH_COLOR_SELECTED = '#2f6fed';
   var XH_COLOR_PREV = '#d98a2b';
-  var xhState = { selected: '', grid: true };
+  var xhState = { selected: '', grid: true, compare: false };
   var teamBuildCache = null;
 
   function xhNum(value) {
@@ -5029,10 +5032,12 @@
       var same = xhNearestByMinute(prevPts, p.m, 10);
       var d = same ? p.v - same.v : null;
       var dt = xhDeltaText(d);
-      return '<tr><td>' + esc(heatClock(p.t)) + '</td><td>' + xhNum(p.v) + '</td><td class="' + (same ? dt.cls : 'is-empty') + '">' + dt.text + '</td></tr>';
+      return '<tr><td>' + esc(heatClock(p.t)) + '</td><td>' + xhNum(p.v) + '</td>' +
+        (xhState.compare ? '<td class="' + (same ? dt.cls : 'is-empty') + '">' + dt.text + '</td>' : '') +
+        '</tr>';
     }).join('');
     if (!rows) {
-      rows = '<tr><td colspan="3" class="xh-empty-cell">该日暂无采样。</td></tr>';
+      rows = '<tr><td colspan="' + (xhState.compare ? 3 : 2) + '" class="xh-empty-cell">该日暂无采样。</td></tr>';
     }
 
     board.hidden = false;
@@ -5062,9 +5067,10 @@
         '<p class="xh-note">断点处不连线，按实际采样间隔呈现；当前约 25–40 分钟一个点，正片期建议 5–15 分钟（需调整采集工作流）。</p>' +
       '</section>' +
       '<section class="card xh-card xh-detail">' +
-        '<div class="xh-card-head"><div><h4>每日明细</h4><p class="xh-card-sub">' + esc(xhDayChip(selected)) + ' · ' + selPts.length + ' 个采样</p></div></div>' +
-        '<div class="xh-table-wrap"><table class="xh-table"><thead><tr><th>时间</th><th>热度值</th><th>较前一日同时刻</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<p class="xh-note">按实际采样间隔展示；暂未达到 5 分钟粒度。</p>' +
+        '<div class="xh-card-head"><div><h4>每日明细</h4><p class="xh-card-sub">' + esc(xhDayChip(selected)) + ' · ' + selPts.length + ' 个采样</p></div>' +
+          '<button type="button" class="xh-compare' + (xhState.compare ? ' is-on' : '') + '" id="xhCompareBtn" aria-pressed="' + (xhState.compare ? 'true' : 'false') + '">与前一日对比</button></div>' +
+        '<div class="xh-table-wrap"><table class="xh-table"><thead><tr><th>时间</th><th>热度值</th>' + (xhState.compare ? '<th>变化</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="xh-note">按实际采样间隔展示；暂未达到 5 分钟粒度。' + (xhState.compare ? ' 变化为与前一日同时刻 ±10 分钟内最近采样之差。' : '') + '</p>' +
       '</section>';
 
     Array.prototype.forEach.call(board.querySelectorAll('[data-xh-date]'), function (btn) {
@@ -5077,6 +5083,13 @@
     if (gridToggle) {
       gridToggle.addEventListener('change', function () {
         xhState.grid = !!gridToggle.checked;
+        xhRenderBoard();
+      });
+    }
+    var compareBtn = document.getElementById('xhCompareBtn');
+    if (compareBtn) {
+      compareBtn.addEventListener('click', function () {
+        xhState.compare = !xhState.compare;
         xhRenderBoard();
       });
     }
