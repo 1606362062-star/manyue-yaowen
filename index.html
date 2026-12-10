@@ -3409,14 +3409,6 @@
   .xh-table td.is-empty { color: #b0b3b8; }
   .xh-table td.xh-empty-cell { padding: 16px 8px; color: #9a9da2; font-size: 9px; text-align: center; white-space: normal; }
 
-  .xh-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 2px 0 6px; }
-  .xh-compare-item { min-width: 0; padding: 8px 9px; border: 1px solid rgba(198, 200, 204, .55); border-radius: 11px; background: rgba(255, 255, 255, .58); }
-  .xh-compare-name { display: flex; align-items: center; gap: 5px; color: #3c3f43; font-size: 9px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .xh-compare-name i { flex: none; width: 7px; height: 2px; border-radius: 2px; }
-  .xh-compare-max { display: block; margin-top: 2px; color: #24262a; font-size: 16px; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
-  .xh-compare-max.is-empty { color: #b9bcc1; font-weight: 400; }
-  .xh-compare-miss { display: block; margin-top: 1px; color: #a7abb2; font-size: 7.5px; line-height: 1.5; white-space: normal; }
-
   /* 团建任务卡 */
   .team-build { margin: 0 0 16px; }
   .tb-head { margin: 0 2px 8px; }
@@ -3465,7 +3457,6 @@
     .xh-now-value { font-size: 27px; }
     .xh-mini-item { padding: 0 6px; }
     .xh-mini-value { font-size: 13.5px; }
-    .xh-compare-name { font-size: 8.5px; }
   }
 </style>
 </head>
@@ -3640,8 +3631,8 @@
 
         <div class="tab-panel" id="task-panel-goals" role="tabpanel" aria-labelledby="task-tab-goals">
           <section class="goals goals-flat" aria-label="外务任务">
-            <div class="xh-board" id="xhBoard" hidden></div>
             <div class="team-build" id="teamBuild" hidden></div>
+            <div class="xh-board" id="xhBoard" hidden></div>
             <div class="pg-tabs" role="group" aria-label="节目切换">
               <button type="button" class="pg-tab is-active" data-goal-tab="ys2" aria-pressed="true">宇宙闪烁请注意2</button>
               <button type="button" class="pg-tab" data-goal-tab="ssbx" aria-pressed="false">声生不息</button>
@@ -4597,7 +4588,6 @@
   var XH_MAX_DAYS = 14;
   var XH_COLOR_SELECTED = '#2b2e33';
   var XH_COLOR_PREV = '#a9aeb6';
-  var XH_COLOR_SSBX = '#b4838f';
   var xhState = { selected: '', grid: true };
   var teamBuildCache = null;
 
@@ -4943,21 +4933,6 @@
       rows = '<tr><td colspan="3" class="xh-empty-cell">该日暂无采样；不插入补点，等待下一次采样。</td></tr>';
     }
 
-    var ssbxAll = xhParsePoints(metrics.ssbx);
-    var ssbxPts = xhDayPoints(ssbxAll, selected);
-    var ys2Max = xhPeak(selPts);
-    var ssbxMax = xhPeak(ssbxPts);
-    var ssbxMissing = ssbxPts.length ? '' : (ssbxAll.length ? '所选日无采样' : '暂无热度采样源');
-    var ys2Missing = selPts.length ? '' : (all.length ? '所选日无采样' : '暂无站内热度采样');
-    var compareSeries = [
-      { key: 'ys2', label: '宇宙闪烁请注意2', tipLabel: '宇宙闪烁请注意2', color: XH_COLOR_SELECTED, width: 1.8, fill: false, pts: selPts },
-      { key: 'ssbx', label: '声生不息·天涯共此时', tipLabel: '声生不息·天涯共此时', color: XH_COLOR_SSBX, width: 1.6, fill: false, pts: ssbxPts }
-    ];
-    var compareChart = (selPts.length || ssbxPts.length)
-      ? xhChart(compareSeries, { grid: xhState.grid, aria: '宇宙闪烁请注意2 与声生不息·天涯共此时 日内热度对比' })
-      : '';
-    var compareEmpty = compareChart ? '' : '<p class="xh-empty">所选日两档节目均无可用采样，无法对比。</p>';
-
     board.hidden = false;
     board.innerHTML =
       '<section class="card xh-card xh-overview">' +
@@ -4988,19 +4963,6 @@
         '<div class="xh-card-head"><div><h4>每日明细</h4><p class="xh-card-sub">' + esc(xhDayChip(selected)) + ' · ' + selPts.length + ' 个采样</p></div></div>' +
         '<div class="xh-table-wrap"><table class="xh-table"><thead><tr><th>时间</th><th>热度值</th><th>较前一日同时刻</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '<p class="xh-note">按实际采样间隔展示；暂未达到 5 分钟粒度。</p>' +
-      '</section>' +
-      '<section class="card xh-card xh-compare-card">' +
-        '<div class="xh-card-head"><div><h4>双节目对比</h4><p class="xh-card-sub">' + esc(xhDayChip(selected)) + ' 日内曲线与当日最高</p></div></div>' +
-        '<div class="xh-compare">' +
-          '<div class="xh-compare-item"><div class="xh-compare-name" title="宇宙闪烁请注意2"><i style="background:' + XH_COLOR_SELECTED + '"></i>宇宙闪烁请注意2</div>' +
-            '<span class="xh-compare-max' + (ys2Max === null ? ' is-empty' : '') + '">' + xhValue(ys2Max) + '</span>' +
-            '<span class="xh-compare-miss">' + (ys2Missing ? esc(ys2Missing) : '当日最高') + '</span></div>' +
-          '<div class="xh-compare-item"><div class="xh-compare-name" title="声生不息·天涯共此时"><i style="background:' + XH_COLOR_SSBX + '"></i>声生不息·天涯共此时</div>' +
-            '<span class="xh-compare-max' + (ssbxMax === null ? ' is-empty' : '') + '">' + xhValue(ssbxMax) + '</span>' +
-            '<span class="xh-compare-miss">' + (ssbxMissing ? esc(ssbxMissing) : '当日最高') + '</span></div>' +
-        '</div>' +
-        (compareChart ? '<div class="xh-chart">' + compareChart + '<div class="xh-tip" role="status" hidden></div></div>' : compareEmpty) +
-        '<p class="xh-note">' + (ssbxAll.length ? '' : '声生不息·天涯共此时暂无站内热度采样源（芒果TV 未提供公开数值），缺失不估算。') + '两档来源与采样频率不同，仅作同时间段趋势参考。</p>' +
       '</section>';
 
     Array.prototype.forEach.call(board.querySelectorAll('[data-xh-date]'), function (btn) {
