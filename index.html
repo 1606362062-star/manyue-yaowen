@@ -3419,6 +3419,12 @@
      银灰玻璃体系，手机优先；仅作用于本模块，不改动其他板块。
      ============================================================ */
   .xh-board { display: grid; gap: 10px; margin: 0 0 16px; min-width: 0; }
+  .xh-board + .data-section-label { margin-top: 14px; }
+  .xh-board .xh-chart { max-width: 560px; }
+  @media (min-width: 900px) {
+    .xh-board { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); align-items: start; }
+    .xh-board .xh-overview { grid-column: 1 / -1; }
+  }
   .xh-board[hidden], .team-build[hidden] { display: none !important; }
   .xh-card { padding: 13px 14px 12px; border-radius: 20px; min-width: 0; overflow: hidden; }
   .xh-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
@@ -3710,7 +3716,6 @@
         <div class="tab-panel" id="task-panel-goals" role="tabpanel" aria-labelledby="task-tab-goals">
           <section class="goals goals-flat" aria-label="外务任务">
             <div class="team-build" id="teamBuild" hidden></div>
-            <div class="xh-board" id="xhBoard" hidden></div>
             <div class="pg-tabs" role="group" aria-label="节目切换">
               <button type="button" class="pg-tab is-active" data-goal-tab="ys2" aria-pressed="true">宇宙闪烁请注意2</button>
               <button type="button" class="pg-tab" data-goal-tab="ssbx" aria-pressed="false">声生不息</button>
@@ -3850,6 +3855,7 @@
           </div>
 
           <div class="pg-panel" data-program-panel="yushan">
+            <div class="xh-board" id="xhBoard" hidden></div>
             <div class="data-section-label"><h3>站内榜</h3><span>30 分钟更新</span></div>
             <article class="board-card">
               <div class="board-head">
@@ -4544,7 +4550,7 @@
     }
     var todayLast = series[0].last;
     html += '<div class="goal-heat-foot"><span>今日最新 <b>' + (todayLast ? goalFormat(todayLast.v) : '-') + '</b></span><span>' +
-      (todayLast ? esc(heatClock(todayLast.t, true)) : '等待首个采样') + '</span></div>';
+      (todayLast ? esc(heatClock(todayLast.t, true)) : '—') + '</span></div>';
     html += '</div>';
     return html;
   }
@@ -4692,8 +4698,8 @@
   /* ---------- 外务热度看板 + 团建任务卡（feat/external-heat） ---------- */
   var TEAM_BUILD_URL = './team-build.json';
   var XH_MAX_DAYS = 14;
-  var XH_COLOR_SELECTED = '#2b2e33';
-  var XH_COLOR_PREV = '#a9aeb6';
+  var XH_COLOR_SELECTED = '#2f6fed';
+  var XH_COLOR_PREV = '#d98a2b';
   var xhState = { selected: '', grid: true };
   var teamBuildCache = null;
 
@@ -4877,30 +4883,10 @@
     });
     var gapMs = Math.max(75 * 60000, xhMedianInterval(series.filter(function (s) { return s.pts.length > 1; })) * 2.5);
     var paths = '';
-    var waits = '';
     var dots = '';
     var lit = false;
     series.forEach(function (s, si) {
       var pts = s.pts || [];
-      function addWait(x0, x1) {
-        if (X(x1) - X(x0) < 40) return;
-        var mx = Math.max(L + 17, Math.min(W - R - 17, (X(x0) + X(x1)) / 2));
-        waits += '<text x="' + mx.toFixed(1) + '" y="' + (T + 9 + si * 10) + '" text-anchor="middle" font-size="6.5" fill="#a7abb2">等待采样</text>';
-      }
-      if (pts.length) {
-        if (pts[0].m > 60) addWait(0, pts[0].m);
-        if (pts[pts.length - 1].m < 1380) addWait(pts[pts.length - 1].m, 1440);
-      }
-      for (var i = 1; i < pts.length; i++) {
-        if (pts[i].t - pts[i - 1].t > gapMs) {
-          var gx0 = X(pts[i - 1].m);
-          var gx1 = X(pts[i].m);
-          if (gx1 - gx0 > 34) {
-            var mx = Math.max(L + 17, Math.min(W - R - 17, (gx0 + gx1) / 2));
-            waits += '<text x="' + mx.toFixed(1) + '" y="' + (T + 9 + si * 10) + '" text-anchor="middle" font-size="6.5" fill="#a7abb2">等待采样</text>';
-          }
-        }
-      }
       var segs = xhSplit(pts, gapMs);
       segs.forEach(function (seg) {
         lit = true;
@@ -4909,7 +4895,7 @@
           var area = 'M' + X(seg[0].m).toFixed(1) + ' ' + base;
           seg.forEach(function (p) { area += 'L' + X(p.m).toFixed(1) + ' ' + Y(p.v).toFixed(1); });
           area += 'L' + X(seg[seg.length - 1].m).toFixed(1) + ' ' + base + 'Z';
-          paths += '<path d="' + area + '" fill="rgba(120,125,133,.10)" stroke="none" />';
+          paths += '<path d="' + area + '" fill="' + s.color + '" fill-opacity=".10" stroke="none" />';
         }
         if (seg.length >= 2) {
           var line = seg.map(function (p) { return X(p.m).toFixed(1) + ',' + Y(p.v).toFixed(1); });
@@ -4928,7 +4914,7 @@
     });
     if (!lit && !dots) return '';
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(opts.aria || '日内热度曲线') + '">' +
-      grid + axis + waits + paths + dots + '</svg>';
+      grid + axis + paths + dots + '</svg>';
   }
   function xhBindTips(scope) {
     Array.prototype.forEach.call(scope.querySelectorAll('.xh-chart'), function (chart) {
@@ -5003,7 +4989,13 @@
     var all = xhParsePoints(metrics.ys2);
     var days = xhDays(all);
     var today = xhTodayKey();
-    if (!xhState.selected || days.indexOf(xhState.selected) < 0) xhState.selected = today;
+    if (!xhState.selected || days.indexOf(xhState.selected) < 0) {
+      var pick = '';
+      for (var di = 0; di < days.length; di++) {
+        if (xhDayPoints(all, days[di]).length >= 2) { pick = days[di]; break; }
+      }
+      xhState.selected = pick || today;
+    }
     if (days.indexOf(xhState.selected) < 0) xhState.selected = days[0] || today;
     var stats = xhStats(all);
     var selected = xhState.selected;
@@ -5011,11 +5003,11 @@
     var prevPts = xhDayPoints(all, xhDayAdd(selected, -1));
     var delta = xhDeltaText(stats.delta);
     var currentText = stats.current === null ? '—' : xhNum(stats.current);
-    var latestText = stats.latest ? heatClock(stats.latest.t, true) : '等待首个采样';
+    var latestText = stats.latest ? heatClock(stats.latest.t, true) : '—';
     var stale = stats.latest && Date.now() - stats.latest.t > 2 * 3600 * 1000;
     var statusText = stats.latest
       ? (stale ? '采样停滞 · ' : '更新于 ') + heatClock(stats.latest.t, true)
-      : '等待采样';
+      : '暂无采样';
     var dateChips = days.map(function (key) {
       return '<button type="button" class="xh-date' + (key === selected ? ' is-active' : '') + '" data-xh-date="' + esc(key) + '" aria-pressed="' + (key === selected ? 'true' : 'false') + '">' + esc(xhDayChip(key)) + '</button>';
     }).join('');
@@ -5026,7 +5018,7 @@
     var trendChart = (selPts.length || prevPts.length)
       ? xhChart(trendSeries, { grid: xhState.grid, aria: '宇宙闪烁请注意2 所选日与前一天日内热度曲线' })
       : '';
-    var trendEmpty = trendChart ? '' : '<p class="xh-empty">所选日与前一天均无采样点，等待采集任务写入。</p>';
+    var trendEmpty = trendChart ? '' : '<p class="xh-empty">所选日与前一天均无采样点。</p>';
     var insuff = selPts.length === 1 ? '<p class="xh-note">所选日目前只有 1 个采样点，暂不足以成线。</p>' : '';
 
     var rows = selPts.map(function (p) {
@@ -5036,7 +5028,7 @@
       return '<tr><td>' + esc(heatClock(p.t)) + '</td><td>' + xhNum(p.v) + '</td><td class="' + (same ? dt.cls : 'is-empty') + '">' + dt.text + '</td></tr>';
     }).join('');
     if (!rows) {
-      rows = '<tr><td colspan="3" class="xh-empty-cell">该日暂无采样；不插入补点，等待下一次采样。</td></tr>';
+      rows = '<tr><td colspan="3" class="xh-empty-cell">该日暂无采样。</td></tr>';
     }
 
     board.hidden = false;
@@ -5048,7 +5040,7 @@
         '<div class="xh-now"><span class="xh-now-label">当前热度</span>' +
           '<div class="xh-now-value' + (stats.current === null ? ' is-empty' : '') + '">' + currentText + '</div>' +
           '<div class="xh-now-delta"><span>较昨日同期 <b class="' + delta.cls + '">' + delta.text + '</b></span>' +
-            '<span class="xh-captured">' + esc(stats.latest ? heatClock(stats.latest.t, true) : '等待首个采样') + '</span></div></div>' +
+            '<span class="xh-captured">' + esc(stats.latest ? heatClock(stats.latest.t, true) : '—') + '</span></div></div>' +
         '<div class="xh-mini">' +
           '<div class="xh-mini-item"><span class="xh-mini-label">昨日峰值</span><span class="xh-mini-value' + (stats.yesterdayPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.yesterdayPeak) + '</span></div>' +
           '<div class="xh-mini-item"><span class="xh-mini-label">今日峰值</span><span class="xh-mini-value' + (stats.todayPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.todayPeak) + '</span></div>' +
@@ -5063,7 +5055,7 @@
         xhSeriesLegend(trendSeries) +
         (trendChart ? '<div class="xh-chart">' + trendChart + '<div class="xh-tip" role="status" hidden></div></div>' : trendEmpty) +
         insuff +
-        '<p class="xh-note">断点处不连线，标注「等待采样」；当前约 25–40 分钟一个点，正片期建议 5–15 分钟（需调整采集工作流）。</p>' +
+        '<p class="xh-note">断点处不连线，按实际采样间隔呈现；当前约 25–40 分钟一个点，正片期建议 5–15 分钟（需调整采集工作流）。</p>' +
       '</section>' +
       '<section class="card xh-card xh-detail">' +
         '<div class="xh-card-head"><div><h4>每日明细</h4><p class="xh-card-sub">' + esc(xhDayChip(selected)) + ' · ' + selPts.length + ' 个采样</p></div></div>' +
