@@ -6,7 +6,7 @@
  * 频率约束：
  *   - 评论：同一内容最多每 25 分钟一次；访问受限后至少 6 小时内不重试；
  *   - 弹幕：同一内容 6 小时内最多一次；
- *   - 热度：每 25 分钟最多采一次，历史保留 30 天，用于页面曲线；
+ *   - 热度：全天采样，每 25 分钟最多一次；历史压缩后保留约 3 年；
  *   - 所有请求串行，间隔 2.5–4 秒；403 / 风控一律视为“没有拿到数据”，
  *     保留上一次的真实数值，不估算、不补数。
  *
@@ -18,7 +18,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
-import { activeBroadcast } from './lib/broadcast-window.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const OUT = path.resolve(process.cwd(), 'iqiyi-metrics.json');
@@ -608,15 +607,10 @@ async function main() {
   const prevHeat = trimHeat(Array.isArray(prevYs2 && prevYs2.heatHistory) ? prevYs2.heatHistory : []);
   let heatHistory = prevHeat;
   const lastHeat = heatHistory.length ? heatHistory[heatHistory.length - 1] : null;
-  const broadcastLive = !!activeBroadcast();
   if (lastHeat && Date.now() - Date.parse(lastHeat.t) < HEAT_TTL) {
     ys2.heat = Number(lastHeat.v);
     ys2.heatCapturedAt = lastHeat.t;
     log('热度在 ' + Math.round(HEAT_TTL / 60000) + ' 分钟窗口内，跳过');
-  } else if (!broadcastLive) {
-    ys2.heat = lastHeat ? Number(lastHeat.v) : (prevYs2 && typeof prevYs2.heat === 'number' ? prevYs2.heat : null);
-    ys2.heatCapturedAt = lastHeat ? lastHeat.t : (prevYs2 && prevYs2.heatCapturedAt) || null;
-    log('非正片播出窗口，跳过热度采集');
   } else {
     try {
       const value = await fetchHeat();
