@@ -167,7 +167,9 @@ function updateInfo(it) {
   const main = episodeRank(t1);
   const isSpecial = Boolean(special);
   const label = isSpecial
-    ? `${special[1]}第${special[2]}期`
+    ? (special[1] === '超前营业'
+        ? `第${Number(special[2]) + 1}期超前营业`
+        : `${special[1]}第${special[2]}期`)
     : (main ? episodeLabel(t1) : '');
   const split = t1.split('：');
   const text = split.length > 1 ? split.slice(1).join('：').trim() : t1;
@@ -198,7 +200,35 @@ async function collectUpdates() {
   };
 }
 
-async function collectEpisodes() {
+function isoDay(value) {
+  const m = String(value || '').match(/^\d{4}-\d{2}-\d{2}/);
+  return m ? m[0] : '';
+}
+function episodePageUrl(vid) {
+  return `https://www.mgtv.com/b/${ALBUM_ID}/${vid}.html`;
+}
+function clipItem(it, group, label) {
+  return {
+    key: String(it.video_id),
+    tvId: String(it.video_id),
+    kind: 'clip',
+    group,
+    label,
+    title: String(it.t1 || label || ''),
+    pageUrl: episodePageUrl(it.video_id),
+    durationSec: parseDuration(it.time),
+    date: isoDay(it.t2),
+    danmaku: null,
+    comments: null,
+    capturedAt: null,
+    danmakuCapturedAt: null,
+    commentCapturedAt: null,
+    commentCheckedAt: null,
+    commentBlockedUntil: null,
+    note: ''
+  };
+}
+async function collectCatalog() {
   const seed = await get(masterUrl(), { headers: { origin: 'https://www.mgtv.com' } });
   const months = ((seed && seed.data && seed.data.tab_m) || []).map((t) => String(t.m)).filter(Boolean);
   const monthList = months.length ? months : [''];
@@ -207,21 +237,106 @@ async function collectEpisodes() {
     const data = await get(masterUrl(month ? { month } : {}), { headers: { origin: 'https://www.mgtv.com' } });
     const list = (data && data.data && data.data.list) || [];
     for (const it of list) {
-      const title = String(it.t1 || it.t3 || '').trim();
-      if (!episodeRank(title)) continue;
-      if (!it.video_id) continue;
-      rows.set(String(it.video_id), {
-        tvId: String(it.video_id),
-        title,
-        duration: parseDuration(it.time),
-        rank: episodeRank(title),
-        pageUrl: `https://www.mgtv.com/b/${ALBUM_ID}/${it.video_id}.html`
-      });
+      if (it && it.video_id) rows.set(String(it.video_id), it);
     }
   }
-  return Array.from(rows.values())
-    .sort((a, b) => (b.rank.no - a.rank.no) || (b.rank.order - a.rank.order))
-    .slice(0, MAX_ITEMS);
+
+  const main = [];
+  const special = [];
+  const extra = [];
+  const companion = [];
+  const tidbits = [];
+  const seenTidbits = new Set();
+  const addTidbit = (it, label) => {
+    const vid = String(it.video_id);
+    if (seenTidbits.has(vid)) return;
+    seenTidbits.add(vid);
+    const ep = clipItem(it, 'tidbits', label);
+    tidbits.push(ep);
+  };
+
+  for (const it of rows.values()) {
+    const t1 = String(it.t1 || '').trim();
+    const t3 = String(it.t3 || '').trim();
+    const rank = episodeRank(t1);
+    if (rank) {
+      main.push({
+        tvId: String(it.video_id),
+        title: t1,
+        duration: parseDuration(it.time),
+        rank,
+        date: isoDay(it.t2),
+        pageUrl: episodePageUrl(it.video_id)
+      });
+      continue;
+    }
+    if (/^超前营业/.test(t1)) {
+      const m = t3.match(/超前营业\s*第?\s*(\d+)\s*期/) || t1.match(/超前营业\s*第?\s*(\d+)\s*期/);
+      special.push(clipItem(it, 'special', m ? `第${Number(m[1]) + 1}期超前营业` : '超前营业'));
+      continue;
+    }
+    if (/^加更版/.test(t1)) {
+      const m = t3.match(/加更版\s*第?\s*(\d+)\s*期/) || t1.match(/加更版\s*第?\s*(\d+)\s*期/);
+      extra.push(clipItem(it, 'extra', m ? `加更版第${m[1]}期` : '加更版'));
+      continue;
+    }
+    if (/^陪录100分/.test(t1)) {
+      const m = t3.match(/陪录100分\s*第?\s*(\d+)\s*期/) || t1.match(/陪录100分\s*第?\s*(\d+)\s*期/);
+      companion.push(clipItem(it, 'companion', m ? `陪录100分第${m[1]}期` : '陪录100分'));
+      continue;
+    }
+    if (/刘耀文/.test(t1 + ' ' + t3) && /特别企划|先导|初见面|此时就见面|阵容公布/.test(t1)) {
+      addTidbit(it, t1);
+    }
+  }
+
+  let pureRows = [];
+  try {
+    const packet = await get(apiUrl('https://pcweb.api.mgtv.com/list/packet', {
+      _support: '10000000', vid: SEED_VID, cid: ALBUM_ID, pn: '1', ps: '60', platform: '4', src: 'mgtv'
+    }), { headers: { origin: 'https://www.mgtv.com' } });
+    pureRows = (packet && packet.data && packet.data.shortList) || [];
+  } catch (e) {
+    log('纯享列表获取失败：' + e.message);
+  }
+  const pure = pureRows
+    .filter((it) => it && it.video_id)
+    .map((it) => {
+      const label = String(it.t1 || '').replace(/^纯享[：:]\s*/, '纯享 · ');
+      return clipItem(it, 'pure', label);
+    })
+    .sort((a, b) => Number(b.tvId) - Number(a.tvId))
+    .slice(0, 6);
+
+  try {
+    const tid = await get(apiUrl('https://pcweb.api.mgtv.com/list/tidbits', {
+      _support: '10000000', vid: SEED_VID, cid: ALBUM_ID, pn: '0', ps: '60', platform: '4', src: 'mgtv'
+    }), { headers: { origin: 'https://www.mgtv.com' } });
+    const list = (tid && tid.data && tid.data.list) || [];
+    for (const it of list) {
+      if (!it || !it.video_id) continue;
+      if (!/刘耀文/.test(String(it.t1 || '') + ' ' + String(it.t3 || ''))) continue;
+      addTidbit(it, String(it.t1 || '花絮'));
+    }
+  } catch (e) {
+    log('花絮列表获取失败：' + e.message);
+  }
+
+  const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || '')) || Number(b.tvId) - Number(a.tvId);
+  main.sort((a, b) => (b.rank.no - a.rank.no) || (b.rank.order - a.rank.order));
+  special.sort(byDate);
+  extra.sort(byDate);
+  companion.sort(byDate);
+  tidbits.sort((a, b) => Number(b.tvId) - Number(a.tvId));
+
+  return {
+    main: main.slice(0, MAX_ITEMS),
+    pure,
+    special,
+    extra,
+    companion,
+    tidbits: tidbits.slice(0, 8)
+  };
 }
 
 /* ---------- 弹幕量 ---------- */
@@ -276,10 +391,12 @@ async function collectEpisode(ep, prevItem) {
     key: ep.tvId,
     tvId: ep.tvId,
     kind: 'episode',
+    group: 'main',
     label: episodeLabel(ep.title),
     title: ep.title,
     pageUrl: ep.pageUrl,
     durationSec: ep.duration,
+    date: ep.date || '',
     danmaku: prev ? asNumber(prev.danmaku) : null,
     comments: prev ? asNumber(prev.comments) : null,
     capturedAt: prev ? prev.capturedAt || null : null,
@@ -359,7 +476,11 @@ async function main() {
     platform: PLATFORM,
     albumId: ALBUM_ID,
     status: 'pending',
-    selectorLabel: '期数',
+    browser: 'tabs',
+    browserGroups: ['main', 'pure', 'special', 'extra', 'companion', 'tidbits'],
+    browserLabels: { extra: '加更版', companion: '陪录' },
+    browserHints: { tidbits: '花絮只列与刘耀文相关的内容。' },
+    selectorLabel: '内容',
     note: '',
     latest: prevSsBx ? prevSsBx.latest || null : null,
     next: prevSsBx && prevSsBx.next && String(prevSsBx.next.date || '') >= bjToday()
@@ -376,14 +497,15 @@ async function main() {
   }
 
   try {
-    const episodes = await collectEpisodes();
-    ssbx.status = episodes.length ? 'ok' : 'error';
-    ssbx.note = episodes.length
-      ? ''
-      : '暂未找到可采集的正片；数值保持「-」。';
-    for (const ep of episodes) {
+    const catalog = await collectCatalog();
+    for (const ep of catalog.main) {
       ssbx.episodes.push(await collectEpisode(ep, prevSsBx));
     }
+    ssbx.episodes.push(...catalog.pure, ...catalog.special, ...catalog.extra, ...catalog.companion, ...catalog.tidbits);
+    ssbx.status = ssbx.episodes.length ? 'ok' : 'error';
+    ssbx.note = ssbx.episodes.length
+      ? (catalog.main.length ? '' : '暂未找到正片，先展示其他内容；数值保持「-」。')
+      : '暂未找到可采集的内容；数值保持「-」。';
   } catch (e) {
     ssbx.status = 'error';
     ssbx.note = '暂时没能获取节目信息；数值保持「-」，稍后自动重试。';
