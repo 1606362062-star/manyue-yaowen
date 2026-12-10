@@ -5920,7 +5920,7 @@
     var trendEmpty = trendChart ? '' : '<p class="xh-empty">所选日与前一天均无采样点。</p>';
     var insuff = selPts.length === 1 ? '<p class="xh-note">所选日目前只有 1 个采样点，暂不足以成线。</p>' : '';
 
-    var detailPts = selPts.slice().sort(function (a, b) { return a.t - b.t; });
+    var detailPts = selPts.slice().sort(function (a, b) { return b.t - a.t; });
     var priorByT = {};
     var prior = null;
     all.slice().sort(function (a, b) { return a.t - b.t; }).forEach(function (p) {
@@ -5973,7 +5973,7 @@
           '<button type="button" class="xh-compare' + (xhState.compare ? ' is-on' : '') + '" id="xhCompareBtn" aria-pressed="' + (xhState.compare ? 'true' : 'false') + '">与前一日对比</button></div>' +
         '<div class="xh-table-wrap"><table class="xh-table"><thead><tr><th>时间</th><th>热度值</th><th>相邻时刻变化</th>' +
           (xhState.compare ? '<th>同时刻变化</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<p class="xh-note">按实际采样间隔展示；暂未达到 5 分钟粒度。「相邻时刻变化」为与时间上最近的上一次实际采样之差（可跨日），无更早采样显示「—」。' +
+        '<p class="xh-note">按时间倒序展示；暂未达到 5 分钟粒度。「相邻时刻变化」为与时间上最近的上一次实际采样之差（可跨日），无更早采样显示「—」。' +
           (xhState.compare ? '「同时刻变化」为与前一日 ±10 分钟内最近采样之差，无匹配显示「—」。' : '') + '</p>' +
       '</section>';
 
