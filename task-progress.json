@@ -1,4 +1,44 @@
 {
+<<<<<<< HEAD
   "updatedAt": "2026-12-11T07:00:51.122Z",
   "tasks": {}
+=======
+  "updatedAt": "2026-12-11T07:07:59.124Z",
+  "tasks": {
+    "b1f1812a-ce97-4ebc-913a-c36e0ea5821a": {
+      "title": "12.10发布 芒果刘耀文相关动态 🎯1000+",
+      "goalId": "ssbx",
+      "updatedAt": "2026-12-11T07:07:58.824Z",
+      "items": [
+        {
+          "metric": "mango.dynamic.comments",
+          "label": "评论",
+          "unit": "条",
+          "target": 1000,
+          "value": 555,
+          "capturedAt": "2026-12-11T07:07:58.823Z",
+          "note": ""
+        },
+        {
+          "metric": "mango.dynamic.likes",
+          "label": "点赞",
+          "unit": "个",
+          "target": 800,
+          "value": 641,
+          "capturedAt": "2026-12-11T07:07:58.824Z",
+          "note": ""
+        },
+        {
+          "metric": "mango.dynamic.shares",
+          "label": "转发",
+          "unit": "次",
+          "target": 500,
+          "value": 355,
+          "capturedAt": "2026-12-11T07:07:58.824Z",
+          "note": ""
+        }
+      ]
+    }
+  }
+>>>>>>> 30cd582 (Sync task progress snapshot)
 }
