@@ -300,7 +300,21 @@ async function main() {
 }
 
 main().catch((e) => {
-  console.error('maoyan variety fetch failed:', (e && e.message) || e);
+  const message = String((e && e.message) || e);
+  // 当天还没发榜属于正常情况，不算采集失败；等 6 小时后再看。
+  const benign = /no 综艺TOP10 post/.test(message);
+  console.error('maoyan variety fetch failed:', message);
+  /* 失败也记下检查时间：否则文件里的 checked_at 永远不前进，
+     调度会每 5 分钟重试一次，把每一轮采集都标成失败。 */
+  try {
+    const prev = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    prev.meta = Object.assign({}, prev.meta, {
+      checked_at: nowIso(),
+      status: benign ? 'empty' : 'error',
+      error: message.slice(0, 200)
+    });
+    if (!DRY) fs.writeFileSync(OUT, JSON.stringify(prev, null, 2) + '\n');
+  } catch (err) {}
   console.error('keep existing maoyan-variety.json');
-  process.exitCode = 1;
+  process.exitCode = benign ? 0 : 1;
 });
