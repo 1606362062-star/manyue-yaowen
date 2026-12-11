@@ -3489,11 +3489,11 @@
     font-size: 11px; line-height: 1;
   }
   body.theme-b .task-flower[hidden] { display: none; }
-  body.theme-b .task-flower.tier-2 { font-size: 13.5px; }
-  body.theme-b .task-flower.tier-3 { font-size: 16.5px; }
+  body.theme-b .task-flower.tier-2 { font-size: 14.5px; }
+  body.theme-b .task-flower.tier-3 { font-size: 18.5px; }
   body.theme-b .routine-row .task-flower { font-size: 10px; }
-  body.theme-b .routine-row .task-flower.tier-2 { font-size: 12.5px; }
-  body.theme-b .routine-row .task-flower.tier-3 { font-size: 15px; }
+  body.theme-b .routine-row .task-flower.tier-2 { font-size: 13.5px; }
+  body.theme-b .routine-row .task-flower.tier-3 { font-size: 17px; }
 
   /* 任务管理入口 + 弹层 */
   body.theme-b .task-admin-entry {
@@ -10547,7 +10547,7 @@
   }
 
   /* ---------- 任务火花：完成人数 → 花朵标识 ---------- */
-  /* 不显示具体人数：不足 50 人一朵小火花，50–99 人两朵中火花，100 人以上三朵大火花。 */
+  /* 不显示具体人数：只显示一个火花图标，靠大小区分——不足 50 人小火花，50–99 人中火花，100 人以上大火花。 */
   var FLOWER_CLIENT_KEY = 'manyue.flower.client.v1';
   var FLOWER_SENT_KEY = 'manyue.flower.sent.v1';
   var FLOWER_TIERS = [[100, 3], [50, 2], [1, 1]];
@@ -10611,8 +10611,7 @@
         return;
       }
       var label = FLOWER_LABELS[tier] + ' · 已经有同好完成';
-      var html = '';
-      for (var i = 0; i < tier; i++) html += FLOWER_ICON;
+      var html = FLOWER_ICON;
       slot.className = 'task-flower tier-' + tier;
       slot.innerHTML = html;
       slot.hidden = false;
