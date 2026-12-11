@@ -11742,6 +11742,24 @@
     }
     renderGoalTaskAdminList();
   }
+  function goalTaskEpisodesRefresh() {
+    if (!window.fetch) return;
+    function readJson(url) {
+      return fetch(bustUrl(url), { cache: 'no-store' }).then(function (response) {
+        return response.ok ? response.json() : null;
+      }).catch(function () { return null; });
+    }
+    Promise.all([readJson(IQIYI_METRICS_URL), readJson(MANGO_METRICS_URL)]).then(function (res) {
+      var iqiyi = (res[0] && res[0].items) || {};
+      var mango = (res[1] && res[1].items) || {};
+      if (!Object.keys(iqiyi).length && !Object.keys(mango).length) return;
+      var merged = {};
+      Object.keys(iqiyi).forEach(function (key) { merged[key] = Object.assign({}, iqiyi[key]); });
+      Object.keys(mango).forEach(function (key) { merged[key] = Object.assign({}, merged[key] || {}, mango[key]); });
+      goalMetrics = { items: merged };
+      goalTaskTypeSync();
+    });
+  }
   function goalAdminOpen() {
     var modal = goalAdminEl('goalAdmin');
     if (!modal) return;
@@ -11753,6 +11771,7 @@
     document.body.classList.add('goal-admin-open');
     goalAdminSync();
     loadGoalDbTasks();
+    goalTaskEpisodesRefresh();
     setTimeout(function () {
       var target = antiSession ? goalAdminEl('goalTaskTitle') : goalAdminEl('goalAdminEmail');
       if (!target) target = goalAdminEl('goalAdminClose');
