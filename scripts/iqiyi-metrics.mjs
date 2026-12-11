@@ -3,9 +3,10 @@
  * 爱奇艺公开数据整理：弹幕量、评论量与站内热度。
  *
  * 只读取公开页面与公开接口，不登录、不带账号信息。
- * 频率约束：
- *   - 评论：同一内容最多每 25 分钟一次；访问受限后至少 6 小时内不重试；
- *   - 弹幕：同一内容 6 小时内最多一次；
+ * 频率约束（新上线内容高频、老内容低频）：
+ *   - 评论：上线 36 小时内的内容每 10 分钟最多一次，其余每 25 分钟一次；访问受限后至少 6 小时内不重试；
+ *   - 弹幕：上线 36 小时内的短内容（≤20 分钟）每 10 分钟一次、长内容（正片/发布会）每 30 分钟一次；
+ *     其余同一内容 6–8 小时内最多一次（按视频错开）；
  *   - 热度：全天采样，每 25 分钟最多一次；历史压缩后保留约 3 年；
  *   - 所有请求串行，间隔 2.5–4 秒；403 / 风控一律视为“没有拿到数据”，
  *     保留上一次的真实数值，不估算、不补数。
@@ -26,9 +27,14 @@ const SEARCH_KEY = '宇宙闪烁请注意第2季';
 const ALBUM_ID = '6206056351576301';
 const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
 const DANMAKU_TTL = 6 * 60 * 60 * 1000;
+const DANMAKU_TTL_FRESH = 10 * 60 * 1000;
+const DANMAKU_TTL_LONG_FRESH = 30 * 60 * 1000;
+const DANMAKU_TTL_JITTER = 2 * 60 * 60 * 1000;
 const COMMENT_TTL = 25 * 60 * 1000;
+const COMMENT_TTL_FRESH = 10 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const HEAT_TTL = 25 * 60 * 1000;
+const FRESH_WINDOW = 36 * 60 * 60 * 1000;
 const HEAT_FULL_MS = 7 * 24 * 60 * 60 * 1000;
 const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
 const HEAT_KEEP_MS = 3 * 365 * 24 * 60 * 60 * 1000;
@@ -361,8 +367,12 @@ async function fetchDanmaku(tvId, durationSec) {
   let items = 0;
   let pages = 0;
   let truncated = false;
+  const knownDuration = Number(durationSec) > 0;
   const wanted = Math.ceil((Number(durationSec) || 0) / 60) + 4;
-  const maxPages = Math.min(DANMAKU_PAGE_CAP, Math.max(MAX_DANMAKU_PAGES, wanted));
+  // 时长未知（例如刚上线的正片）时直接扫到 404，避免只统计前 24 分钟。
+  const maxPages = knownDuration
+    ? Math.min(DANMAKU_PAGE_CAP, Math.max(MAX_DANMAKU_PAGES, wanted))
+    : DANMAKU_PAGE_CAP;
   for (let page = 1; page <= maxPages; page++) {
     const padded = '0000' + tvId;
     const bulletPath = padded.slice(-4, -2) + '/' + padded.slice(-2);
@@ -503,6 +513,26 @@ function previousFor(prevItem, tvId) {
   if (prevItem.tvId === tvId) return prevItem;
   return null;
 }
+/* 新上线 36 小时内视为“新鲜内容”：评论 10 分钟、短视频弹幕 10 分钟、长视频弹幕 30 分钟；
+   其余内容弹幕按 6–8 小时抽样，避免频繁请求。 */
+function freshItem(item) {
+  const t = Date.parse((item && (item.firstSeenAt || item.capturedAt)) || '');
+  return Number.isFinite(t) && Date.now() - t < FRESH_WINDOW;
+}
+function danmakuTtlFor(item) {
+  if (freshItem(item)) {
+    const duration = Number(item && item.durationSec) || 0;
+    const pages = Number(item && item.danmakuPages) || 0;
+    const short = (duration > 0 && duration <= 20 * 60) || (pages > 0 && pages <= 5);
+    // 短物料翻页少，可以跟评论同频率；正片 / 发布会要翻几十页，降到 30 分钟。
+    return short ? DANMAKU_TTL_FRESH : DANMAKU_TTL_LONG_FRESH;
+  }
+  const text = String((item && item.tvId) || '');
+  let hash = 0;
+  for (let i = 0; i < text.length; i += 1) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+  return DANMAKU_TTL + (hash % (DANMAKU_TTL_JITTER + 1));
+}
+
 async function collectCandidate(candidate, prevItem) {
   const prev = previousFor(prevItem, candidate.tvid);
   const key = candidate.tvid;
@@ -515,6 +545,7 @@ async function collectCandidate(candidate, prevItem) {
     title: candidate.title,
     cover: candidate.cover || '',
     pageUrl: candidate.pageUrl,
+    durationSec: Number(candidate.durationSec) || 0,
     danmaku: prev ? asNumber(prev.danmaku) : null,
     comments: prev ? asNumber(prev.comments) : null,
     capturedAt: prev ? prev.capturedAt || null : null,
@@ -522,13 +553,15 @@ async function collectCandidate(candidate, prevItem) {
     commentCapturedAt: prev ? prev.commentCapturedAt || null : null,
     commentCheckedAt: prev ? prev.commentCheckedAt || null : null,
     commentBlockedUntil: prev ? prev.commentBlockedUntil || null : null,
+    firstSeenAt: prev ? (prev.firstSeenAt || prev.capturedAt || prev.commentCapturedAt || null) : nowIso(),
     note: ''
   };
   const notes = [];
 
-  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, DANMAKU_TTL);
+  const danmakuTtlMs = danmakuTtlFor(item);
+  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, danmakuTtlMs);
   if (danmakuFresh) {
-    log(key, '弹幕量仍在 6 小时窗口内，跳过');
+    log(key, '弹幕量仍在 ' + Math.round(danmakuTtlMs / 60000) + ' 分钟窗口内，跳过');
   } else {
     try {
       const result = await fetchDanmaku(key, candidate.durationSec);
@@ -545,8 +578,9 @@ async function collectCandidate(candidate, prevItem) {
   }
 
   const commentBlocked = item.commentBlockedUntil && Date.parse(item.commentBlockedUntil) > Date.now();
-  const commentFresh = item.comments !== null && recent(item.commentCapturedAt, COMMENT_TTL);
-  const commentCheckedRecently = recent(item.commentCheckedAt, COMMENT_TTL);
+  const commentTtlMs = freshItem(item) ? COMMENT_TTL_FRESH : COMMENT_TTL;
+  const commentFresh = item.comments !== null && recent(item.commentCapturedAt, commentTtlMs);
+  const commentCheckedRecently = recent(item.commentCheckedAt, commentTtlMs);
   if (commentBlocked || commentFresh || commentCheckedRecently) {
     log(key, '评论量在退避/节流窗口内，跳过');
   } else {

@@ -4,8 +4,9 @@
  * 单个来源失败不影响其他来源，最后交给工作流一次性提交。
  *
  * 调度：cron-keeper 每 5 分钟派发本工作流一次。
- * 频率：热度 5 分钟、热搜/实时上升 10 分钟、芒果弹幕/评论 10 分钟、微博套件/反黑/抖音主页 30 分钟、抖音话题 1 小时、
- *       正片热度跟随播出窗口、歌曲每日、每日记录每日 00:00（北京时间）。
+ * 频率：热度 5 分钟、热搜/实时上升 10 分钟、芒果弹幕/评论 10 分钟、爱奇艺弹幕/评论每轮检查
+ *       （新内容 10–30 分钟、旧内容 6 小时，脚本内部节流）、微博套件/反黑/抖音主页 30 分钟、
+ *       抖音话题 1 小时、正片热度跟随播出窗口、歌曲每日、每日记录每日 00:00（北京时间）。
  *
  * 用法：
  *   node scripts/collect-sync.mjs            # 只跑到期的来源
@@ -83,7 +84,6 @@ if (profileDue) run('douyin-profile', 'scripts/douyin-profile.mjs', [], 120);
 if (suiteDue) {
   run('weibo', 'scripts/weibo-snapshot.mjs', [], 240);
   run('douyin', 'scripts/douyin-hot-snapshot.mjs', [], 180);
-  run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
   run('iqiyi-rank', 'scripts/iqiyi-rank.mjs', [], 180);
   run('maoyan', 'scripts/maoyan-heat.mjs', [], 240);
   run('third-party', 'scripts/third-party.mjs', [], 120);
@@ -99,6 +99,10 @@ if (topicDue) run('topic-plays', 'scripts/topic-plays-snapshot.mjs', [], 240);
 if (taskProgressDue) run('task-progress', 'scripts/task-metrics.mjs', [], 420);
 if (musicDue) run('music', 'scripts/music-platforms.mjs', ['--verbose'], 600);
 if (dailyDue) run('daily-record', 'scripts/daily-record.mjs', [], 240);
+
+// 爱奇艺弹幕/评论：每轮都检查，脚本内部按“新内容 10–30 分钟、旧内容 6–8 小时”节流。
+// 放在最后跑，翻弹幕分页的耗时不会拖慢其它来源。
+run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
 
 if (failures.length) {
   console.log('[done] failures: ' + failures.join(', '));
