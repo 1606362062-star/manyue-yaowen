@@ -430,8 +430,12 @@ async function collectMetrics(vid, durationSec, prev, notes) {
     danmakuRefreshed += 1;
     try {
       const result = await fetchDanmakuTotal(vid, durationSec);
-      item.danmaku = result.total;
-      item.danmakuCapturedAt = nowIso();
+      if (result.total === 0 && Number(item.danmaku) > 0) {
+        notes.push('弹幕量本次返回 0，保留上次结果');
+      } else {
+        item.danmaku = result.total;
+        item.danmakuCapturedAt = nowIso();
+      }
       if (result.truncated) notes.push('弹幕窗口较多，已统计前 ' + result.windows + ' 分钟');
     } catch (e) {
       notes.push('弹幕量暂未获取');
