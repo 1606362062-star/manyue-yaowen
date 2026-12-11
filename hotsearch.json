@@ -1,31 +1,31 @@
 {
   "meta": {
-    "checked_at": "2026-12-11T12:02:11.352Z",
+    "checked_at": "2026-12-11T12:12:14.849Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-11T11:52:08.826Z",
+    "previous_checked_at": "2026-12-11T12:02:11.352Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
       "word": "浙江大姐在巴基斯坦18年每天后悔",
-      "hot": 1105987,
+      "hot": 1111607,
       "label": "新",
       "category": "海外新闻",
       "onboard_time": 1796986280,
-      "rank_delta": 3,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%A7%90%E5%9C%A8%E5%B7%B4%E5%9F%BA%E6%96%AF%E5%9D%A618%E5%B9%B4%E6%AF%8F%E5%A4%A9%E5%90%8E%E6%82%94%23"
     },
     {
       "rank": 2,
       "word": "B站因电诈问题被约谈",
-      "hot": 811881,
+      "hot": 785751,
       "label": "",
       "category": "互联网",
       "onboard_time": 1796982801,
@@ -36,7 +36,7 @@
     {
       "rank": 3,
       "word": "数读中央经济工作会议",
-      "hot": 624116,
+      "hot": 666834,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796971640,
@@ -47,40 +47,62 @@
     {
       "rank": 4,
       "word": "王晓东被双开",
-      "hot": 339309,
+      "hot": 384338,
       "label": "新",
       "category": "国内时政",
       "onboard_time": 1796986699,
-      "rank_delta": -3,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%99%93%E4%B8%9C%E8%A2%AB%E5%8F%8C%E5%BC%80%23"
     },
     {
       "rank": 5,
+      "word": "云初令热度",
+      "hot": 314838,
+      "label": "新",
+      "category": "剧集",
+      "onboard_time": 1796990120,
+      "rank_delta": 13,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%E7%83%AD%E5%BA%A6%23"
+    },
+    {
+      "rank": 6,
+      "word": "九尾官宣加入DRGTCG",
+      "hot": 312556,
+      "label": "",
+      "category": "电竞",
+      "onboard_time": 1796978541,
+      "rank_delta": 2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%B9%9D%E5%B0%BE%E5%AE%98%E5%AE%A3%E5%8A%A0%E5%85%A5DRGTCG%23"
+    },
+    {
+      "rank": 7,
       "word": "婆婆怕儿子睡不好却不怕儿媳累",
-      "hot": 301551,
+      "hot": 311865,
       "label": "新",
       "category": "情感",
       "onboard_time": 1796987600,
-      "rank_delta": 2,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%A9%86%E5%A9%86%E6%80%95%E5%84%BF%E5%AD%90%E7%9D%A1%E4%B8%8D%E5%A5%BD%E5%8D%B4%E4%B8%8D%E6%80%95%E5%84%BF%E5%AA%B3%E7%B4%AF%23"
     },
     {
-      "rank": 6,
+      "rank": 8,
       "word": "互扇事件老师身心疲惫",
-      "hot": 296754,
+      "hot": 309716,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1796988860,
-      "rank_delta": 0,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BA%92%E6%89%87%E4%BA%8B%E4%BB%B6%E8%80%81%E5%B8%88%E8%BA%AB%E5%BF%83%E7%96%B2%E6%83%AB%23"
     },
     {
-      "rank": 7,
+      "rank": 9,
       "word": "镇政府4小时还清4年欠债太荒诞",
-      "hot": 280913,
+      "hot": 305477,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796982920,
@@ -89,20 +111,9 @@
       "url": "https://s.weibo.com/weibo?q=%23%E9%95%87%E6%94%BF%E5%BA%9C4%E5%B0%8F%E6%97%B6%E8%BF%98%E6%B8%854%E5%B9%B4%E6%AC%A0%E5%80%BA%E5%A4%AA%E8%8D%92%E8%AF%9E%23"
     },
     {
-      "rank": 8,
-      "word": "九尾官宣加入DRGTCG",
-      "hot": 263174,
-      "label": "",
-      "category": "电竞",
-      "onboard_time": 1796978541,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%B9%9D%E5%B0%BE%E5%AE%98%E5%AE%A3%E5%8A%A0%E5%85%A5DRGTCG%23"
-    },
-    {
-      "rank": 9,
+      "rank": 10,
       "word": "云初令",
-      "hot": 263126,
+      "hot": 304662,
       "label": "",
       "category": "剧集",
       "onboard_time": 1796983760,
@@ -111,130 +122,119 @@
       "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%23"
     },
     {
-      "rank": 10,
-      "word": "成毅新剧开机仪式选址意味深长",
-      "hot": 262965,
-      "label": "",
-      "category": "剧集",
-      "onboard_time": 1796978661,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%88%90%E6%AF%85%E6%96%B0%E5%89%A7%E5%BC%80%E6%9C%BA%E4%BB%AA%E5%BC%8F%E9%80%89%E5%9D%80%E6%84%8F%E5%91%B3%E6%B7%B1%E9%95%BF%23"
-    },
-    {
       "rank": 11,
       "word": "张萌吃鱼生感染肝吸虫",
-      "hot": 262603,
+      "hot": 302415,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1796989700,
-      "rank_delta": 22,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E8%90%8C%E5%90%83%E9%B1%BC%E7%94%9F%E6%84%9F%E6%9F%93%E8%82%9D%E5%90%B8%E8%99%AB%23"
     },
     {
       "rank": 12,
-      "word": "小猴Punch去世",
-      "hot": 262590,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1796989761,
-      "rank_delta": 23,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E7%8C%B4Punch%E5%8E%BB%E4%B8%96%23"
-    },
-    {
-      "rank": 13,
       "word": "千万美元捐款不属于梁杰财遗产",
-      "hot": 262248,
-      "label": "热",
+      "hot": 298941,
+      "label": "",
       "category": "海外新闻",
       "onboard_time": 1796979502,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%8D%83%E4%B8%87%E7%BE%8E%E5%85%83%E6%8D%90%E6%AC%BE%E4%B8%8D%E5%B1%9E%E4%BA%8E%E6%A2%81%E6%9D%B0%E8%B4%A2%E9%81%97%E4%BA%A7%23"
     },
     {
-      "rank": 14,
-      "word": "谷江山转发区",
-      "hot": 262156,
-      "label": "",
-      "category": "动漫,艺人",
-      "onboard_time": 1796983040,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%B0%B7%E6%B1%9F%E5%B1%B1%E8%BD%AC%E5%8F%91%E5%8C%BA%23"
-    },
-    {
-      "rank": 15,
+      "rank": 13,
       "word": "男子看监控发现三婚妻子裸聊",
-      "hot": 261852,
+      "hot": 296703,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1796986161,
-      "rank_delta": -1,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%94%B7%E5%AD%90%E7%9C%8B%E7%9B%91%E6%8E%A7%E5%8F%91%E7%8E%B0%E4%B8%89%E5%A9%9A%E5%A6%BB%E5%AD%90%E8%A3%B8%E8%81%8A%23"
     },
     {
-      "rank": 16,
+      "rank": 14,
       "word": "白敬亭王楚然荧幕初吻是和同一个人",
-      "hot": 261686,
+      "hot": 294682,
       "label": "",
       "category": "艺人",
       "onboard_time": 1796981180,
-      "rank_delta": 0,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E6%95%AC%E4%BA%AD%E7%8E%8B%E6%A5%9A%E7%84%B6%E8%8D%A7%E5%B9%95%E5%88%9D%E5%90%BB%E6%98%AF%E5%92%8C%E5%90%8C%E4%B8%80%E4%B8%AA%E4%BA%BA%23"
     },
     {
-      "rank": 17,
+      "rank": 15,
       "word": "装修师傅你睡了吗我睡不着",
-      "hot": 261636,
+      "hot": 293459,
       "label": "",
       "category": "幽默",
       "onboard_time": 1796974820,
-      "rank_delta": -2,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%A3%85%E4%BF%AE%E5%B8%88%E5%82%85%E4%BD%A0%E7%9D%A1%E4%BA%86%E5%90%97%E6%88%91%E7%9D%A1%E4%B8%8D%E7%9D%80%23"
     },
     {
+      "rank": 16,
+      "word": "王菲谢霆锋香港返京",
+      "hot": 256691,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1796979861,
+      "rank_delta": 7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E8%8F%B2%E8%B0%A2%E9%9C%86%E9%94%8B%E9%A6%99%E6%B8%AF%E8%BF%94%E4%BA%AC%23"
+    },
+    {
+      "rank": 17,
+      "word": "花少北 复活",
+      "hot": 252944,
+      "label": "",
+      "category": "游戏,网红",
+      "onboard_time": 1796968280,
+      "rank_delta": 7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%8A%B1%E5%B0%91%E5%8C%97%20%E5%A4%8D%E6%B4%BB%23"
+    },
+    {
       "rank": 18,
-      "word": "云初令热度",
-      "hot": 261345,
+      "word": "小猴Punch去世",
+      "hot": 252821,
       "label": "新",
-      "category": "剧集",
-      "onboard_time": 1796990120,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%E7%83%AD%E5%BA%A6%23"
+      "category": "民生新闻",
+      "onboard_time": 1796989761,
+      "rank_delta": -6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E7%8C%B4Punch%E5%8E%BB%E4%B8%96%23"
     },
     {
       "rank": 19,
+      "word": "虞书欣跳云初摇",
+      "hot": 252242,
+      "label": "新",
+      "category": "剧集",
+      "onboard_time": 1796986699,
+      "rank_delta": 9,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E8%B7%B3%E4%BA%91%E5%88%9D%E6%91%87%23"
+    },
+    {
+      "rank": 20,
       "word": "甲亢哥机器人视频外网爆火",
-      "hot": 261125,
+      "hot": 251348,
       "label": "",
       "category": "网红",
       "onboard_time": 1796983221,
-      "rank_delta": 29,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%94%B2%E4%BA%A2%E5%93%A5%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%A7%86%E9%A2%91%E5%A4%96%E7%BD%91%E7%88%86%E7%81%AB%23"
     },
     {
-      "rank": 20,
-      "word": "小波特被交易至鹈鹕",
-      "hot": 260969,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1796989881,
-      "rank_delta": 21,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E6%B3%A2%E7%89%B9%E8%A2%AB%E4%BA%A4%E6%98%93%E8%87%B3%E9%B9%88%E9%B9%95%23"
-    },
-    {
       "rank": 21,
       "word": "张萌让青稚把她删了",
-      "hot": 260855,
+      "hot": 251259,
       "label": "热",
       "category": "综艺",
       "onboard_time": 1796974940,
@@ -245,8 +245,8 @@
     {
       "rank": 22,
       "word": "谷江山宣布结婚",
-      "hot": 260592,
-      "label": "热",
+      "hot": 250531,
+      "label": "沸",
       "category": "动漫,艺人",
       "onboard_time": 1796977339,
       "rank_delta": 0,
@@ -255,41 +255,63 @@
     },
     {
       "rank": 23,
-      "word": "王菲谢霆锋香港返京",
-      "hot": 260374,
+      "word": "谷江山转发区",
+      "hot": 249652,
       "label": "",
-      "category": "艺人",
-      "onboard_time": 1796979861,
-      "rank_delta": -6,
+      "category": "动漫,艺人",
+      "onboard_time": 1796983040,
+      "rank_delta": -9,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E8%8F%B2%E8%B0%A2%E9%9C%86%E9%94%8B%E9%A6%99%E6%B8%AF%E8%BF%94%E4%BA%AC%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%B0%B7%E6%B1%9F%E5%B1%B1%E8%BD%AC%E5%8F%91%E5%8C%BA%23"
     },
     {
       "rank": 24,
-      "word": "花少北 复活",
-      "hot": 260188,
-      "label": "",
-      "category": "游戏,网红",
-      "onboard_time": 1796968280,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%8A%B1%E5%B0%91%E5%8C%97%20%E5%A4%8D%E6%B4%BB%23"
-    },
-    {
-      "rank": 25,
       "word": "特朗普质问梁杰财案肇事者家属",
-      "hot": 260132,
+      "hot": 249597,
       "label": "",
       "category": "国际时政",
       "onboard_time": 1796966421,
-      "rank_delta": -2,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E8%B4%A8%E9%97%AE%E6%A2%81%E6%9D%B0%E8%B4%A2%E6%A1%88%E8%82%87%E4%BA%8B%E8%80%85%E5%AE%B6%E5%B1%9E%23"
     },
     {
+      "rank": 25,
+      "word": "张杰跨年座位图",
+      "hot": 243813,
+      "label": "",
+      "category": "演出",
+      "onboard_time": 1796983401,
+      "rank_delta": 4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E6%9D%B0%E8%B7%A8%E5%B9%B4%E5%BA%A7%E4%BD%8D%E5%9B%BE%23"
+    },
+    {
       "rank": 26,
+      "word": "小波特被交易至鹈鹕",
+      "hot": 241140,
+      "label": "新",
+      "category": "体育",
+      "onboard_time": 1796989881,
+      "rank_delta": -6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E6%B3%A2%E7%89%B9%E8%A2%AB%E4%BA%A4%E6%98%93%E8%87%B3%E9%B9%88%E9%B9%95%23"
+    },
+    {
+      "rank": 27,
+      "word": "TTG正式官宣小胖加入",
+      "hot": 239573,
+      "label": "",
+      "category": "电竞",
+      "onboard_time": 1796985679,
+      "rank_delta": 0,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23TTG%E6%AD%A3%E5%BC%8F%E5%AE%98%E5%AE%A3%E5%B0%8F%E8%83%96%E5%8A%A0%E5%85%A5%23"
+    },
+    {
+      "rank": 28,
       "word": "谷江山发文道歉",
-      "hot": 259905,
+      "hot": 235766,
       "label": "",
       "category": "动漫,艺人",
       "onboard_time": 1796978541,
@@ -298,267 +320,245 @@
       "url": "https://s.weibo.com/weibo?q=%23%E8%B0%B7%E6%B1%9F%E5%B1%B1%E5%8F%91%E6%96%87%E9%81%93%E6%AD%89%23"
     },
     {
-      "rank": 27,
-      "word": "TTG正式官宣小胖加入",
-      "hot": 256024,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1796985679,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23TTG%E6%AD%A3%E5%BC%8F%E5%AE%98%E5%AE%A3%E5%B0%8F%E8%83%96%E5%8A%A0%E5%85%A5%23"
-    },
-    {
-      "rank": 28,
-      "word": "虞书欣跳云初摇",
-      "hot": 249224,
-      "label": "新",
-      "category": "剧集",
-      "onboard_time": 1796986699,
-      "rank_delta": -10,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E8%B7%B3%E4%BA%91%E5%88%9D%E6%91%87%23"
-    },
-    {
       "rank": 29,
-      "word": "张杰跨年座位图",
-      "hot": 246699,
-      "label": "",
-      "category": "演出",
-      "onboard_time": 1796983401,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E6%9D%B0%E8%B7%A8%E5%B9%B4%E5%BA%A7%E4%BD%8D%E5%9B%BE%23"
-    },
-    {
-      "rank": 30,
-      "word": "九尾LGD和平解约",
-      "hot": 240280,
-      "label": "",
-      "category": "电竞",
-      "onboard_time": 1796984841,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%B9%9D%E5%B0%BELGD%E5%92%8C%E5%B9%B3%E8%A7%A3%E7%BA%A6%23"
-    },
-    {
-      "rank": 31,
-      "word": "听众祝福谷江山",
-      "hot": 231569,
-      "label": "新",
-      "category": "动漫,艺人",
-      "onboard_time": 1796989941,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%90%AC%E4%BC%97%E7%A5%9D%E7%A6%8F%E8%B0%B7%E6%B1%9F%E5%B1%B1%23"
-    },
-    {
-      "rank": 32,
-      "word": "白小纯进刺激杯体坛大名单",
-      "hot": 219202,
-      "label": "",
-      "category": "游戏",
-      "onboard_time": 1796984600,
-      "rank_delta": -22,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E5%B0%8F%E7%BA%AF%E8%BF%9B%E5%88%BA%E6%BF%80%E6%9D%AF%E4%BD%93%E5%9D%9B%E5%A4%A7%E5%90%8D%E5%8D%95%23"
-    },
-    {
-      "rank": 33,
       "word": "中央定调生育政策",
-      "hot": 218415,
+      "hot": 209100,
       "label": "新",
       "category": "国内时政",
       "onboard_time": 1796986580,
-      "rank_delta": -1,
+      "rank_delta": 4,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E7%94%9F%E8%82%B2%E6%94%BF%E7%AD%96%23"
     },
     {
-      "rank": 34,
+      "rank": 30,
       "word": "谷江山下沉市场口碑",
-      "hot": 211235,
+      "hot": 196093,
       "label": "",
       "category": "动漫,艺人",
       "onboard_time": 1796983641,
-      "rank_delta": -6,
+      "rank_delta": 4,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%B0%B7%E6%B1%9F%E5%B1%B1%E4%B8%8B%E6%B2%89%E5%B8%82%E5%9C%BA%E5%8F%A3%E7%A2%91%23"
     },
     {
-      "rank": 35,
+      "rank": 31,
+      "word": "听众祝福谷江山",
+      "hot": 193491,
+      "label": "新",
+      "category": "动漫,艺人",
+      "onboard_time": 1796989941,
+      "rank_delta": 0,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%90%AC%E4%BC%97%E7%A5%9D%E7%A6%8F%E8%B0%B7%E6%B1%9F%E5%B1%B1%23"
+    },
+    {
+      "rank": 32,
       "word": "沈阳保洁大叔瑞幸大片",
-      "hot": 208076,
+      "hot": 190191,
       "label": "",
       "category": "作品衍生",
       "onboard_time": 1796984660,
-      "rank_delta": -4,
+      "rank_delta": 3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%B2%88%E9%98%B3%E4%BF%9D%E6%B4%81%E5%A4%A7%E5%8F%94%E7%91%9E%E5%B9%B8%E5%A4%A7%E7%89%87%23"
     },
     {
-      "rank": 36,
+      "rank": 33,
       "word": "一句咋了哦哦送走爱打听的同事",
-      "hot": 194473,
+      "hot": 186999,
       "label": "新",
       "category": "情感",
       "onboard_time": 1796986520,
-      "rank_delta": 0,
+      "rank_delta": 3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%80%E5%8F%A5%E5%92%8B%E4%BA%86%E5%93%A6%E5%93%A6%E9%80%81%E8%B5%B0%E7%88%B1%E6%89%93%E5%90%AC%E7%9A%84%E5%90%8C%E4%BA%8B%23"
     },
     {
-      "rank": 37,
+      "rank": 34,
+      "word": "白小纯进刺激杯体坛大名单",
+      "hot": 183610,
+      "label": "",
+      "category": "游戏",
+      "onboard_time": 1796984600,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E5%B0%8F%E7%BA%AF%E8%BF%9B%E5%88%BA%E6%BF%80%E6%9D%AF%E4%BD%93%E5%9D%9B%E5%A4%A7%E5%90%8D%E5%8D%95%23"
+    },
+    {
+      "rank": 35,
       "word": "同事买奶茶漏我 我让他再点一杯",
-      "hot": 192388,
+      "hot": 180393,
       "label": "",
       "category": "情感",
       "onboard_time": 1796984301,
-      "rank_delta": -3,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%90%8C%E4%BA%8B%E4%B9%B0%E5%A5%B6%E8%8C%B6%E6%BC%8F%E6%88%91%20%E6%88%91%E8%AE%A9%E4%BB%96%E5%86%8D%E7%82%B9%E4%B8%80%E6%9D%AF%23"
     },
     {
-      "rank": 38,
+      "rank": 36,
+      "word": "九尾LGD和平解约",
+      "hot": 170109,
+      "label": "",
+      "category": "电竞",
+      "onboard_time": 1796984841,
+      "rank_delta": -6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%B9%9D%E5%B0%BELGD%E5%92%8C%E5%B9%B3%E8%A7%A3%E7%BA%A6%23"
+    },
+    {
+      "rank": 37,
       "word": "83年女相亲要求男方年入百万",
-      "hot": 179051,
+      "hot": 167914,
       "label": "",
       "category": "情感",
       "onboard_time": 1796970022,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%2383%E5%B9%B4%E5%A5%B3%E7%9B%B8%E4%BA%B2%E8%A6%81%E6%B1%82%E7%94%B7%E6%96%B9%E5%B9%B4%E5%85%A5%E7%99%BE%E4%B8%87%23"
     },
     {
-      "rank": 39,
+      "rank": 38,
       "word": "DYG官宣钟意加入",
-      "hot": 173920,
+      "hot": 165348,
       "label": "",
       "category": "电竞",
       "onboard_time": 1796973382,
-      "rank_delta": -2,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23DYG%E5%AE%98%E5%AE%A3%E9%92%9F%E6%84%8F%E5%8A%A0%E5%85%A5%23"
     },
     {
-      "rank": 40,
-      "word": "虞书欣和配音老师pk台词",
-      "hot": 169688,
-      "label": "",
-      "category": "剧集",
-      "onboard_time": 1796984841,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E5%92%8C%E9%85%8D%E9%9F%B3%E8%80%81%E5%B8%88pk%E5%8F%B0%E8%AF%8D%23"
-    },
-    {
-      "rank": 41,
+      "rank": 39,
       "word": "黄子韬刘耀文躺地上拍合照",
-      "hot": 167948,
+      "hot": 162175,
       "label": "新",
       "category": "综艺",
       "onboard_time": 1796990060,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 2,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%BB%84%E5%AD%90%E9%9F%AC%E5%88%98%E8%80%80%E6%96%87%E8%BA%BA%E5%9C%B0%E4%B8%8A%E6%8B%8D%E5%90%88%E7%85%A7%23"
     },
     {
-      "rank": 42,
-      "word": "梁杰财表弟称愿意抚养表哥儿子",
-      "hot": 166271,
-      "label": "新",
-      "category": "海外新闻",
-      "onboard_time": 1796987901,
-      "rank_delta": -12,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%A2%81%E6%9D%B0%E8%B4%A2%E8%A1%A8%E5%BC%9F%E7%A7%B0%E6%84%BF%E6%84%8F%E6%8A%9A%E5%85%BB%E8%A1%A8%E5%93%A5%E5%84%BF%E5%AD%90%23"
-    },
-    {
-      "rank": 43,
-      "word": "真有人上班妈妈给公司充50万运费",
-      "hot": 166110,
-      "label": "",
-      "category": "情感",
-      "onboard_time": 1796972781,
-      "rank_delta": -3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%9C%9F%E6%9C%89%E4%BA%BA%E4%B8%8A%E7%8F%AD%E5%A6%88%E5%A6%88%E7%BB%99%E5%85%AC%E5%8F%B8%E5%85%8550%E4%B8%87%E8%BF%90%E8%B4%B9%23"
-    },
-    {
-      "rank": 44,
+      "rank": 40,
       "word": "王一博从头磨合新车",
-      "hot": 163498,
+      "hot": 159160,
       "label": "",
       "category": "体育",
       "onboard_time": 1796973740,
-      "rank_delta": -5,
+      "rank_delta": 4,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E4%BB%8E%E5%A4%B4%E7%A3%A8%E5%90%88%E6%96%B0%E8%BD%A6%23"
     },
     {
-      "rank": 45,
+      "rank": 41,
+      "word": "虞书欣和配音老师pk台词",
+      "hot": 155382,
+      "label": "",
+      "category": "剧集",
+      "onboard_time": 1796984841,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E5%92%8C%E9%85%8D%E9%9F%B3%E8%80%81%E5%B8%88pk%E5%8F%B0%E8%AF%8D%23"
+    },
+    {
+      "rank": 42,
       "word": "刘力扬把和许飞的合照放C位",
-      "hot": 160169,
+      "hot": 154418,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1796987840,
-      "rank_delta": -1,
+      "rank_delta": 3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E5%8A%9B%E6%89%AC%E6%8A%8A%E5%92%8C%E8%AE%B8%E9%A3%9E%E7%9A%84%E5%90%88%E7%85%A7%E6%94%BEC%E4%BD%8D%23"
     },
     {
-      "rank": 46,
-      "word": "波司登下架谷爱凌宣传封面",
-      "hot": 153402,
-      "label": "新",
-      "category": "民生新闻,体育",
-      "onboard_time": 1796987901,
-      "rank_delta": -35,
+      "rank": 43,
+      "word": "成毅新剧开机仪式选址意味深长",
+      "hot": 153548,
+      "label": "",
+      "category": "剧集",
+      "onboard_time": 1796978661,
+      "rank_delta": -33,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%B3%A2%E5%8F%B8%E7%99%BB%E4%B8%8B%E6%9E%B6%E8%B0%B7%E7%88%B1%E5%87%8C%E5%AE%A3%E4%BC%A0%E5%B0%81%E9%9D%A2%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%88%90%E6%AF%85%E6%96%B0%E5%89%A7%E5%BC%80%E6%9C%BA%E4%BB%AA%E5%BC%8F%E9%80%89%E5%9D%80%E6%84%8F%E5%91%B3%E6%B7%B1%E9%95%BF%23"
     },
     {
-      "rank": 47,
-      "word": "周震南机场",
-      "hot": 135780,
+      "rank": 44,
+      "word": "真有人上班妈妈给公司充50万运费",
+      "hot": 152762,
       "label": "",
-      "category": "艺人",
-      "onboard_time": 1796983879,
+      "category": "情感",
+      "onboard_time": 1796972781,
       "rank_delta": -1,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%91%A8%E9%9C%87%E5%8D%97%E6%9C%BA%E5%9C%BA%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%9C%9F%E6%9C%89%E4%BA%BA%E4%B8%8A%E7%8F%AD%E5%A6%88%E5%A6%88%E7%BB%99%E5%85%AC%E5%8F%B8%E5%85%8550%E4%B8%87%E8%BF%90%E8%B4%B9%23"
     },
     {
-      "rank": 48,
-      "word": "白小纯青稚 这是手套不是婚戒",
-      "hot": 130085,
+      "rank": 45,
+      "word": "梁杰财表弟称愿意抚养表哥儿子",
+      "hot": 148536,
       "label": "新",
-      "category": "综艺",
-      "onboard_time": 1796989220,
-      "rank_delta": -29,
+      "category": "海外新闻",
+      "onboard_time": 1796987901,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E5%B0%8F%E7%BA%AF%E9%9D%92%E7%A8%9A%20%E8%BF%99%E6%98%AF%E6%89%8B%E5%A5%97%E4%B8%8D%E6%98%AF%E5%A9%9A%E6%88%92%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%A2%81%E6%9D%B0%E8%B4%A2%E8%A1%A8%E5%BC%9F%E7%A7%B0%E6%84%BF%E6%84%8F%E6%8A%9A%E5%85%BB%E8%A1%A8%E5%93%A5%E5%84%BF%E5%AD%90%23"
     },
     {
-      "rank": 49,
+      "rank": 46,
       "word": "亚洲杯",
-      "hot": 129224,
+      "hot": 144645,
       "label": "",
       "category": "体育",
       "onboard_time": 1796983521,
-      "rank_delta": -4,
+      "rank_delta": 3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BA%9A%E6%B4%B2%E6%9D%AF%23"
     },
     {
+      "rank": 47,
+      "word": "洗澡拖延的人建议反复观看",
+      "hot": 139811,
+      "label": "新",
+      "category": "幽默",
+      "onboard_time": 1796991021,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B4%97%E6%BE%A1%E6%8B%96%E5%BB%B6%E7%9A%84%E4%BA%BA%E5%BB%BA%E8%AE%AE%E5%8F%8D%E5%A4%8D%E8%A7%82%E7%9C%8B%23"
+    },
+    {
+      "rank": 48,
+      "word": "互扇事件老师还有任教机会吗",
+      "hot": 131430,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1796987480,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%92%E6%89%87%E4%BA%8B%E4%BB%B6%E8%80%81%E5%B8%88%E8%BF%98%E6%9C%89%E4%BB%BB%E6%95%99%E6%9C%BA%E4%BC%9A%E5%90%97%23"
+    },
+    {
+      "rank": 49,
+      "word": "白小纯青稚 这是手套不是婚戒",
+      "hot": 124762,
+      "label": "新",
+      "category": "综艺",
+      "onboard_time": 1796989220,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E5%B0%8F%E7%BA%AF%E9%9D%92%E7%A8%9A%20%E8%BF%99%E6%98%AF%E6%89%8B%E5%A5%97%E4%B8%8D%E6%98%AF%E5%A9%9A%E6%88%92%23"
+    },
+    {
       "rank": 50,
       "word": "德国博主试驾中国车路过福特工厂落泪",
-      "hot": 128121,
+      "hot": 123819,
       "label": "新",
       "category": "汽车",
       "onboard_time": 1796990481,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 0,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%BE%B7%E5%9B%BD%E5%8D%9A%E4%B8%BB%E8%AF%95%E9%A9%BE%E4%B8%AD%E5%9B%BD%E8%BD%A6%E8%B7%AF%E8%BF%87%E7%A6%8F%E7%89%B9%E5%B7%A5%E5%8E%82%E8%90%BD%E6%B3%AA%23"
     }
   ],
@@ -566,301 +566,301 @@
     {
       "rank": 1,
       "word": "浙江大姐在巴基斯坦18年每天后悔",
-      "hot": 1105987,
+      "hot": 1111607,
       "label": "新"
     },
     {
       "rank": 2,
       "word": "B站因电诈问题被约谈",
-      "hot": 811881,
+      "hot": 785751,
       "label": ""
     },
     {
       "rank": 3,
       "word": "数读中央经济工作会议",
-      "hot": 624116,
+      "hot": 666834,
       "label": ""
     },
     {
       "rank": 4,
       "word": "王晓东被双开",
-      "hot": 339309,
+      "hot": 384338,
       "label": "新"
     },
     {
       "rank": 5,
-      "word": "婆婆怕儿子睡不好却不怕儿媳累",
-      "hot": 301551,
+      "word": "云初令热度",
+      "hot": 314838,
       "label": "新"
     },
     {
       "rank": 6,
-      "word": "互扇事件老师身心疲惫",
-      "hot": 296754,
-      "label": "新"
+      "word": "九尾官宣加入DRGTCG",
+      "hot": 312556,
+      "label": ""
     },
     {
       "rank": 7,
-      "word": "镇政府4小时还清4年欠债太荒诞",
-      "hot": 280913,
-      "label": ""
+      "word": "婆婆怕儿子睡不好却不怕儿媳累",
+      "hot": 311865,
+      "label": "新"
     },
     {
       "rank": 8,
-      "word": "九尾官宣加入DRGTCG",
-      "hot": 263174,
-      "label": ""
+      "word": "互扇事件老师身心疲惫",
+      "hot": 309716,
+      "label": "新"
     },
     {
       "rank": 9,
-      "word": "云初令",
-      "hot": 263126,
+      "word": "镇政府4小时还清4年欠债太荒诞",
+      "hot": 305477,
       "label": ""
     },
     {
       "rank": 10,
-      "word": "成毅新剧开机仪式选址意味深长",
-      "hot": 262965,
+      "word": "云初令",
+      "hot": 304662,
       "label": ""
     },
     {
       "rank": 11,
       "word": "张萌吃鱼生感染肝吸虫",
-      "hot": 262603,
+      "hot": 302415,
       "label": "新"
     },
     {
       "rank": 12,
-      "word": "小猴Punch去世",
-      "hot": 262590,
-      "label": "新"
+      "word": "千万美元捐款不属于梁杰财遗产",
+      "hot": 298941,
+      "label": ""
     },
     {
       "rank": 13,
-      "word": "千万美元捐款不属于梁杰财遗产",
-      "hot": 262248,
-      "label": "热"
+      "word": "男子看监控发现三婚妻子裸聊",
+      "hot": 296703,
+      "label": "新"
     },
     {
       "rank": 14,
-      "word": "谷江山转发区",
-      "hot": 262156,
+      "word": "白敬亭王楚然荧幕初吻是和同一个人",
+      "hot": 294682,
       "label": ""
     },
     {
       "rank": 15,
-      "word": "男子看监控发现三婚妻子裸聊",
-      "hot": 261852,
-      "label": "新"
+      "word": "装修师傅你睡了吗我睡不着",
+      "hot": 293459,
+      "label": ""
     },
     {
       "rank": 16,
-      "word": "白敬亭王楚然荧幕初吻是和同一个人",
-      "hot": 261686,
+      "word": "王菲谢霆锋香港返京",
+      "hot": 256691,
       "label": ""
     },
     {
       "rank": 17,
-      "word": "装修师傅你睡了吗我睡不着",
-      "hot": 261636,
+      "word": "花少北 复活",
+      "hot": 252944,
       "label": ""
     },
     {
       "rank": 18,
-      "word": "云初令热度",
-      "hot": 261345,
+      "word": "小猴Punch去世",
+      "hot": 252821,
       "label": "新"
     },
     {
       "rank": 19,
-      "word": "甲亢哥机器人视频外网爆火",
-      "hot": 261125,
-      "label": ""
+      "word": "虞书欣跳云初摇",
+      "hot": 252242,
+      "label": "新"
     },
     {
       "rank": 20,
-      "word": "小波特被交易至鹈鹕",
-      "hot": 260969,
-      "label": "新"
+      "word": "甲亢哥机器人视频外网爆火",
+      "hot": 251348,
+      "label": ""
     },
     {
       "rank": 21,
       "word": "张萌让青稚把她删了",
-      "hot": 260855,
+      "hot": 251259,
       "label": "热"
     },
     {
       "rank": 22,
       "word": "谷江山宣布结婚",
-      "hot": 260592,
-      "label": "热"
+      "hot": 250531,
+      "label": "沸"
     },
     {
       "rank": 23,
-      "word": "王菲谢霆锋香港返京",
-      "hot": 260374,
+      "word": "谷江山转发区",
+      "hot": 249652,
       "label": ""
     },
     {
       "rank": 24,
-      "word": "花少北 复活",
-      "hot": 260188,
+      "word": "特朗普质问梁杰财案肇事者家属",
+      "hot": 249597,
       "label": ""
     },
     {
       "rank": 25,
-      "word": "特朗普质问梁杰财案肇事者家属",
-      "hot": 260132,
+      "word": "张杰跨年座位图",
+      "hot": 243813,
       "label": ""
     },
     {
       "rank": 26,
-      "word": "谷江山发文道歉",
-      "hot": 259905,
-      "label": ""
+      "word": "小波特被交易至鹈鹕",
+      "hot": 241140,
+      "label": "新"
     },
     {
       "rank": 27,
       "word": "TTG正式官宣小胖加入",
-      "hot": 256024,
-      "label": "新"
-    },
-    {
-      "rank": 28,
-      "word": "虞书欣跳云初摇",
-      "hot": 249224,
-      "label": "新"
-    },
-    {
-      "rank": 29,
-      "word": "张杰跨年座位图",
-      "hot": 246699,
+      "hot": 239573,
       "label": ""
     },
     {
+      "rank": 28,
+      "word": "谷江山发文道歉",
+      "hot": 235766,
+      "label": ""
+    },
+    {
+      "rank": 29,
+      "word": "中央定调生育政策",
+      "hot": 209100,
+      "label": "新"
+    },
+    {
       "rank": 30,
-      "word": "九尾LGD和平解约",
-      "hot": 240280,
+      "word": "谷江山下沉市场口碑",
+      "hot": 196093,
       "label": ""
     },
     {
       "rank": 31,
       "word": "听众祝福谷江山",
-      "hot": 231569,
+      "hot": 193491,
       "label": "新"
     },
     {
       "rank": 32,
-      "word": "白小纯进刺激杯体坛大名单",
-      "hot": 219202,
+      "word": "沈阳保洁大叔瑞幸大片",
+      "hot": 190191,
       "label": ""
     },
     {
       "rank": 33,
-      "word": "中央定调生育政策",
-      "hot": 218415,
+      "word": "一句咋了哦哦送走爱打听的同事",
+      "hot": 186999,
       "label": "新"
     },
     {
       "rank": 34,
-      "word": "谷江山下沉市场口碑",
-      "hot": 211235,
+      "word": "白小纯进刺激杯体坛大名单",
+      "hot": 183610,
       "label": ""
     },
     {
       "rank": 35,
-      "word": "沈阳保洁大叔瑞幸大片",
-      "hot": 208076,
+      "word": "同事买奶茶漏我 我让他再点一杯",
+      "hot": 180393,
       "label": ""
     },
     {
       "rank": 36,
-      "word": "一句咋了哦哦送走爱打听的同事",
-      "hot": 194473,
-      "label": "新"
+      "word": "九尾LGD和平解约",
+      "hot": 170109,
+      "label": ""
     },
     {
       "rank": 37,
-      "word": "同事买奶茶漏我 我让他再点一杯",
-      "hot": 192388,
+      "word": "83年女相亲要求男方年入百万",
+      "hot": 167914,
       "label": ""
     },
     {
       "rank": 38,
-      "word": "83年女相亲要求男方年入百万",
-      "hot": 179051,
+      "word": "DYG官宣钟意加入",
+      "hot": 165348,
       "label": ""
     },
     {
       "rank": 39,
-      "word": "DYG官宣钟意加入",
-      "hot": 173920,
-      "label": ""
+      "word": "黄子韬刘耀文躺地上拍合照",
+      "hot": 162175,
+      "label": "新"
     },
     {
       "rank": 40,
-      "word": "虞书欣和配音老师pk台词",
-      "hot": 169688,
+      "word": "王一博从头磨合新车",
+      "hot": 159160,
       "label": ""
     },
     {
       "rank": 41,
-      "word": "黄子韬刘耀文躺地上拍合照",
-      "hot": 167948,
-      "label": "新"
+      "word": "虞书欣和配音老师pk台词",
+      "hot": 155382,
+      "label": ""
     },
     {
       "rank": 42,
-      "word": "梁杰财表弟称愿意抚养表哥儿子",
-      "hot": 166271,
+      "word": "刘力扬把和许飞的合照放C位",
+      "hot": 154418,
       "label": "新"
     },
     {
       "rank": 43,
-      "word": "真有人上班妈妈给公司充50万运费",
-      "hot": 166110,
+      "word": "成毅新剧开机仪式选址意味深长",
+      "hot": 153548,
       "label": ""
     },
     {
       "rank": 44,
-      "word": "王一博从头磨合新车",
-      "hot": 163498,
+      "word": "真有人上班妈妈给公司充50万运费",
+      "hot": 152762,
       "label": ""
     },
     {
       "rank": 45,
-      "word": "刘力扬把和许飞的合照放C位",
-      "hot": 160169,
+      "word": "梁杰财表弟称愿意抚养表哥儿子",
+      "hot": 148536,
       "label": "新"
     },
     {
       "rank": 46,
-      "word": "波司登下架谷爱凌宣传封面",
-      "hot": 153402,
-      "label": "新"
-    },
-    {
-      "rank": 47,
-      "word": "周震南机场",
-      "hot": 135780,
+      "word": "亚洲杯",
+      "hot": 144645,
       "label": ""
     },
     {
+      "rank": 47,
+      "word": "洗澡拖延的人建议反复观看",
+      "hot": 139811,
+      "label": "新"
+    },
+    {
       "rank": 48,
-      "word": "白小纯青稚 这是手套不是婚戒",
-      "hot": 130085,
+      "word": "互扇事件老师还有任教机会吗",
+      "hot": 131430,
       "label": "新"
     },
     {
       "rank": 49,
-      "word": "亚洲杯",
-      "hot": 129224,
-      "label": ""
+      "word": "白小纯青稚 这是手套不是婚戒",
+      "hot": 124762,
+      "label": "新"
     },
     {
       "rank": 50,
       "word": "德国博主试驾中国车路过福特工厂落泪",
-      "hot": 128121,
+      "hot": 123819,
       "label": "新"
     }
   ]
