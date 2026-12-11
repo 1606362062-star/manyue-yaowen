@@ -6637,15 +6637,27 @@
       var selectedIndex = picked ? (browser ? (picked.item ? picked.item.index : -1) : picked.index) : -1;
       var unit = goal.unit ? String(goal.unit) : '';
       var bars = Array.isArray(goal.bars) ? goal.bars.filter(function (bar) { return bar && bar.key; }) : [];
-      var hasBarMetric = !!(selected && bars.some(function (bar) {
-        var value = selected[bar.key];
+      var groupTotals = !!(goal.groupTotals && browser && picked && picked.group);
+      var barSource = selected;
+      if (groupTotals) {
+        var groupEps = episodes.filter(function (ep) { return metricGroup(ep) === picked.group; });
+        barSource = {
+          comments: goalEpisodeSum(groupEps, 'comments'),
+          danmaku: goalEpisodeSum(groupEps, 'danmaku')
+        };
+      }
+      var hasBarMetric = !!(barSource && bars.some(function (bar) {
+        var value = barSource[bar.key];
         return typeof value === 'number' && isFinite(value);
       }));
       var barsHtml = (!browser || hasBarMetric) && bars.length
         ? '<div class="goal-bars">' + bars.map(function (bar) {
-            return goalBarHtml(bar, goalBarState(bar, selected), unit);
+            return goalBarHtml(bar, goalBarState(bar, barSource), unit);
           }).join('') + '</div>'
         : ((!browser || hasBarMetric) ? '<p class="goal-hint">目标待补充</p>' : '');
+      var groupTotalHint = groupTotals && hasBarMetric
+        ? '<p class="goal-hint">进度按当前分类累计统计</p>'
+        : '';
       var metricHint = browser && selected && !hasBarMetric
         ? '<p class="goal-hint">这类内容暂未采集弹幕/评论，先看内容。</p>'
         : '';
@@ -6693,6 +6705,7 @@
         watchHtml +
         goalUpdatesHtml(metric) +
         tasksHtml +
+        groupTotalHint +
         barsHtml +
         metricHint +
         totalLine +
