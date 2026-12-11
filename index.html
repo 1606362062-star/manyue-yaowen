@@ -5664,6 +5664,11 @@
     var n = Number(value);
     return isFinite(n) && n > 0 ? n : 0;
   }
+  function goalExact(value) {
+    var n = goalNumber(value);
+    if (!n) return '-';
+    return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
   function goalFormat(value) {
     if (value === 0 || value === '0') return '0';
     var n = goalNumber(value);
@@ -5676,11 +5681,23 @@
     if (!goal || !goal.metric || !goalMetrics || !goalMetrics.items) return null;
     return goalMetrics.items[goal.metric] || null;
   }
-  function goalCaptured(value) {
+  function goalCapturedStamp(value) {
     if (!value) return '';
     var d = new Date(value);
     if (isNaN(d.getTime())) return '';
-    return '采集于 ' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function goalCaptured(value) {
+    var stamp = goalCapturedStamp(value);
+    return stamp ? '采集于 ' + stamp : '';
+  }
+  function goalCapturedLine(selected) {
+    if (!selected) return '';
+    var d = goalCapturedStamp(selected.danmakuCapturedAt);
+    var c = goalCapturedStamp(selected.commentCapturedAt);
+    if (d && c && d !== c) return '弹幕采集于 ' + d + ' · 评论采集于 ' + c;
+    var one = d || c || goalCapturedStamp(selected.capturedAt);
+    return one ? '采集于 ' + one : '';
   }
   function taskProgressEntry(taskId) {
     var id = String(taskId || '').replace(/^db:/, '');
@@ -6823,6 +6840,12 @@
       })
       .catch(function () {});
   }
+  function goalBarCapturedAt(selected, key) {
+    if (!selected) return '';
+    if (key === 'danmaku') return selected.danmakuCapturedAt || '';
+    if (key === 'comments') return selected.commentCapturedAt || '';
+    return '';
+  }
   function goalBarState(bar, selected, goal) {
     var raw = selected && bar && bar.key ? selected[bar.key] : null;
     var hasCurrent = raw !== null && typeof raw !== 'undefined' && raw !== '' && isFinite(Number(raw)) && Number(raw) >= 0;
@@ -6832,6 +6855,7 @@
       return {
         tiers: [custom], current: current, hasCurrent: hasCurrent, next: custom, prev: 0,
         reached: hasCurrent && current >= custom,
+        capturedAt: goalBarCapturedAt(selected, bar && bar.key),
         pct: hasCurrent ? Math.max(0, Math.min(100, (current / custom) * 100)) : 0
       };
     }
@@ -6855,15 +6879,17 @@
     if (hasCurrent && next) {
       pct = Math.max(0, Math.min(100, (current / next) * 100));
     }
-    return { tiers: tiers, current: current, hasCurrent: hasCurrent, next: next, prev: prev, reached: reached, pct: pct };
+    return { tiers: tiers, current: current, hasCurrent: hasCurrent, next: next, prev: prev, reached: reached, pct: pct, capturedAt: goalBarCapturedAt(selected, bar && bar.key) };
   }
   function goalBarHtml(bar, state, unit) {
     if (!bar || !bar.key) return '';
     var label = bar.label || bar.key;
     var target = state.next ? goalFormat(state.next) + unit : '—';
+    var exact = state.hasCurrent ? goalExact(state.current) : '-';
+    var tip = label + ' ' + exact + unit + (state.capturedAt ? ' · ' + goalCaptured(state.capturedAt) : '');
     return '<div class="goal-bar-row">' +
       '<div class="goal-bar-head"><span class="goal-bar-label">' + esc(label) + '</span>' +
-      '<span class="goal-bar-num"><b>' + (state.hasCurrent ? goalFormat(state.current) : '-') + '</b>' +
+      '<span class="goal-bar-num" title="' + esc(tip) + '"><b>' + exact + '</b>' +
       '<em>/</em><i>' + target + '</i>' +
       (state.reached ? '<span class="is-reached">已达成</span>' : '') + '</span>' +
       '<span class="goal-pct' + (state.hasCurrent ? '' : ' is-empty') + '">' +
@@ -7481,7 +7507,7 @@
       var episode = !browser && selected && selected.title
         ? '<p class="goal-sub"><span class="goal-sub-text" title="' + esc(selected.title) + '">' + esc(selected.title) + '</span></p>'
         : '';
-      var captured = selected ? goalCaptured(selected.capturedAt) : '';
+      var captured = goalCapturedLine(selected);
       var watchTarget = goalWatchTarget(metric, episodes, selected);
       var watchHtml = goalWatchHtml(watchTarget);
       var selector = browser
