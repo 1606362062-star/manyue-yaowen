@@ -1,6 +1,6 @@
 {
   "meta": {
-    "checked_at": "2026-12-11T13:23:14.000Z",
+    "checked_at": "2026-12-11T13:53:11.246Z",
     "source": "抖音热榜",
     "source_url": "https://www.douyin.com/hot",
     "method": "public_landing_api",
@@ -12,51 +12,59 @@
         "name": "热点榜",
         "status": "ok",
         "total": 50,
-        "active_time": "2026-12-11 21:22:06"
+        "active_time": "2026-12-11 21:52:05"
       },
       {
         "key": "ent",
         "name": "娱乐榜",
         "status": "ok",
         "total": 50,
-        "active_time": "2026-12-11 21:22:17"
+        "active_time": "2026-12-11 21:52:17"
       },
       {
         "key": "society",
         "name": "社会榜",
         "status": "ok",
         "total": 50,
-        "active_time": "2026-12-11 21:22:17"
+        "active_time": "2026-12-11 21:52:17"
       },
       {
         "key": "seeding",
         "name": "种草榜",
         "status": "ok",
         "total": 50,
-        "active_time": "2026-12-11 21:22:17"
+        "active_time": "2026-12-11 21:52:17"
       },
       {
         "key": "challenge",
         "name": "挑战榜",
         "status": "ok",
         "total": 50,
-        "active_time": "2026-12-11 21:22:17"
+        "active_time": "2026-12-11 21:52:17"
       }
     ],
-    "active_time": "2026-12-11 21:22:17",
+    "active_time": "2026-12-11 21:52:17",
     "total": 50,
-    "matched": 1,
-    "previous_checked_at": "2026-12-11T12:53:03.451Z",
+    "matched": 2,
+    "previous_checked_at": "2026-12-11T13:23:14.000Z",
     "note": "名次变化按上一次公开快照计算；供页面按需使用，未命中不补数。"
   },
   "matches": [
     {
       "keyword": "ssbx",
       "keyword_name": "声生不息",
+      "board": "热点榜",
+      "word": "声生不息第四期舞台",
+      "rank": 38,
+      "hot": 7761631
+    },
+    {
+      "keyword": "ssbx",
+      "keyword_name": "声生不息",
       "board": "娱乐榜",
       "word": "声生不息第四期舞台",
-      "rank": 6,
-      "hot": 7706247
+      "rank": 4,
+      "hot": 7713687
     }
   ],
   "boards": [
@@ -66,12 +74,12 @@
       "board_type": 0,
       "board_sub_type": "",
       "status": "ok",
-      "active_time": "2026-12-11 21:22:06",
+      "active_time": "2026-12-11 21:52:05",
       "list": [
         {
           "rank": 1,
           "word": "习近平将赴美出席G20峰会",
-          "hot": 11486953,
+          "hot": 11575924,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
@@ -79,7 +87,7 @@
         {
           "rank": 2,
           "word": "第十六届中国航展",
-          "hot": 11468130,
+          "hot": 11420385,
           "label": 3,
           "rank_delta": 0,
           "is_new": false
@@ -87,7 +95,7 @@
         {
           "rank": 3,
           "word": "金砖国家治国理政研讨会举办",
-          "hot": 11089770,
+          "hot": 11264458,
           "label": 1,
           "rank_delta": 0,
           "is_new": false
@@ -95,381 +103,390 @@
         {
           "rank": 4,
           "word": "内塔尼亚胡下台意味着什么",
-          "hot": 11068219,
+          "hot": 11096035,
           "label": 3,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 5,
-          "word": "DYG官宣钟意加入",
-          "hot": 10493611,
+          "word": "AG战胜VIT晋级决赛",
+          "hot": 10533909,
           "label": 3,
-          "rank_delta": 0,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 6,
-          "word": "AG对阵VIT",
-          "hot": 10441906,
+          "word": "DYG官宣钟意加入",
+          "hot": 10532415,
           "label": 3,
-          "rank_delta": 1,
+          "rank_delta": -1,
           "is_new": false
         },
         {
           "rank": 7,
           "word": "四六级作文预测",
-          "hot": 9311373,
+          "hot": 9270278,
           "label": 1,
-          "rank_delta": 3,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 8,
           "word": "天津迎来了真正的宣发期",
-          "hot": 9217864,
+          "hot": 9217790,
           "label": 0,
-          "rank_delta": 1,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 9,
           "word": "影之刃零获TGA最佳动作游戏",
-          "hot": 9191989,
+          "hot": 9206860,
           "label": 0,
-          "rank_delta": 7,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 10,
           "word": "四六级听力邪修技巧",
-          "hot": 9185281,
-          "label": 1,
-          "rank_delta": 5,
+          "hot": 9182367,
+          "label": 0,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 11,
           "word": "星夜铠首支预告公开",
-          "hot": 9173404,
+          "hot": 9159379,
           "label": 1,
-          "rank_delta": 28,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 12,
-          "word": "特朗普签行政令严管少年暴徒",
-          "hot": 9173131,
-          "label": 3,
+          "word": "王楚钦孙颖莎晋级混双决赛",
+          "hot": 9153463,
+          "label": 0,
           "rank_delta": 2,
           "is_new": false
         },
         {
           "rank": 13,
           "word": "“新疆乌鲁木齐停车费无上限”不实",
-          "hot": 9168528,
+          "hot": 9133541,
           "label": 16,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 14,
-          "word": "王楚钦孙颖莎晋级混双决赛",
-          "hot": 9155651,
-          "label": 0,
+          "word": "特朗普签行政令严管少年暴徒",
+          "hot": 9113783,
+          "label": 3,
           "rank_delta": -2,
           "is_new": false
         },
         {
           "rank": 15,
-          "word": "星穹铁道联动角色蒂法",
-          "hot": 9148975,
-          "label": 3,
-          "rank_delta": -4,
+          "word": "星穹铁道4.8版本前瞻",
+          "hot": 9103551,
+          "label": 1,
+          "rank_delta": 6,
           "is_new": false
         },
         {
           "rank": 16,
-          "word": "勇士142:117大胜掘金",
-          "hot": 9137388,
-          "label": 0,
-          "rank_delta": -10,
-          "is_new": false
-        },
-        {
-          "rank": 17,
-          "word": "哈尔滨福润食品宰售大量濒死病猪",
-          "hot": 9120328,
-          "label": 1,
-          "rank_delta": 11,
-          "is_new": false
-        },
-        {
-          "rank": 18,
-          "word": "王婆说媒现场来了位戏腔才女",
-          "hot": 9117541,
+          "word": "星穹铁道联动角色蒂法",
+          "hot": 9060662,
           "label": 3,
           "rank_delta": -1,
           "is_new": false
         },
         {
+          "rank": 17,
+          "word": "王婆说媒现场来了位戏腔才女",
+          "hot": 9053635,
+          "label": 3,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 18,
+          "word": "哈尔滨福润食品宰售大量濒死病猪",
+          "hot": 8880644,
+          "label": 1,
+          "rank_delta": -1,
+          "is_new": false
+        },
+        {
           "rank": 19,
-          "word": "双人成行2首支预告公布",
-          "hot": 9103213,
+          "word": "勇士142:117大胜掘金",
+          "hot": 8843218,
           "label": 0,
-          "rank_delta": 4,
+          "rank_delta": -3,
           "is_new": false
         },
         {
           "rank": 20,
-          "word": "云初令抖音追剧团",
-          "hot": 9067443,
-          "label": 8,
-          "rank_delta": -2,
+          "word": "唐尼回应歧视亚裔争议",
+          "hot": 8830215,
+          "label": 3,
+          "rank_delta": 3,
           "is_new": false
         },
         {
           "rank": 21,
-          "word": "星穹铁道4.8版本前瞻",
-          "hot": 9061008,
+          "word": "湖北原省长王晓东被双开",
+          "hot": 8819728,
           "label": 1,
-          "rank_delta": 4,
+          "rank_delta": 13,
           "is_new": false
         },
         {
           "rank": 22,
-          "word": "疾风劲草大结局",
-          "hot": 8967760,
+          "word": "双人成行2首支预告公布",
+          "hot": 8522842,
           "label": 0,
           "rank_delta": -3,
           "is_new": false
         },
         {
           "rank": 23,
-          "word": "唐尼回应歧视亚裔争议",
-          "hot": 8961504,
-          "label": 3,
-          "rank_delta": -3,
+          "word": "疾风劲草大结局",
+          "hot": 8435943,
+          "label": 0,
+          "rank_delta": -1,
           "is_new": false
         },
         {
           "rank": 24,
           "word": "抖王杯S3投票开启",
-          "hot": 8889842,
+          "hot": 8330507,
           "label": 3,
-          "rank_delta": -3,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 25,
-          "word": "乔治后撤三分绝杀湖人",
-          "hot": 8701812,
-          "label": 0,
-          "rank_delta": 7,
+          "word": "蓝牙正在配对中",
+          "hot": 8254206,
+          "label": 9,
+          "rank_delta": 12,
           "is_new": false
         },
         {
           "rank": 26,
-          "word": "王曼昱不敌早田希娜",
-          "hot": 8693533,
-          "label": 3,
-          "rank_delta": -4,
+          "word": "小火人加入复联5战队",
+          "hot": 8245145,
+          "label": 17,
+          "rank_delta": 10,
           "is_new": false
         },
         {
           "rank": 27,
-          "word": "2026最具幸福感城市名单公布",
-          "hot": 8620139,
-          "label": 0,
-          "rank_delta": -3,
+          "word": "此刻的生活高能场面",
+          "hot": 8210768,
+          "label": 8,
+          "rank_delta": 11,
           "is_new": false
         },
         {
           "rank": 28,
-          "word": "王嘉尔成都演唱会",
-          "hot": 8608871,
-          "label": 17,
-          "rank_delta": 1,
+          "word": "写我二十岁的狂",
+          "hot": 8197406,
+          "label": 9,
+          "rank_delta": 11,
           "is_new": false
         },
         {
           "rank": 29,
-          "word": "一眼万年手势舞挑战",
-          "hot": 8588663,
-          "label": 9,
-          "rank_delta": -3,
+          "word": "美媒公布画面还原梁杰财被害经过",
+          "hot": 8102720,
+          "label": 3,
+          "rank_delta": 4,
           "is_new": false
         },
         {
           "rank": 30,
-          "word": "无畏契约年终夜市开启",
-          "hot": 8484580,
-          "label": 3,
-          "rank_delta": 1,
+          "word": "美术生先过这关调色挑战",
+          "hot": 8066438,
+          "label": 9,
+          "rank_delta": 18,
           "is_new": false
         },
         {
           "rank": 31,
           "word": "云南砚山通报学生校内猝死事件",
-          "hot": 8348731,
+          "hot": 7967894,
           "label": 1,
-          "rank_delta": null,
-          "is_new": true
+          "rank_delta": 0,
+          "is_new": false
         },
         {
           "rank": 32,
-          "word": "火箭127:113快船",
-          "hot": 8308010,
-          "label": 0,
-          "rank_delta": -2,
+          "word": "被青稚指到的四六级都通过",
+          "hot": 7841993,
+          "label": 17,
+          "rank_delta": 17,
           "is_new": false
         },
         {
           "rank": 33,
-          "word": "美媒公布画面还原梁杰财被害经过",
-          "hot": 8266042,
-          "label": 3,
-          "rank_delta": -6,
+          "word": "以上就是2026的全部内容了",
+          "hot": 7841342,
+          "label": 9,
+          "rank_delta": 13,
           "is_new": false
         },
         {
           "rank": 34,
-          "word": "湖北原省长王晓东被双开",
-          "hot": 8228376,
-          "label": 1,
-          "rank_delta": null,
-          "is_new": true
+          "word": "被此刻的生活这一帧戳痛",
+          "hot": 7818833,
+          "label": 0,
+          "rank_delta": 7,
+          "is_new": false
         },
         {
           "rank": 35,
           "word": "特殊视角解锁中国航空实力",
-          "hot": 8177943,
+          "hot": 7794179,
           "label": 3,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 36,
-          "word": "小火人加入复联5战队",
-          "hot": 8161463,
-          "label": 9,
-          "rank_delta": -3,
-          "is_new": false
+          "word": "黄河石林的弯挡不住上进的心",
+          "hot": 7789620,
+          "label": 0,
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 37,
-          "word": "蓝牙正在配对中",
-          "hot": 8148406,
-          "label": 9,
-          "rank_delta": -3,
+          "word": "AI续写炎帝在大千世界的故事",
+          "hot": 7763867,
+          "label": 0,
+          "rank_delta": 3,
           "is_new": false
         },
         {
           "rank": 38,
-          "word": "此刻的生活高能场面",
-          "hot": 8147075,
-          "label": 8,
-          "rank_delta": -2,
-          "is_new": false
+          "word": "声生不息第四期舞台",
+          "hot": 7761631,
+          "label": 1,
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 39,
-          "word": "写我二十岁的狂",
-          "hot": 8119203,
-          "label": 9,
-          "rank_delta": 7,
-          "is_new": false
+          "word": "接住名师祝福四六级拿下大结果",
+          "hot": 7751971,
+          "label": 3,
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 40,
-          "word": "AI续写炎帝在大千世界的故事",
-          "hot": 8070587,
-          "label": 3,
-          "rank_delta": 0,
+          "word": "韩系少女感穿搭好明媚",
+          "hot": 7743487,
+          "label": 0,
+          "rank_delta": 2,
           "is_new": false
         },
         {
           "rank": 41,
-          "word": "被此刻的生活这一帧戳痛",
-          "hot": 7995697,
-          "label": 0,
-          "rank_delta": 0,
-          "is_new": false
+          "word": "抱着我什么话也别说",
+          "hot": 7741807,
+          "label": 9,
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 42,
-          "word": "韩系少女感穿搭好明媚",
-          "hot": 7972176,
+          "word": "最后一天速通英语四六级",
+          "hot": 7740883,
           "label": 0,
-          "rank_delta": 0,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 43,
           "word": "2027奥特曼新作商标曝光",
-          "hot": 7841338,
+          "hot": 7740262,
           "label": 1,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 44,
-          "word": "灵笼二创花样百出",
-          "hot": 7796157,
-          "label": 0,
-          "rank_delta": 0,
+          "word": "云初令抖音追剧团",
+          "hot": 7738561,
+          "label": 8,
+          "rank_delta": -24,
           "is_new": false
         },
         {
           "rank": 45,
           "word": "退役空军老兵在航展圆梦了",
-          "hot": 7791361,
+          "hot": 7735035,
           "label": 3,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 46,
-          "word": "以上就是2026的全部内容了",
-          "hot": 7786192,
-          "label": 9,
-          "rank_delta": -9,
+          "word": "灵笼二创花样百出",
+          "hot": 7717112,
+          "label": 0,
+          "rank_delta": -2,
           "is_new": false
         },
         {
           "rank": 47,
-          "word": "冬天一起去汤泉咕嘟咕嘟",
-          "hot": 7756794,
-          "label": 0,
-          "rank_delta": 0,
-          "is_new": false
-        },
-        {
-          "rank": 48,
-          "word": "美术生先过这关调色挑战",
-          "hot": 7754793,
-          "label": 9,
-          "rank_delta": 0,
-          "is_new": false
-        },
-        {
-          "rank": 49,
-          "word": "被青稚指到的四六级都通过",
-          "hot": 7754788,
-          "label": 17,
+          "word": "陈小春唱了白日梦醒",
+          "hot": 7713687,
+          "label": 1,
           "rank_delta": null,
           "is_new": true
         },
         {
-          "rank": 50,
-          "word": "王祉怡2:0终结安洗莹57连胜",
-          "hot": 7753178,
+          "rank": 48,
+          "word": "2026最具幸福感城市名单公布",
+          "hot": 7708747,
           "label": 0,
-          "rank_delta": -12,
+          "rank_delta": -21,
+          "is_new": false
+        },
+        {
+          "rank": 49,
+          "word": "王曼昱不敌早田希娜",
+          "hot": 7704999,
+          "label": 0,
+          "rank_delta": -23,
+          "is_new": false
+        },
+        {
+          "rank": 50,
+          "word": "冬天一起去汤泉咕嘟咕嘟",
+          "hot": 7701181,
+          "label": 0,
+          "rank_delta": -3,
           "is_new": false
         }
       ],
-      "matches": []
+      "matches": [
+        {
+          "keyword": "ssbx",
+          "keyword_name": "声生不息",
+          "board": "热点榜",
+          "word": "声生不息第四期舞台",
+          "rank": 38,
+          "hot": 7761631
+        }
+      ]
     },
     {
       "key": "ent",
@@ -477,407 +494,407 @@
       "board_type": 2,
       "board_sub_type": "2",
       "status": "ok",
-      "active_time": "2026-12-11 21:22:17",
+      "active_time": "2026-12-11 21:52:17",
       "list": [
         {
           "rank": 1,
-          "word": "云初令抖音追剧团",
-          "hot": 8608010,
-          "label": 8,
-          "rank_delta": 0,
+          "word": "疾风劲草大结局",
+          "hot": 8118833,
+          "label": 0,
+          "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 2,
-          "word": "疾风劲草大结局",
-          "hot": 8528376,
-          "label": 0,
-          "rank_delta": 0,
+          "word": "此刻的生活高能场面",
+          "hot": 7789619,
+          "label": 8,
+          "rank_delta": 2,
           "is_new": false
         },
         {
           "rank": 3,
-          "word": "王嘉尔成都演唱会",
-          "hot": 8119203,
-          "label": 0,
-          "rank_delta": 0,
-          "is_new": false
-        },
-        {
-          "rank": 4,
-          "word": "此刻的生活高能场面",
-          "hot": 7791361,
-          "label": 8,
-          "rank_delta": 0,
-          "is_new": false
-        },
-        {
-          "rank": 5,
           "word": "被此刻的生活这一帧戳痛",
-          "hot": 7754793,
-          "label": 0,
-          "rank_delta": 0,
-          "is_new": false
-        },
-        {
-          "rank": 6,
-          "word": "声生不息第四期舞台",
-          "hot": 7706247,
+          "hot": 7741807,
           "label": 0,
           "rank_delta": 2,
           "is_new": false
         },
         {
-          "rank": 7,
-          "word": "喜夜3快乐老马开场秀",
-          "hot": 7702850,
+          "rank": 4,
+          "word": "声生不息第四期舞台",
+          "hot": 7713687,
           "label": 0,
-          "rank_delta": 0,
+          "rank_delta": 2,
+          "is_new": false
+        },
+        {
+          "rank": 5,
+          "word": "云初令抖音追剧团",
+          "hot": 7708747,
+          "label": 8,
+          "rank_delta": -4,
+          "is_new": false
+        },
+        {
+          "rank": 6,
+          "word": "陈小春唱了白日梦醒",
+          "hot": 7694294,
+          "label": 0,
+          "rank_delta": 17,
+          "is_new": false
+        },
+        {
+          "rank": 7,
+          "word": "铜首无欺守护兽首局中局",
+          "hot": 7687123,
+          "label": 0,
+          "rank_delta": 3,
           "is_new": false
         },
         {
           "rank": 8,
           "word": "青稚古风造型申请出战",
-          "hot": 7700347,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 9,
-          "word": "魏清越反差感拉满了",
-          "hot": 7683201,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 10,
-          "word": "铜首无欺守护兽首局中局",
-          "hot": 7681982,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 11,
-          "word": "鼓舞士气训狗喜剧",
-          "hot": 7680021,
-          "label": 0,
-          "rank_delta": 18,
-          "is_new": false
-        },
-        {
-          "rank": 12,
-          "word": "喜人奇妙夜3今日开播",
-          "hot": 7674004,
+          "hot": 7684886,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
-          "rank": 13,
-          "word": "云初令萌娃助攻父母爱情",
-          "hot": 7670960,
+          "rank": 9,
+          "word": "喜夜3快乐老马开场秀",
+          "hot": 7683444,
           "label": 0,
-          "rank_delta": -7,
+          "rank_delta": -2,
           "is_new": false
         },
         {
-          "rank": 14,
-          "word": "胡先煦和海河都倍儿美",
-          "hot": 7668219,
+          "rank": 10,
+          "word": "魏清越反差感拉满了",
+          "hot": 7676332,
           "label": 0,
           "rank_delta": -1,
           "is_new": false
         },
         {
-          "rank": 15,
+          "rank": 11,
           "word": "虞书欣现场还原云初令名台词",
-          "hot": 7667428,
+          "hot": 7671136,
           "label": 8,
-          "rank_delta": null,
-          "is_new": true
-        },
-        {
-          "rank": 16,
-          "word": "配音演员谷江山承认结婚",
-          "hot": 7667160,
-          "label": 0,
           "rank_delta": 4,
           "is_new": false
         },
         {
-          "rank": 17,
-          "word": "参加复联5见面会粉丝拿下大结果",
-          "hot": 7664370,
+          "rank": 12,
+          "word": "王嘉尔成都演唱会",
+          "hot": 7670110,
+          "label": 0,
+          "rank_delta": -9,
+          "is_new": false
+        },
+        {
+          "rank": 13,
+          "word": "喜人奇妙夜3今日开播",
+          "hot": 7668684,
           "label": 0,
           "rank_delta": -1,
           "is_new": false
         },
         {
-          "rank": 18,
-          "word": "许凯新剧单手跳车极限救人",
-          "hot": 7659746,
-          "label": 5,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 19,
-          "word": "复仇者联盟5中国独家预告",
-          "hot": 7659000,
-          "label": 8,
-          "rank_delta": 2,
-          "is_new": false
-        },
-        {
-          "rank": 20,
-          "word": "小力士喜剧版交换人生",
-          "hot": 7658806,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 21,
-          "word": "你放心我根本没有被杨洋迷倒",
-          "hot": 7658119,
-          "label": 0,
-          "rank_delta": -6,
-          "is_new": false
-        },
-        {
-          "rank": 22,
-          "word": "火场追凶开播",
-          "hot": 7657901,
-          "label": 0,
-          "rank_delta": -8,
-          "is_new": false
-        },
-        {
-          "rank": 23,
-          "word": "陈小春唱了白日梦醒",
-          "hot": 7652486,
-          "label": 0,
-          "rank_delta": null,
-          "is_new": true
-        },
-        {
-          "rank": 24,
-          "word": "白鹿开机现场哼唱朝玉阶ost",
-          "hot": 7649229,
-          "label": 0,
-          "rank_delta": 16,
-          "is_new": false
-        },
-        {
-          "rank": 25,
-          "word": "今年短剧演的是普通人哭的是我",
-          "hot": 7648699,
-          "label": 0,
-          "rank_delta": -7,
-          "is_new": false
-        },
-        {
-          "rank": 26,
-          "word": "吴克群陪失独家庭好好告别",
-          "hot": 7646520,
-          "label": 0,
-          "rank_delta": -4,
-          "is_new": false
-        },
-        {
-          "rank": 27,
-          "word": "以为黄景瑜是开智了结果是开屏了",
-          "hot": 7645512,
-          "label": 0,
-          "rank_delta": -4,
-          "is_new": false
-        },
-        {
-          "rank": 28,
-          "word": "虞书欣孔雀蓝抹胸短裙好美",
-          "hot": 7639900,
-          "label": 8,
-          "rank_delta": null,
-          "is_new": true
-        },
-        {
-          "rank": 29,
-          "word": "杨颖维也纳旧照封神了",
-          "hot": 7639558,
-          "label": 0,
-          "rank_delta": 6,
-          "is_new": false
-        },
-        {
-          "rank": 30,
-          "word": "复联5唐尼海总桃总同框爷青回",
-          "hot": 7638570,
-          "label": 8,
-          "rank_delta": -6,
-          "is_new": false
-        },
-        {
-          "rank": 31,
-          "word": "复联5影迷影院仪式感拉满",
-          "hot": 7637312,
-          "label": 8,
-          "rank_delta": -4,
-          "is_new": false
-        },
-        {
-          "rank": 32,
-          "word": "白敬亭二十块钱吃盖饭名场面复刻",
-          "hot": 7636960,
-          "label": 0,
-          "rank_delta": -7,
-          "is_new": false
-        },
-        {
-          "rank": 33,
-          "word": "漫威三巨头氛围感神图",
-          "hot": 7633842,
-          "label": 8,
-          "rank_delta": -5,
-          "is_new": false
-        },
-        {
-          "rank": 34,
-          "word": "ONER西安钟楼应援你打卡了吗",
-          "hot": 7632412,
+          "rank": 14,
+          "word": "鼓舞士气训狗喜剧",
+          "hot": 7667883,
           "label": 0,
           "rank_delta": -3,
           "is_new": false
         },
         {
-          "rank": 35,
-          "word": "马天宇被曝接送4个娃上下学",
-          "hot": 7629404,
+          "rank": 15,
+          "word": "胡先煦和海河都倍儿美",
+          "hot": 7663800,
           "label": 0,
+          "rank_delta": -1,
+          "is_new": false
+        },
+        {
+          "rank": 16,
+          "word": "参加复联5见面会粉丝拿下大结果",
+          "hot": 7663728,
+          "label": 0,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 17,
+          "word": "复仇者联盟5中国独家预告",
+          "hot": 7661440,
+          "label": 8,
+          "rank_delta": 2,
+          "is_new": false
+        },
+        {
+          "rank": 18,
+          "word": "配音演员谷江山承认结婚",
+          "hot": 7660242,
+          "label": 0,
+          "rank_delta": -2,
+          "is_new": false
+        },
+        {
+          "rank": 19,
+          "word": "火场追凶开播",
+          "hot": 7658294,
+          "label": 0,
+          "rank_delta": 3,
+          "is_new": false
+        },
+        {
+          "rank": 20,
+          "word": "小力士喜剧版交换人生",
+          "hot": 7657098,
+          "label": 0,
+          "rank_delta": 0,
+          "is_new": false
+        },
+        {
+          "rank": 21,
+          "word": "今年短剧演的是普通人哭的是我",
+          "hot": 7649294,
+          "label": 0,
+          "rank_delta": 4,
+          "is_new": false
+        },
+        {
+          "rank": 22,
+          "word": "你放心我根本没有被杨洋迷倒",
+          "hot": 7648014,
+          "label": 0,
+          "rank_delta": -1,
+          "is_new": false
+        },
+        {
+          "rank": 23,
+          "word": "许凯新剧单手跳车极限救人",
+          "hot": 7647924,
+          "label": 5,
           "rank_delta": -5,
           "is_new": false
         },
         {
-          "rank": 36,
-          "word": "甲亢哥开QQ飞车",
-          "hot": 7629341,
+          "rank": 24,
+          "word": "吴克群陪失独家庭好好告别",
+          "hot": 7647439,
           "label": 0,
-          "rank_delta": null,
-          "is_new": true
+          "rank_delta": 2,
+          "is_new": false
         },
         {
-          "rank": 37,
+          "rank": 25,
+          "word": "虞书欣孔雀蓝抹胸短裙好美",
+          "hot": 7646553,
+          "label": 8,
+          "rank_delta": 3,
+          "is_new": false
+        },
+        {
+          "rank": 26,
+          "word": "以为黄景瑜是开智了结果是开屏了",
+          "hot": 7643784,
+          "label": 0,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 27,
+          "word": "甲亢哥开QQ飞车",
+          "hot": 7643732,
+          "label": 0,
+          "rank_delta": 9,
+          "is_new": false
+        },
+        {
+          "rank": 28,
+          "word": "白敬亭二十块钱吃盖饭名场面复刻",
+          "hot": 7638665,
+          "label": 0,
+          "rank_delta": 4,
+          "is_new": false
+        },
+        {
+          "rank": 29,
+          "word": "云初令萌娃助攻父母爱情",
+          "hot": 7636966,
+          "label": 0,
+          "rank_delta": -16,
+          "is_new": false
+        },
+        {
+          "rank": 30,
+          "word": "流浪地球3公布全行业合作伙伴",
+          "hot": 7633294,
+          "label": 0,
+          "rank_delta": 16,
+          "is_new": false
+        },
+        {
+          "rank": 31,
+          "word": "ONER西安钟楼应援你打卡了吗",
+          "hot": 7629880,
+          "label": 0,
+          "rank_delta": 3,
+          "is_new": false
+        },
+        {
+          "rank": 32,
+          "word": "复联5唐尼海总桃总同框爷青回",
+          "hot": 7627752,
+          "label": 8,
+          "rank_delta": -2,
+          "is_new": false
+        },
+        {
+          "rank": 33,
           "word": "甲亢哥笑着走出杭州理发店了",
-          "hot": 7628160,
+          "hot": 7627428,
+          "label": 0,
+          "rank_delta": 4,
+          "is_new": false
+        },
+        {
+          "rank": 34,
+          "word": "复联5影迷影院仪式感拉满",
+          "hot": 7627149,
+          "label": 8,
+          "rank_delta": -3,
+          "is_new": false
+        },
+        {
+          "rank": 35,
+          "word": "昆凌周杰伦带女儿殿下玩捏捏",
+          "hot": 7626079,
           "label": 0,
           "rank_delta": 5,
           "is_new": false
         },
         {
-          "rank": 38,
+          "rank": 36,
+          "word": "漫威三巨头氛围感神图",
+          "hot": 7624795,
+          "label": 8,
+          "rank_delta": -3,
+          "is_new": false
+        },
+        {
+          "rank": 37,
           "word": "沈腾被笑声大会宠成小公主",
-          "hot": 7627286,
+          "hot": 7623849,
           "label": 0,
-          "rank_delta": -5,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 38,
+          "word": "马天宇被曝接送4个娃上下学",
+          "hot": 7622828,
+          "label": 0,
+          "rank_delta": -3,
           "is_new": false
         },
         {
           "rank": 39,
           "word": "JENNIE德古拉现场美成艺术品",
-          "hot": 7626661,
+          "hot": 7622355,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 40,
-          "word": "昆凌周杰伦带女儿殿下玩捏捏",
-          "hot": 7626467,
-          "label": 0,
-          "rank_delta": 8,
-          "is_new": false
-        },
-        {
-          "rank": 41,
-          "word": "黄景瑜带着全网都好奇的小狗来了",
-          "hot": 7626239,
-          "label": 0,
-          "rank_delta": -7,
-          "is_new": false
-        },
-        {
-          "rank": 42,
-          "word": "王楚然短发造型美到移不开眼",
-          "hot": 7625880,
-          "label": 0,
-          "rank_delta": -5,
-          "is_new": false
-        },
-        {
-          "rank": 43,
-          "word": "甲亢哥解锁来了就是深圳人",
-          "hot": 7625486,
-          "label": 0,
-          "rank_delta": -11,
-          "is_new": false
-        },
-        {
-          "rank": 44,
           "word": "吴克群自费百万拍纪录片",
-          "hot": 7625080,
-          "label": 0,
-          "rank_delta": -8,
-          "is_new": false
-        },
-        {
-          "rank": 45,
-          "word": "王玉雯红裙氛围感绝了",
-          "hot": 7622982,
-          "label": 0,
-          "rank_delta": -4,
-          "is_new": false
-        },
-        {
-          "rank": 46,
-          "word": "流浪地球3公布全行业合作伙伴",
-          "hot": 7622668,
+          "hot": 7621629,
           "label": 0,
           "rank_delta": 4,
           "is_new": false
         },
         {
+          "rank": 41,
+          "word": "王楚然短发造型美到移不开眼",
+          "hot": 7620926,
+          "label": 0,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 42,
+          "word": "黄景瑜带着全网都好奇的小狗来了",
+          "hot": 7620286,
+          "label": 0,
+          "rank_delta": -1,
+          "is_new": false
+        },
+        {
+          "rank": 43,
+          "word": "王玉雯红裙氛围感绝了",
+          "hot": 7619161,
+          "label": 0,
+          "rank_delta": 2,
+          "is_new": false
+        },
+        {
+          "rank": 44,
+          "word": "刘萧旭王格格同框主持剧查查之夜",
+          "hot": 7617873,
+          "label": 0,
+          "rank_delta": null,
+          "is_new": true
+        },
+        {
+          "rank": 45,
+          "word": "虞书欣搞笑女人设屹立不倒",
+          "hot": 7615270,
+          "label": 8,
+          "rank_delta": 3,
+          "is_new": false
+        },
+        {
+          "rank": 46,
+          "word": "杨颖维也纳旧照封神了",
+          "hot": 7611078,
+          "label": 0,
+          "rank_delta": -17,
+          "is_new": false
+        },
+        {
           "rank": 47,
           "word": "卿本红尘每一帧都是宋画",
-          "hot": 7616255,
+          "hot": 7610807,
           "label": 0,
-          "rank_delta": -9,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 48,
-          "word": "虞书欣搞笑女人设屹立不倒",
-          "hot": 7613549,
-          "label": 8,
-          "rank_delta": null,
-          "is_new": true
+          "word": "王天辰郭晓婷自然到不像演的",
+          "hot": 7609422,
+          "label": 0,
+          "rank_delta": 2,
+          "is_new": false
         },
         {
           "rank": 49,
-          "word": "复联5影迷盛典初代三巨头重聚",
-          "hot": 7613444,
+          "word": "白鹿开机现场哼唱朝玉阶ost",
+          "hot": 7609310,
           "label": 0,
-          "rank_delta": null,
-          "is_new": true
+          "rank_delta": -25,
+          "is_new": false
         },
         {
           "rank": 50,
-          "word": "王天辰郭晓婷自然到不像演的",
-          "hot": 7612709,
-          "label": 0,
-          "rank_delta": -5,
-          "is_new": false
+          "word": "古乐风华录修罗场还在加码",
+          "hot": 7596918,
+          "label": 5,
+          "rank_delta": null,
+          "is_new": true
         }
       ],
       "matches": [
@@ -886,8 +903,8 @@
           "keyword_name": "声生不息",
           "board": "娱乐榜",
           "word": "声生不息第四期舞台",
-          "rank": 6,
-          "hot": 7706247
+          "rank": 4,
+          "hot": 7713687
         }
       ]
     },
@@ -897,12 +914,12 @@
       "board_type": 2,
       "board_sub_type": "4",
       "status": "ok",
-      "active_time": "2026-12-11 21:22:17",
+      "active_time": "2026-12-11 21:52:17",
       "list": [
         {
           "rank": 1,
           "word": "“新疆乌鲁木齐停车费无上限”不实",
-          "hot": 9468528,
+          "hot": 9433541,
           "label": 16,
           "rank_delta": 0,
           "is_new": false
@@ -910,7 +927,7 @@
         {
           "rank": 2,
           "word": "唐尼回应歧视亚裔争议",
-          "hot": 9361008,
+          "hot": 9130215,
           "label": 3,
           "rank_delta": 0,
           "is_new": false
@@ -918,7 +935,7 @@
         {
           "rank": 3,
           "word": "梁杰财遇袭事件来龙去脉",
-          "hot": 9103213,
+          "hot": 9060662,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
@@ -926,7 +943,7 @@
         {
           "rank": 4,
           "word": "山东一高校师生课堂互扇耳光",
-          "hot": 8967760,
+          "hot": 8522842,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
@@ -934,63 +951,63 @@
         {
           "rank": 5,
           "word": "哈尔滨福润食品宰售大量濒死病猪",
-          "hot": 8908871,
+          "hot": 8510768,
           "label": 1,
-          "rank_delta": 6,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 6,
           "word": "云南砚山通报学生校内猝死事件",
-          "hot": 8784580,
+          "hot": 8366438,
           "label": 1,
-          "rank_delta": 7,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 7,
-          "word": "美媒公布画面还原梁杰财被害经过",
-          "hot": 8648731,
+          "word": "特殊视角解锁中国航空实力",
+          "hot": 8094179,
           "label": 3,
-          "rank_delta": -2,
+          "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 8,
-          "word": "特殊视角解锁中国航空实力",
-          "hot": 8477943,
+          "word": "美媒公布画面还原梁杰财被害经过",
+          "hot": 8089619,
           "label": 3,
-          "rank_delta": -2,
+          "rank_delta": -1,
           "is_new": false
         },
         {
           "rank": 9,
-          "word": "2026最具幸福感城市名单公布",
-          "hot": 8147075,
-          "label": 0,
-          "rank_delta": -1,
+          "word": "退役空军老兵在航展圆梦了",
+          "hot": 8035035,
+          "label": 3,
+          "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 10,
-          "word": "退役空军老兵在航展圆梦了",
-          "hot": 8091361,
+          "word": "特朗普称美联储加息是疯狂的",
+          "hot": 8017112,
           "label": 3,
-          "rank_delta": -1,
+          "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 11,
-          "word": "特朗普称美联储加息是疯狂的",
-          "hot": 8053178,
-          "label": 3,
-          "rank_delta": -4,
+          "word": "2026最具幸福感城市名单公布",
+          "hot": 7692654,
+          "label": 0,
+          "rank_delta": -2,
           "is_new": false
         },
         {
           "rank": 12,
           "word": "甲亢哥挑战国产机器人",
-          "hot": 7677513,
+          "hot": 7103129,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
@@ -998,23 +1015,23 @@
         {
           "rank": 13,
           "word": "波司登下架谷爱凌宣传封面",
-          "hot": 7228733,
+          "hot": 6714753,
           "label": 0,
-          "rank_delta": 2,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 14,
           "word": "宁波一厂房火灾致3死33伤",
-          "hot": 6962038,
+          "hot": 6575487,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 15,
-          "word": "梁杰财亲属将赴纽约参加葬礼",
-          "hot": 6394951,
+          "word": "在美遇害的中国厨师梁杰财是谁",
+          "hot": 5967821,
           "label": 0,
           "rank_delta": 2,
           "is_new": false
@@ -1022,31 +1039,31 @@
         {
           "rank": 16,
           "word": "恶搞给老人喝西梅汁博主账号被禁言",
-          "hot": 6335725,
+          "hot": 5883274,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 17,
-          "word": "在美遇害的中国厨师梁杰财是谁",
-          "hot": 6309324,
+          "word": "高校回应登记捐献器官换考试资格",
+          "hot": 5815722,
           "label": 0,
           "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 18,
-          "word": "高校回应登记捐献器官换考试资格",
-          "hot": 5877238,
+          "word": "梁杰财亲属将赴纽约参加葬礼",
+          "hot": 5730061,
           "label": 0,
-          "rank_delta": 12,
+          "rank_delta": -3,
           "is_new": false
         },
         {
           "rank": 19,
           "word": "纽约39岁华人女子遭残忍杀害",
-          "hot": 5834968,
+          "hot": 5545939,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
@@ -1054,250 +1071,250 @@
         {
           "rank": 20,
           "word": "梁杰财遇袭原因及事件背景",
-          "hot": 5666036,
-          "label": 0,
-          "rank_delta": null,
-          "is_new": true
-        },
-        {
-          "rank": 21,
-          "word": "谷爱凌就梁杰财遇害案发声引讨论",
-          "hot": 5474620,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 22,
-          "word": "滑县四中已向当事学生及家长致歉",
-          "hot": 5226518,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 23,
-          "word": "梁杰财案15岁女嫌犯母亲替其开脱",
-          "hot": 5140038,
-          "label": 0,
-          "rank_delta": 2,
-          "is_new": false
-        },
-        {
-          "rank": 24,
-          "word": "梁杰财案15岁涉案少女出庭",
-          "hot": 5030693,
+          "hot": 5496442,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
-          "rank": 25,
-          "word": "记者调查保定产妇个人信息泄露案",
-          "hot": 4997165,
+          "rank": 21,
+          "word": "谷爱凌就梁杰财遇害案发声引讨论",
+          "hot": 5376512,
           "label": 0,
-          "rank_delta": 2,
+          "rank_delta": 0,
           "is_new": false
         },
         {
-          "rank": 26,
-          "word": "华为星芒手机首降价",
-          "hot": 4978192,
+          "rank": 22,
+          "word": "梁杰财案15岁女嫌犯母亲替其开脱",
+          "hot": 5045024,
           "label": 0,
-          "rank_delta": 2,
+          "rank_delta": 1,
           "is_new": false
         },
         {
-          "rank": 27,
-          "word": "中国航展秒变Livehouse",
-          "hot": 4977193,
+          "rank": 23,
+          "word": "滑县四中已向当事学生及家长致歉",
+          "hot": 5036114,
           "label": 0,
-          "rank_delta": 2,
+          "rank_delta": -1,
           "is_new": false
         },
         {
-          "rank": 28,
+          "rank": 24,
           "word": "梁杰财死因鉴定公布",
-          "hot": 4936676,
-          "label": 0,
-          "rank_delta": 21,
-          "is_new": false
-        },
-        {
-          "rank": 29,
-          "word": "机器人把人情世故玩明白了",
-          "hot": 4915369,
-          "label": 0,
-          "rank_delta": -3,
-          "is_new": false
-        },
-        {
-          "rank": 30,
-          "word": "王力宏为梁杰财捐出演唱会收益",
-          "hot": 4911532,
-          "label": 0,
-          "rank_delta": 2,
-          "is_new": false
-        },
-        {
-          "rank": 31,
-          "word": "屠宰厂宰杀病猪监控画面曝光",
-          "hot": 4899857,
+          "hot": 4998371,
           "label": 0,
           "rank_delta": 4,
           "is_new": false
         },
         {
-          "rank": 32,
-          "word": "吴彦祖就梁杰财遇害案发声",
-          "hot": 4887784,
+          "rank": 25,
+          "word": "记者调查保定产妇个人信息泄露案",
+          "hot": 4916196,
           "label": 0,
-          "rank_delta": -1,
+          "rank_delta": 0,
+          "is_new": false
+        },
+        {
+          "rank": 26,
+          "word": "屠宰厂宰杀病猪监控画面曝光",
+          "hot": 4901398,
+          "label": 0,
+          "rank_delta": 5,
+          "is_new": false
+        },
+        {
+          "rank": 27,
+          "word": "中国航展秒变Livehouse",
+          "hot": 4899439,
+          "label": 0,
+          "rank_delta": 0,
+          "is_new": false
+        },
+        {
+          "rank": 28,
+          "word": "华为星芒手机首降价",
+          "hot": 4898390,
+          "label": 0,
+          "rank_delta": -2,
+          "is_new": false
+        },
+        {
+          "rank": 29,
+          "word": "梁杰财案15岁涉案少女出庭",
+          "hot": 4890463,
+          "label": 0,
+          "rank_delta": -5,
+          "is_new": false
+        },
+        {
+          "rank": 30,
+          "word": "王力宏为梁杰财捐出演唱会收益",
+          "hot": 4873469,
+          "label": 0,
+          "rank_delta": 0,
+          "is_new": false
+        },
+        {
+          "rank": 31,
+          "word": "吴彦祖就梁杰财遇害案发声",
+          "hot": 4822736,
+          "label": 0,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 32,
+          "word": "媒体暗访濒死病猪宰销产业链",
+          "hot": 4794028,
+          "label": 0,
+          "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 33,
-          "word": "媒体暗访濒死病猪宰销产业链",
-          "hot": 4879216,
-          "label": 0,
-          "rank_delta": 6,
-          "is_new": false
-        },
-        {
-          "rank": 34,
-          "word": "梁杰财案庭外声援华人人数翻倍",
-          "hot": 4822016,
+          "word": "为还自行车老人苦寻老同学五十年",
+          "hot": 4790335,
           "label": 0,
           "rank_delta": 2,
           "is_new": false
         },
         {
+          "rank": 34,
+          "word": "梁杰财案庭外声援华人人数翻倍",
+          "hot": 4778455,
+          "label": 0,
+          "rank_delta": 0,
+          "is_new": false
+        },
+        {
           "rank": 35,
-          "word": "为还自行车老人苦寻老同学五十年",
-          "hot": 4808124,
+          "word": "360度沉浸看航展飞行表演",
+          "hot": 4763490,
+          "label": 0,
+          "rank_delta": 5,
+          "is_new": false
+        },
+        {
+          "rank": 36,
+          "word": "人民日报锐评延误供暖",
+          "hot": 4752781,
+          "label": 0,
+          "rank_delta": null,
+          "is_new": true
+        },
+        {
+          "rank": 37,
+          "word": "甲亢哥和中国机器人比试跳远认输",
+          "hot": 4737401,
           "label": 0,
           "rank_delta": -1,
           "is_new": false
         },
         {
-          "rank": 36,
-          "word": "甲亢哥和中国机器人比试跳远认输",
-          "hot": 4775128,
-          "label": 0,
-          "rank_delta": 7,
-          "is_new": false
-        },
-        {
-          "rank": 37,
-          "word": "石广生回顾入世谈判成长历程",
-          "hot": 4772949,
-          "label": 0,
-          "rank_delta": 3,
-          "is_new": false
-        },
-        {
           "rank": 38,
-          "word": "“学生盛饭被批监控”系AI生成",
-          "hot": 4748075,
+          "word": "石广生回顾入世谈判成长历程",
+          "hot": 4733886,
           "label": 0,
           "rank_delta": -1,
           "is_new": false
         },
         {
           "rank": 39,
-          "word": "烟台科技学院通报师生冲突事件",
-          "hot": 4747432,
+          "word": "娄底南站女子被车门夹衣滚落站台",
+          "hot": 4719378,
           "label": 0,
-          "rank_delta": -1,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 40,
-          "word": "360度沉浸看航展飞行表演",
-          "hot": 4741420,
+          "word": "风芒新闻回访被拐21年的彭聪聪",
+          "hot": 4704243,
           "label": 0,
-          "rank_delta": 2,
+          "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 41,
-          "word": "风芒新闻回访被拐21年的彭聪聪",
-          "hot": 4718639,
+          "word": "航展无人装备协同作战体系有多强",
+          "hot": 4696726,
           "label": 0,
-          "rank_delta": null,
-          "is_new": true
+          "rank_delta": 3,
+          "is_new": false
         },
         {
           "rank": 42,
-          "word": "大摩预计美联储明年初三次加息",
-          "hot": 4691070,
+          "word": "10余名梁杰财亲属将赴美参加葬礼",
+          "hot": 4683384,
           "label": 0,
-          "rank_delta": 4,
+          "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 43,
-          "word": "10余名梁杰财亲属将赴美参加葬礼",
-          "hot": 4681540,
+          "word": "“学生盛饭被批监控”系AI生成",
+          "hot": 4668903,
           "label": 0,
-          "rank_delta": 4,
+          "rank_delta": -5,
           "is_new": false
         },
         {
           "rank": 44,
-          "word": "航展无人装备协同作战体系有多强",
-          "hot": 4677865,
+          "word": "烟台科技学院通报师生冲突事件",
+          "hot": 4668268,
           "label": 0,
-          "rank_delta": 4,
+          "rank_delta": -5,
           "is_new": false
         },
         {
           "rank": 45,
-          "word": "山东高校师生冲突事件来龙去脉",
-          "hot": 4661020,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 46,
-          "word": "当事教师回应与学生互扇巴掌",
-          "hot": 4654829,
-          "label": 0,
-          "rank_delta": 4,
-          "is_new": false
-        },
-        {
-          "rank": 47,
-          "word": "15岁嫌犯出庭微笑玩手机引关注",
-          "hot": 4647998,
-          "label": 0,
-          "rank_delta": -6,
-          "is_new": false
-        },
-        {
-          "rank": 48,
-          "word": "梁杰财母亲仍等儿子回家过年",
-          "hot": 4638024,
-          "label": 0,
-          "rank_delta": -3,
-          "is_new": false
-        },
-        {
-          "rank": 49,
-          "word": "韩裔博主声援梁杰财呼吁亚裔发声",
-          "hot": 4637241,
+          "word": "对话被打纽约美甲店华裔女店主",
+          "hot": 4644495,
           "label": 0,
           "rank_delta": null,
           "is_new": true
+        },
+        {
+          "rank": 46,
+          "word": "杨利伟称2030年前中国人会上月球",
+          "hot": 4642465,
+          "label": 0,
+          "rank_delta": null,
+          "is_new": true
+        },
+        {
+          "rank": 47,
+          "word": "在中国航展看到了未来战争形态",
+          "hot": 4636437,
+          "label": 0,
+          "rank_delta": null,
+          "is_new": true
+        },
+        {
+          "rank": 48,
+          "word": "无锡第十次获评最具幸福感城市",
+          "hot": 4635127,
+          "label": 0,
+          "rank_delta": null,
+          "is_new": true
+        },
+        {
+          "rank": 49,
+          "word": "大摩预计美联储明年初三次加息",
+          "hot": 4624489,
+          "label": 0,
+          "rank_delta": -7,
+          "is_new": false
         },
         {
           "rank": 50,
           "word": "梁杰财案代理律师发声",
-          "hot": 4635102,
+          "hot": 4622156,
           "label": 0,
-          "rank_delta": null,
-          "is_new": true
+          "rank_delta": 0,
+          "is_new": false
         }
       ],
       "matches": []
@@ -1308,404 +1325,404 @@
       "board_type": 2,
       "board_sub_type": "seeding",
       "status": "ok",
-      "active_time": "2026-12-11 21:22:17",
+      "active_time": "2026-12-11 21:52:17",
       "list": [
         {
           "rank": 1,
           "word": "天津迎来了真正的宣发期",
-          "hot": 9517864,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 2,
-          "word": "在阿勒泰这样玩雪才有意思",
-          "hot": 9448975,
-          "label": 17,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 3,
-          "word": "黄河石林的弯挡不住上进的心",
-          "hot": 9189842,
-          "label": 0,
-          "rank_delta": null,
-          "is_new": true
-        },
-        {
-          "rank": 4,
-          "word": "用非遗好物接住新年好运",
-          "hot": 8920139,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 5,
-          "word": "超大大大大迪拜软曲奇",
-          "hot": 8693533,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 6,
-          "word": "雪人圣诞树番茄炒蛋",
-          "hot": 8620139,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 7,
-          "word": "王婆说媒现场来了位戏腔才女",
-          "hot": 8419203,
-          "label": 3,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 8,
-          "word": "韩系少女感穿搭好明媚",
-          "hot": 8096157,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 9,
-          "word": "东北师大明年暑假放106天",
-          "hot": 7634506,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 10,
-          "word": "昆凌周杰伦带女儿殿下玩捏捏",
-          "hot": 7626467,
+          "hot": 9517790,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
-          "rank": 11,
-          "word": "孙千红裙皮草美到犯规",
-          "hot": 7618295,
-          "label": 0,
-          "rank_delta": -2,
+          "rank": 2,
+          "word": "在阿勒泰这样玩雪才有意思",
+          "hot": 9180644,
+          "label": 17,
+          "rank_delta": 0,
           "is_new": false
         },
         {
-          "rank": 12,
-          "word": "DOTA2新英雄技能速览",
-          "hot": 6473803,
+          "rank": 3,
+          "word": "黄河石林的弯挡不住上进的心",
+          "hot": 8822842,
           "label": 0,
-          "rank_delta": 2,
+          "rank_delta": 0,
           "is_new": false
         },
         {
-          "rank": 13,
-          "word": "三角洲王后棋子速摸攻略",
-          "hot": 5403070,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 14,
-          "word": "谈天谈地谈恋爱手势舞",
-          "hot": 5337995,
-          "label": 0,
-          "rank_delta": -3,
-          "is_new": false
-        },
-        {
-          "rank": 15,
-          "word": "韩女ins风秋冬穿搭",
-          "hot": 5231384,
-          "label": 0,
-          "rank_delta": -2,
-          "is_new": false
-        },
-        {
-          "rank": 16,
-          "word": "带酒去看悲惨世界",
-          "hot": 5059035,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 17,
-          "word": "兰陵王新皮肤设计解析",
-          "hot": 4951131,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 18,
-          "word": "沉浸式美妆脆皮捏捏",
-          "hot": 4944274,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 19,
-          "word": "无限服深穴8个BOSS机制攻略",
-          "hot": 4867762,
+          "rank": 4,
+          "word": "超大大大大迪拜软曲奇",
+          "hot": 8197406,
           "label": 0,
           "rank_delta": 1,
           "is_new": false
         },
         {
-          "rank": 20,
-          "word": "手笨也能跳双人小舞蹈",
-          "hot": 4845594,
+          "rank": 5,
+          "word": "雪人圣诞树番茄炒蛋",
+          "hot": 8102720,
           "label": 0,
-          "rank_delta": -1,
+          "rank_delta": 1,
           "is_new": false
         },
         {
-          "rank": 21,
-          "word": "胡先煦听伯伯的话咱去天津",
-          "hot": 4837937,
+          "rank": 6,
+          "word": "王婆说媒现场来了位戏腔才女",
+          "hot": 8043487,
+          "label": 0,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 7,
+          "word": "韩系少女感穿搭好明媚",
+          "hot": 8040262,
+          "label": 0,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 8,
+          "word": "东北师大明年暑假放106天",
+          "hot": 7637788,
+          "label": 0,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 9,
+          "word": "昆凌周杰伦带女儿殿下玩捏捏",
+          "hot": 7626079,
+          "label": 0,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 10,
+          "word": "孙千红裙皮草美到犯规",
+          "hot": 7615886,
+          "label": 0,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 11,
+          "word": "回村撞发色三人一台戏",
+          "hot": 7602389,
+          "label": 0,
+          "rank_delta": null,
+          "is_new": true
+        },
+        {
+          "rank": 12,
+          "word": "DOTA2新英雄技能速览",
+          "hot": 5981897,
+          "label": 0,
+          "rank_delta": 0,
+          "is_new": false
+        },
+        {
+          "rank": 13,
+          "word": "三角洲王后棋子速摸攻略",
+          "hot": 5135089,
+          "label": 0,
+          "rank_delta": 0,
+          "is_new": false
+        },
+        {
+          "rank": 14,
+          "word": "韩女ins风秋冬穿搭",
+          "hot": 5088151,
+          "label": 0,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 15,
+          "word": "带酒去看悲惨世界",
+          "hot": 4963399,
+          "label": 0,
+          "rank_delta": 1,
+          "is_new": false
+        },
+        {
+          "rank": 16,
+          "word": "沉浸式美妆脆皮捏捏",
+          "hot": 4840685,
           "label": 0,
           "rank_delta": 2,
           "is_new": false
         },
         {
+          "rank": 17,
+          "word": "兰陵王新皮肤设计解析",
+          "hot": 4829353,
+          "label": 0,
+          "rank_delta": 0,
+          "is_new": false
+        },
+        {
+          "rank": 18,
+          "word": "胡先煦听伯伯的话咱去天津",
+          "hot": 4829303,
+          "label": 0,
+          "rank_delta": 3,
+          "is_new": false
+        },
+        {
+          "rank": 19,
+          "word": "万妮达喊你唱响新声代",
+          "hot": 4814331,
+          "label": 0,
+          "rank_delta": 6,
+          "is_new": false
+        },
+        {
+          "rank": 20,
+          "word": "谈天谈地谈恋爱手势舞",
+          "hot": 4807821,
+          "label": 0,
+          "rank_delta": -6,
+          "is_new": false
+        },
+        {
+          "rank": 21,
+          "word": "电影流浪地球系列贯穿我的青春",
+          "hot": 4799803,
+          "label": 0,
+          "rank_delta": 5,
+          "is_new": false
+        },
+        {
           "rank": 22,
           "word": "开封王婆说媒名场面",
-          "hot": 4835077,
+          "hot": 4771718,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 23,
-          "word": "光遇新季节动作太可爱了",
-          "hot": 4822067,
-          "label": 0,
-          "rank_delta": -5,
-          "is_new": false
-        },
-        {
-          "rank": 24,
-          "word": "光遇新季节物品全展示",
-          "hot": 4792197,
-          "label": 0,
-          "rank_delta": -3,
-          "is_new": false
-        },
-        {
-          "rank": 25,
-          "word": "万妮达喊你唱响新声代",
-          "hot": 4790890,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 26,
-          "word": "电影流浪地球系列贯穿我的青春",
-          "hot": 4778530,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 27,
           "word": "千万神图电子黄景瑜我想要我得到",
-          "hot": 4761135,
-          "label": 0,
-          "rank_delta": -3,
-          "is_new": false
-        },
-        {
-          "rank": 28,
-          "word": "碎钻雪花圣诞美甲太仙了",
-          "hot": 4760926,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 29,
-          "word": "贾冰现发同款毛豆炒榨菜",
-          "hot": 4738496,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 30,
-          "word": "唐湘龙现场拆歼35A模型",
-          "hot": 4724755,
-          "label": 0,
-          "rank_delta": 0,
-          "is_new": false
-        },
-        {
-          "rank": 31,
-          "word": "赵雨凡穿皮风衣拉袖子变手套",
-          "hot": 4724101,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 32,
-          "word": "甲亢哥和台灯PK后空翻",
-          "hot": 4720277,
+          "hot": 4761079,
           "label": 0,
           "rank_delta": 4,
           "is_new": false
         },
         {
-          "rank": 33,
-          "word": "金铲铲才是正统音游",
-          "hot": 4714921,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 34,
-          "word": "干就完了吉林延边对决名场面",
-          "hot": 4708960,
-          "label": 8,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
-          "rank": 35,
-          "word": "泡泡玛特官宣与EXO联名盲盒",
-          "hot": 4706479,
-          "label": 0,
-          "rank_delta": 2,
-          "is_new": false
-        },
-        {
-          "rank": 36,
-          "word": "原神冰之女皇测评",
-          "hot": 4702826,
+          "rank": 24,
+          "word": "无限服深穴8个BOSS机制攻略",
+          "hot": 4756606,
           "label": 0,
           "rank_delta": -5,
           "is_new": false
         },
         {
+          "rank": 25,
+          "word": "手笨也能跳双人小舞蹈",
+          "hot": 4749133,
+          "label": 0,
+          "rank_delta": -5,
+          "is_new": false
+        },
+        {
+          "rank": 26,
+          "word": "赵雨凡穿皮风衣拉袖子变手套",
+          "hot": 4748502,
+          "label": 0,
+          "rank_delta": 5,
+          "is_new": false
+        },
+        {
+          "rank": 27,
+          "word": "甲亢哥和台灯PK后空翻",
+          "hot": 4746914,
+          "label": 0,
+          "rank_delta": 5,
+          "is_new": false
+        },
+        {
+          "rank": 28,
+          "word": "干就完了吉林延边对决名场面",
+          "hot": 4741843,
+          "label": 8,
+          "rank_delta": 6,
+          "is_new": false
+        },
+        {
+          "rank": 29,
+          "word": "贾冰现发同款毛豆炒榨菜",
+          "hot": 4739309,
+          "label": 0,
+          "rank_delta": 0,
+          "is_new": false
+        },
+        {
+          "rank": 30,
+          "word": "挑战在高档餐厅喝蜜雪冰城",
+          "hot": 4697607,
+          "label": 0,
+          "rank_delta": 8,
+          "is_new": false
+        },
+        {
+          "rank": 31,
+          "word": "唐湘龙现场拆歼35A模型",
+          "hot": 4691753,
+          "label": 0,
+          "rank_delta": -1,
+          "is_new": false
+        },
+        {
+          "rank": 32,
+          "word": "光遇新季节动作太可爱了",
+          "hot": 4691203,
+          "label": 0,
+          "rank_delta": -9,
+          "is_new": false
+        },
+        {
+          "rank": 33,
+          "word": "光遇新季节物品全展示",
+          "hot": 4687565,
+          "label": 0,
+          "rank_delta": -9,
+          "is_new": false
+        },
+        {
+          "rank": 34,
+          "word": "易梦玲同款街头氛围感拍照",
+          "hot": 4676720,
+          "label": 0,
+          "rank_delta": 8,
+          "is_new": false
+        },
+        {
+          "rank": 35,
+          "word": "卤鹅哥回应与甲亢哥双向奔赴",
+          "hot": 4675192,
+          "label": 0,
+          "rank_delta": 5,
+          "is_new": false
+        },
+        {
+          "rank": 36,
+          "word": "用非遗好物接住新年好运",
+          "hot": 4673543,
+          "label": 0,
+          "rank_delta": -32,
+          "is_new": false
+        },
+        {
           "rank": 37,
-          "word": "周震南回重庆吃大菜了",
-          "hot": 4702120,
+          "word": "林更新欧洲徒步日记",
+          "hot": 4673173,
+          "label": 0,
+          "rank_delta": 8,
+          "is_new": false
+        },
+        {
+          "rank": 38,
+          "word": "碎钻雪花圣诞美甲太仙了",
+          "hot": 4673173,
           "label": 0,
           "rank_delta": -10,
           "is_new": false
         },
         {
-          "rank": 38,
-          "word": "挑战在高档餐厅喝蜜雪冰城",
-          "hot": 4694862,
-          "label": 0,
-          "rank_delta": 0,
-          "is_new": false
-        },
-        {
           "rank": 39,
-          "word": "新疆三文鱼这回鲜到眼前了",
-          "hot": 4683883,
+          "word": "开播吧新声代全明星阵容来了",
+          "hot": 4673084,
           "label": 0,
-          "rank_delta": -4,
+          "rank_delta": 7,
           "is_new": false
         },
         {
           "rank": 40,
-          "word": "卤鹅哥回应与甲亢哥双向奔赴",
-          "hot": 4672790,
+          "word": "一百种上班方式挑战",
+          "hot": 4670154,
           "label": 0,
-          "rank_delta": 0,
+          "rank_delta": 9,
           "is_new": false
         },
         {
           "rank": 41,
-          "word": "撕拉奶茶我要品尝一下",
-          "hot": 4655396,
+          "word": "娱乐圈吃货有自己的专属饭桌",
+          "hot": 4669338,
           "label": 0,
-          "rank_delta": -2,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 42,
-          "word": "易梦玲同款街头氛围感拍照",
-          "hot": 4649639,
+          "word": "Pick同款打卡周兴哲北京演唱会",
+          "hot": 4669016,
           "label": 0,
-          "rank_delta": 2,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 43,
-          "word": "无畏契约枪械皮肤评测",
-          "hot": 4647958,
+          "word": "当刘美含穿上泉州非遗",
+          "hot": 4668979,
           "label": 0,
-          "rank_delta": 3,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 44,
-          "word": "王者荣耀推出生化狂潮新模式",
-          "hot": 4642894,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
+          "word": "看先出发再说测你是几分甜",
+          "hot": 4668910,
+          "label": 8,
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 45,
-          "word": "林更新欧洲徒步日记",
-          "hot": 4642501,
+          "word": "李昊邀你为新声代开麦",
+          "hot": 4668256,
           "label": 0,
-          "rank_delta": 3,
+          "rank_delta": 5,
           "is_new": false
         },
         {
           "rank": 46,
-          "word": "开播吧新声代全明星阵容来了",
-          "hot": 4641471,
+          "word": "徐冬冬尹子维逛哈尔滨吃黑砖面包",
+          "hot": 4664849,
           "label": 0,
           "rank_delta": null,
           "is_new": true
         },
         {
           "rank": 47,
-          "word": "手瓦原创套装星穹圣辉上线",
-          "hot": 4639534,
+          "word": "跟鹤男一起打卡非遗掐丝珐琅",
+          "hot": 4663669,
           "label": 0,
-          "rank_delta": -6,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 48,
-          "word": "内娱干饭人被重庆大菜拿捏了",
-          "hot": 4639428,
+          "word": "漓岛音乐节期待住了",
+          "hot": 4661230,
           "label": 0,
-          "rank_delta": -1,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 49,
-          "word": "一百种上班方式挑战",
-          "hot": 4639175,
+          "word": "鹭卓摇人上开播吧新声代",
+          "hot": 4660415,
           "label": 0,
-          "rank_delta": 1,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 50,
-          "word": "李昊邀你为新声代开麦",
-          "hot": 4638850,
+          "word": "听卓沅新歌在冬天怀念夏天",
+          "hot": 4658862,
           "label": 0,
           "rank_delta": null,
           "is_new": true
@@ -1719,12 +1736,12 @@
       "board_type": 2,
       "board_sub_type": "hotspot_challenge",
       "status": "ok",
-      "active_time": "2026-12-11 21:22:17",
+      "active_time": "2026-12-11 21:52:17",
       "list": [
         {
           "rank": 1,
           "word": "星期一是红色的怎么说呢",
-          "hot": 9191989,
+          "hot": 9053634,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
@@ -1732,135 +1749,135 @@
         {
           "rank": 2,
           "word": "圣诞节手势舞来了",
-          "hot": 9061008,
+          "hot": 8830215,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 3,
-          "word": "一眼万年手势舞挑战",
-          "hot": 8370587,
-          "label": 0,
+          "word": "小火人加入复联5战队",
+          "hot": 8061632,
+          "label": 17,
           "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 4,
-          "word": "小火人加入复联5战队",
-          "hot": 7841338,
+          "word": "蓝牙正在配对中",
+          "hot": 8051971,
           "label": 0,
           "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 5,
-          "word": "蓝牙正在配对中",
-          "hot": 7786192,
+          "word": "写我二十岁的狂",
+          "hot": 7763867,
           "label": 0,
           "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 6,
-          "word": "写我二十岁的狂",
-          "hot": 7756794,
+          "word": "抱着我什么话也别说",
+          "hot": 7761632,
           "label": 0,
-          "rank_delta": 3,
+          "rank_delta": 2,
           "is_new": false
         },
         {
           "rank": 7,
-          "word": "以上就是2026的全部内容了",
-          "hot": 7754788,
+          "word": "美术生先过这关调色挑战",
+          "hot": 7751971,
           "label": 0,
-          "rank_delta": 1,
+          "rank_delta": 2,
           "is_new": false
         },
         {
           "rank": 8,
-          "word": "抱着我什么话也别说",
-          "hot": 7753178,
+          "word": "以上就是2026的全部内容了",
+          "hot": 7743487,
           "label": 0,
           "rank_delta": -1,
           "is_new": false
         },
         {
           "rank": 9,
-          "word": "美术生先过这关调色挑战",
-          "hot": 7752384,
+          "word": "一眼万年手势舞挑战",
+          "hot": 7687491,
           "label": 0,
-          "rank_delta": 1,
+          "rank_delta": -6,
           "is_new": false
         },
         {
           "rank": 10,
           "word": "别找了是我拿了魔仙彩石",
-          "hot": 7680123,
+          "hot": 7682305,
           "label": 0,
-          "rank_delta": 1,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 11,
           "word": "天有多高手势舞",
-          "hot": 7670037,
+          "hot": 7660018,
           "label": 0,
-          "rank_delta": 1,
+          "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 12,
           "word": "终于看清了记忆里模糊的童年",
-          "hot": 7653621,
-          "label": 0,
-          "rank_delta": 2,
-          "is_new": false
-        },
-        {
-          "rank": 13,
-          "word": "胸肌给我震起来舞蹈挑战",
-          "hot": 7651250,
+          "hot": 7649461,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
-          "rank": 14,
+          "rank": 13,
           "word": "跟我续火花的那位请看歌名",
-          "hot": 7635221,
+          "hot": 7641630,
           "label": 0,
           "rank_delta": 1,
           "is_new": false
         },
         {
-          "rank": 15,
-          "word": "请你抱着我抱着我什么话都别说",
-          "hot": 7187385,
+          "rank": 14,
+          "word": "胸肌给我震起来舞蹈挑战",
+          "hot": 7639424,
           "label": 0,
-          "rank_delta": 2,
+          "rank_delta": -1,
           "is_new": false
         },
         {
-          "rank": 16,
-          "word": "零几年听的情歌手势舞教程",
-          "hot": 7160922,
+          "rank": 15,
+          "word": "囍双人舞挑战",
+          "hot": 7613589,
           "label": 0,
-          "rank_delta": 0,
+          "rank_delta": null,
+          "is_new": true
+        },
+        {
+          "rank": 16,
+          "word": "请你抱着我抱着我什么话都别说",
+          "hot": 7476774,
+          "label": 0,
+          "rank_delta": -1,
           "is_new": false
         },
         {
           "rank": 17,
-          "word": "挑战云初令虞书欣恶女名场面",
-          "hot": 6488360,
-          "label": 8,
-          "rank_delta": -14,
+          "word": "零几年听的情歌手势舞教程",
+          "hot": 6585803,
+          "label": 0,
+          "rank_delta": -1,
           "is_new": false
         },
         {
           "rank": 18,
           "word": "想走还是想留",
-          "hot": 6166497,
+          "hot": 5725819,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
@@ -1868,7 +1885,7 @@
         {
           "rank": 19,
           "word": "十二夜对口型挑战",
-          "hot": 6001963,
+          "hot": 5589892,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
@@ -1876,71 +1893,71 @@
         {
           "rank": 20,
           "word": "叮铃铃一响硬照出场",
-          "hot": 5345108,
+          "hot": 5116926,
+          "label": 0,
+          "rank_delta": 0,
+          "is_new": false
+        },
+        {
+          "rank": 21,
+          "word": "可那些没有天赋的人呢",
+          "hot": 5102836,
           "label": 0,
           "rank_delta": 1,
           "is_new": false
         },
         {
-          "rank": 21,
-          "word": "谈天谈地谈恋爱手势舞",
-          "hot": 5337995,
-          "label": 0,
-          "rank_delta": -1,
-          "is_new": false
-        },
-        {
           "rank": 22,
-          "word": "可那些没有天赋的人呢",
-          "hot": 5314687,
+          "word": "我爱上一张脸",
+          "hot": 4978240,
           "label": 0,
-          "rank_delta": 0,
+          "rank_delta": 1,
           "is_new": false
         },
         {
           "rank": 23,
-          "word": "我爱上一张脸",
-          "hot": 5136224,
+          "word": "我真的懂 你不是喜新厌旧",
+          "hot": 4960911,
           "label": 0,
-          "rank_delta": 0,
+          "rank_delta": 2,
           "is_new": false
         },
         {
           "rank": 24,
           "word": "去年冬天vs今年冬天",
-          "hot": 5101799,
+          "hot": 4928784,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 25,
-          "word": "我真的懂 你不是喜新厌旧",
-          "hot": 5065557,
-          "label": 0,
-          "rank_delta": 0,
+          "word": "挑战云初令虞书欣恶女名场面",
+          "hot": 4910476,
+          "label": 8,
+          "rank_delta": -8,
           "is_new": false
         },
         {
           "rank": 26,
           "word": "路途遥远我们在一起吧",
-          "hot": 4980989,
+          "hot": 4884239,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
           "rank": 27,
-          "word": "天鹅湖转圈圈挑战",
-          "hot": 4936369,
-          "label": 0,
-          "rank_delta": 2,
+          "word": "虞书欣现场cha了云初摇",
+          "hot": 4878522,
+          "label": 8,
+          "rank_delta": 3,
           "is_new": false
         },
         {
           "rank": 28,
           "word": "连天都不忍再反对",
-          "hot": 4929937,
+          "hot": 4838851,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
@@ -1948,178 +1965,178 @@
         {
           "rank": 29,
           "word": "我又懵懵懂懂过了一年",
-          "hot": 4926074,
-          "label": 0,
-          "rank_delta": -2,
-          "is_new": false
-        },
-        {
-          "rank": 30,
-          "word": "虞书欣现场cha了云初摇",
-          "hot": 4901882,
-          "label": 8,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 31,
-          "word": "搞怪卖萌手势舞",
-          "hot": 4879442,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 32,
-          "word": "爱我的人别紧张",
-          "hot": 4857797,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 33,
-          "word": "手笨也能跳双人小舞蹈",
-          "hot": 4845594,
-          "label": 0,
-          "rank_delta": -3,
-          "is_new": false
-        },
-        {
-          "rank": 34,
-          "word": "圣诞快乐劳伦斯先生钢琴版",
-          "hot": 4834156,
+          "hot": 4822301,
           "label": 0,
           "rank_delta": 0,
           "is_new": false
         },
         {
-          "rank": 35,
-          "word": "苏幕遮手势舞",
-          "hot": 4820346,
+          "rank": 30,
+          "word": "天鹅湖转圈圈挑战",
+          "hot": 4818963,
           "label": 0,
-          "rank_delta": 1,
+          "rank_delta": -3,
+          "is_new": false
+        },
+        {
+          "rank": 31,
+          "word": "谈天谈地谈恋爱手势舞",
+          "hot": 4807821,
+          "label": 0,
+          "rank_delta": -10,
+          "is_new": false
+        },
+        {
+          "rank": 32,
+          "word": "爱我的人别紧张",
+          "hot": 4807482,
+          "label": 0,
+          "rank_delta": 0,
+          "is_new": false
+        },
+        {
+          "rank": 33,
+          "word": "严肃进入叮铃铃年度神图时代",
+          "hot": 4790872,
+          "label": 0,
+          "rank_delta": 4,
+          "is_new": false
+        },
+        {
+          "rank": 34,
+          "word": "搞怪卖萌手势舞",
+          "hot": 4777041,
+          "label": 0,
+          "rank_delta": -3,
+          "is_new": false
+        },
+        {
+          "rank": 35,
+          "word": "谁敢公布你的2026抖音年度报告",
+          "hot": 4772271,
+          "label": 0,
+          "rank_delta": 6,
           "is_new": false
         },
         {
           "rank": 36,
-          "word": "一眼万年与我还想她串烧翻唱",
-          "hot": 4812084,
+          "word": "苏幕遮手势舞",
+          "hot": 4752438,
           "label": 0,
           "rank_delta": -1,
           "is_new": false
         },
         {
           "rank": 37,
-          "word": "严肃进入叮铃铃年度神图时代",
-          "hot": 4785693,
+          "word": "手笨也能跳双人小舞蹈",
+          "hot": 4749133,
           "label": 0,
-          "rank_delta": 0,
+          "rank_delta": -4,
           "is_new": false
         },
         {
           "rank": 38,
-          "word": "我锁着眉手势舞",
-          "hot": 4777231,
+          "word": "一眼万年与我还想她串烧翻唱",
+          "hot": 4735842,
           "label": 0,
-          "rank_delta": 0,
+          "rank_delta": -2,
           "is_new": false
         },
         {
           "rank": 39,
-          "word": "慢火熬的细水长流",
-          "hot": 4766197,
+          "word": "金志文你告诉我到底谁是依然",
+          "hot": 4734252,
           "label": 0,
-          "rank_delta": 0,
+          "rank_delta": 4,
           "is_new": false
         },
         {
           "rank": 40,
-          "word": "发财梦手势舞",
-          "hot": 4761865,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 41,
-          "word": "谁敢公布你的2026抖音年度报告",
-          "hot": 4746744,
-          "label": 0,
-          "rank_delta": 9,
-          "is_new": false
-        },
-        {
-          "rank": 42,
           "word": "高山的鸟儿在唱着我的歌",
-          "hot": 4742499,
-          "label": 0,
-          "rank_delta": 0,
-          "is_new": false
-        },
-        {
-          "rank": 43,
-          "word": "金志文你告诉我到底谁是依然",
-          "hot": 4717376,
-          "label": 0,
-          "rank_delta": 1,
-          "is_new": false
-        },
-        {
-          "rank": 44,
-          "word": "我该如何写自己",
-          "hot": 4717011,
+          "hot": 4726897,
           "label": 0,
           "rank_delta": 2,
           "is_new": false
         },
         {
-          "rank": 45,
-          "word": "虹彩妹妹扇子舞合拍",
-          "hot": 4699009,
+          "rank": 41,
+          "word": "圣诞快乐劳伦斯先生钢琴版",
+          "hot": 4724307,
           "label": 0,
-          "rank_delta": -2,
+          "rank_delta": -7,
           "is_new": false
         },
         {
-          "rank": 46,
-          "word": "感受超萌力量的续火花",
-          "hot": 4698573,
+          "rank": 42,
+          "word": "我锁着眉手势舞",
+          "hot": 4705997,
           "label": 0,
-          "rank_delta": -6,
+          "rank_delta": -4,
+          "is_new": false
+        },
+        {
+          "rank": 43,
+          "word": "慢火熬的细水长流",
+          "hot": 4686958,
+          "label": 0,
+          "rank_delta": -4,
+          "is_new": false
+        },
+        {
+          "rank": 44,
+          "word": "发财梦手势舞",
+          "hot": 4684344,
+          "label": 0,
+          "rank_delta": -4,
+          "is_new": false
+        },
+        {
+          "rank": 45,
+          "word": "梁洁蝴蝶变装挑战",
+          "hot": 4683101,
+          "label": 0,
+          "rank_delta": null,
+          "is_new": true
+        },
+        {
+          "rank": 46,
+          "word": "我该如何写自己",
+          "hot": 4664755,
+          "label": 0,
+          "rank_delta": -2,
           "is_new": false
         },
         {
           "rank": 47,
-          "word": "社会摇舞蹈挑战",
-          "hot": 4685835,
+          "word": "一张褪色的照片",
+          "hot": 4663010,
           "label": 0,
-          "rank_delta": -2,
+          "rank_delta": 2,
           "is_new": false
         },
         {
           "rank": 48,
-          "word": "雪花多舍不得冬天",
-          "hot": 4677047,
+          "word": "这些百万点赞的神图单发太权威了",
+          "hot": 4662710,
           "label": 0,
-          "rank_delta": 0,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 49,
-          "word": "一张褪色的照片",
-          "hot": 4673691,
+          "word": "用越走越远打开高校的冬天",
+          "hot": 4660344,
           "label": 0,
-          "rank_delta": 0,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         },
         {
           "rank": 50,
-          "word": "我忘了我一年多在干嘛",
-          "hot": 4673317,
+          "word": "电梯开门就跳一支舞",
+          "hot": 4660179,
           "label": 0,
-          "rank_delta": -3,
-          "is_new": false
+          "rank_delta": null,
+          "is_new": true
         }
       ],
       "matches": []
@@ -2129,7 +2146,7 @@
     {
       "rank": 1,
       "word": "习近平将赴美出席G20峰会",
-      "hot": 11486953,
+      "hot": 11575924,
       "label": 0,
       "rank_delta": 0,
       "is_new": false
@@ -2137,7 +2154,7 @@
     {
       "rank": 2,
       "word": "第十六届中国航展",
-      "hot": 11468130,
+      "hot": 11420385,
       "label": 3,
       "rank_delta": 0,
       "is_new": false
@@ -2145,7 +2162,7 @@
     {
       "rank": 3,
       "word": "金砖国家治国理政研讨会举办",
-      "hot": 11089770,
+      "hot": 11264458,
       "label": 1,
       "rank_delta": 0,
       "is_new": false
@@ -2153,377 +2170,377 @@
     {
       "rank": 4,
       "word": "内塔尼亚胡下台意味着什么",
-      "hot": 11068219,
+      "hot": 11096035,
       "label": 3,
       "rank_delta": 0,
       "is_new": false
     },
     {
       "rank": 5,
-      "word": "DYG官宣钟意加入",
-      "hot": 10493611,
+      "word": "AG战胜VIT晋级决赛",
+      "hot": 10533909,
       "label": 3,
-      "rank_delta": 0,
-      "is_new": false
+      "rank_delta": null,
+      "is_new": true
     },
     {
       "rank": 6,
-      "word": "AG对阵VIT",
-      "hot": 10441906,
+      "word": "DYG官宣钟意加入",
+      "hot": 10532415,
       "label": 3,
-      "rank_delta": 1,
+      "rank_delta": -1,
       "is_new": false
     },
     {
       "rank": 7,
       "word": "四六级作文预测",
-      "hot": 9311373,
+      "hot": 9270278,
       "label": 1,
-      "rank_delta": 3,
+      "rank_delta": 0,
       "is_new": false
     },
     {
       "rank": 8,
       "word": "天津迎来了真正的宣发期",
-      "hot": 9217864,
+      "hot": 9217790,
       "label": 0,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false
     },
     {
       "rank": 9,
       "word": "影之刃零获TGA最佳动作游戏",
-      "hot": 9191989,
+      "hot": 9206860,
       "label": 0,
-      "rank_delta": 7,
+      "rank_delta": 0,
       "is_new": false
     },
     {
       "rank": 10,
       "word": "四六级听力邪修技巧",
-      "hot": 9185281,
-      "label": 1,
-      "rank_delta": 5,
+      "hot": 9182367,
+      "label": 0,
+      "rank_delta": 0,
       "is_new": false
     },
     {
       "rank": 11,
       "word": "星夜铠首支预告公开",
-      "hot": 9173404,
+      "hot": 9159379,
       "label": 1,
-      "rank_delta": 28,
+      "rank_delta": 0,
       "is_new": false
     },
     {
       "rank": 12,
-      "word": "特朗普签行政令严管少年暴徒",
-      "hot": 9173131,
-      "label": 3,
+      "word": "王楚钦孙颖莎晋级混双决赛",
+      "hot": 9153463,
+      "label": 0,
       "rank_delta": 2,
       "is_new": false
     },
     {
       "rank": 13,
       "word": "“新疆乌鲁木齐停车费无上限”不实",
-      "hot": 9168528,
+      "hot": 9133541,
       "label": 16,
       "rank_delta": 0,
       "is_new": false
     },
     {
       "rank": 14,
-      "word": "王楚钦孙颖莎晋级混双决赛",
-      "hot": 9155651,
-      "label": 0,
+      "word": "特朗普签行政令严管少年暴徒",
+      "hot": 9113783,
+      "label": 3,
       "rank_delta": -2,
       "is_new": false
     },
     {
       "rank": 15,
-      "word": "星穹铁道联动角色蒂法",
-      "hot": 9148975,
-      "label": 3,
-      "rank_delta": -4,
+      "word": "星穹铁道4.8版本前瞻",
+      "hot": 9103551,
+      "label": 1,
+      "rank_delta": 6,
       "is_new": false
     },
     {
       "rank": 16,
-      "word": "勇士142:117大胜掘金",
-      "hot": 9137388,
-      "label": 0,
-      "rank_delta": -10,
-      "is_new": false
-    },
-    {
-      "rank": 17,
-      "word": "哈尔滨福润食品宰售大量濒死病猪",
-      "hot": 9120328,
-      "label": 1,
-      "rank_delta": 11,
-      "is_new": false
-    },
-    {
-      "rank": 18,
-      "word": "王婆说媒现场来了位戏腔才女",
-      "hot": 9117541,
+      "word": "星穹铁道联动角色蒂法",
+      "hot": 9060662,
       "label": 3,
       "rank_delta": -1,
       "is_new": false
     },
     {
+      "rank": 17,
+      "word": "王婆说媒现场来了位戏腔才女",
+      "hot": 9053635,
+      "label": 3,
+      "rank_delta": 1,
+      "is_new": false
+    },
+    {
+      "rank": 18,
+      "word": "哈尔滨福润食品宰售大量濒死病猪",
+      "hot": 8880644,
+      "label": 1,
+      "rank_delta": -1,
+      "is_new": false
+    },
+    {
       "rank": 19,
-      "word": "双人成行2首支预告公布",
-      "hot": 9103213,
+      "word": "勇士142:117大胜掘金",
+      "hot": 8843218,
       "label": 0,
-      "rank_delta": 4,
+      "rank_delta": -3,
       "is_new": false
     },
     {
       "rank": 20,
-      "word": "云初令抖音追剧团",
-      "hot": 9067443,
-      "label": 8,
-      "rank_delta": -2,
+      "word": "唐尼回应歧视亚裔争议",
+      "hot": 8830215,
+      "label": 3,
+      "rank_delta": 3,
       "is_new": false
     },
     {
       "rank": 21,
-      "word": "星穹铁道4.8版本前瞻",
-      "hot": 9061008,
+      "word": "湖北原省长王晓东被双开",
+      "hot": 8819728,
       "label": 1,
-      "rank_delta": 4,
+      "rank_delta": 13,
       "is_new": false
     },
     {
       "rank": 22,
-      "word": "疾风劲草大结局",
-      "hot": 8967760,
+      "word": "双人成行2首支预告公布",
+      "hot": 8522842,
       "label": 0,
       "rank_delta": -3,
       "is_new": false
     },
     {
       "rank": 23,
-      "word": "唐尼回应歧视亚裔争议",
-      "hot": 8961504,
-      "label": 3,
-      "rank_delta": -3,
+      "word": "疾风劲草大结局",
+      "hot": 8435943,
+      "label": 0,
+      "rank_delta": -1,
       "is_new": false
     },
     {
       "rank": 24,
       "word": "抖王杯S3投票开启",
-      "hot": 8889842,
+      "hot": 8330507,
       "label": 3,
-      "rank_delta": -3,
+      "rank_delta": 0,
       "is_new": false
     },
     {
       "rank": 25,
-      "word": "乔治后撤三分绝杀湖人",
-      "hot": 8701812,
-      "label": 0,
-      "rank_delta": 7,
+      "word": "蓝牙正在配对中",
+      "hot": 8254206,
+      "label": 9,
+      "rank_delta": 12,
       "is_new": false
     },
     {
       "rank": 26,
-      "word": "王曼昱不敌早田希娜",
-      "hot": 8693533,
-      "label": 3,
-      "rank_delta": -4,
+      "word": "小火人加入复联5战队",
+      "hot": 8245145,
+      "label": 17,
+      "rank_delta": 10,
       "is_new": false
     },
     {
       "rank": 27,
-      "word": "2026最具幸福感城市名单公布",
-      "hot": 8620139,
-      "label": 0,
-      "rank_delta": -3,
+      "word": "此刻的生活高能场面",
+      "hot": 8210768,
+      "label": 8,
+      "rank_delta": 11,
       "is_new": false
     },
     {
       "rank": 28,
-      "word": "王嘉尔成都演唱会",
-      "hot": 8608871,
-      "label": 17,
-      "rank_delta": 1,
+      "word": "写我二十岁的狂",
+      "hot": 8197406,
+      "label": 9,
+      "rank_delta": 11,
       "is_new": false
     },
     {
       "rank": 29,
-      "word": "一眼万年手势舞挑战",
-      "hot": 8588663,
-      "label": 9,
-      "rank_delta": -3,
+      "word": "美媒公布画面还原梁杰财被害经过",
+      "hot": 8102720,
+      "label": 3,
+      "rank_delta": 4,
       "is_new": false
     },
     {
       "rank": 30,
-      "word": "无畏契约年终夜市开启",
-      "hot": 8484580,
-      "label": 3,
-      "rank_delta": 1,
+      "word": "美术生先过这关调色挑战",
+      "hot": 8066438,
+      "label": 9,
+      "rank_delta": 18,
       "is_new": false
     },
     {
       "rank": 31,
       "word": "云南砚山通报学生校内猝死事件",
-      "hot": 8348731,
+      "hot": 7967894,
       "label": 1,
-      "rank_delta": null,
-      "is_new": true
+      "rank_delta": 0,
+      "is_new": false
     },
     {
       "rank": 32,
-      "word": "火箭127:113快船",
-      "hot": 8308010,
-      "label": 0,
-      "rank_delta": -2,
+      "word": "被青稚指到的四六级都通过",
+      "hot": 7841993,
+      "label": 17,
+      "rank_delta": 17,
       "is_new": false
     },
     {
       "rank": 33,
-      "word": "美媒公布画面还原梁杰财被害经过",
-      "hot": 8266042,
-      "label": 3,
-      "rank_delta": -6,
+      "word": "以上就是2026的全部内容了",
+      "hot": 7841342,
+      "label": 9,
+      "rank_delta": 13,
       "is_new": false
     },
     {
       "rank": 34,
-      "word": "湖北原省长王晓东被双开",
-      "hot": 8228376,
-      "label": 1,
-      "rank_delta": null,
-      "is_new": true
+      "word": "被此刻的生活这一帧戳痛",
+      "hot": 7818833,
+      "label": 0,
+      "rank_delta": 7,
+      "is_new": false
     },
     {
       "rank": 35,
       "word": "特殊视角解锁中国航空实力",
-      "hot": 8177943,
+      "hot": 7794179,
       "label": 3,
       "rank_delta": 0,
       "is_new": false
     },
     {
       "rank": 36,
-      "word": "小火人加入复联5战队",
-      "hot": 8161463,
-      "label": 9,
-      "rank_delta": -3,
-      "is_new": false
+      "word": "黄河石林的弯挡不住上进的心",
+      "hot": 7789620,
+      "label": 0,
+      "rank_delta": null,
+      "is_new": true
     },
     {
       "rank": 37,
-      "word": "蓝牙正在配对中",
-      "hot": 8148406,
-      "label": 9,
-      "rank_delta": -3,
+      "word": "AI续写炎帝在大千世界的故事",
+      "hot": 7763867,
+      "label": 0,
+      "rank_delta": 3,
       "is_new": false
     },
     {
       "rank": 38,
-      "word": "此刻的生活高能场面",
-      "hot": 8147075,
-      "label": 8,
-      "rank_delta": -2,
-      "is_new": false
+      "word": "声生不息第四期舞台",
+      "hot": 7761631,
+      "label": 1,
+      "rank_delta": null,
+      "is_new": true
     },
     {
       "rank": 39,
-      "word": "写我二十岁的狂",
-      "hot": 8119203,
-      "label": 9,
-      "rank_delta": 7,
-      "is_new": false
+      "word": "接住名师祝福四六级拿下大结果",
+      "hot": 7751971,
+      "label": 3,
+      "rank_delta": null,
+      "is_new": true
     },
     {
       "rank": 40,
-      "word": "AI续写炎帝在大千世界的故事",
-      "hot": 8070587,
-      "label": 3,
-      "rank_delta": 0,
+      "word": "韩系少女感穿搭好明媚",
+      "hot": 7743487,
+      "label": 0,
+      "rank_delta": 2,
       "is_new": false
     },
     {
       "rank": 41,
-      "word": "被此刻的生活这一帧戳痛",
-      "hot": 7995697,
-      "label": 0,
-      "rank_delta": 0,
-      "is_new": false
+      "word": "抱着我什么话也别说",
+      "hot": 7741807,
+      "label": 9,
+      "rank_delta": null,
+      "is_new": true
     },
     {
       "rank": 42,
-      "word": "韩系少女感穿搭好明媚",
-      "hot": 7972176,
+      "word": "最后一天速通英语四六级",
+      "hot": 7740883,
       "label": 0,
-      "rank_delta": 0,
-      "is_new": false
+      "rank_delta": null,
+      "is_new": true
     },
     {
       "rank": 43,
       "word": "2027奥特曼新作商标曝光",
-      "hot": 7841338,
+      "hot": 7740262,
       "label": 1,
       "rank_delta": 0,
       "is_new": false
     },
     {
       "rank": 44,
-      "word": "灵笼二创花样百出",
-      "hot": 7796157,
-      "label": 0,
-      "rank_delta": 0,
+      "word": "云初令抖音追剧团",
+      "hot": 7738561,
+      "label": 8,
+      "rank_delta": -24,
       "is_new": false
     },
     {
       "rank": 45,
       "word": "退役空军老兵在航展圆梦了",
-      "hot": 7791361,
+      "hot": 7735035,
       "label": 3,
       "rank_delta": 0,
       "is_new": false
     },
     {
       "rank": 46,
-      "word": "以上就是2026的全部内容了",
-      "hot": 7786192,
-      "label": 9,
-      "rank_delta": -9,
+      "word": "灵笼二创花样百出",
+      "hot": 7717112,
+      "label": 0,
+      "rank_delta": -2,
       "is_new": false
     },
     {
       "rank": 47,
-      "word": "冬天一起去汤泉咕嘟咕嘟",
-      "hot": 7756794,
-      "label": 0,
-      "rank_delta": 0,
-      "is_new": false
-    },
-    {
-      "rank": 48,
-      "word": "美术生先过这关调色挑战",
-      "hot": 7754793,
-      "label": 9,
-      "rank_delta": 0,
-      "is_new": false
-    },
-    {
-      "rank": 49,
-      "word": "被青稚指到的四六级都通过",
-      "hot": 7754788,
-      "label": 17,
+      "word": "陈小春唱了白日梦醒",
+      "hot": 7713687,
+      "label": 1,
       "rank_delta": null,
       "is_new": true
     },
     {
-      "rank": 50,
-      "word": "王祉怡2:0终结安洗莹57连胜",
-      "hot": 7753178,
+      "rank": 48,
+      "word": "2026最具幸福感城市名单公布",
+      "hot": 7708747,
       "label": 0,
-      "rank_delta": -12,
+      "rank_delta": -21,
+      "is_new": false
+    },
+    {
+      "rank": 49,
+      "word": "王曼昱不敌早田希娜",
+      "hot": 7704999,
+      "label": 0,
+      "rank_delta": -23,
+      "is_new": false
+    },
+    {
+      "rank": 50,
+      "word": "冬天一起去汤泉咕嘟咕嘟",
+      "hot": 7701181,
+      "label": 0,
+      "rank_delta": -3,
       "is_new": false
     }
   ]
