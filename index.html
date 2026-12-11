@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>满月陪耀文 · 日历记录站</title>
-<meta name="description" content="满月陪耀文，做你想做的。刘耀文的行程日历、月亮来信、任务打卡、外务数据与综艺更新记录。" />
+<meta name="description" content="满月陪耀文，做你想做的。刘耀文的行程日历、作品更新、任务打卡、外务数据与综艺更新记录。" />
 <meta name="theme-color" content="#ececed" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fcfcfd'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23b9c0c8' stroke-width='2'/%3E%3Ccircle cx='26' cy='27' r='2.6' fill='%23d9dfe7'/%3E%3Ccircle cx='38' cy='36' r='2' fill='%23e2e7ee'/%3E%3C/svg%3E" />
 <style>
@@ -3910,15 +3910,18 @@
   .xh-status { flex: none; max-width: 46%; padding: 1px 7px; border: 1px solid rgba(198, 200, 204, .7); border-radius: 999px; background: rgba(255, 255, 255, .6); color: #6f7277; font-size: 8.5px; line-height: 1.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .xh-status.is-stale { color: #8b6262; border-color: rgba(180, 130, 130, .45); }
 
-  .xh-now { padding: 1px 0 10px; border-bottom: 1px solid rgba(198, 200, 204, .5); }
+  .xh-now { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 12px; padding: 1px 0 10px; border-bottom: 1px solid rgba(198, 200, 204, .5); }
+  .xh-now-main { min-width: 0; }
   .xh-now-label { display: block; color: #8b8e93; font-size: 10px; letter-spacing: .08em; line-height: 1.5; }
   .xh-now-value { margin-top: 1px; color: #24262a; font-size: 32px; font-weight: 300; line-height: 1.08; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
   .xh-now-value.is-empty { color: #b9bcc1; }
+  .xh-now-goal { text-align: right; }
+  .xh-now-goal .xh-now-value { text-align: right; }
   .xh-now-delta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 3px; color: #6f7277; font-size: 10.5px; line-height: 1.5; }
   .xh-now-delta b { color: #3c3f43; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .xh-now-delta b.is-up { color: #4d6b52; }
   .xh-now-delta b.is-down { color: #8b6262; }
-  .xh-now-delta .xh-captured { margin-left: auto; color: #9a9da2; font-size: 9px; white-space: nowrap; }
+  .xh-now .xh-captured { display: block; margin-top: 3px; color: #9a9da2; font-size: 9px; white-space: nowrap; text-align: right; }
   .xh-mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 10px; }
   .xh-mini-item { min-width: 0; padding: 0 8px; border-left: 1px solid rgba(198, 200, 204, .5); }
   .xh-mini-item:first-child { padding-left: 0; border-left: 0; }
@@ -4071,7 +4074,7 @@
       <section class="letter-notify card" id="letters" aria-labelledby="letters-title">
         <div class="notify-row">
           <div class="notify-main">
-            <span class="notify-label" id="letters-title">月亮来信</span>
+            <span class="notify-label" id="letters-title">刘耀文作品更新</span>
             <p class="notify-text" id="letterNotifyText"><span class="letter-platform platform-weibo">微博</span><b class="letter-name">FM月亮来信</b> · 读取中…</p>
             <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span><span id="letterNotifyMeta"> · 每 30 分钟同步</span></p>
           </div>
@@ -4698,7 +4701,7 @@
 <div class="notice-overlay" id="updateNotice" hidden>
   <div class="notice-dialog" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeDesc">
     <div class="notice-head">
-      <span class="notice-kicker">月亮来信</span>
+      <span class="notice-kicker">刘耀文作品更新</span>
       <button class="notice-close" id="noticeClose" type="button" aria-label="关闭">×</button>
     </div>
     <h3 class="notice-title" id="noticeTitle">今天有更新</h3>
@@ -5759,6 +5762,7 @@
   var XH_COLOR_SELECTED = '#2f6fed';
   var XH_COLOR_PREV = '#d98a2b';
   var xhState = { selected: '', grid: true, compare: false };
+  var XH_SEASON_GOAL = 9000;
   var teamBuildCache = null;
 
   function xhNum(value) {
@@ -6120,10 +6124,14 @@
         '<div class="xh-card-head"><div><h3>宇宙闪烁请注意2 · 热度看板</h3>' +
           '<p class="xh-card-sub">爱奇艺站内公开热度 · 按实际采样呈现</p></div>' +
           '<span class="xh-status' + (stale ? ' is-stale' : '') + '"' + (stale ? ' title="最近一次成功采样已超过 40 分钟未更新，可能采集延迟"' : '') + '>' + esc(statusText) + '</span></div>' +
-        '<div class="xh-now"><span class="xh-now-label">' + (selected === today ? '当前热度' : '所选日最新') + '</span>' +
-          '<div class="xh-now-value' + (stats.current === null ? ' is-empty' : '') + '">' + currentText + '</div>' +
-          '<div class="xh-now-delta"><span>较前一日同期 <b class="' + delta.cls + '">' + delta.text + '</b></span>' +
-            '<span class="xh-captured">' + esc(stats.latest ? heatClock(stats.latest.t, true) : '—') + '</span></div></div>' +
+        '<div class="xh-now">' +
+          '<div class="xh-now-main"><span class="xh-now-label">' + (selected === today ? '当前热度' : '所选日最新') + '</span>' +
+            '<div class="xh-now-value' + (stats.current === null ? ' is-empty' : '') + '">' + currentText + '</div>' +
+            '<div class="xh-now-delta"><span>较前一日同期 <b class="' + delta.cls + '">' + delta.text + '</b></span></div></div>' +
+          '<div class="xh-now-goal"><span class="xh-now-label">本季目标热度</span>' +
+            '<div class="xh-now-value">' + xhNum(XH_SEASON_GOAL) + '</div>' +
+            '<span class="xh-captured">' + esc(stats.latest ? heatClock(stats.latest.t, true) : '—') + '</span></div>' +
+        '</div>' +
         '<div class="xh-mini">' +
           '<div class="xh-mini-item"><span class="xh-mini-label">' + esc(xhDayShort(xhDayAdd(selected, -1))) + ' 峰值</span><span class="xh-mini-value' + (stats.prevPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.prevPeak) + '</span></div>' +
           '<div class="xh-mini-item"><span class="xh-mini-label">' + esc(xhDayShort(selected)) + ' 峰值</span><span class="xh-mini-value' + (stats.selectedPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.selectedPeak) + '</span></div>' +
@@ -6926,6 +6934,19 @@
     if (day === todayKey) return '今天 ' + m[4] + ':' + m[5];
     return m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5];
   }
+  function fmtLetterStamp(value) {
+    var s = String(value || '');
+    if (!s) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    // 已经是北京时间墙钟（无时区后缀）就直接用，避免被浏览器时区再转一次
+    if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(s) && !/[zZ]|[+-]\d{2}:?\d{2}$/.test(s)) {
+      return s.slice(5, 16).replace('T', ' ');
+    }
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+    var b = new Date(d.getTime() + 8 * 3600 * 1000);
+    return pad(b.getUTCMonth() + 1) + '-' + pad(b.getUTCDate()) + ' ' + pad(b.getUTCHours()) + ':' + pad(b.getUTCMinutes());
+  }
   function shortText(value, max) {
     var s = String(value || '').replace(/\s+/g, ' ').trim();
     if (!s) return '发微博了';
@@ -6986,7 +7007,7 @@
       var textValue = text && !text.hidden ? text.textContent : '';
       letterNotifyText.innerHTML =
         letterPlatformHtml(platform) +
-        (nameEl ? letterNameHtml(nameEl.textContent) : '月亮来信') +
+        (nameEl ? letterNameHtml(nameEl.textContent) : '刘耀文作品更新') +
         (time ? ' · ' + esc(time.textContent) : '') +
         (textValue ? '：' + esc(textValue) : '');
     }
@@ -7769,7 +7790,7 @@
     var stampMs = stamp ? Date.parse(stamp) : NaN;
     var overdue = isFinite(stampMs) && Date.now() - stampMs > 45 * 60 * 1000;
     var note = '每 30 分钟同步';
-    if (stamp) note = fmtUpdated(stamp) + (overdue ? ' · 数据延迟（超过 45 分钟未同步）' : ' · 每 30 分钟同步');
+    if (stamp) note = fmtLetterStamp(stamp) + (overdue ? ' · 数据延迟（超过 45 分钟未同步）' : ' · 每 30 分钟同步');
     letterLiveNote.textContent = note;
     letterLiveNote.classList.toggle('is-stale', overdue);
   }
@@ -7787,7 +7808,7 @@
       var stamp = hasNew
         ? ((data.update.detected_at_bj || data.update.detected_at) || '')
         : ((data.meta && (data.meta.checked_at_bj || data.meta.checked_at)) || '');
-      if (timeEl) timeEl.textContent = fmtPostTime(stamp);
+      if (timeEl) timeEl.textContent = stamp ? ((hasNew ? '' : '已同步 ') + fmtPostTime(stamp)) : '同步中';
       if (textEl) {
         textEl.textContent = hasNew ? ('更新了（作品 ' + count + '）') : '';
         textEl.hidden = !hasNew;
