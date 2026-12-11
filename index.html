@@ -5580,6 +5580,7 @@
   var MANGO_METRICS_URL = './mango-metrics.json';
   var BROADCAST_HEAT_URL = './ys2-broadcast-heat.json';
   var goalMetrics = null;
+  var goalTargets = {};
   var goalsCache = null;
   var broadcastHeat = null;
   var goalSelection = {};
@@ -6711,11 +6712,57 @@
     if (pct >= 100) return '100%';
     return (pct >= 10 ? pct.toFixed(0) : pct >= 1 ? pct.toFixed(1) : pct.toFixed(2)) + '%';
   }
-  function goalBarState(bar, selected) {
-    var tiers = goalTiers(bar && bar.base);
+  function buildGoalTargets(rows) {
+    var map = {};
+    (rows || []).forEach(function (row) {
+      var goalId = String(row && row.goal_id || '');
+      var epKey = String(row && row.episode_key || '');
+      var metric = String(row && row.metric || '');
+      var target = Number(row && row.target);
+      if (!goalId || !epKey || !metric || !isFinite(target) || target <= 0) return;
+      map[goalId] = map[goalId] || {};
+      map[goalId][epKey] = map[goalId][epKey] || {};
+      map[goalId][epKey][metric] = Math.floor(target);
+    });
+    return map;
+  }
+  function goalTargetEpisodeKey(ep) {
+    return String((ep && (ep.tvId || ep.key)) || '');
+  }
+  function goalTargetValue(goal, selected, metric) {
+    if (!goal || !goal.id || !metric) return 0;
+    var epKey = goalTargetEpisodeKey(selected);
+    if (!epKey) return 0;
+    var map = goalTargets[String(goal.id)] && goalTargets[String(goal.id)][epKey];
+    var n = map ? Number(map[metric]) : 0;
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function loadGoalTargets() {
+    if (typeof antiConfigured !== 'function' || !antiConfigured() || !window.fetch) return Promise.resolve();
+    var url = GOAL_TARGETS_URL + '?select=goal_id,episode_key,metric,target';
+    return fetch(url, { cache: 'no-store', headers: { apikey: ANTI_CONFIG.key } })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (rows) {
+        if (!rows) return;
+        goalTargets = buildGoalTargets(rows);
+        if (goalsCache) renderGoals(goalsCache);
+        renderGoalTaskAdminTabs(goalDbRows);
+      })
+      .catch(function () {});
+  }
+  function goalBarState(bar, selected, goal) {
     var raw = selected && bar && bar.key ? selected[bar.key] : null;
     var hasCurrent = raw !== null && typeof raw !== 'undefined' && raw !== '' && isFinite(Number(raw)) && Number(raw) >= 0;
     var current = hasCurrent ? Number(raw) : 0;
+    var custom = goalTargetValue(goal, selected, bar && bar.key);
+    if (custom > 0) {
+      return {
+        tiers: [custom], current: current, hasCurrent: hasCurrent, next: custom, prev: 0,
+        reached: hasCurrent && current >= custom,
+        pct: hasCurrent ? Math.max(0, Math.min(100, (current / custom) * 100)) : 0
+      };
+    }
+    var tiers = goalTiers(bar && bar.base);
     var next = tiers.length ? tiers[0] : null;
     var prev = 0;
     var reached = false;
@@ -7398,7 +7445,7 @@
       }));
       var barsHtml = (!browser || hasBarMetric) && bars.length
         ? '<div class="goal-bars">' + bars.map(function (bar) {
-            return goalBarHtml(bar, goalBarState(bar, barSource), unit);
+            return goalBarHtml(bar, goalBarState(bar, barSource, goal), unit);
           }).join('') + '</div>'
         : ((!browser || hasBarMetric) ? '<p class="goal-hint">目标待补充</p>' : '');
       var metricHint = browser && selected && !hasBarMetric
@@ -11081,14 +11128,13 @@
 
   /* ---------- 任务管理：Supabase goal_tasks ---------- */
   var GOAL_TASKS_URL = ANTI_CONFIG.url + '/rest/v1/goal_tasks';
+  var GOAL_TARGETS_URL = ANTI_CONFIG.url + '/rest/v1/goal_targets';
   var GOAL_TASKS_SELECT = '*';
   var GOAL_GOAL_LABELS = { ssbx: '声生不息', ys2: '宇宙闪烁请注意2', routine: '常规任务' };
   /* 任务类别：只决定「按哪一期算」和类别 tab，不改「放在哪里」 */
   var GOAL_TASK_TYPES = {
-    ys2_ep: { label: '宇宙闪烁·弹幕和评论量', goalId: 'ys2', source: 'ys2',
-      metrics: ['iqiyi.video.comments', 'iqiyi.video.danmaku'] },
-    ssbx_ep: { label: '声生不息·评论和弹幕量', goalId: 'ssbx', source: 'ssbx',
-      metrics: ['mango.video.comments', 'mango.video.danmaku'] }
+    ys2_ep: { label: '宇宙闪烁·弹幕和评论量', goalId: 'ys2', source: 'ys2' },
+    ssbx_ep: { label: '声生不息·评论和弹幕量', goalId: 'ssbx', source: 'ssbx' }
   };
   var GOAL_ADMIN_TABS = [
     { key: 'all', label: '全部' },
@@ -11398,24 +11444,22 @@
     var key = String(goalAdminTab || '');
     return key.indexOf('type:') === 0 ? (GOAL_TASK_TYPES[key.slice(5)] || null) : null;
   }
-  function goalAdminEpisodeRow(type, epKey) {
-    var wanted = String(epKey || '');
-    return goalDbRows.filter(function (row) {
-      return String(row.task_type || '') === type && String(row.episode_key || '') === wanted;
-    })[0] || null;
+  function goalAdminTargetValue(def, epKey, metric) {
+    var map = goalTargets[def.goalId] && goalTargets[def.goalId][String(epKey || '')];
+    var n = map ? Number(map[metric]) : 0;
+    return isFinite(n) && n > 0 ? Math.floor(n) : 0;
   }
   function goalAdminEpisodeFill() {
     var key = String(goalAdminTab || '').slice(5);
     var def = GOAL_TASK_TYPES[key];
     if (!def) return;
     var epKey = (goalAdminEl('goalTaskAdminEpisodePick') || {}).value || '';
-    var row = epKey ? goalAdminEpisodeRow(key, epKey) : null;
-    var saved = {};
-    taskProgressParse(row && row.progress_metrics).forEach(function (item) { saved[item.metric] = item.target; });
     var c = goalAdminEl('goalTaskAdminComments');
     var d = goalAdminEl('goalTaskAdminDanmaku');
-    if (c) c.value = saved[def.metrics[0]] ? String(saved[def.metrics[0]]) : '';
-    if (d) d.value = saved[def.metrics[1]] ? String(saved[def.metrics[1]]) : '';
+    var cv = epKey ? goalAdminTargetValue(def, epKey, 'comments') : 0;
+    var dv = epKey ? goalAdminTargetValue(def, epKey, 'danmaku') : 0;
+    if (c) c.value = cv ? String(cv) : '';
+    if (d) d.value = dv ? String(dv) : '';
   }
   function renderGoalEpisodeAdmin() {
     var box = goalAdminEl('goalTaskAdminEpisode');
@@ -11429,8 +11473,8 @@
     var list = goalTaskEpisodeList(key);
     var current = pick ? String(pick.value || '') : '';
     if (!current) {
-      var existing = goalDbRows.filter(function (row) { return String(row.task_type || '') === key; })[0];
-      if (existing) current = String(existing.episode_key || '');
+      var configured = Object.keys(goalTargets[def.goalId] || {});
+      if (configured.length) current = configured[0];
     }
     if (pick) {
       pick.innerHTML = list.length
@@ -11457,58 +11501,59 @@
     }
     var epKey = String((goalAdminEl('goalTaskAdminEpisodePick') || {}).value || '');
     if (!epKey) { say('先选期数。', 'err'); return; }
-    var c = Number((goalAdminEl('goalTaskAdminComments') || {}).value);
-    var d = Number((goalAdminEl('goalTaskAdminDanmaku') || {}).value);
-    var items = [];
-    var bad = false;
-    function push(metric, value) {
-      if (value === 0 || (value !== value)) return;
-      if (!isFinite(value) || value < 0 || Math.floor(value) !== value) { bad = true; return; }
-      if (value > 0) items.push({ metric: metric, target: value });
-    }
-    push(def.metrics[0], c);
-    push(def.metrics[1], d);
-    if (bad) { say('目标要填正整数。', 'err'); return; }
-    if (!items.length) { say('评论和弹幕目标至少要填一个。', 'err'); return; }
-    var ep = goalTaskEpisodeByKey(key, epKey);
-    var row = goalAdminEpisodeRow(key, epKey);
-    var isEdit = !!row;
-    var suffix = String(def.label).split('·')[1] || def.label;
-    var body = {
-      goal_id: def.goalId,
-      task_type: key,
-      episode_key: epKey,
-      progress_metrics: items,
-      active: true,
-      updated_at: new Date().toISOString()
+    var values = {
+      comments: Number((goalAdminEl('goalTaskAdminComments') || {}).value),
+      danmaku: Number((goalAdminEl('goalTaskAdminDanmaku') || {}).value)
     };
-    if (!isEdit) {
-      body.title = (ep ? ep.label : '第 ' + epKey) + ' · ' + suffix;
-      if (ep && ep.url) body.url = ep.url;
-      body.sort_order = 100;
-      body.is_checkin = true;
-    }
+    var bad = false;
+    ['comments', 'danmaku'].forEach(function (metric) {
+      var n = values[metric];
+      if (!n) return;
+      if (!isFinite(n) || n < 0 || Math.floor(n) !== n) bad = true;
+    });
+    if (bad) { say('目标要填正整数。', 'err'); return; }
+    if (!(values.comments > 0) && !(values.danmaku > 0)) { say('评论和弹幕目标至少要填一个。', 'err'); return; }
     var btn = goalAdminEl('goalTaskAdminEpisodeSave');
-    if (btn) { btn.disabled = true; btn.textContent = isEdit ? '保存中…' : '新增中…'; }
-    say(isEdit ? '正在保存这一期的目标…' : '正在新增这一期的目标…');
-    var endpoint = GOAL_TASKS_URL + (isEdit ? '?id=eq.' + encodeURIComponent(row.id) : '');
-    fetch(endpoint, {
-      method: isEdit ? 'PATCH' : 'POST',
-      headers: {
-        apikey: ANTI_CONFIG.key,
-        Authorization: 'Bearer ' + antiSession.access_token,
-        'Content-Type': 'application/json',
-        Prefer: 'return=minimal'
-      },
-      body: JSON.stringify(body)
-    }).then(function (response) {
-      if (!response.ok) return goalAdminErrorText(response, isEdit ? '保存没有成功' : '新增没有成功');
-      say(isEdit ? '已保存，前台随后生效。' : '已新增这一期的目标，前台随后生效。', 'ok');
-      return loadGoalDbTasks();
+    if (btn) { btn.disabled = true; btn.textContent = '保存中…'; }
+    say('正在保存这一期的目标…');
+    var headers = {
+      apikey: ANTI_CONFIG.key,
+      Authorization: 'Bearer ' + antiSession.access_token,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal'
+    };
+    var jobs = ['comments', 'danmaku'].map(function (metric) {
+      var n = values[metric];
+      if (n > 0) {
+        return fetch(GOAL_TARGETS_URL + '?on_conflict=goal_id,episode_key,metric', {
+          method: 'POST',
+          headers: Object.assign({}, headers, { Prefer: 'resolution=merge-duplicates,return=minimal' }),
+          body: JSON.stringify({
+            goal_id: def.goalId,
+            episode_key: epKey,
+            metric: metric,
+            target: Math.floor(n),
+            updated_at: new Date().toISOString()
+          })
+        }).then(function (response) {
+          if (!response.ok) return goalAdminErrorText(response, '目标没有保存成功');
+        });
+      }
+      return fetch(GOAL_TARGETS_URL + '?goal_id=eq.' + encodeURIComponent(def.goalId) +
+        '&episode_key=eq.' + encodeURIComponent(epKey) + '&metric=eq.' + encodeURIComponent(metric), {
+        method: 'DELETE',
+        headers: headers
+      }).then(function (response) {
+        if (!response.ok && response.status !== 404) return goalAdminErrorText(response, '目标没有清除成功');
+      });
+    });
+    Promise.all(jobs).then(function () {
+      say('已保存这一期的目标，前台已更新。', 'ok');
+      return loadGoalTargets();
     }).catch(function (error) {
       var message = String(error && error.message || '保存失败，请稍后再试。');
-      if (/PGRST204|Could not find the '(task_type|episode_key)' column/i.test(message)) {
-        message = '任务类别字段还没建好：请先在 Supabase 执行 supabase/migrations/20261211120000_goal_task_category.sql。';
+      if (/goal_targets|Could not find the table|PGRST205|任务表还没建好|HTTP 404/.test(message)) {
+        message = '目标表还没建好：请先在 Supabase 执行 supabase/migrations/20261211130000_goal_targets.sql。';
       }
       say(message, 'err');
     }).then(function () {
@@ -11537,6 +11582,12 @@
     rows.forEach(function (row) {
       var key = goalAdminTabOf(row);
       counts[key] = (counts[key] || 0) + 1;
+    });
+    GOAL_ADMIN_TABS.forEach(function (tab) {
+      if (tab.key.indexOf('type:') !== 0) return;
+      var def = GOAL_TASK_TYPES[tab.key.slice(5)];
+      if (!def) return;
+      counts[tab.key] = Object.keys(goalTargets[def.goalId] || {}).length;
     });
     box.innerHTML = GOAL_ADMIN_TABS.map(function (tab) {
       return '<button type="button" data-goal-tab="' + esc(tab.key) + '"' +
@@ -11582,7 +11633,9 @@
       ? goalDbRows.length + ' 条'
       : rows.length + ' / ' + goalDbRows.length + ' 条';
     if (!rows.length) {
-      list.innerHTML = '<p class="goal-admin-empty">这个类别下还没有任务。</p>';
+      list.innerHTML = goalAdminTypeDef()
+        ? '<p class="goal-admin-empty">这一类的目标在上面的「按期目标」里设置。</p>'
+        : '<p class="goal-admin-empty">这个类别下还没有任务。</p>';
       return;
     }
     list.innerHTML = rows.map(function (row) {
@@ -12170,6 +12223,10 @@
   loadYsFocus();
   loadThirdParty();
   loadDailyRecord();
+  loadGoalTargets();
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) loadGoalTargets();
+  });
   loadSpotlights();
 
   /* bfcache 返回：重新读取所有快照 */
