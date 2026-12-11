@@ -31,6 +31,8 @@ const PLATFORM = '芒果TV';
 const SEED_VID = process.env.MANGO_SEED_VID || '24850964';
 const MAX_ITEMS = 6;
 const DANMAKU_TTL = 6 * 60 * 60 * 1000;
+const DANMAKU_TTL_JITTER = 2 * 60 * 60 * 1000;
+const DANMAKU_REFRESH_PER_RUN = 5;
 const COMMENT_TTL = 25 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const WINDOW_MS = 60 * 1000;
@@ -52,6 +54,13 @@ function recent(iso, ttl) {
   const t = Date.parse(iso || '');
   return Number.isFinite(t) && Date.now() - t < ttl;
 }
+function danmakuTtl(vid) {
+  const text = String(vid || '');
+  let hash = 0;
+  for (let i = 0; i < text.length; i += 1) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+  return DANMAKU_TTL + (hash % (DANMAKU_TTL_JITTER + 1));
+}
+let danmakuRefreshed = 0;
 function asNumber(value) {
   const n = Number(value);
   return Number.isFinite(n) && n >= 0 ? n : null;
@@ -116,7 +125,7 @@ async function mapLimit(items, limit, worker) {
       const index = cursor++;
       if (index >= items.length) return;
       results[index] = await worker(items[index], index);
-      await sleep(120 + Math.random() * 80);
+      await sleep(90 + Math.random() * 60);
     }
   }
   const workers = Math.min(limit, items.length) || 1;
@@ -408,13 +417,16 @@ async function collectMetrics(vid, durationSec, prev, notes) {
   };
 
   const knownDuration = Number(durationSec) > 0;
-  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, DANMAKU_TTL);
+  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, danmakuTtl(vid));
   if (!knownDuration) {
     if (item.danmaku === null) notes.push('时长未知，弹幕暂未统计');
     log(vid, '时长未知，跳过弹幕量');
   } else if (danmakuFresh) {
     log(vid, '弹幕量仍在 6 小时窗口内，跳过');
+  } else if (danmakuRefreshed >= DANMAKU_REFRESH_PER_RUN) {
+    log(vid, '本轮弹幕刷新额度已用完，留到下轮');
   } else {
+    danmakuRefreshed += 1;
     try {
       const result = await fetchDanmakuTotal(vid, durationSec);
       item.danmaku = result.total;
