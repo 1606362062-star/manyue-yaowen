@@ -4091,6 +4091,80 @@
   }
   /* 指定成员相关数据一律不展示 */
   .is-member-hidden { display: none !important; }
+
+  /* ---------- 卡片本地背景图（只存在浏览器本机） ---------- */
+  body.theme-b .goal-top-tools { flex: none; display: flex; align-items: center; gap: 4px; }
+  body.theme-b .goal-bg-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; padding: 0; border: 0; border-radius: 7px;
+    background: transparent; color: #a4a8ae; cursor: pointer;
+  }
+  body.theme-b .goal-bg-btn:hover { background: rgba(34, 36, 39, .08); color: #5d6064; }
+  body.theme-b .goal-bg-btn svg { display: block; width: 15px; height: 15px; }
+  body.theme-b .goal-bg-btn.is-clear { font-size: 14px; line-height: 1; }
+  body.theme-b .goal-card.has-local-bg { position: relative; overflow: hidden; border-color: rgba(255, 255, 255, .16); background: #0a0d14; color: #eef1f8; }
+  body.theme-b .goal-card.has-local-bg::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 320px;
+    background-image: var(--goal-bg); background-size: cover; background-position: center 22%; background-repeat: no-repeat;
+  }
+  body.theme-b .goal-card.has-local-bg::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 320px;
+    background: linear-gradient(180deg, rgba(4, 7, 13, .08) 0%, rgba(5, 8, 14, .52) 58%, #0a0d14 100%);
+  }
+  body.theme-b .goal-card.has-local-bg > * { position: relative; z-index: 1; }
+  body.theme-b .goal-card.has-local-bg .goal-name { color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .5); }
+  body.theme-b .goal-card.has-local-bg .goal-platform { background: rgba(255, 255, 255, .16); color: #f0f3fa; border: 1px solid rgba(255, 255, 255, .2); }
+  body.theme-b .goal-card.has-local-bg .goal-bg-btn { color: rgba(255, 255, 255, .72); }
+  body.theme-b .goal-card.has-local-bg .goal-bg-btn:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+  body.theme-b .goal-card.has-local-bg .goal-episode { color: rgba(232, 237, 247, .75); }
+  body.theme-b .goal-card.has-local-bg .goal-episode select { background: rgba(14, 18, 28, .7); color: #f4f7fd; border-color: rgba(255, 255, 255, .24); }
+  body.theme-b .goal-card.has-local-bg .goal-sub,
+  body.theme-b .goal-card.has-local-bg .goal-meta,
+  body.theme-b .goal-card.has-local-bg .goal-total,
+  body.theme-b .goal-card.has-local-bg .goal-pct,
+  body.theme-b .goal-card.has-local-bg .task-progress-time { color: rgba(224, 230, 242, .74); }
+  body.theme-b .goal-card.has-local-bg .goal-sub-text { color: #fff; }
+  body.theme-b .goal-card.has-local-bg .goal-sub a { color: #eef2fa; border-bottom-color: rgba(255, 255, 255, .35); }
+  body.theme-b .goal-card.has-local-bg .goal-watch { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .26); color: #fff; }
+  body.theme-b .goal-card.has-local-bg .goal-browser { background: rgba(10, 14, 22, .55); border-color: rgba(255, 255, 255, .16); box-shadow: none; }
+  body.theme-b .goal-card.has-local-bg .goal-browser-tab { background: rgba(255, 255, 255, .1); color: rgba(234, 239, 248, .82); }
+  body.theme-b .goal-card.has-local-bg .goal-browser-tab:hover { background: rgba(255, 255, 255, .16); }
+  body.theme-b .goal-card.has-local-bg .goal-browser-tab.is-active { background: rgba(255, 255, 255, .24); color: #fff; box-shadow: none; }
+  body.theme-b .goal-card.has-local-bg .goal-browser-kicker { color: rgba(206, 215, 232, .68); }
+  body.theme-b .goal-card.has-local-bg .goal-browser-title { color: #f5f8fd; }
+  body.theme-b .goal-card.has-local-bg .goal-browser-card { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .18); }
+  body.theme-b .goal-card.has-local-bg .goal-update { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .16); color: #e9eef8; }
+  body.theme-b .goal-card.has-local-bg .goal-update-text { color: #eef2f9; }
+  body.theme-b .goal-card.has-local-bg .goal-update-tag { background: rgba(255, 255, 255, .16); color: #eef2f9; }
+  body.theme-b .goal-card.has-local-bg .goal-update-arrow { color: rgba(222, 230, 243, .72); }
+  body.theme-b .goal-card.has-local-bg .goal-tasks-count { background: rgba(255, 255, 255, .16); color: #f1f5fc; }
+  body.theme-b .goal-card.has-local-bg .goal-tasks-head h5 { color: #f7f9fd; }
+  body.theme-b .goal-card.has-local-bg .goal-tasks-head h5::before { background: #a9c4ff; }
+  body.theme-b .goal-card.has-local-bg .goal-task-text { color: #eef2f9; }
+  body.theme-b .goal-card.has-local-bg .goal-task-text.is-red { color: #ffb3b3; }
+  body.theme-b .goal-card.has-local-bg .goal-task { border-top-color: rgba(255, 255, 255, .12); }
+  body.theme-b .goal-card.has-local-bg .goal-task-check input:checked + .goal-task-text { color: rgba(220, 226, 238, .5); text-decoration-color: rgba(255, 255, 255, .3); }
+  body.theme-b .goal-card.has-local-bg .goal-task-badge { background: rgba(255, 255, 255, .16); color: #eef2f9; border-color: rgba(255, 255, 255, .2); }
+  body.theme-b .goal-card.has-local-bg .goal-task-how,
+  body.theme-b .goal-card.has-local-bg .goal-task-tutorial,
+  body.theme-b .goal-card.has-local-bg .goal-task-jump { background: rgba(255, 255, 255, .13); color: #f2f5fb; border-color: rgba(255, 255, 255, .2); }
+  body.theme-b .goal-card.has-local-bg .goal-task-note-toggle { color: rgba(226, 233, 245, .75); }
+  body.theme-b .goal-card.has-local-bg .goal-bar-label { color: #f5f7fc; }
+  body.theme-b .goal-card.has-local-bg .goal-bar-num { color: rgba(226, 232, 244, .8); }
+  body.theme-b .goal-card.has-local-bg .goal-bar-num b { color: #fff; }
+  body.theme-b .goal-card.has-local-bg .goal-bar-num em,
+  body.theme-b .goal-card.has-local-bg .goal-bar-num i { color: rgba(214, 222, 238, .7); }
+  body.theme-b .goal-card.has-local-bg .goal-bar { background: rgba(255, 255, 255, .2); }
+  body.theme-b .goal-card.has-local-bg .goal-bar span { background: linear-gradient(90deg, #9dc0ff, #d7b8ff); }
+  body.theme-b .goal-card.has-local-bg .goal-track { background: rgba(255, 255, 255, .2); }
+  body.theme-b .goal-card.has-local-bg .goal-fill { background: linear-gradient(90deg, #9dc0ff, #d7b8ff); }
+  body.theme-b .goal-card.has-local-bg .task-progress-label,
+  body.theme-b .goal-card.has-local-bg .task-progress-num { color: rgba(238, 243, 251, .94); }
+  body.theme-b .goal-card.has-local-bg .task-progress-gap { color: rgba(215, 223, 238, .72); }
+  body.theme-b .goal-card.has-local-bg .task-progress-track { background: rgba(255, 255, 255, .2); }
+  body.theme-b .goal-card.has-local-bg .task-progress-fill { background: linear-gradient(90deg, #9dc0ff, #d7b8ff); }
+  body.theme-b .goal-card.has-local-bg .goal-task-note p,
+  body.theme-b .goal-card.has-local-bg .goal-task-steps { color: rgba(226, 232, 244, .82); }
 </style>
 </head>
 <body class="theme-b">
@@ -6859,6 +6933,117 @@
       list +
       '</section>';
   }
+  /* ---------- 卡片背景图：用户本地选择，不上传、只存本机 ---------- */
+  var GOAL_BG_KEY = 'manyue.goal.bg.v1';
+  var GOAL_BG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4.8 17.2l4.2-3.9 3.2 2.9 2.6-2.3 4.4 3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function goalBgMap() {
+    try {
+      var map = JSON.parse(localStorage.getItem(GOAL_BG_KEY) || '{}');
+      return map && typeof map === 'object' ? map : {};
+    } catch (e) { return {}; }
+  }
+  function goalBgFor(goalId) {
+    var url = goalBgMap()[goalId];
+    return typeof url === 'string' && /^data:image\//.test(url) ? url : '';
+  }
+  function goalBgEncode(img, maxSide, quality) {
+    var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+    var width = Math.max(1, Math.round(img.width * scale));
+    var height = Math.max(1, Math.round(img.height * scale));
+    var canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#0a0d14';
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(img, 0, 0, width, height);
+    return canvas.toDataURL('image/jpeg', quality);
+  }
+  function goalBgPrepare(file, done) {
+    if (!/^image\//.test(String(file.type || ''))) { alert('请选择图片文件。'); return; }
+    if (file.size > 12 * 1024 * 1024) { alert('图片超过 12MB，请换一张小一点的。'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var url = goalBgEncode(img, 1280, 0.82);
+        if (url.length > 900000) url = goalBgEncode(img, 900, 0.72);
+        if (url.length > 900000) url = goalBgEncode(img, 720, 0.6);
+        done(url);
+      };
+      img.onerror = function () { alert('这张图读取失败，换一张试试。'); };
+      img.src = String(reader.result);
+    };
+    reader.onerror = function () { alert('这张图读取失败，换一张试试。'); };
+    reader.readAsDataURL(file);
+  }
+  function goalBgSave(goalId, url) {
+    var map = goalBgMap();
+    map[goalId] = url;
+    try {
+      localStorage.setItem(GOAL_BG_KEY, JSON.stringify(map));
+      return true;
+    } catch (e) {
+      alert('本机存储空间不足，背景没有保存。换一张更小的图，或先移除其它卡片的背景。');
+      return false;
+    }
+  }
+  function goalBgRemove(goalId) {
+    var map = goalBgMap();
+    if (!map[goalId]) return;
+    delete map[goalId];
+    try { localStorage.setItem(GOAL_BG_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function applyGoalBackgrounds() {
+    Array.prototype.forEach.call(document.querySelectorAll('.goal-card[data-goal-card]'), function (card) {
+      var id = card.getAttribute('data-goal-card');
+      var url = goalBgFor(id);
+      if (url) {
+        card.classList.add('has-local-bg');
+        card.style.setProperty('--goal-bg', 'url("' + url + '")');
+      } else {
+        card.classList.remove('has-local-bg');
+        card.style.removeProperty('--goal-bg');
+      }
+      var clear = card.querySelector('[data-goal-bg-clear]');
+      if (clear) clear.hidden = !url;
+    });
+  }
+  var goalBgInput = null;
+  function goalBgPick(goalId) {
+    if (!goalBgInput) {
+      goalBgInput = document.createElement('input');
+      goalBgInput.type = 'file';
+      goalBgInput.accept = 'image/*';
+      goalBgInput.style.display = 'none';
+      goalBgInput.addEventListener('change', function () {
+        var file = goalBgInput.files && goalBgInput.files[0];
+        var id = goalBgInput.getAttribute('data-goal');
+        goalBgInput.value = '';
+        if (!file || !id) return;
+        goalBgPrepare(file, function (url) {
+          if (goalBgSave(id, url)) applyGoalBackgrounds();
+        });
+      });
+      document.body.appendChild(goalBgInput);
+    }
+    goalBgInput.setAttribute('data-goal', goalId);
+    goalBgInput.click();
+  }
+  document.addEventListener('click', function (event) {
+    var clear = event.target.closest ? event.target.closest('[data-goal-bg-clear]') : null;
+    if (clear) {
+      event.preventDefault();
+      goalBgRemove(clear.getAttribute('data-goal-bg-clear'));
+      applyGoalBackgrounds();
+      return;
+    }
+    var btn = event.target.closest ? event.target.closest('[data-goal-bg]') : null;
+    if (!btn) return;
+    event.preventDefault();
+    goalBgPick(btn.getAttribute('data-goal-bg'));
+  });
+
   function renderGoals(data) {
     var list = document.getElementById('goalList');
     if (!list) return;
@@ -6933,9 +7118,12 @@
         if (extra.id !== 'db:' && extra.label) tasks.push(extra);
       });
       var tasksHtml = goalTaskHtml(goal, tasks);
-      return '<article class="card goal-card">' +
+      return '<article class="card goal-card" data-goal-card="' + esc(goal.id) + '">' +
         '<div class="goal-top"><h4 class="goal-name">' + esc(goal.name) + '</h4>' +
-        (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</div>' +
+        '<span class="goal-top-tools">' +
+        '<button type="button" class="goal-bg-btn" data-goal-bg="' + esc(goal.id) + '" title="设置背景图（只存在本机）" aria-label="设置背景图（只存在本机）">' + GOAL_BG_ICON + '</button>' +
+        '<button type="button" class="goal-bg-btn is-clear" data-goal-bg-clear="' + esc(goal.id) + '" title="移除背景图" aria-label="移除背景图" hidden>×</button>' +
+        (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</span></div>' +
         selector +
         materialHtml +
         episode +
@@ -6950,6 +7138,7 @@
         '<span>' + (captured ? esc(captured) : '数据接入中') + '</span></div>' +
         '</article>';
     }).join('');
+    applyGoalBackgrounds();
     tabButtons.forEach(function (btn) {
       btn.onclick = function () {
         goalTab = btn.getAttribute('data-goal-tab');
