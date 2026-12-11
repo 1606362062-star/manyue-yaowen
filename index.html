@@ -8255,7 +8255,7 @@
       { label: '爱奇艺站内', cols: [{ key: 'heat_max', label: '峰值' }] }
     ],
     ssbx: [
-      { label: '云合', cols: [{ key: 'yunhe_rank', label: '排名' }] },
+      { label: '云合', hidden: true, cols: [{ key: 'yunhe_rank', label: '排名' }] },
       { label: '灯塔', cols: [{ key: 'dengta_rank', label: '排名' }] },
       { label: '猫眼', cols: [{ key: 'maoyan_heat', label: '热度' }] }
     ]
@@ -8309,7 +8309,7 @@
       table.innerHTML = '<tbody><tr><td class="record-empty">还没有记录，每日 03:00 生成</td></tr></tbody>';
       return;
     }
-    var groups = RECORD_GROUPS[key] || [];
+    var groups = (RECORD_GROUPS[key] || []).filter(function (group) { return !group.hidden; });
     var cols = [];
     groups.forEach(function (group) {
       group.cols.forEach(function (col, index) {
