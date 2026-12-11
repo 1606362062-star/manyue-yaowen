@@ -210,9 +210,30 @@ function buildEntItems(group) {
       heat_text: heat === null ? (typeof raw === 'string' && raw ? raw : null) : formatHeat(heat),
       scheme: row.scheme || ''
     });
-    if (items.length >= 20) break;
+    if (items.length >= 50) break;
   }
   return items;
+}
+
+/* 完整文娱榜（50 条）：访客身份下 filter_type=fun 的「文娱热点」卡片 */
+async function fetchEntFull(jar) {
+  const url = 'https://m.weibo.cn/api/container/getIndex?containerid=' +
+    encodeURIComponent('106003type=25&t=3&disable_hot=1&filter_type=fun');
+  const res = await fetch(url, {
+    headers: {
+      'user-agent': UA,
+      referer: 'https://m.weibo.cn/',
+      'x-requested-with': 'XMLHttpRequest',
+      cookie: cookieHeader(jar)
+    }
+  });
+  if (res.status !== 200) throw new Error('HTTP ' + res.status);
+  const json = await res.json();
+  const cards = (json && json.data && json.data.cards) || [];
+  const card = cards.find((c) => c && Array.isArray(c.card_group) &&
+    /文娱/.test(String(c.title || '')));
+  if (!card) throw new Error('文娱榜分组缺失');
+  return card.card_group.filter((row) => row && row.desc);
 }
 
 async function main() {
@@ -231,20 +252,34 @@ async function main() {
     }
   }
   const items = boards ? buildItems(boards.rising) : [];
-  const realtime = await fetchDesktopRealtime().catch((e) => {
-    log('desktop realtime failed:', e.message);
-    return [];
-  });
-  mergeRealtime(items, realtime);
+  let method = boards ? 'public_visitor_session' : '';
+  if (!items.length) {
+    /* 访客接口失败时才用桌面实时榜兜底，避免主榜词条混进「实时上升」 */
+    const realtime = await fetchDesktopRealtime().catch((e) => {
+      log('desktop realtime failed:', e.message);
+      return [];
+    });
+    mergeRealtime(items, realtime);
+    if (realtime.length) method = 'desktop_ajax_fallback';
+  }
   if (!items.length) throw new Error('实时上升热点为空');
-  const entItems = boards ? buildEntItems(boards.ent) : [];
+  let entGroup = boards ? boards.ent : [];
+  if (jar) {
+    try {
+      const full = await fetchEntFull(jar);
+      if (full.length) entGroup = full;
+    } catch (e) {
+      log('full ent board failed:', e.message);
+    }
+  }
+  const entItems = entGroup.length ? buildEntItems(entGroup) : [];
 
   const payload = {
     meta: {
       checked_at: new Date().toISOString(),
       source: '微博实时热搜 · 实时上升热点',
       source_url: SOURCE_URL,
-      method: boards ? 'public_visitor_session+desktop_ajax' : 'desktop_ajax',
+      method: method || 'desktop_ajax',
       status: 'ok',
       total: items.length,
       note: '接口只给出「热度」字段，未单独给出阅读量与讨论量；页面不补数。'
@@ -269,7 +304,7 @@ async function main() {
       meta: {
         checked_at: payload.meta.checked_at,
         source: '微博文娱热搜',
-        source_url: 'https://s.weibo.com/top/summary?cate=entertainment',
+        source_url: 'https://m.weibo.cn/p/index?containerid=106003type%3D25%26t%3D3%26filter_type%3Dfun',
         method: 'public_visitor_session',
         status: 'ok',
         total: entItems.length,
