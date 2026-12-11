@@ -9407,14 +9407,20 @@
           });
         }
 
-        /* 文娱榜只作为来源标注：只有同时出现在主榜或实时上升才算命中 */
-        var entWords = {};
+        /* 文娱榜：完整 50 条，命中即展示 */
         if (weiboEnt && Array.isArray(weiboEnt.items) && hotFresh(weiboEnt.meta)) {
           var et = weiboEnt.meta && weiboEnt.meta.checked_at ? new Date(weiboEnt.meta.checked_at).getTime() : 0;
           if (et > weiboLatest) weiboLatest = et;
           weiboEnt.items.forEach(function (row) {
             if (!row || !row.word || !hotKeywordHit(row.word, keywords)) return;
-            entWords[String(row.word)] = true;
+            addWeiboRow({
+              platform: '微博',
+              board: '文娱榜',
+              rank: Number(row.rank) || 0,
+              word: String(row.word),
+              hot: Number(row.heat) || 0,
+              url: /^https?:\/\//i.test(String(row.scheme || '')) ? row.scheme : hotsearchWordUrl(row.word)
+            });
           });
         }
 
@@ -9435,9 +9441,6 @@
           return (a.rank || 999) - (b.rank || 999);
         });
         weiboRows = weiboOrder;
-        weiboRows.forEach(function (row) {
-          if (entWords[row.word] && row.boardList.indexOf('文娱榜') < 0) row.boardList.push('文娱榜');
-        });
 
         if (douyin) {
           var douyinBoards = Array.isArray(douyin.boards) && douyin.boards.length
@@ -9505,7 +9508,8 @@
     });
   }
 
-  /* ---------- 反黑：Supabase 公开列表 + 管理员通道 ---------- */
+  /* ---------- 反黑：Supabase 公开列表 + 管理员通道 ---------- */
+
   var ANTI_CONFIG = {
     url: String(window.SUPABASE_URL || '').trim().replace(/\/+$/, ''),
     key: String(window.SUPABASE_ANON_KEY || '').trim()
