@@ -4121,7 +4121,6 @@
   }
   .card-bg-tools .card-bg-btn:hover { background: rgba(34, 36, 39, .08); color: #5d6064; }
   .card-bg-tools .card-bg-btn svg { display: block; width: 14px; height: 14px; }
-  .card-bg-tools .card-bg-btn.is-clear { font-size: 13px; line-height: 1; }
   .local-bg-cover {
     height: 140px; margin: 0 0 10px; border-radius: 12px;
     background: #10141c center / cover no-repeat;
@@ -4140,7 +4139,6 @@
   }
   body.theme-b .goal-bg-btn:hover { background: rgba(34, 36, 39, .08); color: #5d6064; }
   body.theme-b .goal-bg-btn svg { display: block; width: 15px; height: 15px; }
-  body.theme-b .goal-bg-btn.is-clear { font-size: 14px; line-height: 1; }
   body.theme-b .goal-card.has-local-bg { position: relative; overflow: hidden; border-color: rgba(255, 255, 255, .16); background: #0a0d14; color: #eef1f8; }
   body.theme-b .goal-card.has-local-bg::before {
     content: ""; position: absolute; left: 0; right: 0; top: 0; height: 320px;
@@ -7041,7 +7039,8 @@
   }
   /* ---------- 卡片背景图：用户本地选择，不上传、只存本机 ---------- */
   var GOAL_BG_KEY = 'manyue.goal.bg.v1';
-  var SILVER_HEART_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.1C7.2 16.3 4 13.5 4 9.8 4 7.1 6.1 5 8.7 5c1.4 0 2.7.6 3.3 1.7C12.6 5.6 13.9 5 15.3 5 17.9 5 20 7.1 20 9.8c0 3.7-3.2 6.5-8 10.3z" fill="#c9ced6" stroke="#8d949c" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.9 6.6c-1.2 0-2.2 1-2.2 2.2 0 .5.1.9.3 1.3" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  var SILVER_HEART_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.1C7.2 16.3 4 13.5 4 9.8 4 7.1 6.1 5 8.7 5c1.4 0 2.7.6 3.3 1.7C12.6 5.6 13.9 5 15.3 5 17.9 5 20 7.1 20 9.8c0 3.7-3.2 6.5-8 10.3z" fill="none" stroke="#9aa1a9" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  var SILVER_HEART_FILLED_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.1C7.2 16.3 4 13.5 4 9.8 4 7.1 6.1 5 8.7 5c1.4 0 2.7.6 3.3 1.7C12.6 5.6 13.9 5 15.3 5 17.9 5 20 7.1 20 9.8c0 3.7-3.2 6.5-8 10.3z" fill="#cfd4da" stroke="#8d949c" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.9 6.6c-1.2 0-2.2 1-2.2 2.2 0 .5.1.9.3 1.3" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.3" stroke-linecap="round"/></svg>';
   var GOAL_BG_ICON = SILVER_HEART_ICON;
   function goalBgMap() {
     try {
@@ -7226,7 +7225,7 @@
     clear.setAttribute('data-card-bg-clear', '');
     clear.title = '移除背景照片';
     clear.setAttribute('aria-label', '移除背景照片');
-    clear.textContent = '×';
+    clear.innerHTML = SILVER_HEART_FILLED_ICON;
     clear.hidden = true;
     tools.appendChild(pick);
     tools.appendChild(clear);
@@ -7426,7 +7425,7 @@
         '<div class="goal-top"><h4 class="goal-name">' + esc(goal.name) + '</h4>' +
         '<span class="goal-top-tools">' +
         '<button type="button" class="goal-bg-btn" data-goal-bg="' + esc(goal.id) + '" title="设置背景图（只存在本机）" aria-label="设置背景图（只存在本机）">' + GOAL_BG_ICON + '</button>' +
-        '<button type="button" class="goal-bg-btn is-clear" data-goal-bg-clear="' + esc(goal.id) + '" title="移除背景图" aria-label="移除背景图" hidden>×</button>' +
+        '<button type="button" class="goal-bg-btn is-clear" data-goal-bg-clear="' + esc(goal.id) + '" title="移除背景图" aria-label="移除背景图" hidden>' + SILVER_HEART_FILLED_ICON + '</button>' +
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</span></div>' +
         selector +
         materialHtml +
