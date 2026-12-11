@@ -4,7 +4,7 @@
  * 单个来源失败不影响其他来源，最后交给工作流一次性提交。
  *
  * 调度：cron-keeper 每 5 分钟派发本工作流一次。
- * 频率：热度 5 分钟、微博套件/反黑 30 分钟、抖音话题 1 小时、
+ * 频率：热度 5 分钟、热搜/实时上升 10 分钟、微博套件/反黑 30 分钟、抖音话题 1 小时、
  *       正片热度跟随播出窗口、歌曲每日、每日记录每日 00:00（北京时间）。
  *
  * 用法：
@@ -56,6 +56,7 @@ function run(name, script, args = [], timeoutSec = 180) {
 
 // 微博套件同时刷新 hotsearch/rising/douyin/爱奇艺/芒果/榜单/猫眼/第三方，必须一起跑，保证同一时刻快照。
 const suiteDue = FORCE || ageMin('weibo.json', ['meta.checked_at']) > 25;
+const hotDue = FORCE || ageMin('hotsearch.json', ['meta.checked_at']) > 9;
 const topicDue = FORCE || ageMin('topic-plays.json', ['meta.last_ok_at', 'meta.updated_at']) > 50;
 const musicDue = FORCE || (hour >= 20 && ageMin('music-platforms.json', ['meta.updated_at']) > 23 * 60);
 const dailyDue = FORCE || (hour >= 16 && ageMin('daily-record.json', ['updatedAt']) > 23 * 60);
@@ -67,10 +68,14 @@ console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' topic=' + 
 run('heat', 'scripts/iqiyi-heat.mjs', [], 120);
 run('broadcast', 'scripts/broadcast-heat.mjs', [], 120);
 
-if (suiteDue) {
-  run('weibo', 'scripts/weibo-snapshot.mjs', [], 240);
+// 热搜/实时上升独立于微博套件，10 分钟内没有更新就刷新，保证榜单时效。
+if (hotDue) {
   run('hotsearch', 'scripts/hotsearch-snapshot.mjs', [], 120);
   run('rising', 'scripts/rising-hot-snapshot.mjs', [], 120);
+}
+
+if (suiteDue) {
+  run('weibo', 'scripts/weibo-snapshot.mjs', [], 240);
   run('douyin', 'scripts/douyin-hot-snapshot.mjs', [], 180);
   run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
   run('mango', 'scripts/mango-metrics.mjs', [], 300);
