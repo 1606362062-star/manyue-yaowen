@@ -31,6 +31,7 @@ const PLATFORM = '芒果TV';
 const SEED_VID = process.env.MANGO_SEED_VID || '24850964';
 const MAX_ITEMS = 6;
 const DANMAKU_TTL = 6 * 60 * 60 * 1000;
+const DANMAKU_ZERO_TTL = 30 * 60 * 1000;
 const DANMAKU_TTL_JITTER = 2 * 60 * 60 * 1000;
 const DANMAKU_REFRESH_PER_RUN = 5;
 const COMMENT_TTL = 25 * 60 * 1000;
@@ -417,7 +418,7 @@ async function collectMetrics(vid, durationSec, prev, notes) {
   };
 
   const knownDuration = Number(durationSec) > 0;
-  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, danmakuTtl(vid));
+  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, item.danmaku === 0 ? DANMAKU_ZERO_TTL : danmakuTtl(vid));
   if (!knownDuration) {
     if (item.danmaku === null) notes.push('时长未知，弹幕暂未统计');
     log(vid, '时长未知，跳过弹幕量');
