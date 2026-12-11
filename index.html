@@ -4128,7 +4128,8 @@
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
   }
   @media (min-width: 720px) { .local-bg-cover { height: 172px; } }
-  .card-bg-tools .card-bg-btn[hidden] { display: none !important; }
+  .card-bg-tools .card-bg-btn[hidden],
+  body.theme-b .goal-bg-btn[hidden] { display: none !important; }
 
   /* ---------- 卡片本地背景图（只存在浏览器本机） ---------- */
   body.theme-b .goal-top-tools { flex: none; display: flex; align-items: center; gap: 4px; }
@@ -7113,6 +7114,8 @@
       }
       var clear = card.querySelector('[data-goal-bg-clear]');
       if (clear) clear.hidden = !url;
+      var pick = card.querySelector('[data-goal-bg]');
+      if (pick) pick.hidden = !!url;
     });
   }
   var goalBgInput = null;
@@ -7254,6 +7257,8 @@
     }
     var clear = tools.querySelector('[data-card-bg-clear]');
     if (clear) clear.hidden = !valid;
+    var pick = tools.querySelector('[data-card-bg-pick]');
+    if (pick) pick.hidden = valid;
   }
   function setupCardBgs(root) {
     var scope = root && root.querySelectorAll ? root : document;
