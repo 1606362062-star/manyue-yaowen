@@ -7,6 +7,7 @@
  *   - 芒果TV动态：评论 / 点赞 / 转发（mgccmt 公开接口）
  *   - 芒果TV视频：评论（comment getCount，按 cid 统计）/ 弹幕（rdbarrage 分窗口累加）
  *   - 爱奇艺节目：热度（节目页公开文本）
+ *   - 爱奇艺单条：评论 / 弹幕（按 episode_key 读 iqiyi-metrics.json 的按期数据）
  *   - 抖音话题：播放量（challenge detail 公开接口）
  *
  * 约束：
@@ -42,6 +43,8 @@ const METRICS = {
   'mango.dynamic.shares': { label: '转发', unit: '次' },
   'mango.video.comments': { label: '评论', unit: '条' },
   'mango.video.danmaku': { label: '弹幕', unit: '条' },
+  'iqiyi.video.comments': { label: '评论', unit: '条' },
+  'iqiyi.video.danmaku': { label: '弹幕', unit: '条' },
   'iqiyi.album.heat': { label: '热度', unit: '' },
   'douyin.topic.plays': { label: '播放', unit: '次' }
 };
@@ -182,6 +185,31 @@ async function fetchIqiyiHeat(albumUrl) {
   return Math.round(n * scale);
 }
 
+let iqiyiEpisodeCache = null;
+function iqiyiEpisodes() {
+  if (iqiyiEpisodeCache) return iqiyiEpisodeCache;
+  try {
+    const data = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'iqiyi-metrics.json'), 'utf8'));
+    iqiyiEpisodeCache = data && data.items && typeof data.items === 'object' ? data.items : {};
+  } catch (e) {
+    iqiyiEpisodeCache = {};
+  }
+  return iqiyiEpisodeCache;
+}
+
+function findIqiyiEpisode(tvId) {
+  const id = String(tvId || '');
+  if (!id) return null;
+  const items = iqiyiEpisodes();
+  for (const key of Object.keys(items)) {
+    const eps = items[key] && items[key].episodes;
+    if (!Array.isArray(eps)) continue;
+    const found = eps.find((ep) => ep && String(ep.tvId || ep.key || '') === id);
+    if (found) return found;
+  }
+  return null;
+}
+
 async function fetchDouyinPlays(topicId) {
   const api = 'https://www.douyin.com/aweme/v1/web/challenge/detail/?ch_id=' + encodeURIComponent(topicId) + '&aid=6383&device_platform=webapp';
   const data = await request(api, {
@@ -210,6 +238,19 @@ async function collectValues(kind, info, wanted) {
       if (!(duration > 0)) throw new Error('时长未知，弹幕暂未统计');
       values['mango.video.danmaku'] = await fetchMangoDanmaku(info.cid, info.vid, duration);
     }
+  } else if (kind === 'iqiyi.episode') {
+    const ep = findIqiyiEpisode(info.tvId);
+    if (!ep) throw new Error('这一期的爱奇艺数据还没采集到');
+    if (wanted.has('iqiyi.video.comments')) {
+      const n = toNumber(ep.comments);
+      if (n === null) throw new Error('这期评论数还没采到');
+      values['iqiyi.video.comments'] = n;
+    }
+    if (wanted.has('iqiyi.video.danmaku')) {
+      const n = toNumber(ep.danmaku);
+      if (n === null) throw new Error('这期弹幕数还没采到');
+      values['iqiyi.video.danmaku'] = n;
+    }
   } else if (kind === 'iqiyi.album') {
     values['iqiyi.album.heat'] = await fetchIqiyiHeat(info.albumUrl);
   } else if (kind === 'douyin.topic') {
@@ -231,16 +272,19 @@ async function loadTasks() {
   const { url, key } = readConfig();
   const headers = { apikey: key, Authorization: 'Bearer ' + key };
   const base = url + '/rest/v1/goal_tasks?active=eq.true&order=sort_order.asc&select=id,title,url,goal_id';
-  try {
-    const data = await request(base + ',progress_metrics', { headers });
-    if (!Array.isArray(data)) throw new Error('goal_tasks response invalid');
-    return data;
-  } catch (e) {
-    log('progress_metrics 字段暂不可用（' + (e && e.message ? e.message : 'error') + '），先按无进度任务运行');
-    const data = await request(base, { headers });
-    if (!Array.isArray(data)) throw new Error('goal_tasks response invalid');
-    return data;
+  const tries = [',progress_metrics,episode_key', ',progress_metrics', ''];
+  let lastError = null;
+  for (const extra of tries) {
+    try {
+      const data = await request(base + extra, { headers });
+      if (!Array.isArray(data)) throw new Error('goal_tasks response invalid');
+      return data;
+    } catch (e) {
+      lastError = e;
+      log('goal_tasks 字段降级（' + (e && e.message ? e.message : 'error') + '）');
+    }
   }
+  throw lastError || new Error('goal_tasks request failed');
 }
 
 async function main() {
@@ -259,7 +303,10 @@ async function main() {
     const metrics = parseProgress(row && row.progress_metrics);
     if (!metrics.length) continue;
     const id = String(row.id || '');
-    const info = detect(row.url);
+    let info = detect(row.url);
+    if (row.episode_key && (!info || info.kind === 'iqiyi.album')) {
+      info = { kind: 'iqiyi.episode', tvId: String(row.episode_key) };
+    }
     if (!id || !info) {
       log('跳过无法识别的任务：' + String(row.title || ''));
       continue;
