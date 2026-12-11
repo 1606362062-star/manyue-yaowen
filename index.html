@@ -4106,7 +4106,7 @@
             </li>
             <li class="letter" data-letter="douyin" data-platform="douyin">
               <div class="letter-main">
-                <span class="letter-source"><span class="letter-platform platform-douyin">抖音</span><b class="letter-name">刘耀文</b></span><span class="letter-time">检测中</span>
+                <span class="letter-source"><span class="letter-platform platform-douyin">抖音</span><b class="letter-name">刘耀文作品更新</b></span><span class="letter-time">检测中</span>
                 <p class="letter-text">读取中…</p>
               </div>
               <div class="letter-actions">
@@ -6935,6 +6935,19 @@
     if (day === todayKey) return '今天 ' + m[4] + ':' + m[5];
     return m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5];
   }
+  function fmtLetterStamp(value) {
+    var s = String(value || '');
+    if (!s) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    // 已经是北京时间墙钟（无时区后缀）就直接用，避免被浏览器时区再转一次
+    if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(s) && !/[zZ]|[+-]\d{2}:?\d{2}$/.test(s)) {
+      return s.slice(5, 16).replace('T', ' ');
+    }
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+    var b = new Date(d.getTime() + 8 * 3600 * 1000);
+    return pad(b.getUTCMonth() + 1) + '-' + pad(b.getUTCDate()) + ' ' + pad(b.getUTCHours()) + ':' + pad(b.getUTCMinutes());
+  }
   function shortText(value, max) {
     var s = String(value || '').replace(/\s+/g, ' ').trim();
     if (!s) return '发微博了';
@@ -6971,7 +6984,7 @@
       candidates.push({
         id: 'douyin',
         platform: 'douyin',
-        name: '刘耀文',
+        name: '刘耀文作品更新',
         time: liveDouyin.update.detected_at_bj || liveDouyin.update.detected_at || '',
         text: '更新了（作品 ' + liveDouyin.profile.aweme_count + '）'
       });
@@ -7778,7 +7791,7 @@
     var stampMs = stamp ? Date.parse(stamp) : NaN;
     var overdue = isFinite(stampMs) && Date.now() - stampMs > 45 * 60 * 1000;
     var note = '每 30 分钟同步';
-    if (stamp) note = fmtUpdated(stamp) + (overdue ? ' · 数据延迟（超过 45 分钟未同步）' : ' · 每 30 分钟同步');
+    if (stamp) note = fmtLetterStamp(stamp) + (overdue ? ' · 数据延迟（超过 45 分钟未同步）' : ' · 每 30 分钟同步');
     letterLiveNote.textContent = note;
     letterLiveNote.classList.toggle('is-stale', overdue);
   }
@@ -7796,7 +7809,7 @@
       var stamp = hasNew
         ? ((data.update.detected_at_bj || data.update.detected_at) || '')
         : ((data.meta && (data.meta.checked_at_bj || data.meta.checked_at)) || '');
-      if (timeEl) timeEl.textContent = fmtPostTime(stamp);
+      if (timeEl) timeEl.textContent = stamp ? ((hasNew ? '' : '已同步 ') + fmtPostTime(stamp)) : '同步中';
       if (textEl) {
         textEl.textContent = hasNew ? ('更新了（作品 ' + count + '）') : '';
         textEl.hidden = !hasNew;
