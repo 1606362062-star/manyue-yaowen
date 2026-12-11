@@ -11473,6 +11473,21 @@
       flowerLoadFailed = true;
     });
   }
+  /* ---------- 访问统计：每次页面加载上报一次（PV），同一浏览器哈希去重（近似 UV） ---------- */
+  function siteVisitBeacon() {
+    if (!antiConfigured() || !window.fetch) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname)) return;
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+    fetch(ANTI_CONFIG.url + '/rest/v1/rpc/site_visit', {
+      method: 'POST',
+      cache: 'no-store',
+      keepalive: true,
+      headers: { apikey: ANTI_CONFIG.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_client: flowerClient(), p_path: String(location.pathname || '/').slice(0, 120) })
+    }).catch(function () {});
+  }
+
   document.addEventListener('manyue:task-checkin', function (event) {
     var detail = event && event.detail || {};
     var key = String(detail.key || '');
@@ -12285,6 +12300,7 @@
   }
   initGoalAdmin();
   loadGoalFlowerCounts();
+  siteVisitBeacon();
 
   snapshotTasks();
   renderRecords();
