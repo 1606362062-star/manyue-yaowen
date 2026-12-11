@@ -2,8 +2,8 @@
 /**
  * 微博「实时上升热点」+「文娱热搜」快照。
  *
- * 只读 m.weibo.cn 的公开热搜接口（匿名访客身份），一次请求取实时热搜卡片里的
- * 「实时上升热点」「文娱热搜」两个分组，分别输出 rising-hot.json、weibo-ent.json。
+ * 只读 m.weibo.cn 的公开热搜接口（匿名访客身份）：实时上升取展开后的完整 100 条，
+ * 文娱榜取完整 50 条，分别输出 rising-hot.json、weibo-ent.json。
  *
  * 不登录、不付费、不绕风控；抓不到就保留旧文件，绝不补数。
  *
@@ -157,7 +157,7 @@ function buildItems(group) {
       heat_text: heat === null ? (typeof raw === 'string' && raw ? raw : null) : formatHeat(heat),
       scheme: row.scheme || ''
     });
-    if (items.length >= 60) break;
+    if (items.length >= 100) break;
   }
   return items;
 }
@@ -191,7 +191,7 @@ function mergeRealtime(items, extra) {
       heat_text: row.heat === null ? null : formatHeat(row.heat),
       scheme: ''
     });
-    if (items.length >= 60) break;
+    if (items.length >= 100) break;
   }
   return items;
 }
@@ -236,6 +236,27 @@ async function fetchEntFull(jar) {
   return card.card_group.filter((row) => row && row.desc);
 }
 
+/* 完整「实时上升热点」（100 条）：访客身份下 filter_type=realtimespot 的展开页 */
+async function fetchRisingFull(jar) {
+  const url = 'https://m.weibo.cn/api/container/getIndex?containerid=' +
+    encodeURIComponent('106003_-_type:25_-_filter_type:realtimespot');
+  const res = await fetch(url, {
+    headers: {
+      'user-agent': UA,
+      referer: 'https://m.weibo.cn/',
+      'x-requested-with': 'XMLHttpRequest',
+      cookie: cookieHeader(jar)
+    }
+  });
+  if (res.status !== 200) throw new Error('HTTP ' + res.status);
+  const json = await res.json();
+  const cards = (json && json.data && json.data.cards) || [];
+  const card = cards.find((c) => c && Array.isArray(c.card_group) &&
+    /实时上升/.test(String(c.title || '')));
+  if (!card) throw new Error('实时上升完整列表分组缺失');
+  return card.card_group.filter((row) => row && row.desc);
+}
+
 async function main() {
   let jar = null;
   try {
@@ -251,7 +272,16 @@ async function main() {
       log('visitor boards failed:', e.message);
     }
   }
-  const items = boards ? buildItems(boards.rising) : [];
+  let riseGroup = boards ? boards.rising : [];
+  if (jar) {
+    try {
+      const full = await fetchRisingFull(jar);
+      if (full.length > riseGroup.length) riseGroup = full;
+    } catch (e) {
+      log('full rising failed:', e.message);
+    }
+  }
+  const items = riseGroup.length ? buildItems(riseGroup) : [];
   let method = boards ? 'public_visitor_session' : '';
   if (!items.length) {
     /* 访客接口失败时才用桌面实时榜兜底，避免主榜词条混进「实时上升」 */
