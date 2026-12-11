@@ -9102,9 +9102,10 @@
   }
 
   function hotsearchClock(value) {
-    var d = new Date(value);
-    if (isNaN(d.getTime())) return '';
-    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+    var t = Date.parse(value);
+    if (!isFinite(t)) return '';
+    var d = new Date(t + 8 * 3600 * 1000);
+    return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
   }
 
   function hotsearchWordUrl(word) {
@@ -9229,8 +9230,14 @@
     var checked = meta.checked ? new Date(meta.checked).getTime() : 0;
     var stale = checked > 0 && Date.now() - checked > 45 * 60 * 1000;
     if (tag) {
-      tag.className = stale ? 'tag tag-est' : 'tag';
-      tag.textContent = stale ? '数据延迟' : ('命中 ' + items.length + ' 条');
+      if (stale) {
+        tag.className = 'tag tag-est';
+        tag.textContent = '数据延迟';
+        tag.style.display = '';
+      } else {
+        tag.textContent = '';
+        tag.style.display = 'none';
+      }
     }
     if (time) {
       time.textContent = checked ? ('更新于 ' + hotsearchClock(meta.checked)) : '更新时间 —';
