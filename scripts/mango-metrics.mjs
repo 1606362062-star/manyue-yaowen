@@ -9,8 +9,8 @@
  *   - 评论量：节目视频页服务端渲染的 commentCount（公开页面展示值）
  *
  * 频率约束（与爱奇艺脚本一致，避免打扰对方）：
- *   - 弹幕：上线 36 小时内的新内容 45 分钟刷新一次，其余同一视频 6 小时内最多统计一次；
- *   - 评论：同一视频 25 分钟内最多读取一次，访问受限后 6 小时内不重试；
+ *   - 弹幕：上线 36 小时内的新内容 20 分钟刷新一次，其余同一视频 6 小时内最多统计一次；
+ *   - 评论：同一视频 10 分钟内最多读取一次，访问受限后 6 小时内不重试；
  *   - 弹幕窗口请求并发 3，逐个之间留间隔；任一窗口重试仍失败则保留上一次真实值，
  *     不估算、不补数。
  *
@@ -31,12 +31,12 @@ const PLATFORM = '芒果TV';
 const SEED_VID = process.env.MANGO_SEED_VID || '24850964';
 const MAX_ITEMS = 6;
 const DANMAKU_TTL = 6 * 60 * 60 * 1000;
-const DANMAKU_TTL_FRESH = 45 * 60 * 1000;
+const DANMAKU_TTL_FRESH = 20 * 60 * 1000;
 const DANMAKU_FRESH_DAYS = 36 * 60 * 60 * 1000;
 const DANMAKU_ZERO_TTL = 30 * 60 * 1000;
 const DANMAKU_TTL_JITTER = 2 * 60 * 60 * 1000;
 const DANMAKU_REFRESH_PER_RUN = 5;
-const COMMENT_TTL = 25 * 60 * 1000;
+const COMMENT_TTL = 10 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const WINDOW_MS = 60 * 1000;
 const MAX_WINDOWS = 300;

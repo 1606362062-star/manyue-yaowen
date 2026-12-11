@@ -4,7 +4,7 @@
  * 单个来源失败不影响其他来源，最后交给工作流一次性提交。
  *
  * 调度：cron-keeper 每 5 分钟派发本工作流一次。
- * 频率：热度 5 分钟、热搜/实时上升 10 分钟、微博套件/反黑/抖音主页 30 分钟、抖音话题 1 小时、
+ * 频率：热度 5 分钟、热搜/实时上升 10 分钟、芒果弹幕/评论 10 分钟、微博套件/反黑/抖音主页 30 分钟、抖音话题 1 小时、
  *       正片热度跟随播出窗口、歌曲每日、每日记录每日 00:00（北京时间）。
  *
  * 用法：
@@ -63,8 +63,9 @@ const musicDue = FORCE || (hour >= 20 && ageMin('music-platforms.json', ['meta.u
 const dailyDue = FORCE || (hour >= 16 && ageMin('daily-record.json', ['updatedAt']) > 23 * 60);
 const maoyanVarietyDue = FORCE || ageMin('maoyan-variety.json', ['meta.checked_at']) > 6 * 60;
 const taskProgressDue = FORCE || ageMin('task-progress.json', ['updatedAt']) > 14;
+const mangoDue = FORCE || ageMin('mango-metrics.json', ['updatedAt']) > 9;
 
-console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' profile=' + profileDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue + ' taskProgress=' + taskProgressDue);
+console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' mango=' + mangoDue + ' profile=' + profileDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue + ' taskProgress=' + taskProgressDue);
 
 // 每次都跑：热度（脚本内部 8 分钟去重）、正片热度（脚本自身识别播出窗口）。
 run('heat', 'scripts/iqiyi-heat.mjs', [], 120);
@@ -83,7 +84,6 @@ if (suiteDue) {
   run('weibo', 'scripts/weibo-snapshot.mjs', [], 240);
   run('douyin', 'scripts/douyin-hot-snapshot.mjs', [], 180);
   run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
-  run('mango', 'scripts/mango-metrics.mjs', [], 300);
   run('iqiyi-rank', 'scripts/iqiyi-rank.mjs', [], 180);
   run('maoyan', 'scripts/maoyan-heat.mjs', [], 240);
   run('third-party', 'scripts/third-party.mjs', [], 120);
@@ -91,6 +91,8 @@ if (suiteDue) {
 }
 
 if (maoyanVarietyDue) run('maoyan-variety', 'scripts/maoyan-variety-snapshot.mjs', [], 180);
+// 芒果弹幕/评论：约 10 分钟一轮；新上线 36 小时内弹幕按 20 分钟重算，其余仍按 6 小时。
+if (mangoDue) run('mango', 'scripts/mango-metrics.mjs', [], 300);
 run('selected-hot', 'scripts/selected-hotsearch.mjs', [], 60);
 if (topicDue) run('topic-plays', 'scripts/topic-plays-snapshot.mjs', [], 240);
 if (taskProgressDue) run('task-progress', 'scripts/task-metrics.mjs', [], 420);
