@@ -5434,7 +5434,7 @@
         if (seen[key]) return;
         seen[key] = 1;
         if (!goalTaskChecked(map[key], task.resetStart, task.resetEnd)) {
-          out.push({ label: String(task.label), group: group, kind: 'goal', goalId: goal.id, key: key, bold: !!task.bold, red: !!task.red });
+          out.push({ label: String(task.label), group: group, kind: 'goal', goalId: goal.id, key: key, bold: !!task.bold, red: !!task.red, sort: Number(task.sort_order) || 0 });
         }
       });
       goalDbForGoal(goal.id).forEach(function (row) {
@@ -5443,7 +5443,7 @@
         if (seen[key]) return;
         seen[key] = 1;
         if (!goalTaskChecked(map[key], row.reset_start, row.reset_end)) {
-          out.push({ label: String(row.title), group: group, kind: 'goal', goalId: goal.id, key: key, bold: row.is_bold === true, red: row.is_red === true });
+          out.push({ label: String(row.title), group: group, kind: 'goal', goalId: goal.id, key: key, bold: row.is_bold === true, red: row.is_red === true, sort: Number(row.sort_order) || 0 });
         }
       });
     });
@@ -5464,9 +5464,12 @@
         kind: 'routine',
         key: key,
         bold: nameEl.classList.contains('is-bold'),
-        red: nameEl.classList.contains('is-red')
+        red: nameEl.classList.contains('is-red'),
+        sort: routineWeight(item)
       });
     });
+    out.forEach(function (task, index) { task.seq = index; });
+    out.sort(function (a, b) { return (a.sort - b.sort) || (a.seq - b.seq); });
     return out;
   }
   function unfinishedCap() {
