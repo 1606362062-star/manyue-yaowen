@@ -122,11 +122,8 @@ function buildValues(key, files, date) {
     weibo: bestWeibo(hot, program.weibo)
   };
 
-  const my = maoyan && maoyan.programs ? maoyan.programs[key] : null;
-  if (my && my.listed) {
-    base.maoyan_heat = num(my.heat);
-    base.maoyan_rank = num(my.rank);
-  }
+  // 猫眼热度只从详情接口的 heatTrends 回填（见 main），且只写日期结束后的最终值；
+  // 榜单里的 barValue 是另一个排序指标，不能当作热度记录。
 
   if (key === 'ys2') {
     const item = iqiyi && iqiyi.items ? iqiyi.items.ys2 : null;
@@ -244,6 +241,21 @@ function main() {
       rows[idx] = { ...rows[idx], recorded_at: now.toISOString(), values: mergeValues(rows[idx].values, values) };
     } else {
       rows.push({ date, recorded_at: now.toISOString(), values });
+    }
+    // 猫眼热度：按详情接口的 heatTrends 回填，只写已经结束的日期（最终值）。
+    const my = files.maoyan && files.maoyan.programs ? files.maoyan.programs[key] : null;
+    const heatHistory = my && Array.isArray(my.history) ? my.history : [];
+    for (const h of heatHistory) {
+      const hd = String(h && h.date || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(hd) || hd >= date) continue;
+      const hv = num(h.heat);
+      if (hv === null) continue;
+      const j = rows.findIndex((r) => r && r.date === hd);
+      if (j >= 0) {
+        rows[j] = { ...rows[j], values: mergeValues(rows[j].values, { maoyan_heat: hv }) };
+      } else {
+        rows.push({ date: hd, recorded_at: now.toISOString(), values: { maoyan_heat: hv }, episode: '' });
+      }
     }
     const manualRows = manual && manual.programs && manual.programs[key] ? manual.programs[key] : {};
     for (const [day, valuesObj] of Object.entries(manualRows)) {
