@@ -3910,15 +3910,18 @@
   .xh-status { flex: none; max-width: 46%; padding: 1px 7px; border: 1px solid rgba(198, 200, 204, .7); border-radius: 999px; background: rgba(255, 255, 255, .6); color: #6f7277; font-size: 8.5px; line-height: 1.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .xh-status.is-stale { color: #8b6262; border-color: rgba(180, 130, 130, .45); }
 
-  .xh-now { padding: 1px 0 10px; border-bottom: 1px solid rgba(198, 200, 204, .5); }
+  .xh-now { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 12px; padding: 1px 0 10px; border-bottom: 1px solid rgba(198, 200, 204, .5); }
+  .xh-now-main { min-width: 0; }
   .xh-now-label { display: block; color: #8b8e93; font-size: 10px; letter-spacing: .08em; line-height: 1.5; }
   .xh-now-value { margin-top: 1px; color: #24262a; font-size: 32px; font-weight: 300; line-height: 1.08; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
   .xh-now-value.is-empty { color: #b9bcc1; }
+  .xh-now-goal { text-align: right; }
+  .xh-now-goal .xh-now-value { text-align: right; }
   .xh-now-delta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 3px; color: #6f7277; font-size: 10.5px; line-height: 1.5; }
   .xh-now-delta b { color: #3c3f43; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .xh-now-delta b.is-up { color: #4d6b52; }
   .xh-now-delta b.is-down { color: #8b6262; }
-  .xh-now-delta .xh-captured { margin-left: auto; color: #9a9da2; font-size: 9px; white-space: nowrap; }
+  .xh-now .xh-captured { display: block; margin-top: 3px; color: #9a9da2; font-size: 9px; white-space: nowrap; text-align: right; }
   .xh-mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 10px; }
   .xh-mini-item { min-width: 0; padding: 0 8px; border-left: 1px solid rgba(198, 200, 204, .5); }
   .xh-mini-item:first-child { padding-left: 0; border-left: 0; }
@@ -5759,6 +5762,7 @@
   var XH_COLOR_SELECTED = '#2f6fed';
   var XH_COLOR_PREV = '#d98a2b';
   var xhState = { selected: '', grid: true, compare: false };
+  var XH_SEASON_GOAL = 9000;
   var teamBuildCache = null;
 
   function xhNum(value) {
@@ -6120,10 +6124,14 @@
         '<div class="xh-card-head"><div><h3>宇宙闪烁请注意2 · 热度看板</h3>' +
           '<p class="xh-card-sub">爱奇艺站内公开热度 · 按实际采样呈现</p></div>' +
           '<span class="xh-status' + (stale ? ' is-stale' : '') + '"' + (stale ? ' title="最近一次成功采样已超过 40 分钟未更新，可能采集延迟"' : '') + '>' + esc(statusText) + '</span></div>' +
-        '<div class="xh-now"><span class="xh-now-label">' + (selected === today ? '当前热度' : '所选日最新') + '</span>' +
-          '<div class="xh-now-value' + (stats.current === null ? ' is-empty' : '') + '">' + currentText + '</div>' +
-          '<div class="xh-now-delta"><span>较前一日同期 <b class="' + delta.cls + '">' + delta.text + '</b></span>' +
-            '<span class="xh-captured">' + esc(stats.latest ? heatClock(stats.latest.t, true) : '—') + '</span></div></div>' +
+        '<div class="xh-now">' +
+          '<div class="xh-now-main"><span class="xh-now-label">' + (selected === today ? '当前热度' : '所选日最新') + '</span>' +
+            '<div class="xh-now-value' + (stats.current === null ? ' is-empty' : '') + '">' + currentText + '</div>' +
+            '<div class="xh-now-delta"><span>较前一日同期 <b class="' + delta.cls + '">' + delta.text + '</b></span></div></div>' +
+          '<div class="xh-now-goal"><span class="xh-now-label">本季目标热度</span>' +
+            '<div class="xh-now-value">' + xhNum(XH_SEASON_GOAL) + '</div>' +
+            '<span class="xh-captured">' + esc(stats.latest ? heatClock(stats.latest.t, true) : '—') + '</span></div>' +
+        '</div>' +
         '<div class="xh-mini">' +
           '<div class="xh-mini-item"><span class="xh-mini-label">' + esc(xhDayShort(xhDayAdd(selected, -1))) + ' 峰值</span><span class="xh-mini-value' + (stats.prevPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.prevPeak) + '</span></div>' +
           '<div class="xh-mini-item"><span class="xh-mini-label">' + esc(xhDayShort(selected)) + ' 峰值</span><span class="xh-mini-value' + (stats.selectedPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.selectedPeak) + '</span></div>' +
