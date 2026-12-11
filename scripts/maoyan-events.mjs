@@ -1,0 +1,298 @@
+#!/usr/bin/env node
+/**
+ * 猫眼专业版「营销事件」快照。
+ *
+ * 来源：声生不息·天涯共此时 的公开营销事件页
+ *   https://piaofang.maoyan.com/i/tv/1607387/event?barTheme=401D1D
+ *
+ * 页面按日期倒序列出全部营销话题（每期约 125 个事件），标题含「刘耀文」的
+ * 话题最多。这里用无头 Chrome 打开公开页面，随页面滚动捕获同源接口
+ * /i/api/movie/getEventList 的返回（页面自身已完成签名/风控），
+ * 只取标题含「刘耀文」的事件，按页面顺序保留前五条。
+ *
+ * 不登录、不绕风控；抓不到就保留旧文件，绝不补数。
+ *
+ * 用法：
+ *   node scripts/maoyan-events.mjs --dry-run --verbose
+ *   node scripts/maoyan-events.mjs
+ */
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const OUT = path.resolve(ROOT, 'maoyan-events.json');
+const EVENT_URL = 'https://piaofang.maoyan.com/i/tv/1607387/event?barTheme=401D1D';
+const KEYWORD = '刘耀文';
+const LIMIT = 5;
+const args = new Set(process.argv.slice(2));
+const DRY = args.has('--dry-run');
+const VERBOSE = args.has('--verbose') || DRY;
+
+const log = (...p) => { if (VERBOSE) console.log(...p); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const CHROME_CANDIDATES = [
+  process.env.CHROME_PATH,
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/opt/google/chrome/chrome',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+].filter(Boolean);
+
+function findChrome() {
+  for (const p of CHROME_CANDIDATES) {
+    try { if (fs.existsSync(p)) return p; } catch {}
+  }
+  return '';
+}
+
+/* ---------------- CDP ---------------- */
+
+async function launchChrome(profileDir) {
+  const bin = findChrome();
+  if (!bin) throw new Error('Chrome/Chromium not found; set CHROME_PATH');
+  const port = 9500 + Math.floor(Math.random() * 400);
+  const child = spawn(bin, [
+    '--headless=new',
+    '--no-sandbox',
+    '--disable-gpu',
+    '--disable-dev-shm-usage',
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-background-networking',
+    '--lang=zh-CN',
+    `--remote-debugging-port=${port}`,
+    `--user-data-dir=${profileDir}`,
+    'about:blank'
+  ], { stdio: 'ignore', detached: false });
+
+  for (let i = 0; i < 80; i += 1) {
+    if (child.exitCode !== null) throw new Error('Chrome exited with code ' + child.exitCode);
+    try {
+      const r = await fetch(`http://127.0.0.1:${port}/json/version`);
+      if (r.ok) return { child, port };
+    } catch {}
+    await sleep(300);
+  }
+  try { child.kill('SIGKILL'); } catch {}
+  throw new Error('Chrome DevTools endpoint not ready');
+}
+
+function cdpConnect(wsUrl) {
+  const ws = new WebSocket(wsUrl);
+  let seq = 0;
+  const pending = new Map();
+  ws.addEventListener('message', (ev) => {
+    let m;
+    try { m = JSON.parse(ev.data); } catch { return; }
+    if (m.id && pending.has(m.id)) {
+      pending.get(m.id)(m);
+      pending.delete(m.id);
+    }
+  });
+  const ready = new Promise((res, rej) => {
+    ws.addEventListener('open', res, { once: true });
+    ws.addEventListener('error', () => rej(new Error('CDP websocket error')), { once: true });
+  });
+  function cmd(method, params = {}) {
+    const id = ++seq;
+    ws.send(JSON.stringify({ id, method, params }));
+    return new Promise((res) => pending.set(id, res));
+  }
+  return { ws, ready, cmd };
+}
+
+async function evaluate(cmd, expression) {
+  const r = await cmd('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+  return r && r.result && r.result.result ? r.result.result.value : undefined;
+}
+
+/* ---------------- 采集 ---------------- */
+
+function parseEventPages(pages) {
+  const items = [];
+  for (const page of pages) {
+    const eventModel = page && page.data && Array.isArray(page.data.eventModel) ? page.data.eventModel : [];
+    for (const day of eventModel) {
+      const date = String(day.showDate || '').replace(/\./g, '-');
+      const groups = Array.isArray(day.eventDataList) ? day.eventDataList : [];
+      for (const group of groups) {
+        const models = Array.isArray(group.eventDataModelList) ? group.eventDataModelList : [];
+        for (const it of models) {
+          const title = String(it.title || '').trim();
+          if (!title) continue;
+          items.push({
+            date,
+            title,
+            platform: String(it.secondTagName || '').trim(),
+            note: Array.isArray(it.topicList) ? it.topicList.map((s) => String(s).trim()).filter(Boolean).join('；') : '',
+            url: String(it.landingUrl || '').trim(),
+            start: Number(it.startTime) || 0
+          });
+        }
+      }
+    }
+  }
+  return items;
+}
+
+async function fetchEvents() {
+  const stamp = `${process.pid}-${Date.now()}`;
+  const profileDir = path.join(os.tmpdir(), `maoyan-events-profile-${stamp}`);
+  fs.mkdirSync(profileDir, { recursive: true });
+
+  let chrome = null;
+  let ws = null;
+  try {
+    chrome = await launchChrome(profileDir);
+    log('chrome ready on port', chrome.port);
+
+    const target = await (await fetch(`http://127.0.0.1:${chrome.port}/json/new?url=about:blank`, { method: 'PUT' })).json();
+    const conn = cdpConnect(target.webSocketDebuggerUrl);
+    ws = conn.ws;
+    await conn.ready;
+    const { cmd } = conn;
+
+    const pages = [];
+    const seenIds = new Set();
+    ws.addEventListener('message', (ev) => {
+      let m;
+      try { m = JSON.parse(ev.data); } catch { return; }
+      if (m.method !== 'Network.responseReceived') return;
+      const res = m.params.response;
+      if (!/\/i\/api\/movie\/getEventList/.test(res.url || '')) return;
+      if (seenIds.has(m.params.requestId)) return;
+      seenIds.add(m.params.requestId);
+      pages.push({ requestId: m.params.requestId, url: res.url, status: res.status });
+    });
+
+    await cmd('Page.enable');
+    await cmd('Runtime.enable');
+    await cmd('Network.enable');
+    await cmd('Emulation.setDeviceMetricsOverride', {
+      width: 390, height: 1200, deviceScaleFactor: 2, mobile: true
+    });
+    await cmd('Page.navigate', { url: EVENT_URL });
+
+    // 等首屏事件接口返回。
+    for (let i = 0; i < 100 && !pages.length; i += 1) await sleep(300);
+    if (!pages.length) throw new Error('event list API not observed (page may have hit risk control)');
+    log('first event page', pages[0].status, pages[0].url);
+
+    // 向下滚动触发分页；页面滚到底后会自然停止。
+    let idle = 0;
+    let lastCount = pages.length;
+    for (let i = 0; i < 14; i += 1) {
+      await evaluate(cmd, `(function(){
+        var nodes = document.querySelectorAll('*');
+        for (var i = 0; i < nodes.length; i += 1) {
+          var el = nodes[i];
+          if (!el.children.length && /展示更多/.test(el.textContent || '')) { try { el.click(); } catch (e) {} }
+        }
+        window.scrollTo(0, document.body.scrollHeight);
+      })()`);
+      await sleep(2200);
+      const count = pages.length;
+      log('scroll', i + 1, 'pages', count);
+      if (count === lastCount) {
+        idle += 1;
+        if (idle >= 3) break;
+      } else {
+        idle = 0;
+        lastCount = count;
+      }
+    }
+
+    const ordered = pages.slice().sort((a, b) => {
+      const pa = Number((new URL(a.url).searchParams.get('pageName') || '0'));
+      const pb = Number((new URL(b.url).searchParams.get('pageName') || '0'));
+      return pa - pb;
+    });
+
+    const bodies = [];
+    for (const page of ordered) {
+      if (page.status !== 200) { log('skip page status', page.status, page.url); continue; }
+      const r = await cmd('Network.getResponseBody', { requestId: page.requestId });
+      const body = r && r.result ? r.result.body : '';
+      if (!body) { log('empty body', page.url); continue; }
+      try {
+        const json = JSON.parse(body);
+        if (json && json.yodaCode) { log('risk response', json.yodaCode, json.msg); continue; }
+        bodies.push(json);
+      } catch {
+        log('json parse failed', page.url);
+      }
+    }
+    if (!bodies.length) throw new Error('no event list JSON captured');
+
+    const all = parseEventPages(bodies);
+    log('events', all.length);
+    return all;
+  } finally {
+    try { if (ws) ws.close(); } catch {}
+    try { if (chrome && chrome.child) chrome.child.kill('SIGKILL'); } catch {}
+    await sleep(200);
+    try { fs.rmSync(profileDir, { recursive: true, force: true }); } catch {}
+  }
+}
+
+/* ---------------- main ---------------- */
+
+async function main() {
+  log('loading', EVENT_URL);
+  const all = await fetchEvents();
+  if (!all.length) throw new Error('no events parsed');
+
+  const matched = all.filter((it) => it.title.indexOf(KEYWORD) >= 0);
+  log('matched', matched.length, matched.map((it) => it.title).join(' | '));
+
+  const picked = [];
+  const seen = new Set();
+  for (const it of matched) {
+    const key = it.url || (it.title + '@' + it.start);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    picked.push(it);
+    if (picked.length >= LIMIT) break;
+  }
+
+  const payload = {
+    meta: {
+      checked_at: new Date().toISOString(),
+      source: '猫眼专业版 · 营销事件',
+      source_url: EVENT_URL,
+      method: 'public_event_page',
+      status: 'ok',
+      total_events: all.length,
+      matched: matched.length,
+      note: '来自猫眼专业版公开营销事件页；仅取标题含「刘耀文」的事件，按页面时间倒序取前五条，不补数。'
+    },
+    items: picked.map((it) => ({
+      date: it.date,
+      title: it.title,
+      platform: it.platform,
+      note: it.note,
+      url: it.url
+    }))
+  };
+
+  if (VERBOSE) {
+    console.log('meta', payload.meta);
+    payload.items.forEach((it, i) => console.log(`  ${i + 1}. ${it.date} ${it.title} ${it.note}`));
+  }
+  if (DRY) {
+    console.log(JSON.stringify(payload, null, 2));
+    return;
+  }
+  fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n');
+  console.log('maoyan events snapshot written:', OUT, 'items=' + payload.items.length);
+}
+
+main().catch((e) => {
+  console.error('maoyan events snapshot failed (' + ((e && e.message) || e) + '); keep existing maoyan-events.json');
+  process.exitCode = 0;
+});
