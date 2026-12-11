@@ -12663,5 +12663,45 @@
   shuffle();
 })();
 </script>
+<script>
+(function () {
+  /* 主屏幕 / 后台恢复时检查线上是否有新页面，避免一直停在旧版本 */
+  var lastCheck = 0;
+  var checking = false;
+  function loadedAt() {
+    var t = Date.parse(document.lastModified);
+    return isNaN(t) ? 0 : t;
+  }
+  function busy() {
+    var el = document.activeElement;
+    if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return true;
+    return !!document.querySelector('dialog[open]');
+  }
+  function check() {
+    if (checking || document.hidden) return;
+    var now = Date.now();
+    if (now - lastCheck < 60 * 1000) return;
+    lastCheck = now;
+    checking = true;
+    fetch('./index.html?ts=' + now, { method: 'HEAD', cache: 'no-store' }).then(function (res) {
+      checking = false;
+      var updated = Date.parse(res.headers.get('last-modified') || '');
+      if (!updated || updated <= loadedAt() + 1000) return;
+      if (busy()) return;
+      location.replace(location.pathname + '?v=' + Date.now());
+    }, function () {
+      checking = false;
+    });
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) check();
+  });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) check();
+  });
+  setInterval(check, 10 * 60 * 1000);
+  setTimeout(check, 2000);
+})();
+</script>
 </body>
 </html>
