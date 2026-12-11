@@ -9293,8 +9293,14 @@
         var weiboRows = [];
         var douyinRows = [];
         var weiboLatest = 0;
+        /* 超过 30 分钟没更新的榜单不再展示，避免显示已经下榜的词条 */
+        var HOT_STALE_MS = 30 * 60 * 1000;
+        function hotFresh(meta) {
+          var ts = meta && meta.checked_at ? Date.parse(meta.checked_at) : NaN;
+          return isFinite(ts) && Date.now() - ts <= HOT_STALE_MS;
+        }
 
-        if (risingSource && Array.isArray(risingSource.items)) {
+        if (risingSource && Array.isArray(risingSource.items) && hotFresh(risingSource.meta)) {
           var rt = risingSource.meta && risingSource.meta.checked_at ? new Date(risingSource.meta.checked_at).getTime() : 0;
           if (rt > weiboLatest) weiboLatest = rt;
           risingSource.items.forEach(function (row) {
@@ -9326,7 +9332,7 @@
           if (hit.boardList.indexOf(row.board) < 0) hit.boardList.push(row.board);
         }
 
-        if (weibo && Array.isArray(weibo.items)) {
+        if (weibo && Array.isArray(weibo.items) && hotFresh(weibo.meta)) {
           var wt = weibo.meta && weibo.meta.checked_at ? new Date(weibo.meta.checked_at).getTime() : 0;
           if (wt > weiboLatest) weiboLatest = wt;
           weibo.items.forEach(function (row) {
@@ -9342,7 +9348,7 @@
           });
         }
 
-        if (weiboEnt && Array.isArray(weiboEnt.items)) {
+        if (weiboEnt && Array.isArray(weiboEnt.items) && hotFresh(weiboEnt.meta)) {
           var et = weiboEnt.meta && weiboEnt.meta.checked_at ? new Date(weiboEnt.meta.checked_at).getTime() : 0;
           if (et > weiboLatest) weiboLatest = et;
           weiboEnt.items.forEach(function (row) {
