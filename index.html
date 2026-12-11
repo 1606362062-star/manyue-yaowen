@@ -4088,7 +4088,7 @@
                 <p class="letter-text">读取中…</p>
               </div>
               <div class="letter-actions">
-                <a class="letter-go" href="https://m.weibo.cn/u/7768186064" target="_blank" rel="noopener">去看看</a>
+                <a class="letter-go" href="https://m.weibo.cn/u/7768186064" data-app="sinaweibo://userinfo?uid=7768186064" target="_blank" rel="noopener">去看看</a>
               </div>
             </li>
             <li class="letter" data-letter="yaowen" data-platform="weibo">
@@ -4097,7 +4097,7 @@
                 <p class="letter-text">读取中…</p>
               </div>
               <div class="letter-actions">
-                <a class="letter-go" href="https://m.weibo.cn/u/6177367279" target="_blank" rel="noopener">去看看</a>
+                <a class="letter-go" href="https://m.weibo.cn/u/6177367279" data-app="sinaweibo://userinfo?uid=6177367279" target="_blank" rel="noopener">去看看</a>
               </div>
             </li>
             <li class="letter" data-letter="douyin" data-platform="douyin">
@@ -4106,7 +4106,7 @@
                 <p class="letter-text">读取中…</p>
               </div>
               <div class="letter-actions">
-                <a class="letter-go" href="https://www.douyin.com/user/MS4wLjABAAAAGNwaRwRZkTvt_1K9FVSHBJQTgnI0x9SmsEgHCNbalMHp76J8nukEFqUofOY1BYXH" target="_blank" rel="noopener">去主页</a>
+                <a class="letter-go" href="https://www.douyin.com/user/MS4wLjABAAAAGNwaRwRZkTvt_1K9FVSHBJQTgnI0x9SmsEgHCNbalMHp76J8nukEFqUofOY1BYXH" data-app="snssdk1128://user/profile/MS4wLjABAAAAGNwaRwRZkTvt_1K9FVSHBJQTgnI0x9SmsEgHCNbalMHp76J8nukEFqUofOY1BYXH" data-wechat="https://www.douyin.com/search/%E5%88%98%E8%80%80%E6%96%87" target="_blank" rel="noopener">去主页</a>
               </div>
             </li>
           </ul>
@@ -4234,7 +4234,7 @@
               <span class="acct-main"><span class="acct-name">文后音源组</span><span class="acct-desc">音源 / 打投</span></span>
               <span class="acct-cta">微博官号 <i>↗</i></span>
             </a>
-            <a class="acct-row" href="sinaweibo://userinfo?uid=7683929495" data-weibo-web="https://m.weibo.cn/u/7683929495" rel="noopener" aria-label="在微博 App 打开反黑专项账号">
+            <a class="acct-row" href="https://m.weibo.cn/u/7683929495" data-app="sinaweibo://userinfo?uid=7683929495" rel="noopener" aria-label="在微博 App 打开反黑专项账号">
               <span class="acct-badge" aria-hidden="true">反</span>
               <span class="acct-main"><span class="acct-name">反黑专项账号</span><span class="acct-desc">反黑 / 举报</span></span>
               <span class="acct-cta">打开微博 <i>↗</i></span>
@@ -4707,6 +4707,21 @@
     <div class="notice-actions">
       <a class="btn btn-primary" id="noticeGo" href="https://weibo.com" target="_blank" rel="noopener">去看看</a>
       <button class="btn btn-ghost" id="noticeDismiss" type="button">今天不提醒</button>
+    </div>
+  </div>
+</div>
+
+<div class="notice-overlay" id="openTip" hidden>
+  <div class="notice-dialog" role="dialog" aria-modal="true" aria-labelledby="openTipTitle" aria-describedby="openTipDesc">
+    <div class="notice-head">
+      <span class="notice-kicker">跳转提示</span>
+      <button class="notice-close" id="openTipClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <h3 class="notice-title" id="openTipTitle">微信内不能直接打开</h3>
+    <p class="notice-desc" id="openTipDesc">请点右上角「···」选择「在浏览器打开」，或复制链接后到浏览器粘贴。</p>
+    <div class="notice-actions">
+      <button class="btn btn-primary" id="openTipCopy" type="button">复制链接</button>
+      <button class="btn btn-ghost" id="openTipDismiss" type="button">知道了</button>
     </div>
   </div>
 </div>
@@ -7699,7 +7714,10 @@
           textEl.textContent = shortText(account.latest.text, 90);
           textEl.title = String(account.latest.text || '');
         }
-        if (linkEl && account.latest.url) linkEl.href = account.latest.url;
+        if (linkEl && account.latest.url) {
+          linkEl.href = account.latest.url;
+          syncWeiboApp(linkEl, account.uid ? 'https://m.weibo.cn/u/' + account.uid : account.latest.url);
+        }
         row.classList.remove('is-stale');
       } else if (account.latest) {
         if (timeEl) timeEl.textContent = '暂时无法读取 · 上次 ' + fmtPostTime(account.latest.published_at);
@@ -7708,7 +7726,10 @@
           textEl.textContent = shortText(account.latest.text, 90);
           textEl.title = String(account.latest.text || '');
         }
-        if (linkEl && account.latest.url) linkEl.href = account.latest.url;
+        if (linkEl && account.latest.url) {
+          linkEl.href = account.latest.url;
+          syncWeiboApp(linkEl, account.uid ? 'https://m.weibo.cn/u/' + account.uid : account.latest.url);
+        }
         row.classList.add('is-stale');
         failed.push(name);
       } else {
@@ -7718,7 +7739,10 @@
           textEl.textContent = '暂时无法读取时间线';
           textEl.title = '';
         }
-        if (linkEl) linkEl.href = 'https://m.weibo.cn/u/' + (account.uid || '');
+        if (linkEl) {
+          linkEl.href = 'https://m.weibo.cn/u/' + (account.uid || '');
+          syncWeiboApp(linkEl, linkEl.href);
+        }
         row.classList.add('is-stale');
         failed.push(name);
       }
@@ -9192,9 +9216,9 @@
     var link = document.createElement('a');
     link.className = 'hotrise-word';
     link.textContent = item.word;
-    link.href = appUrl || webUrl;
+    link.href = webUrl;
     if (appUrl) {
-      link.setAttribute('data-weibo-web', webUrl);
+      link.setAttribute('data-app', appUrl);
     } else {
       link.target = '_blank';
       link.rel = 'noopener';
@@ -9230,9 +9254,9 @@
 
     var jump = document.createElement('a');
     jump.className = 'hotrise-jump';
-    jump.href = appUrl || webUrl;
+    jump.href = webUrl;
     if (appUrl) {
-      jump.setAttribute('data-weibo-web', webUrl);
+      jump.setAttribute('data-app', appUrl);
     } else {
       jump.target = '_blank';
       jump.rel = 'noopener';
@@ -9721,6 +9745,11 @@
     var m = /^https?:\/\/(?:www\.|m\.)?weibo\.(?:com|cn)\/u\/(\d+)/i.exec(String(url || ''));
     return m ? 'sinaweibo://userinfo?uid=' + m[1] : '';
   }
+  function syncWeiboApp(link, url) {
+    var app = weiboAppUrl(url);
+    if (app) link.setAttribute('data-app', app);
+    else link.removeAttribute('data-app');
+  }
   function antiNormalize(row) {
     row = row || {};
     return {
@@ -9759,7 +9788,7 @@
         var linkHtml = '';
         if (itemUrl) {
           linkHtml = appUrl
-            ? '<a class="anti-link" href="' + esc(appUrl) + '" data-weibo-web="' + esc(itemUrl) + '">一键跳转 ↗</a>'
+            ? '<a class="anti-link" href="' + esc(itemUrl) + '" data-app="' + esc(appUrl) + '">一键跳转 ↗</a>'
             : '<a class="anti-link" href="' + esc(itemUrl) + '" target="_blank" rel="noopener">一键跳转 ↗</a>';
         }
         return '<article class="anti-item" data-anti-id="' + esc(item.id) + '">' +
@@ -11076,18 +11105,127 @@
 </script>
 <script>
 (function () {
+  var ua = navigator.userAgent || '';
+  var IS_WECHAT = /MicroMessenger/i.test(ua);
+  var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(ua);
+  var tip = document.getElementById('openTip');
+  var tipDesc = document.getElementById('openTipDesc');
+  var tipCopy = document.getElementById('openTipCopy');
+  var tipClose = document.getElementById('openTipClose');
+  var tipDismiss = document.getElementById('openTipDismiss');
+  var tipUrl = '';
+
+  function weiboUrl(url) {
+    return /^https?:\/\/(?:[\w-]+\.)*(?:weibo\.com|weibo\.cn)\//i.test(String(url || ''));
+  }
+  function blockedUrl(url) {
+    return weiboUrl(url) || /^https?:\/\/(?:[\w-]+\.)*xiaohongshu\.com\//i.test(String(url || ''));
+  }
+  function showTip(url) {
+    tipUrl = url || '';
+    if (tipCopy) tipCopy.textContent = '复制链接';
+    if (tip) tip.hidden = false;
+  }
+  function hideTip() {
+    if (tip) tip.hidden = true;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {});
+    }
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:-200px;left:0;opacity:0;';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(area);
+    return Promise.resolve();
+  }
+  if (tip) {
+    if (tipCopy) tipCopy.addEventListener('click', function () {
+      copyText(tipUrl).then(function () {
+        tipCopy.textContent = '已复制';
+        window.setTimeout(function () {
+          if (tipCopy) tipCopy.textContent = '复制链接';
+        }, 1800);
+      });
+    });
+    if (tipClose) tipClose.addEventListener('click', hideTip);
+    if (tipDismiss) tipDismiss.addEventListener('click', hideTip);
+    tip.addEventListener('click', function (event) {
+      if (event.target === tip) hideTip();
+    });
+    document.addEventListener('keydown', function (event) {
+      if ((event.key === 'Escape' || event.key === 'Esc') && !tip.hidden) hideTip();
+    });
+  }
+
+  function schemeOf(link) {
+    var app = String(link.getAttribute('data-app') || '').trim();
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(app) && !/^https?:/i.test(app)) return app;
+    var href = String(link.getAttribute('href') || '').trim();
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(href) && !/^https?:/i.test(href)) return href;
+    return '';
+  }
+  function webOf(link) {
+    var web = String(link.getAttribute('data-web') || link.getAttribute('data-weibo-web') || '').trim();
+    if (!web) {
+      var href = String(link.getAttribute('href') || '').trim();
+      if (/^https?:/i.test(href)) web = href;
+    }
+    return web;
+  }
+  function tryScheme(scheme) {
+    var frame = document.createElement('iframe');
+    frame.style.cssText = 'display:none;width:0;height:0;border:0;';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.src = scheme;
+    document.body.appendChild(frame);
+    window.setTimeout(function () {
+      if (frame.parentNode) frame.parentNode.removeChild(frame);
+    }, 1500);
+  }
+
   document.addEventListener('click', function (event) {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    var link = event.target && event.target.closest ? event.target.closest('a[data-weibo-web]') : null;
+    var link = event.target && event.target.closest ? event.target.closest('a') : null;
     if (!link) return;
-    var webUrl = link.getAttribute('data-weibo-web');
-    if (!webUrl) return;
+    var scheme = schemeOf(link);
+    var web = webOf(link);
+    var wechatUrl = String(link.getAttribute('data-wechat') || '').trim();
+
+    // 微信内置浏览器：不允许跳外部 App，微博/小红书网页也被拦；直接给复制提示。
+    if (IS_WECHAT) {
+      if (blockedUrl(web)) {
+        event.preventDefault();
+        showTip(web);
+        return;
+      }
+      if (wechatUrl) {
+        event.preventDefault();
+        window.location.href = wechatUrl;
+        return;
+      }
+      if (scheme && /^https?:/i.test(web)) {
+        event.preventDefault();
+        window.location.href = web;
+        return;
+      }
+      return;
+    }
+
+    // 其他浏览器：先用隐藏 iframe 唤起 App，没起来就回落网页。
+    if (!IS_MOBILE || !scheme) return;
+    event.preventDefault();
+    tryScheme(scheme);
     var started = Date.now();
     window.setTimeout(function () {
       if (document.visibilityState !== 'visible') return;
       if (Date.now() - started > 3000) return;
-      window.location.href = webUrl;
-    }, 1400);
+      if (web) window.location.href = web;
+    }, 1100);
   });
 })();
 </script>
