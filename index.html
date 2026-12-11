@@ -4129,19 +4129,6 @@
   }
   @media (min-width: 720px) { .local-bg-cover { height: 172px; } }
   .card-bg-tools .card-bg-btn[hidden] { display: none !important; }
-  .pg-tab { position: relative; }
-  .pg-tab.has-card-bg {
-    color: #fff !important;
-    border-color: rgba(255, 255, 255, .34) !important;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 3px 10px rgba(0, 0, 0, .16) !important;
-  }
-  .pg-tab.has-card-bg i { color: rgba(255, 255, 255, .86) !important; }
-  .pg-tabs--programs .pg-tab.has-card-bg::before { background: #fff !important; }
-  .pg-tab.has-card-bg .card-bg-btn { color: rgba(255, 255, 255, .92); }
-  .pg-tab.has-card-bg .card-bg-btn:hover { background: rgba(255, 255, 255, .18); color: #fff; }
-  .card-bg-tools.is-tab { position: absolute; top: 2px; right: 3px; margin: 0; min-height: 0; z-index: 2; flex-direction: column; gap: 0; }
-  .pg-tabs--programs .pg-tab { align-items: stretch; padding-right: 26px; }
 
   /* ---------- 卡片本地背景图（只存在浏览器本机） ---------- */
   body.theme-b .goal-top-tools { flex: none; display: flex; align-items: center; gap: 4px; }
@@ -7053,7 +7040,8 @@
   }
   /* ---------- 卡片背景图：用户本地选择，不上传、只存本机 ---------- */
   var GOAL_BG_KEY = 'manyue.goal.bg.v1';
-  var GOAL_BG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4.8 17.2l4.2-3.9 3.2 2.9 2.6-2.3 4.4 3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SILVER_HEART_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.1C7.2 16.3 4 13.5 4 9.8 4 7.1 6.1 5 8.7 5c1.4 0 2.7.6 3.3 1.7C12.6 5.6 13.9 5 15.3 5 17.9 5 20 7.1 20 9.8c0 3.7-3.2 6.5-8 10.3z" fill="#c9ced6" stroke="#8d949c" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.9 6.6c-1.2 0-2.2 1-2.2 2.2 0 .5.1.9.3 1.3" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  var GOAL_BG_ICON = SILVER_HEART_ICON;
   function goalBgMap() {
     try {
       var map = JSON.parse(localStorage.getItem(GOAL_BG_KEY) || '{}');
@@ -7164,8 +7152,8 @@
 
   /* ---------- 其余大卡片：本机封面照 ---------- */
   var CARD_BG_KEY = 'manyue.card.bg.v1';
-  var CARD_BG_SELECTOR = '.pg-tab, .selected-hot-card, .xh-card, .board-card, .focus-card, .spot-card, .record-card, .index-card, .routine-card, .records-card, .puzzle-card, .cal-card';
-  var CARD_BG_CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="5.4" width="17.6" height="13.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.4 5.4l1.2-1.6h4.8l1.2 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  var CARD_BG_SELECTOR = '.selected-hot-card, .xh-card, .board-card, .focus-card, .spot-card, .record-card, .index-card, .routine-card, .records-card, .puzzle-card, .cal-card';
+  var CARD_BG_PICK_ICON = SILVER_HEART_ICON;
   var cardBgCache = null;
   var cardBgTimer = 0;
   function cardBgMap() {
@@ -7195,10 +7183,6 @@
     try { localStorage.setItem(CARD_BG_KEY, JSON.stringify(map)); } catch (e) {}
   }
   function cardBgKey(el) {
-    var programTab = el.getAttribute('data-program-tab');
-    if (programTab) return 'program:' + programTab;
-    var goalTab = el.getAttribute('data-goal-tab');
-    if (goalTab) return 'goaltab:' + goalTab;
     var showCard = el.getAttribute('data-show-card');
     if (showCard) return 'show:' + showCard;
     var parts = [];
@@ -7232,7 +7216,7 @@
     pick.setAttribute('data-card-bg-pick', '');
     pick.title = '设置背景照片（只存在本机）';
     pick.setAttribute('aria-label', '设置背景照片（只存在本机）');
-    pick.innerHTML = CARD_BG_CAMERA;
+    pick.innerHTML = CARD_BG_PICK_ICON;
     var clear = document.createElement('button');
     clear.type = 'button';
     clear.className = 'card-bg-btn is-clear';
@@ -7246,77 +7230,11 @@
     card.insertBefore(tools, card.firstChild);
     return tools;
   }
-  function ensureTabBgTools(card) {
-    var tools = card.querySelector(':scope > .card-bg-tools');
-    if (tools) return tools;
-    tools = document.createElement('span');
-    tools.className = 'card-bg-tools is-tab';
-    var pick = document.createElement('span');
-    pick.className = 'card-bg-btn';
-    pick.setAttribute('data-card-bg-pick', '');
-    pick.setAttribute('role', 'button');
-    pick.tabIndex = 0;
-    pick.title = '设置背景照片（只存在本机）';
-    pick.setAttribute('aria-label', '设置背景照片（只存在本机）');
-    pick.innerHTML = CARD_BG_CAMERA;
-    pick.addEventListener('click', function (event) {
-      event.preventDefault();
-      event.stopPropagation();
-      cardBgPick(card.getAttribute('data-card-bg'));
-    });
-    pick.addEventListener('keydown', function (event) {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      event.stopPropagation();
-      cardBgPick(card.getAttribute('data-card-bg'));
-    });
-    var clear = document.createElement('span');
-    clear.className = 'card-bg-btn is-clear';
-    clear.setAttribute('data-card-bg-clear', '');
-    clear.setAttribute('role', 'button');
-    clear.tabIndex = 0;
-    clear.title = '移除背景照片';
-    clear.setAttribute('aria-label', '移除背景照片');
-    clear.textContent = '×';
-    clear.hidden = true;
-    function doClear(event) {
-      event.preventDefault();
-      event.stopPropagation();
-      cardBgRemove(card.getAttribute('data-card-bg'));
-      applyCardBg(card);
-    }
-    clear.addEventListener('click', doClear);
-    clear.addEventListener('keydown', function (event) {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      doClear(event);
-    });
-    tools.appendChild(pick);
-    tools.appendChild(clear);
-    card.appendChild(tools);
-    return tools;
-  }
   function applyCardBg(card) {
     var key = card.getAttribute('data-card-bg');
     if (!key) return;
     var url = cardBgMap()[key];
     var valid = typeof url === 'string' && /^data:image\//.test(url);
-    if (card.tagName === 'BUTTON') {
-      var buttonTools = ensureTabBgTools(card);
-      if (valid) {
-        card.style.backgroundImage = 'linear-gradient(180deg, rgba(8, 12, 18, .22), rgba(8, 12, 18, .56)), url("' + url + '")';
-        card.style.backgroundSize = 'cover';
-        card.style.backgroundPosition = 'center';
-        card.classList.add('has-card-bg');
-      } else {
-        card.style.backgroundImage = '';
-        card.style.backgroundSize = '';
-        card.style.backgroundPosition = '';
-        card.classList.remove('has-card-bg');
-      }
-      var buttonClear = buttonTools.querySelector('[data-card-bg-clear]');
-      if (buttonClear) buttonClear.hidden = !valid;
-      return;
-    }
     var cover = card.querySelector(':scope > .local-bg-cover');
     var tools = ensureCardBgTools(card);
     if (valid) {
@@ -7392,7 +7310,21 @@
     event.preventDefault();
     cardBgPick(host.getAttribute('data-card-bg'));
   });
+  function dropTabBgKeys() {
+    var map = cardBgMap();
+    var changed = false;
+    Object.keys(map).forEach(function (key) {
+      if (key.indexOf('program:') === 0 || key.indexOf('goaltab:') === 0) {
+        delete map[key];
+        changed = true;
+      }
+    });
+    if (changed) {
+      try { localStorage.setItem(CARD_BG_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+  }
   function bootCardBgs() {
+    dropTabBgKeys();
     setupCardBgs(document);
     if (!window.MutationObserver) return;
     new MutationObserver(function (records) {
