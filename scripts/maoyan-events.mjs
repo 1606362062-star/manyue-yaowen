@@ -8,7 +8,7 @@
  * 页面按日期倒序列出全部营销话题（每期约 125 个事件），标题含「刘耀文」的
  * 话题最多。这里用无头 Chrome 打开公开页面，随页面滚动捕获同源接口
  * /i/api/movie/getEventList 的返回（页面自身已完成签名/风控），
- * 只取标题含「刘耀文」的事件，按页面顺序保留前五条。
+ * 只取标题含「刘耀文」的事件，按页面顺序全部保留（页面内可滚动查看）。
  *
  * 不登录、不绕风控；抓不到就保留旧文件，绝不补数。
  *
@@ -25,7 +25,6 @@ const ROOT = process.cwd();
 const OUT = path.resolve(ROOT, 'maoyan-events.json');
 const EVENT_URL = 'https://piaofang.maoyan.com/i/tv/1607387/event?barTheme=401D1D';
 const KEYWORD = '刘耀文';
-const LIMIT = 5;
 const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
@@ -127,6 +126,7 @@ function parseEventPages(pages) {
           if (!title) continue;
           items.push({
             date,
+            releaseDay: Number(day.releaseDay),
             title,
             platform: String(it.secondTagName || '').trim(),
             note: Array.isArray(it.topicList) ? it.topicList.map((s) => String(s).trim()).filter(Boolean).join('；') : '',
@@ -257,22 +257,22 @@ async function main() {
     if (seen.has(key)) continue;
     seen.add(key);
     picked.push(it);
-    if (picked.length >= LIMIT) break;
   }
 
   const payload = {
     meta: {
       checked_at: new Date().toISOString(),
-      source: '猫眼专业版 · 营销事件',
+      source: '猫眼专业版',
       source_url: EVENT_URL,
       method: 'public_event_page',
       status: 'ok',
       total_events: all.length,
       matched: matched.length,
-      note: '来自猫眼专业版公开营销事件页；仅取标题含「刘耀文」的事件，按页面时间倒序取前五条，不补数。'
+      note: '来自猫眼专业版公开页面；仅保留标题含「刘耀文」的话题，按页面时间倒序排列，不补数。'
     },
     items: picked.map((it) => ({
       date: it.date,
+      releaseDay: it.releaseDay,
       title: it.title,
       platform: it.platform,
       note: it.note,

@@ -2770,6 +2770,27 @@
   body.theme-b .selected-hot-empty-text { color: #8b8e93; font-size: 10px; line-height: 1.5; }
   body.theme-b .selected-hot-card .lyw-card-detail + .lyw-card-detail { margin-top: -2px; }
   body.theme-b .selected-hot-card .lyw-hot-heat { max-width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.theme-b .selected-hot-card .lyw-hot-body.is-events { display: block; min-height: 0; }
+  body.theme-b .mev-scroll { width: 100%; max-height: 336px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 1px 2px 1px 0; }
+  body.theme-b .mev-scroll::-webkit-scrollbar { width: 3px; }
+  body.theme-b .mev-scroll::-webkit-scrollbar-thumb { background: rgba(155, 158, 163, .45); border-radius: 999px; }
+  body.theme-b .mev-group { position: relative; padding-left: 14px; }
+  body.theme-b .mev-group + .mev-group { margin-top: 13px; }
+  body.theme-b .mev-group::before { content: ''; position: absolute; left: 2px; top: 6px; bottom: -13px; width: 1px; background: rgba(198, 200, 204, .6); }
+  body.theme-b .mev-group:last-child::before { bottom: 4px; }
+  body.theme-b .mev-day { position: relative; display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; color: #9a9da2; font-size: 10px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  body.theme-b .mev-day::before { content: ''; position: absolute; left: -14px; top: 5px; width: 6px; height: 6px; border-radius: 50%; background: #c0392b; box-shadow: 0 0 0 2px #fff; }
+  body.theme-b .mev-day b { color: #b03526; font-size: 10.5px; font-weight: 600; }
+  body.theme-b .mev-topic { display: block; padding: 8px 10px; border-radius: 12px; background: #f3f4f6; color: inherit; text-decoration: none; }
+  body.theme-b .mev-topic + .mev-topic { margin-top: 6px; }
+  body.theme-b .mev-topic:active { background: #eceef1; }
+  body.theme-b .mev-topic-head { display: flex; align-items: flex-start; gap: 7px; }
+  body.theme-b .mev-badge { flex: none; margin-top: 1px; padding: 0 5px; border-radius: 5px; font-size: 9px; font-weight: 600; line-height: 16px; }
+  body.theme-b .mev-badge.is-weibo { border: 1px solid #efbdb4; background: #fbe3de; color: #b03526; }
+  body.theme-b .mev-badge.is-douyin { border: 1px solid #dcdfe4; background: #eef0f3; color: #3c3f43; }
+  body.theme-b .mev-title { flex: 1 1 auto; min-width: 0; color: #2a2c30; font-size: 11.5px; font-weight: 600; line-height: 1.5; word-break: break-word; }
+  body.theme-b .mev-chevron { flex: none; color: #b3b8bf; font-size: 13px; line-height: 1.2; }
+  body.theme-b .mev-note { margin: 3px 0 0; color: #8b8e93; font-size: 9.5px; line-height: 1.5; }
   body.theme-b .lyw-subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
   body.theme-b .lyw-subhead h4 { margin: 0; font-size: 13.5px; letter-spacing: .05em; color: #2d2f33; }
   body.theme-b .lyw-subhead span { font-size: 10.5px; color: #8b8e93; }
@@ -8336,7 +8357,7 @@
   var PROGRAM_SHOW_MAP = { yushan: 'yushan2', shengsheng: 'shengsheng' };
   function selectedHotTagFor(show) {
     if (show.id === 'shengsheng' && maoyanEventItems.length) {
-      return '猫眼事件 ' + maoyanEventItems.length + ' 条';
+      return '话题 ' + maoyanEventItems.length + ' 条';
     }
     var today = selectedHotToday();
     var hotToday = (show.hot || []).some(function (item) {
@@ -9056,6 +9077,21 @@
     }
   }
 
+  function maoyanDayLabel(releaseDay) {
+    var n = Number(releaseDay);
+    if (!isFinite(n)) return '更新';
+    if (n > 0) return '映后' + n + '日';
+    if (n === 0) return '上映当天';
+    if (n >= -60) return '映前' + Math.abs(n) + '日';
+    return '早期';
+  }
+  function maoyanPlatformClass(platform) {
+    return /抖音/.test(String(platform || '')) ? 'is-douyin' : 'is-weibo';
+  }
+  function maoyanPlatformLabel(platform) {
+    return /抖音/.test(String(platform || '')) ? '抖音' : '微博';
+  }
+
   function renderSelectedHotShow(show) {
     var card = document.querySelector('[data-show-card="' + show.id + '"]');
     if (!card) return;
@@ -9072,36 +9108,73 @@
     var sourceEl = card.querySelector('[data-show-role="source"]');
 
     if (dateEl) {
-      dateEl.textContent = events.length
-        ? selectedHotShortDate(events[0].date)
-        : ((hot.length || maoyanToday) ? selectedHotShortDate(today) : '今日');
+      dateEl.hidden = events.length > 0;
+      dateEl.textContent = (hot.length || maoyanToday) ? selectedHotShortDate(today) : '今日';
     }
 
     if (bodyEl) {
       bodyEl.innerHTML = '';
+      bodyEl.classList.toggle('is-events', events.length > 0);
       if (events.length) {
-        var evUl = document.createElement('ul');
-        evUl.className = 'lyw-hot-list';
-        events.slice(0, 5).forEach(function (item, index) {
-          var evLi = document.createElement('li');
-          evLi.className = 'lyw-hot-item';
-          var evRank = document.createElement('span');
-          evRank.className = 'lyw-hot-rank';
-          evRank.textContent = ('0' + (index + 1)).slice(-2);
-          var evWord = document.createElement('span');
-          evWord.className = 'lyw-hot-word';
-          evWord.textContent = item.title || '-';
-          evWord.title = item.title + (item.note ? ' · ' + item.note : '');
-          var evDate = document.createElement('span');
-          evDate.className = 'lyw-hot-heat';
-          evDate.textContent = selectedHotShortDate(item.date);
-          evLi.title = evWord.title;
-          evLi.appendChild(evRank);
-          evLi.appendChild(evWord);
-          evLi.appendChild(evDate);
-          evUl.appendChild(evLi);
+        var groups = [];
+        events.forEach(function (item) {
+          var last = groups[groups.length - 1];
+          if (last && last.date === item.date) {
+            last.items.push(item);
+          } else {
+            groups.push({ date: item.date, releaseDay: item.releaseDay, items: [item] });
+          }
         });
-        bodyEl.appendChild(evUl);
+        var scroll = document.createElement('div');
+        scroll.className = 'mev-scroll';
+        groups.forEach(function (group) {
+          var wrap = document.createElement('div');
+          wrap.className = 'mev-group';
+          var day = document.createElement('div');
+          day.className = 'mev-day';
+          var dayLabel = document.createElement('b');
+          dayLabel.textContent = maoyanDayLabel(group.releaseDay);
+          var dayDate = document.createElement('time');
+          dayDate.textContent = String(group.date || '').replace(/-/g, '.');
+          day.appendChild(dayLabel);
+          day.appendChild(dayDate);
+          wrap.appendChild(day);
+          group.items.forEach(function (item) {
+            var row = document.createElement(item.url ? 'a' : 'div');
+            row.className = 'mev-topic';
+            if (item.url) {
+              row.href = item.url;
+              row.target = '_blank';
+              row.rel = 'noopener';
+            }
+            var head = document.createElement('div');
+            head.className = 'mev-topic-head';
+            var badge = document.createElement('span');
+            badge.className = 'mev-badge ' + maoyanPlatformClass(item.platform);
+            badge.textContent = maoyanPlatformLabel(item.platform);
+            var title = document.createElement('span');
+            title.className = 'mev-title';
+            title.textContent = '#' + String(item.title || '-') + '#';
+            head.appendChild(badge);
+            head.appendChild(title);
+            if (item.url) {
+              var chevron = document.createElement('span');
+              chevron.className = 'mev-chevron';
+              chevron.textContent = '›';
+              head.appendChild(chevron);
+            }
+            row.appendChild(head);
+            if (item.note) {
+              var note = document.createElement('p');
+              note.className = 'mev-note';
+              note.textContent = item.note;
+              row.appendChild(note);
+            }
+            wrap.appendChild(row);
+          });
+          scroll.appendChild(wrap);
+        });
+        bodyEl.appendChild(scroll);
       } else if (hot.length) {
         var ul = document.createElement('ul');
         ul.className = 'lyw-hot-list';
@@ -9161,7 +9234,7 @@
     if (sourceEl) {
       if (events.length) {
         sourceEl.href = maoyanEventMeta.source_url || 'https://piaofang.maoyan.com/i/tv/1607387/event?barTheme=401D1D';
-        sourceEl.textContent = '猫眼专业版 · 营销事件 ↗';
+        sourceEl.textContent = '猫眼专业版 ↗';
       } else {
         if (maoyan.source_url) sourceEl.href = maoyan.source_url;
         sourceEl.textContent = '猫眼专业版 · 综艺榜 ↗';
