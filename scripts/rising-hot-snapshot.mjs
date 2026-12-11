@@ -157,7 +157,7 @@ function buildItems(group) {
       heat_text: heat === null ? (typeof raw === 'string' && raw ? raw : null) : formatHeat(heat),
       scheme: row.scheme || ''
     });
-    if (items.length >= 20) break;
+    if (items.length >= 60) break;
   }
   return items;
 }
