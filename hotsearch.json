@@ -1,20 +1,20 @@
 {
   "meta": {
-    "checked_at": "2026-12-11T00:54:28.046Z",
+    "checked_at": "2026-12-11T01:00:27.617Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-11T00:49:12.250Z",
+    "previous_checked_at": "2026-12-11T00:54:28.046Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
       "word": "中央定调生育政策",
-      "hot": 2582245,
+      "hot": 2463013,
       "label": "热",
       "category": "国内时政",
       "onboard_time": 1796913922,
@@ -25,7 +25,7 @@
     {
       "rank": 2,
       "word": "妈妈嫉妒女儿过得好去看心理医生",
-      "hot": 1358261,
+      "hot": 1455324,
       "label": "新",
       "category": "情感",
       "onboard_time": 1796947341,
@@ -36,7 +36,7 @@
     {
       "rank": 3,
       "word": "中国制造持续向新向优",
-      "hot": 1191917,
+      "hot": 1205544,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796906182,
@@ -46,30 +46,30 @@
     },
     {
       "rank": 4,
-      "word": "美股",
-      "hot": 1068826,
-      "label": "新",
-      "category": "财经",
-      "onboard_time": 1796946198,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%BE%8E%E8%82%A1%23"
-    },
-    {
-      "rank": 5,
       "word": "爱吃苹果糖的人天塌了",
-      "hot": 1015442,
+      "hot": 1136231,
       "label": "热",
       "category": "美食",
       "onboard_time": 1796919739,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%88%B1%E5%90%83%E8%8B%B9%E6%9E%9C%E7%B3%96%E7%9A%84%E4%BA%BA%E5%A4%A9%E5%A1%8C%E4%BA%86%23"
     },
     {
+      "rank": 5,
+      "word": "美股",
+      "hot": 981591,
+      "label": "新",
+      "category": "财经",
+      "onboard_time": 1796946198,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%BE%8E%E8%82%A1%23"
+    },
+    {
       "rank": 6,
       "word": "内塔尼亚胡正式下台",
-      "hot": 889463,
+      "hot": 924764,
       "label": "新",
       "category": "国际时政",
       "onboard_time": 1796947881,
@@ -80,7 +80,7 @@
     {
       "rank": 7,
       "word": "夫妻长期凌晨1点睡觉先后患癌",
-      "hot": 624571,
+      "hot": 604310,
       "label": "热",
       "category": "民生新闻",
       "onboard_time": 1796904440,
@@ -90,30 +90,30 @@
     },
     {
       "rank": 8,
-      "word": "许飞在机场大厅哭到凌晨1点",
-      "hot": 402915,
-      "label": "",
-      "category": "剧集",
-      "onboard_time": 1796912662,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%9C%A8%E6%9C%BA%E5%9C%BA%E5%A4%A7%E5%8E%85%E5%93%AD%E5%88%B0%E5%87%8C%E6%99%A81%E7%82%B9%23"
-    },
-    {
-      "rank": 9,
       "word": "曝iPhone20Pro有4款机型",
-      "hot": 388046,
+      "hot": 449062,
       "label": "",
       "category": "数码",
       "onboard_time": 1796922018,
-      "rank_delta": 6,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9DiPhone20Pro%E6%9C%894%E6%AC%BE%E6%9C%BA%E5%9E%8B%23"
     },
     {
+      "rank": 9,
+      "word": "许飞在机场大厅哭到凌晨1点",
+      "hot": 392349,
+      "label": "",
+      "category": "剧集",
+      "onboard_time": 1796912662,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%9C%A8%E6%9C%BA%E5%9C%BA%E5%A4%A7%E5%8E%85%E5%93%AD%E5%88%B0%E5%87%8C%E6%99%A81%E7%82%B9%23"
+    },
+    {
       "rank": 10,
       "word": "谭松韵兰香如故",
-      "hot": 387974,
+      "hot": 390642,
       "label": "新",
       "category": "剧集",
       "onboard_time": 1796945478,
@@ -123,74 +123,74 @@
     },
     {
       "rank": 11,
-      "word": "白鹿陈哲远这是喝了多少",
-      "hot": 387896,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1796945959,
-      "rank_delta": 3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E9%B9%BF%E9%99%88%E5%93%B2%E8%BF%9C%E8%BF%99%E6%98%AF%E5%96%9D%E4%BA%86%E5%A4%9A%E5%B0%91%23"
-    },
-    {
-      "rank": 12,
       "word": "虞书欣 宋亚轩",
-      "hot": 387891,
+      "hot": 382640,
       "label": "",
       "category": "艺人",
       "onboard_time": 1796916321,
-      "rank_delta": -1,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%20%E5%AE%8B%E4%BA%9A%E8%BD%A9%23"
     },
     {
-      "rank": 13,
-      "word": "许飞单方面和厉娜断联了",
-      "hot": 387780,
-      "label": "热",
+      "rank": 12,
+      "word": "白鹿陈哲远这是喝了多少",
+      "hot": 378717,
+      "label": "新",
       "category": "艺人",
-      "onboard_time": 1796917702,
-      "rank_delta": 0,
+      "onboard_time": 1796945959,
+      "rank_delta": -1,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%8D%95%E6%96%B9%E9%9D%A2%E5%92%8C%E5%8E%89%E5%A8%9C%E6%96%AD%E8%81%94%E4%BA%86%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E9%B9%BF%E9%99%88%E5%93%B2%E8%BF%9C%E8%BF%99%E6%98%AF%E5%96%9D%E4%BA%86%E5%A4%9A%E5%B0%91%23"
     },
     {
-      "rank": 14,
-      "word": "玛莎拉蒂纯电挂尊界标",
-      "hot": 387740,
-      "label": "",
-      "category": "汽车",
-      "onboard_time": 1796921657,
-      "rank_delta": -5,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%9B%E8%8E%8E%E6%8B%89%E8%92%82%E7%BA%AF%E7%94%B5%E6%8C%82%E5%B0%8A%E7%95%8C%E6%A0%87%23"
-    },
-    {
-      "rank": 15,
+      "rank": 13,
       "word": "特朗普炮轰美联储降息致美股暴跌",
-      "hot": 364171,
+      "hot": 371574,
       "label": "新",
       "category": "财经",
       "onboard_time": 1796949859,
-      "rank_delta": 8,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E7%82%AE%E8%BD%B0%E7%BE%8E%E8%81%94%E5%82%A8%E9%99%8D%E6%81%AF%E8%87%B4%E7%BE%8E%E8%82%A1%E6%9A%B4%E8%B7%8C%23"
     },
     {
-      "rank": 16,
+      "rank": 14,
+      "word": "许飞单方面和厉娜断联了",
+      "hot": 368722,
+      "label": "热",
+      "category": "艺人",
+      "onboard_time": 1796917702,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%8D%95%E6%96%B9%E9%9D%A2%E5%92%8C%E5%8E%89%E5%A8%9C%E6%96%AD%E8%81%94%E4%BA%86%23"
+    },
+    {
+      "rank": 15,
       "word": "很多人存一笔钱就不上班了",
-      "hot": 352968,
+      "hot": 365547,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796918961,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%BE%88%E5%A4%9A%E4%BA%BA%E5%AD%98%E4%B8%80%E7%AC%94%E9%92%B1%E5%B0%B1%E4%B8%8D%E4%B8%8A%E7%8F%AD%E4%BA%86%23"
     },
     {
+      "rank": 16,
+      "word": "玛莎拉蒂纯电挂尊界标",
+      "hot": 359047,
+      "label": "",
+      "category": "汽车",
+      "onboard_time": 1796921657,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%9B%E8%8E%8E%E6%8B%89%E8%92%82%E7%BA%AF%E7%94%B5%E6%8C%82%E5%B0%8A%E7%95%8C%E6%A0%87%23"
+    },
+    {
       "rank": 17,
       "word": "互扇事件后老师还敢管吗",
-      "hot": 282936,
+      "hot": 293580,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796936594,
@@ -201,7 +201,7 @@
     {
       "rank": 18,
       "word": "李现演我追星",
-      "hot": 262770,
+      "hot": 280197,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1796946077,
@@ -212,7 +212,7 @@
     {
       "rank": 19,
       "word": "甲亢哥被中国机器人复刻动作",
-      "hot": 206558,
+      "hot": 201965,
       "label": "",
       "category": "互联网",
       "onboard_time": 1796926694,
@@ -222,118 +222,118 @@
     },
     {
       "rank": 20,
-      "word": "剧集十日终焉",
-      "hot": 206172,
-      "label": "",
+      "word": "谍报上不封顶",
+      "hot": 200937,
+      "label": "新",
       "category": "剧集",
-      "onboard_time": 1796907742,
-      "rank_delta": 0,
+      "onboard_time": 1796946077,
+      "rank_delta": 9,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%89%A7%E9%9B%86%E5%8D%81%E6%97%A5%E7%BB%88%E7%84%89%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%B0%8D%E6%8A%A5%E4%B8%8A%E4%B8%8D%E5%B0%81%E9%A1%B6%23"
     },
     {
       "rank": 21,
-      "word": "师生互扇遭解聘别让老师不敢再管",
-      "hot": 205764,
-      "label": "",
-      "category": "教育",
-      "onboard_time": 1796910743,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%B8%88%E7%94%9F%E4%BA%92%E6%89%87%E9%81%AD%E8%A7%A3%E8%81%98%E5%88%AB%E8%AE%A9%E8%80%81%E5%B8%88%E4%B8%8D%E6%95%A2%E5%86%8D%E7%AE%A1%23"
-    },
-    {
-      "rank": 22,
       "word": "生肉不能直接冲洗那怎么洗",
-      "hot": 205227,
+      "hot": 199981,
       "label": "",
       "category": "健康医疗",
       "onboard_time": 1796944879,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%94%9F%E8%82%89%E4%B8%8D%E8%83%BD%E7%9B%B4%E6%8E%A5%E5%86%B2%E6%B4%97%E9%82%A3%E6%80%8E%E4%B9%88%E6%B4%97%23"
     },
     {
+      "rank": 22,
+      "word": "师生互扇遭解聘别让老师不敢再管",
+      "hot": 198763,
+      "label": "",
+      "category": "教育",
+      "onboard_time": 1796910743,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%B8%88%E7%94%9F%E4%BA%92%E6%89%87%E9%81%AD%E8%A7%A3%E8%81%98%E5%88%AB%E8%AE%A9%E8%80%81%E5%B8%88%E4%B8%8D%E6%95%A2%E5%86%8D%E7%AE%A1%23"
+    },
+    {
       "rank": 23,
       "word": "意识到真的有人被托举成这样",
-      "hot": 205014,
+      "hot": 198038,
       "label": "",
       "category": "情感",
       "onboard_time": 1796922677,
-      "rank_delta": 3,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%84%8F%E8%AF%86%E5%88%B0%E7%9C%9F%E7%9A%84%E6%9C%89%E4%BA%BA%E8%A2%AB%E6%89%98%E4%B8%BE%E6%88%90%E8%BF%99%E6%A0%B7%23"
     },
     {
       "rank": 24,
       "word": "适当提高退休人员基本养老金",
-      "hot": 204406,
+      "hot": 196493,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796905040,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%80%82%E5%BD%93%E6%8F%90%E9%AB%98%E9%80%80%E4%BC%91%E4%BA%BA%E5%91%98%E5%9F%BA%E6%9C%AC%E5%85%BB%E8%80%81%E9%87%91%23"
     },
     {
       "rank": 25,
+      "word": "剧集十日终焉",
+      "hot": 195364,
+      "label": "",
+      "category": "剧集",
+      "onboard_time": 1796907742,
+      "rank_delta": -5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%89%A7%E9%9B%86%E5%8D%81%E6%97%A5%E7%BB%88%E7%84%89%23"
+    },
+    {
+      "rank": 26,
+      "word": "预计明年房贷贴息力度加大",
+      "hot": 193525,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1796946139,
+      "rank_delta": 7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%A2%84%E8%AE%A1%E6%98%8E%E5%B9%B4%E6%88%BF%E8%B4%B7%E8%B4%B4%E6%81%AF%E5%8A%9B%E5%BA%A6%E5%8A%A0%E5%A4%A7%23"
+    },
+    {
+      "rank": 27,
       "word": "被报道后镇政府4小时还清44万欠款",
-      "hot": 203689,
+      "hot": 192396,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796925675,
-      "rank_delta": 2,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%A2%AB%E6%8A%A5%E9%81%93%E5%90%8E%E9%95%87%E6%94%BF%E5%BA%9C4%E5%B0%8F%E6%97%B6%E8%BF%98%E6%B8%8544%E4%B8%87%E6%AC%A0%E6%AC%BE%23"
     },
     {
-      "rank": 26,
-      "word": "艾森科特宣誓就任以色列总理",
-      "hot": 203178,
-      "label": "新",
-      "category": "国际时政",
-      "onboard_time": 1796945418,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%89%BE%E6%A3%AE%E7%A7%91%E7%89%B9%E5%AE%A3%E8%AA%93%E5%B0%B1%E4%BB%BB%E4%BB%A5%E8%89%B2%E5%88%97%E6%80%BB%E7%90%86%23"
-    },
-    {
-      "rank": 27,
-      "word": "孟子义从九月不吃猪肉两年没碰牛肉",
-      "hot": 202991,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1796923216,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%9F%E5%AD%90%E4%B9%89%E4%BB%8E%E4%B9%9D%E6%9C%88%E4%B8%8D%E5%90%83%E7%8C%AA%E8%82%89%E4%B8%A4%E5%B9%B4%E6%B2%A1%E7%A2%B0%E7%89%9B%E8%82%89%23"
-    },
-    {
       "rank": 28,
       "word": "大量印度人排队申请中国签证原因",
-      "hot": 194851,
+      "hot": 191939,
       "label": "",
       "category": "海外新闻",
       "onboard_time": 1796916920,
-      "rank_delta": 7,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%A4%A7%E9%87%8F%E5%8D%B0%E5%BA%A6%E4%BA%BA%E6%8E%92%E9%98%9F%E7%94%B3%E8%AF%B7%E4%B8%AD%E5%9B%BD%E7%AD%BE%E8%AF%81%E5%8E%9F%E5%9B%A0%23"
     },
     {
       "rank": 29,
-      "word": "谍报上不封顶",
-      "hot": 185744,
-      "label": "新",
-      "category": "剧集",
-      "onboard_time": 1796946077,
-      "rank_delta": 0,
+      "word": "孟子义从九月不吃猪肉两年没碰牛肉",
+      "hot": 190895,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1796923216,
+      "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%B0%8D%E6%8A%A5%E4%B8%8A%E4%B8%8D%E5%B0%81%E9%A1%B6%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%9F%E5%AD%90%E4%B9%89%E4%BB%8E%E4%B9%9D%E6%9C%88%E4%B8%8D%E5%90%83%E7%8C%AA%E8%82%89%E4%B8%A4%E5%B9%B4%E6%B2%A1%E7%A2%B0%E7%89%9B%E8%82%89%23"
     },
     {
       "rank": 30,
       "word": "王牌对王牌",
-      "hot": 183567,
+      "hot": 189104,
       "label": "",
       "category": "综艺",
       "onboard_time": 1796915841,
@@ -343,63 +343,63 @@
     },
     {
       "rank": 31,
+      "word": "中央定调居民增收",
+      "hot": 188284,
+      "label": "新",
+      "category": "国内时政",
+      "onboard_time": 1796949983,
+      "rank_delta": 7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E5%B1%85%E6%B0%91%E5%A2%9E%E6%94%B6%23"
+    },
+    {
+      "rank": 32,
       "word": "九尾告了白小纯粉丝",
-      "hot": 182867,
+      "hot": 188128,
       "label": "",
       "category": "电竞",
       "onboard_time": 1796914701,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B9%9D%E5%B0%BE%E5%91%8A%E4%BA%86%E7%99%BD%E5%B0%8F%E7%BA%AF%E7%B2%89%E4%B8%9D%23"
     },
     {
-      "rank": 32,
-      "word": "被解聘教师签名写无所畏惧就没软肋",
-      "hot": 181828,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1796945478,
-      "rank_delta": -20,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%A2%AB%E8%A7%A3%E8%81%98%E6%95%99%E5%B8%88%E7%AD%BE%E5%90%8D%E5%86%99%E6%97%A0%E6%89%80%E7%95%8F%E6%83%A7%E5%B0%B1%E6%B2%A1%E8%BD%AF%E8%82%8B%23"
-    },
-    {
       "rank": 33,
-      "word": "预计明年房贷贴息力度加大",
-      "hot": 179755,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1796946139,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%A2%84%E8%AE%A1%E6%98%8E%E5%B9%B4%E6%88%BF%E8%B4%B7%E8%B4%B4%E6%81%AF%E5%8A%9B%E5%BA%A6%E5%8A%A0%E5%A4%A7%23"
-    },
-    {
-      "rank": 34,
       "word": "妈妈带娃想给三千怕公婆不舒服",
-      "hot": 179426,
+      "hot": 186788,
       "label": "",
       "category": "情感",
       "onboard_time": 1796924417,
-      "rank_delta": -1,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%A6%88%E5%A6%88%E5%B8%A6%E5%A8%83%E6%83%B3%E7%BB%99%E4%B8%89%E5%8D%83%E6%80%95%E5%85%AC%E5%A9%86%E4%B8%8D%E8%88%92%E6%9C%8D%23"
     },
     {
+      "rank": 34,
+      "word": "艾森科特宣誓就任以色列总理",
+      "hot": 179530,
+      "label": "新",
+      "category": "国际时政",
+      "onboard_time": 1796945418,
+      "rank_delta": -8,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%89%BE%E6%A3%AE%E7%A7%91%E7%89%B9%E5%AE%A3%E8%AA%93%E5%B0%B1%E4%BB%BB%E4%BB%A5%E8%89%B2%E5%88%97%E6%80%BB%E7%90%86%23"
+    },
+    {
       "rank": 35,
       "word": "任达华晒孙颖莎陈幸同入场",
-      "hot": 166006,
+      "hot": 165123,
       "label": "新",
       "category": "体育",
       "onboard_time": 1796945779,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BB%BB%E8%BE%BE%E5%8D%8E%E6%99%92%E5%AD%99%E9%A2%96%E8%8E%8E%E9%99%88%E5%B9%B8%E5%90%8C%E5%85%A5%E5%9C%BA%23"
     },
     {
       "rank": 36,
       "word": "史泽鲲辟谣",
-      "hot": 148488,
+      "hot": 148531,
       "label": "",
       "category": "动漫",
       "onboard_time": 1796922377,
@@ -409,41 +409,41 @@
     },
     {
       "rank": 37,
+      "word": "梓渝朱志鑫肖战年度星光人物TOP3",
+      "hot": 140548,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1796946258,
+      "rank_delta": 4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%A2%93%E6%B8%9D%E6%9C%B1%E5%BF%97%E9%91%AB%E8%82%96%E6%88%98%E5%B9%B4%E5%BA%A6%E6%98%9F%E5%85%89%E4%BA%BA%E7%89%A9TOP3%23"
+    },
+    {
+      "rank": 38,
+      "word": "女子花11万打造庭院却撞款墓地",
+      "hot": 137548,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1796945659,
+      "rank_delta": 9,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%AD%90%E8%8A%B111%E4%B8%87%E6%89%93%E9%80%A0%E5%BA%AD%E9%99%A2%E5%8D%B4%E6%92%9E%E6%AC%BE%E5%A2%93%E5%9C%B0%23"
+    },
+    {
+      "rank": 39,
       "word": "艾森科特能给以色列带来多大改变",
-      "hot": 136954,
+      "hot": 135045,
       "label": "新",
       "category": "国际时政",
       "onboard_time": 1796948181,
-      "rank_delta": 2,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%89%BE%E6%A3%AE%E7%A7%91%E7%89%B9%E8%83%BD%E7%BB%99%E4%BB%A5%E8%89%B2%E5%88%97%E5%B8%A6%E6%9D%A5%E5%A4%9A%E5%A4%A7%E6%94%B9%E5%8F%98%23"
     },
     {
-      "rank": 38,
-      "word": "中央定调居民增收",
-      "hot": 135351,
-      "label": "新",
-      "category": "国内时政",
-      "onboard_time": 1796949983,
-      "rank_delta": 8,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%B8%AD%E5%A4%AE%E5%AE%9A%E8%B0%83%E5%B1%85%E6%B0%91%E5%A2%9E%E6%94%B6%23"
-    },
-    {
-      "rank": 39,
-      "word": "三甲医生提醒过冬不能省空调费",
-      "hot": 133285,
-      "label": "",
-      "category": "健康医疗",
-      "onboard_time": 1796939894,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%B8%89%E7%94%B2%E5%8C%BB%E7%94%9F%E6%8F%90%E9%86%92%E8%BF%87%E5%86%AC%E4%B8%8D%E8%83%BD%E7%9C%81%E7%A9%BA%E8%B0%83%E8%B4%B9%23"
-    },
-    {
       "rank": 40,
       "word": "厉娜二专被龙丹妮否决",
-      "hot": 127212,
+      "hot": 133468,
       "label": "新",
       "category": "综艺",
       "onboard_time": 1796949740,
@@ -453,415 +453,415 @@
     },
     {
       "rank": 41,
-      "word": "梓渝朱志鑫肖战年度星光人物TOP3",
-      "hot": 123383,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1796946258,
-      "rank_delta": 4,
+      "word": "三甲医生提醒过冬不能省空调费",
+      "hot": 133095,
+      "label": "",
+      "category": "健康医疗",
+      "onboard_time": 1796939894,
+      "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%A2%93%E6%B8%9D%E6%9C%B1%E5%BF%97%E9%91%AB%E8%82%96%E6%88%98%E5%B9%B4%E5%BA%A6%E6%98%9F%E5%85%89%E4%BA%BA%E7%89%A9TOP3%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E4%B8%89%E7%94%B2%E5%8C%BB%E7%94%9F%E6%8F%90%E9%86%92%E8%BF%87%E5%86%AC%E4%B8%8D%E8%83%BD%E7%9C%81%E7%A9%BA%E8%B0%83%E8%B4%B9%23"
     },
     {
       "rank": 42,
       "word": "熬夜对内分泌的破坏是毁灭性的",
-      "hot": 120695,
+      "hot": 120054,
       "label": "",
       "category": "健康医疗",
       "onboard_time": 1796919679,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%86%AC%E5%A4%9C%E5%AF%B9%E5%86%85%E5%88%86%E6%B3%8C%E7%9A%84%E7%A0%B4%E5%9D%8F%E6%98%AF%E6%AF%81%E7%81%AD%E6%80%A7%E7%9A%84%23"
     },
     {
       "rank": 43,
+      "word": "叶舒华回怼网友",
+      "hot": 119033,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1796922977,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8F%B6%E8%88%92%E5%8D%8E%E5%9B%9E%E6%80%BC%E7%BD%91%E5%8F%8B%23"
+    },
+    {
+      "rank": 44,
       "word": "奥巴马夫妇曾15次为弗洛伊德发声",
-      "hot": 118579,
+      "hot": 110541,
       "label": "新",
       "category": "国际时政",
       "onboard_time": 1796945899,
-      "rank_delta": -5,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%A5%A5%E5%B7%B4%E9%A9%AC%E5%A4%AB%E5%A6%87%E6%9B%BE15%E6%AC%A1%E4%B8%BA%E5%BC%97%E6%B4%9B%E4%BC%8A%E5%BE%B7%E5%8F%91%E5%A3%B0%23"
     },
     {
-      "rank": 44,
-      "word": "美股市值蒸发2.3万亿美元",
-      "hot": 113599,
-      "label": "新",
-      "category": "财经",
-      "onboard_time": 1796948060,
-      "rank_delta": -3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%BE%8E%E8%82%A1%E5%B8%82%E5%80%BC%E8%92%B8%E5%8F%912.3%E4%B8%87%E4%BA%BF%E7%BE%8E%E5%85%83%23"
-    },
-    {
       "rank": 45,
-      "word": "宋亚轩下班看到粉丝举长灯牌的反应",
-      "hot": 107105,
-      "label": "新",
-      "category": "艺人,综艺",
-      "onboard_time": 1796948481,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AE%8B%E4%BA%9A%E8%BD%A9%E4%B8%8B%E7%8F%AD%E7%9C%8B%E5%88%B0%E7%B2%89%E4%B8%9D%E4%B8%BE%E9%95%BF%E7%81%AF%E7%89%8C%E7%9A%84%E5%8F%8D%E5%BA%94%23"
+      "word": "都认不出这是柳岩了",
+      "hot": 110048,
+      "label": "",
+      "category": "艺人,作品衍生",
+      "onboard_time": 1796918780,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%83%BD%E8%AE%A4%E4%B8%8D%E5%87%BA%E8%BF%99%E6%98%AF%E6%9F%B3%E5%B2%A9%E4%BA%86%23"
     },
     {
       "rank": 46,
-      "word": "娜扎冯佳晶的大恩人来了",
-      "hot": 105381,
-      "label": "新",
-      "category": "剧集",
-      "onboard_time": 1796946618,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A8%9C%E6%89%8E%E5%86%AF%E4%BD%B3%E6%99%B6%E7%9A%84%E5%A4%A7%E6%81%A9%E4%BA%BA%E6%9D%A5%E4%BA%86%23"
-    },
-    {
-      "rank": 47,
-      "word": "女子花11万打造庭院却撞款墓地",
-      "hot": 104943,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1796945659,
-      "rank_delta": -5,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%AD%90%E8%8A%B111%E4%B8%87%E6%89%93%E9%80%A0%E5%BA%AD%E9%99%A2%E5%8D%B4%E6%92%9E%E6%AC%BE%E5%A2%93%E5%9C%B0%23"
-    },
-    {
-      "rank": 48,
-      "word": "坚持党政机关过紧日子",
-      "hot": 103724,
-      "label": "",
-      "category": "国内时政",
-      "onboard_time": 1796916562,
-      "rank_delta": -4,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%9D%9A%E6%8C%81%E5%85%9A%E6%94%BF%E6%9C%BA%E5%85%B3%E8%BF%87%E7%B4%A7%E6%97%A5%E5%AD%90%23"
-    },
-    {
-      "rank": 49,
       "word": "甲亢哥为了踹倒机器人累惨了",
-      "hot": 103486,
+      "hot": 107807,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1796910262,
-      "rank_delta": 0,
+      "rank_delta": 3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%94%B2%E4%BA%A2%E5%93%A5%E4%B8%BA%E4%BA%86%E8%B8%B9%E5%80%92%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%B4%AF%E6%83%A8%E4%BA%86%23"
     },
     {
-      "rank": 50,
-      "word": "白鹿陈哲远一起聚餐",
-      "hot": 102941,
+      "rank": 47,
+      "word": "宋亚轩下班看到粉丝举长灯牌的反应",
+      "hot": 106596,
+      "label": "新",
+      "category": "艺人,综艺",
+      "onboard_time": 1796948481,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AE%8B%E4%BA%9A%E8%BD%A9%E4%B8%8B%E7%8F%AD%E7%9C%8B%E5%88%B0%E7%B2%89%E4%B8%9D%E4%B8%BE%E9%95%BF%E7%81%AF%E7%89%8C%E7%9A%84%E5%8F%8D%E5%BA%94%23"
+    },
+    {
+      "rank": 48,
+      "word": "美股市值蒸发2.3万亿美元",
+      "hot": 105908,
+      "label": "新",
+      "category": "财经",
+      "onboard_time": 1796948060,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%BE%8E%E8%82%A1%E5%B8%82%E5%80%BC%E8%92%B8%E5%8F%912.3%E4%B8%87%E4%BA%BF%E7%BE%8E%E5%85%83%23"
+    },
+    {
+      "rank": 49,
+      "word": "娜扎冯佳晶的大恩人来了",
+      "hot": 103861,
       "label": "新",
       "category": "剧集",
-      "onboard_time": 1796945718,
-      "rank_delta": 0,
+      "onboard_time": 1796946618,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E9%B9%BF%E9%99%88%E5%93%B2%E8%BF%9C%E4%B8%80%E8%B5%B7%E8%81%9A%E9%A4%90%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A8%9C%E6%89%8E%E5%86%AF%E4%BD%B3%E6%99%B6%E7%9A%84%E5%A4%A7%E6%81%A9%E4%BA%BA%E6%9D%A5%E4%BA%86%23"
+    },
+    {
+      "rank": 50,
+      "word": "虞书欣圆场",
+      "hot": 102610,
+      "label": "",
+      "category": "综艺",
+      "onboard_time": 1796929934,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E5%9C%86%E5%9C%BA%23"
     }
   ],
   "top": [
     {
       "rank": 1,
       "word": "中央定调生育政策",
-      "hot": 2582245,
+      "hot": 2463013,
       "label": "热"
     },
     {
       "rank": 2,
       "word": "妈妈嫉妒女儿过得好去看心理医生",
-      "hot": 1358261,
+      "hot": 1455324,
       "label": "新"
     },
     {
       "rank": 3,
       "word": "中国制造持续向新向优",
-      "hot": 1191917,
+      "hot": 1205544,
       "label": ""
     },
     {
       "rank": 4,
-      "word": "美股",
-      "hot": 1068826,
-      "label": "新"
+      "word": "爱吃苹果糖的人天塌了",
+      "hot": 1136231,
+      "label": "热"
     },
     {
       "rank": 5,
-      "word": "爱吃苹果糖的人天塌了",
-      "hot": 1015442,
-      "label": "热"
+      "word": "美股",
+      "hot": 981591,
+      "label": "新"
     },
     {
       "rank": 6,
       "word": "内塔尼亚胡正式下台",
-      "hot": 889463,
+      "hot": 924764,
       "label": "新"
     },
     {
       "rank": 7,
       "word": "夫妻长期凌晨1点睡觉先后患癌",
-      "hot": 624571,
+      "hot": 604310,
       "label": "热"
     },
     {
       "rank": 8,
-      "word": "许飞在机场大厅哭到凌晨1点",
-      "hot": 402915,
+      "word": "曝iPhone20Pro有4款机型",
+      "hot": 449062,
       "label": ""
     },
     {
       "rank": 9,
-      "word": "曝iPhone20Pro有4款机型",
-      "hot": 388046,
+      "word": "许飞在机场大厅哭到凌晨1点",
+      "hot": 392349,
       "label": ""
     },
     {
       "rank": 10,
       "word": "谭松韵兰香如故",
-      "hot": 387974,
+      "hot": 390642,
       "label": "新"
     },
     {
       "rank": 11,
-      "word": "白鹿陈哲远这是喝了多少",
-      "hot": 387896,
-      "label": "新"
+      "word": "虞书欣 宋亚轩",
+      "hot": 382640,
+      "label": ""
     },
     {
       "rank": 12,
-      "word": "虞书欣 宋亚轩",
-      "hot": 387891,
-      "label": ""
-    },
-    {
-      "rank": 13,
-      "word": "许飞单方面和厉娜断联了",
-      "hot": 387780,
-      "label": "热"
-    },
-    {
-      "rank": 14,
-      "word": "玛莎拉蒂纯电挂尊界标",
-      "hot": 387740,
-      "label": ""
-    },
-    {
-      "rank": 15,
-      "word": "特朗普炮轰美联储降息致美股暴跌",
-      "hot": 364171,
+      "word": "白鹿陈哲远这是喝了多少",
+      "hot": 378717,
       "label": "新"
     },
     {
-      "rank": 16,
+      "rank": 13,
+      "word": "特朗普炮轰美联储降息致美股暴跌",
+      "hot": 371574,
+      "label": "新"
+    },
+    {
+      "rank": 14,
+      "word": "许飞单方面和厉娜断联了",
+      "hot": 368722,
+      "label": "热"
+    },
+    {
+      "rank": 15,
       "word": "很多人存一笔钱就不上班了",
-      "hot": 352968,
+      "hot": 365547,
+      "label": ""
+    },
+    {
+      "rank": 16,
+      "word": "玛莎拉蒂纯电挂尊界标",
+      "hot": 359047,
       "label": ""
     },
     {
       "rank": 17,
       "word": "互扇事件后老师还敢管吗",
-      "hot": 282936,
+      "hot": 293580,
       "label": ""
     },
     {
       "rank": 18,
       "word": "李现演我追星",
-      "hot": 262770,
+      "hot": 280197,
       "label": "新"
     },
     {
       "rank": 19,
       "word": "甲亢哥被中国机器人复刻动作",
-      "hot": 206558,
+      "hot": 201965,
       "label": ""
     },
     {
       "rank": 20,
-      "word": "剧集十日终焉",
-      "hot": 206172,
-      "label": ""
+      "word": "谍报上不封顶",
+      "hot": 200937,
+      "label": "新"
     },
     {
       "rank": 21,
-      "word": "师生互扇遭解聘别让老师不敢再管",
-      "hot": 205764,
+      "word": "生肉不能直接冲洗那怎么洗",
+      "hot": 199981,
       "label": ""
     },
     {
       "rank": 22,
-      "word": "生肉不能直接冲洗那怎么洗",
-      "hot": 205227,
+      "word": "师生互扇遭解聘别让老师不敢再管",
+      "hot": 198763,
       "label": ""
     },
     {
       "rank": 23,
       "word": "意识到真的有人被托举成这样",
-      "hot": 205014,
+      "hot": 198038,
       "label": ""
     },
     {
       "rank": 24,
       "word": "适当提高退休人员基本养老金",
-      "hot": 204406,
+      "hot": 196493,
       "label": ""
     },
     {
       "rank": 25,
-      "word": "被报道后镇政府4小时还清44万欠款",
-      "hot": 203689,
+      "word": "剧集十日终焉",
+      "hot": 195364,
       "label": ""
     },
     {
       "rank": 26,
-      "word": "艾森科特宣誓就任以色列总理",
-      "hot": 203178,
+      "word": "预计明年房贷贴息力度加大",
+      "hot": 193525,
       "label": "新"
     },
     {
       "rank": 27,
-      "word": "孟子义从九月不吃猪肉两年没碰牛肉",
-      "hot": 202991,
+      "word": "被报道后镇政府4小时还清44万欠款",
+      "hot": 192396,
       "label": ""
     },
     {
       "rank": 28,
       "word": "大量印度人排队申请中国签证原因",
-      "hot": 194851,
+      "hot": 191939,
       "label": ""
     },
     {
       "rank": 29,
-      "word": "谍报上不封顶",
-      "hot": 185744,
-      "label": "新"
+      "word": "孟子义从九月不吃猪肉两年没碰牛肉",
+      "hot": 190895,
+      "label": ""
     },
     {
       "rank": 30,
       "word": "王牌对王牌",
-      "hot": 183567,
+      "hot": 189104,
       "label": ""
     },
     {
       "rank": 31,
-      "word": "九尾告了白小纯粉丝",
-      "hot": 182867,
-      "label": ""
+      "word": "中央定调居民增收",
+      "hot": 188284,
+      "label": "新"
     },
     {
       "rank": 32,
-      "word": "被解聘教师签名写无所畏惧就没软肋",
-      "hot": 181828,
-      "label": "新"
+      "word": "九尾告了白小纯粉丝",
+      "hot": 188128,
+      "label": ""
     },
     {
       "rank": 33,
-      "word": "预计明年房贷贴息力度加大",
-      "hot": 179755,
-      "label": "新"
+      "word": "妈妈带娃想给三千怕公婆不舒服",
+      "hot": 186788,
+      "label": ""
     },
     {
       "rank": 34,
-      "word": "妈妈带娃想给三千怕公婆不舒服",
-      "hot": 179426,
-      "label": ""
+      "word": "艾森科特宣誓就任以色列总理",
+      "hot": 179530,
+      "label": "新"
     },
     {
       "rank": 35,
       "word": "任达华晒孙颖莎陈幸同入场",
-      "hot": 166006,
+      "hot": 165123,
       "label": "新"
     },
     {
       "rank": 36,
       "word": "史泽鲲辟谣",
-      "hot": 148488,
+      "hot": 148531,
       "label": ""
     },
     {
       "rank": 37,
-      "word": "艾森科特能给以色列带来多大改变",
-      "hot": 136954,
+      "word": "梓渝朱志鑫肖战年度星光人物TOP3",
+      "hot": 140548,
       "label": "新"
     },
     {
       "rank": 38,
-      "word": "中央定调居民增收",
-      "hot": 135351,
+      "word": "女子花11万打造庭院却撞款墓地",
+      "hot": 137548,
       "label": "新"
     },
     {
       "rank": 39,
-      "word": "三甲医生提醒过冬不能省空调费",
-      "hot": 133285,
-      "label": ""
+      "word": "艾森科特能给以色列带来多大改变",
+      "hot": 135045,
+      "label": "新"
     },
     {
       "rank": 40,
       "word": "厉娜二专被龙丹妮否决",
-      "hot": 127212,
+      "hot": 133468,
       "label": "新"
     },
     {
       "rank": 41,
-      "word": "梓渝朱志鑫肖战年度星光人物TOP3",
-      "hot": 123383,
-      "label": "新"
+      "word": "三甲医生提醒过冬不能省空调费",
+      "hot": 133095,
+      "label": ""
     },
     {
       "rank": 42,
       "word": "熬夜对内分泌的破坏是毁灭性的",
-      "hot": 120695,
+      "hot": 120054,
       "label": ""
     },
     {
       "rank": 43,
-      "word": "奥巴马夫妇曾15次为弗洛伊德发声",
-      "hot": 118579,
-      "label": "新"
+      "word": "叶舒华回怼网友",
+      "hot": 119033,
+      "label": ""
     },
     {
       "rank": 44,
-      "word": "美股市值蒸发2.3万亿美元",
-      "hot": 113599,
+      "word": "奥巴马夫妇曾15次为弗洛伊德发声",
+      "hot": 110541,
       "label": "新"
     },
     {
       "rank": 45,
-      "word": "宋亚轩下班看到粉丝举长灯牌的反应",
-      "hot": 107105,
-      "label": "新"
+      "word": "都认不出这是柳岩了",
+      "hot": 110048,
+      "label": ""
     },
     {
       "rank": 46,
-      "word": "娜扎冯佳晶的大恩人来了",
-      "hot": 105381,
-      "label": "新"
+      "word": "甲亢哥为了踹倒机器人累惨了",
+      "hot": 107807,
+      "label": ""
     },
     {
       "rank": 47,
-      "word": "女子花11万打造庭院却撞款墓地",
-      "hot": 104943,
+      "word": "宋亚轩下班看到粉丝举长灯牌的反应",
+      "hot": 106596,
       "label": "新"
     },
     {
       "rank": 48,
-      "word": "坚持党政机关过紧日子",
-      "hot": 103724,
-      "label": ""
+      "word": "美股市值蒸发2.3万亿美元",
+      "hot": 105908,
+      "label": "新"
     },
     {
       "rank": 49,
-      "word": "甲亢哥为了踹倒机器人累惨了",
-      "hot": 103486,
-      "label": ""
+      "word": "娜扎冯佳晶的大恩人来了",
+      "hot": 103861,
+      "label": "新"
     },
     {
       "rank": 50,
-      "word": "白鹿陈哲远一起聚餐",
-      "hot": 102941,
-      "label": "新"
+      "word": "虞书欣圆场",
+      "hot": 102610,
+      "label": ""
     }
   ]
 }
