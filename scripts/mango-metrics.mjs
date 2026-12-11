@@ -6,7 +6,7 @@
  * 数据来源：
  *   - 正片列表：pcweb.api.mgtv.com/list/master（按月份分页）
  *   - 弹幕量：galaxy.bz.mgtv.com/rdbarrage（按 60 秒窗口累加，量即公开弹幕条数）
- *   - 评论量：节目视频页服务端渲染的 commentCount（公开页面展示值）
+ *   - 评论量：comment.mgtv.com/v4/comment/getCount（页面「讨论」Tab 展示的评论数）
  *
  * 频率约束（与爱奇艺脚本一致，避免打扰对方）：
  *   - 弹幕：上线 36 小时内的新内容 20 分钟刷新一次，其余同一视频 6 小时内最多统计一次；
@@ -402,9 +402,21 @@ async function fetchDanmakuTotal(vid, durationSec) {
 
 /* ---------- 评论量 ---------- */
 async function fetchCommentCount(vid) {
-  const html = await get(`https://www.mgtv.com/b/${ALBUM_ID}/${vid}.html`, { as: 'text' });
-  const match = html.match(/ext:\{commentCount:(\d+)/) || html.match(/commentCount:(\d+)/);
-  return match ? asNumber(match[1]) : null;
+  const url = apiUrl('https://comment.mgtv.com/v4/comment/getCount', {
+    version: '2.6.8',
+    platform: 'msite',
+    osType: 'android',
+    appVersion: '2.6.8',
+    abroad: '0',
+    _support: '10000000',
+    subjectType: 'hunantv2014',
+    subjectId: vid,
+    cid: ALBUM_ID
+  });
+  const data = await get(url, { headers: { referer: `https://m.mgtv.com/b/${ALBUM_ID}/${vid}.html` } });
+  const payload = data && data.data;
+  const total = payload ? (payload.commentCount !== undefined ? payload.commentCount : payload.commentNum) : null;
+  return asNumber(total);
 }
 
 /* ---------- 单项采集 ---------- */
