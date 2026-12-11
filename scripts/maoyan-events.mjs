@@ -2,15 +2,15 @@
 /**
  * 猫眼专业版「营销事件」快照。
  *
- * 来源：声生不息·天涯共此时 的公开营销事件页
- *   https://piaofang.maoyan.com/i/tv/1607387/event?barTheme=401D1D
+ * 来源：两档综艺的公开营销事件页
+ *   声生不息·天涯共此时  https://piaofang.maoyan.com/i/tv/1607387/event?barTheme=401D1D
+ *   宇宙闪烁请注意2      https://piaofang.maoyan.com/i/tv/1800553/event?barTheme=1D2840
  *
- * 页面按日期倒序列出全部营销话题（每期约 125 个事件），标题含「刘耀文」的
- * 话题最多。这里用无头 Chrome 打开公开页面，随页面滚动捕获同源接口
- * /i/api/movie/getEventList 的返回（页面自身已完成签名/风控），
- * 只取标题含「刘耀文」的事件，按页面顺序全部保留（页面内可滚动查看）。
+ * 页面按日期倒序列出营销话题，标题含「刘耀文」的话题最多。这里用无头 Chrome
+ * 打开公开页面，随页面滚动捕获同源接口 /i/api/movie/getEventList 的返回
+ * （页面自身已完成签名/风控），只取标题含「刘耀文」的事件，按页面顺序全部保留。
  *
- * 不登录、不绕风控；抓不到就保留旧文件，绝不补数。
+ * 不登录、不绕风控；某档抓不到就保留该档旧数据，绝不补数。
  *
  * 用法：
  *   node scripts/maoyan-events.mjs --dry-run --verbose
@@ -23,12 +23,26 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const OUT = path.resolve(ROOT, 'maoyan-events.json');
-const EVENT_URL = 'https://piaofang.maoyan.com/i/tv/1607387/event?barTheme=401D1D';
 const KEYWORD = '刘耀文';
 const HIDE_NAMES = ['宋亚轩', '丁程鑫', '张真源', '严浩翔'];
 const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
+
+const SHOWS = [
+  {
+    id: 'shengsheng',
+    name: '声生不息 · 天涯共此时',
+    movieId: '1607387',
+    url: 'https://piaofang.maoyan.com/i/tv/1607387/event?barTheme=401D1D'
+  },
+  {
+    id: 'yushan2',
+    name: '宇宙闪烁请注意2',
+    movieId: '1800553',
+    url: 'https://piaofang.maoyan.com/i/tv/1800553/event?barTheme=1D2840'
+  }
+];
 
 const log = (...p) => { if (VERBOSE) console.log(...p); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -48,6 +62,10 @@ function findChrome() {
     try { if (fs.existsSync(p)) return p; } catch {}
   }
   return '';
+}
+
+function readJson(name) {
+  try { return JSON.parse(fs.readFileSync(path.resolve(ROOT, name), 'utf8')); } catch { return null; }
 }
 
 /* ---------------- CDP ---------------- */
@@ -141,9 +159,9 @@ function parseEventPages(pages) {
   return items;
 }
 
-async function fetchEvents() {
+async function fetchEvents(show) {
   const stamp = `${process.pid}-${Date.now()}`;
-  const profileDir = path.join(os.tmpdir(), `maoyan-events-profile-${stamp}`);
+  const profileDir = path.join(os.tmpdir(), `maoyan-events-profile-${show.id}-${stamp}`);
   fs.mkdirSync(profileDir, { recursive: true });
 
   let chrome = null;
@@ -177,7 +195,7 @@ async function fetchEvents() {
     await cmd('Emulation.setDeviceMetricsOverride', {
       width: 390, height: 1200, deviceScaleFactor: 2, mobile: true
     });
-    await cmd('Page.navigate', { url: EVENT_URL });
+    await cmd('Page.navigate', { url: show.url });
 
     // 等首屏事件接口返回。
     for (let i = 0; i < 100 && !pages.length; i += 1) await sleep(300);
@@ -243,14 +261,10 @@ async function fetchEvents() {
 
 /* ---------------- main ---------------- */
 
-async function main() {
-  log('loading', EVENT_URL);
-  const all = await fetchEvents();
-  if (!all.length) throw new Error('no events parsed');
-
+function buildShow(show, all) {
   const matched = all.filter((it) => it.title.indexOf(KEYWORD) >= 0 &&
     !HIDE_NAMES.some((name) => it.title.indexOf(name) >= 0));
-  log('matched', matched.length, matched.map((it) => it.title).join(' | '));
+  log(show.id, 'matched', matched.length, matched.map((it) => it.title).join(' | '));
 
   const picked = [];
   const seen = new Set();
@@ -261,11 +275,13 @@ async function main() {
     picked.push(it);
   }
 
-  const payload = {
+  return {
     meta: {
       checked_at: new Date().toISOString(),
+      show: show.name,
+      movie_id: show.movieId,
       source: '猫眼专业版',
-      source_url: EVENT_URL,
+      source_url: show.url,
       method: 'public_event_page',
       status: 'ok',
       total_events: all.length,
@@ -281,17 +297,69 @@ async function main() {
       url: it.url
     }))
   };
+}
+
+async function main() {
+  const old = readJson(OUT) || {};
+  const oldShows = old && old.shows && typeof old.shows === 'object' ? old.shows : {};
+  const legacyShengsheng = Array.isArray(old.items) ? { meta: old.meta || {}, items: old.items } : null;
+
+  const showsOut = {};
+  const failed = [];
+  for (const show of SHOWS) {
+    log('loading', show.id, show.url);
+    try {
+      const all = await fetchEvents(show);
+      if (!all.length) throw new Error('no events parsed');
+      showsOut[show.id] = buildShow(show, all);
+    } catch (e) {
+      failed.push(show.id);
+      const prev = oldShows[show.id] || (show.id === 'shengsheng' ? legacyShengsheng : null);
+      if (prev) {
+        showsOut[show.id] = prev;
+        log(show.id, 'failed (' + ((e && e.message) || e) + '); keep previous items=' + ((prev.items || []).length));
+      } else {
+        log(show.id, 'failed (' + ((e && e.message) || e) + '); no previous data');
+      }
+    }
+  }
+  if (!Object.keys(showsOut).length) throw new Error('no show data collected');
+
+  const payload = {
+    meta: {
+      checked_at: new Date().toISOString(),
+      source: '猫眼专业版',
+      method: 'public_event_page',
+      status: failed.length === 0 ? 'ok' : (failed.length < SHOWS.length ? 'partial' : 'error'),
+      failed,
+      shows: Object.keys(showsOut).reduce((acc, id) => {
+        const m = showsOut[id].meta || {};
+        acc[id] = {
+          source_url: m.source_url || null,
+          status: m.status || null,
+          total_events: m.total_events || 0,
+          matched: m.matched || 0
+        };
+        return acc;
+      }, {}),
+      note: '来自猫眼专业版公开页面；每档综艺仅保留标题含「刘耀文」且不含其他成员姓名的话题，按页面时间倒序排列，不补数。'
+    },
+    shows: showsOut
+  };
 
   if (VERBOSE) {
     console.log('meta', payload.meta);
-    payload.items.forEach((it, i) => console.log(`  ${i + 1}. ${it.date} ${it.title} ${it.note}`));
+    for (const id of Object.keys(showsOut)) {
+      console.log(id + ' items=' + showsOut[id].items.length);
+      showsOut[id].items.forEach((it, i) => console.log(`  ${i + 1}. ${it.date} ${it.title} ${it.note}`));
+    }
   }
   if (DRY) {
     console.log(JSON.stringify(payload, null, 2));
     return;
   }
   fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n');
-  console.log('maoyan events snapshot written:', OUT, 'items=' + payload.items.length);
+  console.log('maoyan events snapshot written:', OUT, Object.keys(showsOut).map((id) => id + '=' + showsOut[id].items.length).join(' '));
 }
 
 main().catch((e) => {
