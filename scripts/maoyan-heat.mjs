@@ -32,8 +32,8 @@ const SOURCE = '猫眼专业版';
 const SOURCE_URL = 'https://piaofang.maoyan.com/dashboard/web-heat';
 const BOARD = '综艺网播热度';
 const PROGRAMS = [
-  { key: 'ys2', name: '宇宙闪烁请注意2' },
-  { key: 'ssbx', name: '声生不息·天涯共此时' }
+  { key: 'ys2', name: '宇宙闪烁请注意2', platform: '爱奇艺' },
+  { key: 'ssbx', name: '声生不息·天涯共此时', platform: '芒果TV' }
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -91,7 +91,7 @@ async function capture() {
     '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
     '--disable-dev-shm-usage', '--mute-audio',
     '--remote-debugging-port=' + port,
-    '--window-size=430,900',
+    '--window-size=1280,1000',
     '--user-data-dir=' + profile,
     'about:blank'
   ], { stdio: 'ignore' });
@@ -120,6 +120,7 @@ async function capture() {
     let id = 0;
     const pending = new Map();
     let hit = null;
+    let detailHit = null;
     let sawAny = false;
     ws.addEventListener('message', (ev) => {
       let msg;
@@ -132,6 +133,10 @@ async function capture() {
       }
       if (msg.method === 'Network.responseReceived') {
         const r = msg.params.response;
+        if (/getWebDetail/.test(r.url)) {
+          detailHit = { requestId: msg.params.requestId, url: r.url };
+          return;
+        }
         if (!/webHeatData/.test(r.url)) return;
         sawAny = true;
         if (!hit && /seriesType=2/.test(r.url)) {
@@ -144,10 +149,170 @@ async function capture() {
       ws.send(JSON.stringify({ id: mid, method, params }));
       return new Promise((resolve, reject) => pending.set(mid, { resolve, reject }));
     };
+    const evalx = async (expression) => {
+      const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+      return r && r.result ? r.result.value : undefined;
+    };
+
+    // 猫眼「热度」在节目详情接口里（getWebDetail 的 heatTrends），
+    // 榜单里的 barValue 是另一个排序值，不能当热度用。
+    // 节目不一定每天在总榜/平台榜前十，所以先试今天，找不到就退回昨天；
+    // 详情接口的趋势固定返回截止所选日期的最近 5 天。
+    const captureDetails = async () => {
+      const out = {};
+      const bj = new Date(Date.now() + 8 * 3600 * 1000);
+      const yday = new Date(bj.getTime() - 86400000);
+      const ydayDay = yday.getUTCDate();
+      const ydayMonth = yday.getUTCMonth();
+      const monthNames = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+      let onToday = true;
+
+      const findDayCell = (day) => `(() => {
+        const target = String(${day});
+        const cell = Array.from(document.querySelectorAll('div.date')).find((d) => {
+          const n = d.querySelector('.num');
+          return n && n.textContent.trim() === target;
+        });
+        if (!cell) return false;
+        cell.click();
+        return true;
+      })()`;
+
+      const gotoToday = async () => {
+        const opened = await evalx(`(() => {
+          const el = document.querySelector('.cal-current');
+          if (!el) return false;
+          el.click();
+          return true;
+        })()`);
+        if (!opened) return false;
+        await sleep(1200);
+        const hit = await evalx(`(() => {
+          const els = Array.from(document.querySelectorAll('*')).filter((e) =>
+            e.children.length === 0 && e.textContent.trim() === '今天');
+          if (!els.length) return false;
+          els[els.length - 1].click();
+          return true;
+        })()`);
+        if (hit) await sleep(5500);
+        return Boolean(hit);
+      };
+
+      const gotoDay = async (day, month) => {
+        const opened = await evalx(`(() => {
+          const el = document.querySelector('.cal-current');
+          if (!el) return false;
+          el.click();
+          return true;
+        })()`);
+        if (!opened) return false;
+        await sleep(1200);
+        let hit = await evalx(findDayCell(day));
+        if (!hit && month !== null) {
+          const monthName = monthNames[month];
+          await evalx(`(() => {
+            const els = Array.from(document.querySelectorAll('*')).filter((e) =>
+              e.children.length === 0 && e.textContent.trim() === ${JSON.stringify(monthName)});
+            if (!els.length) return false;
+            els[els.length - 1].click();
+            return true;
+          })()`);
+          await sleep(1200);
+          hit = await evalx(findDayCell(day));
+        }
+        if (hit) await sleep(5500);
+        return Boolean(hit);
+      };
+
+      const pickPlatform = async (platform) => {
+        await evalx(`(() => {
+          const els = Array.from(document.querySelectorAll('*')).filter((e) =>
+            e.children.length === 0 &&
+            /^(全网|腾讯视频|爱奇艺|优酷|芒果TV)$/.test(e.textContent.trim()) &&
+            e.getBoundingClientRect().y < 140);
+          if (!els.length) return false;
+          els[els.length - 1].click();
+          return true;
+        })()`);
+        await sleep(1200);
+        const picked = await evalx(`(() => {
+          const els = Array.from(document.querySelectorAll('*')).filter((e) =>
+            e.children.length === 0 && e.textContent.trim() === ${JSON.stringify(platform)});
+          if (!els.length) return false;
+          els[els.length - 1].click();
+          return true;
+        })()`);
+        if (picked) await sleep(4500);
+        return Boolean(picked);
+      };
+
+      for (const p of PROGRAMS) {
+        try {
+          let captured = null;
+          const attempts = [{ today: true }, { today: false }];
+          for (const attempt of attempts) {
+            if (attempt.today && !onToday) {
+              if (!(await gotoToday())) { log('today not found'); continue; }
+              onToday = true;
+            }
+            if (!attempt.today && onToday) {
+              if (!(await gotoDay(ydayDay, ydayMonth))) { log('yesterday not found', ydayDay); continue; }
+              onToday = false;
+            }
+            if (!(await pickPlatform(p.platform))) {
+              log('platform option not found', p.platform);
+              continue;
+            }
+            detailHit = null;
+            const clicked = await evalx(`(() => {
+              const name = ${JSON.stringify(p.name)};
+              const els = Array.from(document.querySelectorAll('*')).filter((e) =>
+                e.children.length === 0 && e.textContent.trim().indexOf(name) >= 0);
+              if (!els.length) return false;
+              els[0].click();
+              return true;
+            })()`);
+            if (!clicked) { log('program row not found', p.name); continue; }
+            for (let i = 0; i < 25 && !detailHit; i++) await sleep(400);
+            if (!detailHit) { log('detail request not seen', p.key); continue; }
+            let dbody = '';
+            for (let i = 0; i < 20; i++) {
+              try {
+                const res = await send('Network.getResponseBody', { requestId: detailHit.requestId });
+                dbody = res && res.body ? res.body : '';
+                if (dbody) break;
+              } catch (e) {}
+              await sleep(300);
+            }
+            if (!dbody) { log('detail body empty', p.key); continue; }
+            const j = JSON.parse(dbody);
+            const data = j && j.data;
+            const trends = data && Array.isArray(data.heatTrends) ? data.heatTrends : [];
+            const history = trends.map((t) => {
+              const raw = String(t && t.date || '');
+              const iso = /^\d{8}$/.test(raw) ? raw.slice(0, 4) + '-' + raw.slice(4, 6) + '-' + raw.slice(6, 8) : raw;
+              const hv = Number(t && t.heat);
+              return /^\d{4}-\d{2}-\d{2}$/.test(iso) && isFinite(hv)
+                ? { date: iso, heat: Math.round(hv * 100) / 100 }
+                : null;
+            }).filter(Boolean);
+            captured = {
+              name: (data && data.seriesInfo && data.seriesInfo.name) || p.name,
+              history
+            };
+            log('detail', p.key, history.map((h) => h.date + ':' + h.heat).join(' '));
+            break;
+          }
+          if (captured) out[p.key] = captured;
+        } catch (e) {
+          log('detail failed', p.key, e && e.message ? e.message : e);
+        }
+      }
+      return out;
+    };
 
     await send('Network.enable');
     await send('Page.enable');
-    await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 900, deviceScaleFactor: 1, mobile: true });
     await send('Page.navigate', { url: PAGE_URL });
 
     for (let i = 0; i < 40 && !sawAny; i++) await sleep(500);
@@ -178,9 +343,11 @@ async function capture() {
       } catch (e) {}
       await sleep(300);
     }
-    ws.close();
     if (!body) throw new Error('empty response body');
-    return JSON.parse(body);
+    const json = JSON.parse(body);
+    const details = await captureDetails();
+    ws.close();
+    return { json, details };
   } finally {
     cleanup();
   }
@@ -235,16 +402,25 @@ async function captureWithRetry() {
 }
 
 async function main() {
-  const json = await captureWithRetry();
+  const { json, details } = await captureWithRetry();
   const list = slimList(json);
   if (list.length < 5) throw new Error('parsed too few rows: ' + list.length);
 
+  const date = pickDate(json);
   const programs = {};
   for (const p of PROGRAMS) {
     const found = matchProgram(list, p.name);
-    programs[p.key] = found
-      ? { name: found.name, rank: found.rank, heat: found.heat, listed: true }
-      : { name: p.name, rank: null, heat: null, listed: false };
+    const detail = (details && details[p.key]) || null;
+    const history = detail && Array.isArray(detail.history) ? detail.history : [];
+    const todayHeat = history.find((h) => h.date === date) || null;
+    programs[p.key] = {
+      name: (detail && detail.name) || (found && found.name) || p.name,
+      rank: found ? found.rank : null,
+      // 热度取详情接口 heatTrends；榜单 barValue 不是同一指标，不能混用。
+      heat: todayHeat ? todayHeat.heat : null,
+      listed: Boolean(todayHeat),
+      history
+    };
   }
 
   const updateInfo = (json.dataList && json.dataList.updateInfo) || {};
@@ -254,7 +430,7 @@ async function main() {
       source: SOURCE,
       source_url: SOURCE_URL,
       board: BOARD,
-      date: pickDate(json),
+      date,
       update_time: hm(updateInfo.updateTimestamp),
       status: 'ok',
       total: list.length
