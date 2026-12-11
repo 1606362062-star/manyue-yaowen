@@ -4294,6 +4294,25 @@
           </article>
         </section>
 
+        <section class="hotrise" id="xhsRank" aria-labelledby="xhsRankTitle" hidden>
+          <div class="section-head section-head-sm">
+            <div>
+              <h3 id="xhsRankTitle">小红书综艺榜</h3>
+            </div>
+            <span class="tag" id="xhsRankTag">读取中</span>
+          </div>
+          <article class="card hotrise-card">
+            <div class="hotrise-meta">
+              <span id="xhsRankTime">更新时间 —</span>
+            </div>
+            <div class="hotrise-group" id="xhsRankGroup" hidden>
+              <div class="hotrise-group-head"><strong>节目话题</strong><span>小红书</span></div>
+              <ol class="hotrise-list" id="xhsRankList"></ol>
+            </div>
+            <p class="fine hotrise-foot" id="xhsRankFoot">来源：小红书综艺话题榜 · 豆包公开表格 · 每日更新</p>
+          </article>
+        </section>
+
         <div class="data-switch" role="tablist" aria-label="数据类型">
           <button type="button" class="data-switch-btn is-active" data-data-panel="variety" role="tab" aria-selected="true">综艺</button>
           <button type="button" class="data-switch-btn" data-data-panel="music" role="tab" aria-selected="false">音源</button>
@@ -9435,7 +9454,152 @@
     });
   }
 
-  /* ---------- 反黑：Supabase 公开列表 + 管理员通道 ---------- */
+  /* ---------- 小红书综艺榜：豆包公开表格导出的 xlsx 快照 ---------- */
+  var XHS_RANK_URL = './xhs-rank.json';
+
+  function xhsSearchAppUrl(word) {
+    var text = String(word || '').trim();
+    return text ? 'xhsdiscover://search/result?keyword=' + encodeURIComponent(text) : '';
+  }
+
+  function xhsSearchWebUrl(word) {
+    return 'https://www.xiaohongshu.com/search_result?keyword=' + encodeURIComponent(String(word || ''));
+  }
+
+  function xhsSheetClock(value) {
+    var m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    return m ? (m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5]) : '';
+  }
+
+  function xhsSheetAgeHours(value) {
+    var m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    if (!m) return 0;
+    var stamp = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) - 8, Number(m[5]));
+    return (Date.now() - stamp) / 3600000;
+  }
+
+  function xhsRankNode(item) {
+    var li = document.createElement('li');
+    li.className = 'hotrise-item';
+
+    var rank = document.createElement('span');
+    rank.className = 'hotrise-rank';
+    rank.textContent = Number(item.rank) ? '#' + Number(item.rank) : '-';
+
+    var show = String(item.show || '').trim();
+    var main = document.createElement('div');
+    main.className = 'hotrise-main';
+    var webUrl = xhsSearchWebUrl(show);
+    var appUrl = xhsSearchAppUrl(show);
+    var link = document.createElement('a');
+    link.className = 'hotrise-word';
+    link.textContent = show;
+    link.href = appUrl || webUrl;
+    if (appUrl) {
+      link.setAttribute('data-xhs-web', webUrl);
+    } else {
+      link.target = '_blank';
+      link.rel = 'noopener';
+    }
+    main.appendChild(link);
+
+    var sub = document.createElement('span');
+    sub.className = 'hotrise-sub';
+    var plat = document.createElement('span');
+    plat.className = 'hotrise-plat';
+    plat.textContent = '小红书';
+    sub.appendChild(plat);
+    var talks = document.createElement('span');
+    var count = Number(item.discussions);
+    talks.textContent = count > 0 ? ('讨论 ' + count.toLocaleString('zh-CN')) : '讨论 —';
+    sub.appendChild(talks);
+    if (item.note && item.note !== '基线') {
+      var note = document.createElement('span');
+      note.className = 'hotrise-label';
+      note.textContent = String(item.note);
+      sub.appendChild(note);
+    }
+    main.appendChild(sub);
+
+    var views = document.createElement('span');
+    views.className = 'hotrise-heat';
+    views.textContent = item.views ? String(item.views) : '-';
+    views.title = '浏览量 / 阅读量';
+
+    var jump = document.createElement('a');
+    jump.className = 'hotrise-jump';
+    jump.href = appUrl || webUrl;
+    if (appUrl) {
+      jump.setAttribute('data-xhs-web', webUrl);
+    } else {
+      jump.target = '_blank';
+      jump.rel = 'noopener';
+    }
+    jump.textContent = '↗';
+    jump.setAttribute('aria-label', '在小红书打开话题：' + show);
+
+    li.appendChild(rank);
+    li.appendChild(main);
+    li.appendChild(views);
+    li.appendChild(jump);
+    return li;
+  }
+
+  function renderXhsRank(data) {
+    var section = document.getElementById('xhsRank');
+    var group = document.getElementById('xhsRankGroup');
+    var list = document.getElementById('xhsRankList');
+    var tag = document.getElementById('xhsRankTag');
+    var time = document.getElementById('xhsRankTime');
+    if (!section || !group || !list) return;
+    var items = data && Array.isArray(data.items)
+      ? data.items.filter(function (item) { return item && String(item.show || '').trim(); })
+      : [];
+    if (!items.length) {
+      section.hidden = true;
+      list.innerHTML = '';
+      return;
+    }
+    items.sort(function (a, b) { return (Number(a.rank) || 999) - (Number(b.rank) || 999); });
+    section.hidden = false;
+    group.hidden = false;
+    var meta = data.meta || {};
+    var age = xhsSheetAgeHours(meta.sheet_updated_at);
+    var stale = age > 36;
+    if (tag) {
+      tag.className = stale ? 'tag tag-est' : 'tag';
+      tag.textContent = stale ? '数据延迟' : (items.length + ' 档节目');
+    }
+    if (time) {
+      var stamp = xhsSheetClock(meta.sheet_updated_at);
+      time.textContent = stamp ? ('表格更新 ' + stamp + ' · 北京时间') : '更新时间 —';
+      if (stale) time.textContent += ' · 超过 36 小时未更新';
+    }
+    list.innerHTML = '';
+    items.forEach(function (item) {
+      list.appendChild(xhsRankNode(item));
+    });
+  }
+
+  function loadXhsRank() {
+    var section = document.getElementById('xhsRank');
+    var list = document.getElementById('xhsRankList');
+    function hide() {
+      if (section) section.hidden = true;
+      if (list) list.innerHTML = '';
+    }
+    if (!window.fetch || location.protocol === 'file:') {
+      hide();
+      return Promise.resolve();
+    }
+    return hotFetchJson(XHS_RANK_URL).then(function (data) {
+      renderXhsRank(data);
+    }).catch(function () {
+      hide();
+    });
+  }
+
+  /* ---------- 反黑：Supabase 公开列表 + 管理员通道 ---------- */
   var ANTI_CONFIG = {
     url: String(window.SUPABASE_URL || '').trim().replace(/\/+$/, ''),
     key: String(window.SUPABASE_ANON_KEY || '').trim()
@@ -10828,6 +10992,7 @@
   loadMusic();
   loadSelectedHot();
   loadHotrise();
+  loadXhsRank();
   loadIqiyiRank();
   loadYsFocus();
   loadThirdParty();
@@ -10846,6 +11011,7 @@
         loadTopics(),
         loadMusic(),
         loadHotrise(),
+        loadXhsRank(),
         loadIqiyiRank(),
         loadYsFocus(),
         loadThirdParty(),
@@ -11018,9 +11184,9 @@
 (function () {
   document.addEventListener('click', function (event) {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    var link = event.target && event.target.closest ? event.target.closest('a[data-weibo-web]') : null;
+    var link = event.target && event.target.closest ? event.target.closest('a[data-weibo-web], a[data-xhs-web]') : null;
     if (!link) return;
-    var webUrl = link.getAttribute('data-weibo-web');
+    var webUrl = link.getAttribute('data-weibo-web') || link.getAttribute('data-xhs-web');
     if (!webUrl) return;
     var started = Date.now();
     window.setTimeout(function () {
