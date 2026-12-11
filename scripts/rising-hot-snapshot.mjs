@@ -157,7 +157,41 @@ function buildItems(group) {
       heat_text: heat === null ? (typeof raw === 'string' && raw ? raw : null) : formatHeat(heat),
       scheme: row.scheme || ''
     });
-    if (items.length >= 20) break;
+    if (items.length >= 60) break;
+  }
+  return items;
+}
+
+const DESKTOP_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+
+/* 桌面公开接口的「实时上升热点」，列表比访客卡片更长 */
+async function fetchDesktopRealtime() {
+  const res = await fetch('https://weibo.com/ajax/side/hotSearch', {
+    headers: { 'user-agent': DESKTOP_UA, referer: 'https://weibo.com/' }
+  });
+  if (res.status !== 200) throw new Error('HTTP ' + res.status);
+  const json = await res.json();
+  const list = json && json.data && Array.isArray(json.data.realtime) ? json.data.realtime : [];
+  return list.map((row) => {
+    const word = cleanWord(row && (row.word || row.note));
+    const heat = Number(row && row.num);
+    return word ? { word, heat: Number.isFinite(heat) && heat > 0 ? heat : null } : null;
+  }).filter(Boolean);
+}
+
+function mergeRealtime(items, extra) {
+  const seen = new Set(items.map((it) => it.word));
+  for (const row of extra) {
+    if (!row.word || seen.has(row.word)) continue;
+    seen.add(row.word);
+    items.push({
+      rank: items.length + 1,
+      word: row.word,
+      heat: row.heat,
+      heat_text: row.heat === null ? null : formatHeat(row.heat),
+      scheme: ''
+    });
+    if (items.length >= 60) break;
   }
   return items;
 }
@@ -182,21 +216,35 @@ function buildEntItems(group) {
 }
 
 async function main() {
-  const jar = await createVisitorSession().catch(async (e) => {
-    log('session failed, retry once:', e.message);
-    return createVisitorSession();
+  let jar = null;
+  try {
+    jar = await createVisitorSession();
+  } catch (e) {
+    log('session failed:', e.message);
+  }
+  let boards = null;
+  if (jar) {
+    try {
+      boards = await fetchBoards(jar);
+    } catch (e) {
+      log('visitor boards failed:', e.message);
+    }
+  }
+  const items = boards ? buildItems(boards.rising) : [];
+  const realtime = await fetchDesktopRealtime().catch((e) => {
+    log('desktop realtime failed:', e.message);
+    return [];
   });
-  const boards = await fetchBoards(jar);
-  const items = buildItems(boards.rising);
+  mergeRealtime(items, realtime);
   if (!items.length) throw new Error('实时上升热点为空');
-  const entItems = buildEntItems(boards.ent);
+  const entItems = boards ? buildEntItems(boards.ent) : [];
 
   const payload = {
     meta: {
       checked_at: new Date().toISOString(),
       source: '微博实时热搜 · 实时上升热点',
       source_url: SOURCE_URL,
-      method: 'public_visitor_session',
+      method: boards ? 'public_visitor_session+desktop_ajax' : 'desktop_ajax',
       status: 'ok',
       total: items.length,
       note: '接口只给出「热度」字段，未单独给出阅读量与讨论量；页面不补数。'

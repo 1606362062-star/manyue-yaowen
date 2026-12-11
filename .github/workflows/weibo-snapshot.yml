@@ -33,14 +33,6 @@ jobs:
         continue-on-error: true
         run: node scripts/douyin-profile.mjs
 
-      - name: Fetch public Weibo hot search
-        continue-on-error: true
-        run: node scripts/hotsearch-snapshot.mjs
-
-      - name: Fetch public Weibo rising hot
-        continue-on-error: true
-        run: node scripts/rising-hot-snapshot.mjs
-
       - name: Fetch public Douyin hot board
         continue-on-error: true
         run: node scripts/douyin-hot-snapshot.mjs

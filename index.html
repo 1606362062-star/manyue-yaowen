@@ -4290,7 +4290,7 @@
               <div class="hotrise-group-head"><strong>在榜热搜</strong><span>微博</span></div>
               <ol class="hotrise-list" id="hotriseRisingList"></ol>
             </div>
-            <p class="fine hotrise-foot" id="hotriseFoot">来源：微博热搜 · 每 30 分钟更新</p>
+            <p class="fine hotrise-foot" id="hotriseFoot">来源：微博热搜 · 每 10 分钟采集</p>
           </article>
         </section>
 
@@ -9121,9 +9121,10 @@
   }
 
   function hotsearchClock(value) {
-    var d = new Date(value);
-    if (isNaN(d.getTime())) return '';
-    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+    var t = Date.parse(value);
+    if (!isFinite(t)) return '';
+    var d = new Date(t + 8 * 3600 * 1000);
+    return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
   }
 
   function hotsearchWordUrl(word) {
@@ -9248,8 +9249,14 @@
     var checked = meta.checked ? new Date(meta.checked).getTime() : 0;
     var stale = checked > 0 && Date.now() - checked > 45 * 60 * 1000;
     if (tag) {
-      tag.className = stale ? 'tag tag-est' : 'tag';
-      tag.textContent = stale ? '数据延迟' : ('命中 ' + items.length + ' 条');
+      if (stale) {
+        tag.className = 'tag tag-est';
+        tag.textContent = '数据延迟';
+        tag.style.display = '';
+      } else {
+        tag.textContent = '';
+        tag.style.display = 'none';
+      }
     }
     if (time) {
       time.textContent = checked ? ('更新于 ' + hotsearchClock(meta.checked)) : '更新时间 —';
@@ -9262,7 +9269,7 @@
       list.appendChild(hotriseNode(item));
     });
     if (foot) {
-      foot.textContent = '来源：微博热搜 · 每 30 分钟更新';
+      foot.textContent = '来源：微博热搜 · 每 10 分钟采集';
     }
   }
 
@@ -9305,8 +9312,14 @@
         var weiboRows = [];
         var douyinRows = [];
         var weiboLatest = 0;
+        /* 超过 30 分钟没更新的榜单不再展示，避免显示已经下榜的词条 */
+        var HOT_STALE_MS = 30 * 60 * 1000;
+        function hotFresh(meta) {
+          var ts = meta && meta.checked_at ? Date.parse(meta.checked_at) : NaN;
+          return isFinite(ts) && Date.now() - ts <= HOT_STALE_MS;
+        }
 
-        if (risingSource && Array.isArray(risingSource.items)) {
+        if (risingSource && Array.isArray(risingSource.items) && hotFresh(risingSource.meta)) {
           var rt = risingSource.meta && risingSource.meta.checked_at ? new Date(risingSource.meta.checked_at).getTime() : 0;
           if (rt > weiboLatest) weiboLatest = rt;
           risingSource.items.forEach(function (row) {
@@ -9338,7 +9351,7 @@
           if (hit.boardList.indexOf(row.board) < 0) hit.boardList.push(row.board);
         }
 
-        if (weibo && Array.isArray(weibo.items)) {
+        if (weibo && Array.isArray(weibo.items) && hotFresh(weibo.meta)) {
           var wt = weibo.meta && weibo.meta.checked_at ? new Date(weibo.meta.checked_at).getTime() : 0;
           if (wt > weiboLatest) weiboLatest = wt;
           weibo.items.forEach(function (row) {
@@ -9354,19 +9367,14 @@
           });
         }
 
-        if (weiboEnt && Array.isArray(weiboEnt.items)) {
+        /* 文娱榜只作为来源标注：只有同时出现在主榜或实时上升才算命中 */
+        var entWords = {};
+        if (weiboEnt && Array.isArray(weiboEnt.items) && hotFresh(weiboEnt.meta)) {
           var et = weiboEnt.meta && weiboEnt.meta.checked_at ? new Date(weiboEnt.meta.checked_at).getTime() : 0;
           if (et > weiboLatest) weiboLatest = et;
           weiboEnt.items.forEach(function (row) {
             if (!row || !row.word || !hotKeywordHit(row.word, keywords)) return;
-            addWeiboRow({
-              platform: '微博',
-              board: '文娱榜',
-              rank: Number(row.rank) || 0,
-              word: String(row.word),
-              hot: Number(row.heat) || 0,
-              url: /^https?:\/\//i.test(String(row.scheme || '')) ? row.scheme : hotsearchWordUrl(row.word)
-            });
+            entWords[String(row.word)] = true;
           });
         }
 
@@ -9387,6 +9395,9 @@
           return (a.rank || 999) - (b.rank || 999);
         });
         weiboRows = weiboOrder;
+        weiboRows.forEach(function (row) {
+          if (entWords[row.word] && row.boardList.indexOf('文娱榜') < 0) row.boardList.push('文娱榜');
+        });
 
         if (douyin) {
           var douyinBoards = Array.isArray(douyin.boards) && douyin.boards.length
@@ -10994,6 +11005,20 @@
   loadHotrise();
   loadXhsRank();
   loadIqiyiRank();
+
+  /* 数据页定时刷新：每 5 分钟重新拉取热搜/榜单快照（仅数据页可见时） */
+  var HOT_REFRESH_MS = 5 * 60 * 1000;
+  function refreshHotData() {
+    var view = document.getElementById('view-outbound');
+    if (!view || view.hidden || document.hidden) return;
+    loadHotrise();
+    loadSelectedHot();
+    loadExternalData().then(loadLiveData, loadLiveData);
+  }
+  setInterval(refreshHotData, HOT_REFRESH_MS);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) refreshHotData();
+  });
   loadYsFocus();
   loadThirdParty();
   loadDailyRecord();
