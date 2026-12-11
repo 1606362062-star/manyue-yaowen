@@ -91,6 +91,16 @@ async function main() {
   if (hasNew) detectedAt = checkedAt;
   else if (prev !== null && count === prev) detectedAt = prevUpdate.detected_at || null;
 
+  // 记录「最近一次作品更新」的时间：检测到新增时写入，之后每次同步都保留，
+  // 避免 has_new 变回 false 后时间回落到同步时间。
+  const manual = old && old.manual && typeof old.manual === 'object' ? old.manual : null;
+  let latestPostAt = prevUpdate.latest_post_at || null;
+  let latestPostAtBj = prevUpdate.latest_post_at_bj || null;
+  if (hasNew) {
+    latestPostAt = checkedAt;
+    latestPostAtBj = bjStamp();
+  }
+
   const payload = {
     meta: {
       source: '抖音',
@@ -107,10 +117,13 @@ async function main() {
       aweme_count: count,
       total_favorited: info.total_favorited != null ? Number(info.total_favorited) : null
     },
+    manual,
     update: {
       has_new: hasNew,
       detected_at: detectedAt,
       detected_at_bj: detectedAt ? bjStamp(new Date(detectedAt)) : null,
+      latest_post_at: latestPostAt,
+      latest_post_at_bj: latestPostAtBj,
       prev_count: prev,
       delta: prev === null ? null : count - prev
     }

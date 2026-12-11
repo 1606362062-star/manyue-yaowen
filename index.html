@@ -7806,10 +7806,13 @@
       var linkEl = row.querySelector('.letter-go');
       var count = data.profile.aweme_count;
       var hasNew = !!(data.update && data.update.has_new);
-      var stamp = hasNew
-        ? ((data.update.detected_at_bj || data.update.detected_at) || '')
-        : ((data.meta && (data.meta.checked_at_bj || data.meta.checked_at)) || '');
-      if (timeEl) timeEl.textContent = stamp ? ((hasNew ? '' : '已同步 ') + fmtPostTime(stamp)) : '同步中';
+      var syncStamp = (data.meta && (data.meta.checked_at_bj || data.meta.checked_at)) || '';
+      var postStamp = (data.update && (data.update.latest_post_at_bj || data.update.detected_at_bj)) ||
+        (data.manual && data.manual.latest_post_at_bj) || '';
+      if (timeEl) {
+        if (postStamp) timeEl.textContent = '更新于 ' + fmtPostTime(postStamp);
+        else timeEl.textContent = syncStamp ? ('已同步 ' + fmtPostTime(syncStamp)) : '同步中';
+      }
       if (textEl) {
         textEl.textContent = hasNew ? ('更新了（作品 ' + count + '）') : '';
         textEl.hidden = !hasNew;
