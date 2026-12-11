@@ -48,7 +48,7 @@ function jsonpPayload(text) {
   return JSON.parse(text.slice(a + 1, b));
 }
 
-async function createVisitorSession() {
+async function createVisitorSessionOnce() {
   const jar = new Map();
   const requestId = [...crypto.getRandomValues(new Uint8Array(16))]
     .map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -96,6 +96,20 @@ async function createVisitorSession() {
     throw new Error('visitor session has no SUB/SUBP (HTTP ' + incRes.status + ')');
   }
   return jar;
+}
+
+async function createVisitorSession() {
+  let lastError = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      return await createVisitorSessionOnce();
+    } catch (e) {
+      lastError = e;
+      console.error('[rising] visitor session attempt ' + attempt + ' failed: ' + e.message);
+      if (attempt < 3) await sleep(2500 * attempt);
+    }
+  }
+  throw lastError || new Error('visitor session failed');
 }
 
 function cleanWord(value) {
@@ -156,40 +170,6 @@ function buildItems(group) {
       heat,
       heat_text: heat === null ? (typeof raw === 'string' && raw ? raw : null) : formatHeat(heat),
       scheme: row.scheme || ''
-    });
-    if (items.length >= 100) break;
-  }
-  return items;
-}
-
-const DESKTOP_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
-
-/* 桌面公开接口的「实时上升热点」，列表比访客卡片更长 */
-async function fetchDesktopRealtime() {
-  const res = await fetch('https://weibo.com/ajax/side/hotSearch', {
-    headers: { 'user-agent': DESKTOP_UA, referer: 'https://weibo.com/' }
-  });
-  if (res.status !== 200) throw new Error('HTTP ' + res.status);
-  const json = await res.json();
-  const list = json && json.data && Array.isArray(json.data.realtime) ? json.data.realtime : [];
-  return list.map((row) => {
-    const word = cleanWord(row && (row.word || row.note));
-    const heat = Number(row && row.num);
-    return word ? { word, heat: Number.isFinite(heat) && heat > 0 ? heat : null } : null;
-  }).filter(Boolean);
-}
-
-function mergeRealtime(items, extra) {
-  const seen = new Set(items.map((it) => it.word));
-  for (const row of extra) {
-    if (!row.word || seen.has(row.word)) continue;
-    seen.add(row.word);
-    items.push({
-      rank: items.length + 1,
-      word: row.word,
-      heat: row.heat,
-      heat_text: row.heat === null ? null : formatHeat(row.heat),
-      scheme: ''
     });
     if (items.length >= 100) break;
   }
@@ -262,7 +242,8 @@ async function main() {
   try {
     jar = await createVisitorSession();
   } catch (e) {
-    log('session failed:', e.message);
+    console.error('[rising] session failed, keep existing files: ' + e.message);
+    throw e;
   }
   let boards = null;
   if (jar) {
@@ -282,17 +263,11 @@ async function main() {
     }
   }
   const items = riseGroup.length ? buildItems(riseGroup) : [];
-  let method = boards ? 'public_visitor_session' : '';
+  const method = 'public_visitor_session';
   if (!items.length) {
-    /* 访客接口失败时才用桌面实时榜兜底，避免主榜词条混进「实时上升」 */
-    const realtime = await fetchDesktopRealtime().catch((e) => {
-      log('desktop realtime failed:', e.message);
-      return [];
-    });
-    mergeRealtime(items, realtime);
-    if (realtime.length) method = 'desktop_ajax_fallback';
+    /* 拿不到真正的实时上升就保留旧文件，绝不把主榜词条伪装成实时上升 */
+    throw new Error('实时上升热点为空，保留旧数据');
   }
-  if (!items.length) throw new Error('实时上升热点为空');
   let entGroup = boards ? boards.ent : [];
   if (jar) {
     try {
