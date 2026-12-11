@@ -6637,15 +6637,7 @@
       var selectedIndex = picked ? (browser ? (picked.item ? picked.item.index : -1) : picked.index) : -1;
       var unit = goal.unit ? String(goal.unit) : '';
       var bars = Array.isArray(goal.bars) ? goal.bars.filter(function (bar) { return bar && bar.key; }) : [];
-      var groupTotals = !!(goal.groupTotals && browser && picked && picked.group);
       var barSource = selected;
-      if (groupTotals) {
-        var groupEps = episodes.filter(function (ep) { return metricGroup(ep) === picked.group; });
-        barSource = {
-          comments: goalEpisodeSum(groupEps, 'comments'),
-          danmaku: goalEpisodeSum(groupEps, 'danmaku')
-        };
-      }
       var hasBarMetric = !!(barSource && bars.some(function (bar) {
         var value = barSource[bar.key];
         return typeof value === 'number' && isFinite(value);
@@ -6655,12 +6647,6 @@
             return goalBarHtml(bar, goalBarState(bar, barSource), unit);
           }).join('') + '</div>'
         : ((!browser || hasBarMetric) ? '<p class="goal-hint">目标待补充</p>' : '');
-      var groupName = groupTotals
-        ? (metricBrowserLabels(metric)[picked.group] || METRIC_GROUP_LABELS[picked.group] || '当前分类')
-        : '';
-      var groupTotalHint = groupTotals && hasBarMetric
-        ? '<p class="goal-hint">进度按「' + esc(groupName) + '」分类累计统计</p>'
-        : '';
       var metricHint = browser && selected && !hasBarMetric
         ? '<p class="goal-hint">这类内容暂未采集弹幕/评论，先看内容。</p>'
         : '';
@@ -6690,7 +6676,7 @@
       if (danmakuSum !== null) totalParts.push('弹幕 ' + goalFormat(danmakuSum));
       if (commentsSum !== null) totalParts.push('评论 ' + goalFormat(commentsSum));
       var totalLine = (!browser || hasBarMetric) && episodes.length > 1 && totalParts.length
-        ? '<p class="goal-total">' + (groupTotals ? '全季合计：' : '合计：') + totalParts.join(' · ') + '</p>'
+        ? '<p class="goal-total">合计：' + totalParts.join(' · ') + '</p>'
         : '';
       var tasks = Array.isArray(goal.tasks) ? goal.tasks.filter(function (task) { return task && task.id && task.label; }) : [];
       goalDbForGoal(goal.id).forEach(function (row) {
@@ -6708,7 +6694,6 @@
         watchHtml +
         goalUpdatesHtml(metric) +
         tasksHtml +
-        groupTotalHint +
         barsHtml +
         metricHint +
         totalLine +
