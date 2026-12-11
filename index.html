@@ -5697,10 +5697,11 @@
   }
   function goalCapturedLine(selected) {
     if (!selected) return '';
-    var d = goalCapturedStamp(selected.danmakuCapturedAt);
-    var c = goalCapturedStamp(selected.commentCapturedAt);
-    if (d && c && d !== c) return '弹幕采集于 ' + d + ' · 评论采集于 ' + c;
-    var one = d || c || goalCapturedStamp(selected.capturedAt);
+    var d = Date.parse(selected.danmakuCapturedAt || '');
+    var c = Date.parse(selected.commentCapturedAt || '');
+    /* 两个指标各自节流，取较旧的一个作为“数据截至”，避免时间往前走了、数字却没动。 */
+    if (isFinite(d) && isFinite(c) && d !== c) return '数据截至 ' + goalCapturedStamp(new Date(Math.min(d, c)).toISOString());
+    var one = goalCapturedStamp(selected.danmakuCapturedAt) || goalCapturedStamp(selected.commentCapturedAt) || goalCapturedStamp(selected.capturedAt);
     return one ? '采集于 ' + one : '';
   }
   function taskProgressEntry(taskId) {
