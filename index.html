@@ -2597,6 +2597,13 @@
   body.theme-b .unfinished-text { flex: 1 1 auto; min-width: 0; }
   body.theme-b .unfinished-src { flex: none; color: #9a9da2; font-size: 10px; }
   body.theme-b .unfinished-empty { margin: 0; padding: 6px 0 2px; color: #8b8e93; font-size: 12px; }
+  body.theme-b .unfinished-jump { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 8px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  body.theme-b .unfinished-jump:hover .unfinished-text { text-decoration: underline; text-underline-offset: 2px; }
+  body.theme-b .unfinished-jump:focus-visible { outline: 2px solid #b9bec5; outline-offset: 2px; border-radius: 4px; }
+  body.theme-b .unfinished-text.is-bold { font-weight: 700; }
+  body.theme-b .unfinished-text.is-red { color: #b23a3a; }
+  .goal-task.is-jump-target, .routine-item.is-jump-target { animation: unfinishedJumpPulse 1.6s ease; border-radius: 6px; }
+  @keyframes unfinishedJumpPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(178, 58, 58, 0); } 30%, 70% { box-shadow: 0 0 0 3px rgba(178, 58, 58, .26); } }
   body.theme-b .btn-primary { background: #222427; }
   body.theme-b .btn-primary:hover { background: #3a3d42; }
   body.theme-b .btn-ghost { border-color: #d3d6db; background: #eef0f3; color: #3f4247; }
@@ -5426,15 +5433,18 @@
         var key = goalTaskKey(goal, task.id);
         if (seen[key]) return;
         seen[key] = 1;
-        if (!goalTaskChecked(map[key], task.resetStart, task.resetEnd)) out.push({ label: String(task.label), group: group });
+        if (!goalTaskChecked(map[key], task.resetStart, task.resetEnd)) {
+          out.push({ label: String(task.label), group: group, kind: 'goal', goalId: goal.id, key: key, bold: !!task.bold, red: !!task.red });
+        }
       });
-      (Array.isArray(goalDbRows) ? goalDbRows : []).forEach(function (row) {
-        if (!row || row.goal_id !== goal.id || !row.title) return;
-        if (row.is_checkin === false || !goalDbVisible(row)) return;
+      goalDbForGoal(goal.id).forEach(function (row) {
+        if (!row || !row.title || row.is_checkin === false) return;
         var key = goalTaskKey(goal, 'db:' + row.id);
         if (seen[key]) return;
         seen[key] = 1;
-        if (!goalTaskChecked(map[key], row.reset_start, row.reset_end)) out.push({ label: String(row.title), group: group });
+        if (!goalTaskChecked(map[key], row.reset_start, row.reset_end)) {
+          out.push({ label: String(row.title), group: group, kind: 'goal', goalId: goal.id, key: key, bold: row.is_bold === true, red: row.is_red === true });
+        }
       });
     });
     var routineMap = loadRoutineChecks();
@@ -5445,7 +5455,17 @@
       if (routineCheckChecked(item, dot.getAttribute('data-routine-check'), routineMap)) return;
       var label = String(nameEl.textContent || '').trim();
       if (!label) return;
-      out.push({ label: label, group: '常规任务' });
+      var key = dot.getAttribute('data-routine-check');
+      if (!key || seen[key]) return;
+      seen[key] = 1;
+      out.push({
+        label: label,
+        group: '常规任务',
+        kind: 'routine',
+        key: key,
+        bold: nameEl.classList.contains('is-bold'),
+        red: nameEl.classList.contains('is-red')
+      });
     });
     return out;
   }
@@ -5479,11 +5499,75 @@
       return;
     }
     unfinishedList.innerHTML = items.map(function (task) {
-      return '<li class="unfinished-item"><span class="unfinished-text">' + esc(task.label) + '</span>' +
-        (task.group ? '<span class="unfinished-src">' + esc(task.group) + '</span>' : '') + '</li>';
+      return '<li class="unfinished-item">' +
+        '<button type="button" class="unfinished-jump" data-unfinished-key="' + esc(task.key || '') + '"' +
+        ' data-unfinished-kind="' + esc(task.kind || 'goal') + '"' +
+        (task.goalId ? ' data-unfinished-goal="' + esc(task.goalId) + '"' : '') + '>' +
+        '<span class="unfinished-text' + (task.bold ? ' is-bold' : '') + (task.red ? ' is-red' : '') + '">' + esc(task.label) + '</span>' +
+        (task.group ? '<span class="unfinished-src">' + esc(task.group) + '</span>' : '') +
+        '</button></li>';
     }).join('');
     unfinishedCap();
     requestAnimationFrame(unfinishedCap);
+  }
+  function unfinishedFindGoalTask(key) {
+    var list = document.getElementById('goalList');
+    if (!list) return null;
+    var rows = list.querySelectorAll('.goal-task');
+    for (var i = 0; i < rows.length; i += 1) {
+      if (rows[i].getAttribute('data-goal-task-key') === key) return rows[i];
+    }
+    return null;
+  }
+  function unfinishedFindRoutineTask(key) {
+    var list = document.getElementById('routineList');
+    if (!list) return null;
+    var rows = list.querySelectorAll('.routine-item');
+    for (var i = 0; i < rows.length; i += 1) {
+      var dot = rows[i].querySelector('[data-routine-check]');
+      if (dot && dot.getAttribute('data-routine-check') === key) return rows[i];
+    }
+    return null;
+  }
+  function unfinishedFlash(target) {
+    if (!target) return;
+    target.classList.remove('is-jump-target');
+    void target.offsetWidth;
+    target.classList.add('is-jump-target');
+    setTimeout(function () { target.classList.remove('is-jump-target'); }, 1700);
+    if (target.scrollIntoView) target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function unfinishedJump(button) {
+    var key = button.getAttribute('data-unfinished-key') || '';
+    var kind = button.getAttribute('data-unfinished-kind') || 'goal';
+    if (kind === 'routine') {
+      var routineTab = document.getElementById('task-tab-routine');
+      if (routineTab) routineTab.click();
+      unfinishedFlash(unfinishedFindRoutineTask(key));
+      return;
+    }
+    var goalsTab = document.getElementById('task-tab-goals');
+    if (goalsTab) goalsTab.click();
+    var target = unfinishedFindGoalTask(key);
+    var goalId = button.getAttribute('data-unfinished-goal') || '';
+    if (!target && goalId && goalId !== goalTab) {
+      var tab = document.querySelector('#task-panel-goals .pg-tabs [data-goal-tab="' + goalId + '"]');
+      if (tab) {
+        tab.click();
+        target = unfinishedFindGoalTask(key);
+      } else if (typeof renderGoals === 'function' && goalsCache) {
+        goalTab = goalId;
+        renderGoals(goalsCache);
+        target = unfinishedFindGoalTask(key);
+      }
+    }
+    unfinishedFlash(target);
+  }
+  if (unfinishedList) {
+    unfinishedList.addEventListener('click', function (event) {
+      var button = event.target && event.target.closest ? event.target.closest('[data-unfinished-key]') : null;
+      if (button && unfinishedList.contains(button)) unfinishedJump(button);
+    });
   }
   renderUnfinished();
   (function observeUnfinished() {
@@ -7019,7 +7103,7 @@
         ? '<label class="goal-task-check"><input type="checkbox" data-goal-key="' + esc(key) + '" aria-label="' + esc(task.label) + '"' + (checked ? ' checked' : '') + '>' + text + flower + '</label>'
         : '<span class="goal-task-check is-static"><span class="goal-task-dot" aria-hidden="true"></span>' + text + '</span>';
       var progress = task.progressMetrics && task.progressMetrics.length ? taskProgressHtml(task.id, task.progressMetrics) : '';
-      return '<li class="goal-task' + (checkin ? '' : ' is-readonly') + '">' +
+      return '<li class="goal-task' + (checkin ? '' : ' is-readonly') + '" data-goal-task-key="' + esc(key) + '">' +
         '<div class="goal-task-main">' +
         check + noteButton +
         (actions ? '<span class="goal-task-actions">' + actions + '</span>' : '') +
