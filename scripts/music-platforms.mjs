@@ -25,9 +25,10 @@ const log = (...p) => { if (VERBOSE) console.log('[music]', ...p); };
 const UA_MOBILE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
 const UA_DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36';
 
-/* 25 首曲目：个人发行 + 声生不息现场 / 合作曲；netease 为网易云歌曲 id，
+/* 26 首曲目：个人发行 + 声生不息现场 / 合作曲；netease 为网易云歌曲 id，
    qqMid / kugouHash 用于平台未收录同名版本时精确定位。 */
 const CATALOG = [
+  { key: 'kule', name: '哭了 (Live)', album: '声生不息·天涯共此时 第4期', netease: 3472060612, qqMid: '003QQD9I3pVeiP', kugouHash: '18aa2c2bf00e787a02dcc7d176c150bc', kind: 'live-collab', release: '2026-12-11', duration: 219 },
   { key: 'lovelovelove', name: 'Love Love Love (Live)', album: '声生不息·天涯共此时 第1期', netease: 3463596854, qqMid: '000Oj1uf1EMT9K', kugouHash: 'f24be7c68a9d571d9580310948614b55', kind: 'live', release: '2026-11-20', duration: 187 },
   { key: 'xianyu', name: '憨人+咸鱼 (Live)', album: '声生不息·天涯共此时 第1期', netease: 3463596829, qqMid: '000zo8Io1m7wkC', kugouHash: '74c148d896618d93feb78e79760362eb', kind: 'live-collab', release: '2026-11-20', duration: 245 },
   { key: 'dontstop', name: "DON'T STOP", album: "DON'T STOP", netease: null, qqMid: '001oOfjE2W6hhF', kugouHash: '4341629ebefd818961cbc53926c463b0', kind: 'single', release: '2026-08-05', duration: 189 },
