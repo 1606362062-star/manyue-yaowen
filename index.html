@@ -5665,8 +5665,8 @@
     return isFinite(n) && n > 0 ? n : 0;
   }
   function goalExact(value) {
-    var n = goalNumber(value);
-    if (!n) return '-';
+    var n = Number(value);
+    if (!isFinite(n) || n < 0) return '-';
     return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
   function goalFormat(value) {
@@ -7742,7 +7742,7 @@
         .then(function (response) { return response.ok ? response.json() : null; })
         .catch(function () { return null; });
     }
-    Promise.all([readMetrics(IQIYI_METRICS_URL), readMetrics(MANGO_METRICS_URL)]).then(function (results) {
+    Promise.all([readMetrics(IQIYI_METRICS_URL), readMetrics(MANGO_METRICS_URL), readMetrics(TASK_PROGRESS_URL)]).then(function (results) {
       var items = goalMetrics.items || (goalMetrics.items = {});
       var merged = false;
       [results[0], results[1]].forEach(function (data) {
@@ -7752,6 +7752,11 @@
           merged = true;
         });
       });
+      var progress = results[2];
+      if (progress && progress.tasks) {
+        taskProgressCache = progress;
+        merged = true;
+      }
       if (!merged) return;
       var board = document.getElementById('xhBoard');
       if (board && !board.contains(document.activeElement)) xhRenderBoard();
@@ -9935,7 +9940,7 @@
   /* ---------- 精选热搜：两档综艺 + 猫眼综艺榜 ---------- */
   var SELECTED_HOT_URL = './selected-hotsearch.json';
   var MAOYAN_EVENTS_URL = './maoyan-events.json';
-  var MAOYAN_HIDE_NAMES = ['宋亚轩', '丁程鑫', '张真源', '严浩翔'];
+  var MAOYAN_HIDE_NAMES = ['宋亚轩', '丁程鑫', '马嘉祺', '张真源', '贺峻霖', '严浩翔'];
   var selectedHotShows = [];
   var maoyanEventByShow = {};
   var SELECTED_HOT_EVENT_URLS = {
@@ -10023,10 +10028,11 @@
           day.appendChild(dayDate);
           wrap.appendChild(day);
           group.items.forEach(function (item) {
-            var row = document.createElement(item.url ? 'a' : 'div');
+            var eventUrl = /^https?:\/\//i.test(String(item.url || '')) ? String(item.url) : '';
+            var row = document.createElement(eventUrl ? 'a' : 'div');
             row.className = 'mev-topic';
-            if (item.url) {
-              row.href = item.url;
+            if (eventUrl) {
+              row.href = eventUrl;
               row.target = '_blank';
               row.rel = 'noopener';
             }
@@ -10040,7 +10046,7 @@
             title.textContent = '#' + String(item.title || '-') + '#';
             head.appendChild(badge);
             head.appendChild(title);
-            if (item.url) {
+            if (eventUrl) {
               var chevron = document.createElement('span');
               chevron.className = 'mev-chevron';
               chevron.textContent = '›';

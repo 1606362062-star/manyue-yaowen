@@ -24,7 +24,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const OUT = path.resolve(ROOT, 'maoyan-events.json');
 const KEYWORD = '刘耀文';
-const HIDE_NAMES = ['宋亚轩', '丁程鑫', '张真源', '严浩翔'];
+const HIDE_NAMES = ['宋亚轩', '丁程鑫', '马嘉祺', '张真源', '贺峻霖', '严浩翔'];
 const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
