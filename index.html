@@ -6637,15 +6637,26 @@
       var selectedIndex = picked ? (browser ? (picked.item ? picked.item.index : -1) : picked.index) : -1;
       var unit = goal.unit ? String(goal.unit) : '';
       var bars = Array.isArray(goal.bars) ? goal.bars.filter(function (bar) { return bar && bar.key; }) : [];
-      var hasBarMetric = !!(selected && bars.some(function (bar) {
-        var value = selected[bar.key];
+      var aggregate = !!(goal.aggregate && episodes.length > 1);
+      var barSource = selected;
+      if (aggregate) {
+        barSource = {
+          comments: goalEpisodeSum(episodes, 'comments'),
+          danmaku: goalEpisodeSum(episodes, 'danmaku')
+        };
+      }
+      var hasBarMetric = !!(barSource && bars.some(function (bar) {
+        var value = barSource[bar.key];
         return typeof value === 'number' && isFinite(value);
       }));
       var barsHtml = (!browser || hasBarMetric) && bars.length
         ? '<div class="goal-bars">' + bars.map(function (bar) {
-            return goalBarHtml(bar, goalBarState(bar, selected), unit);
+            return goalBarHtml(bar, goalBarState(bar, barSource), unit);
           }).join('') + '</div>'
         : ((!browser || hasBarMetric) ? '<p class="goal-hint">目标待补充</p>' : '');
+      var aggregateHint = aggregate && hasBarMetric
+        ? '<p class="goal-hint">进度按全季累计统计</p>'
+        : '';
       var metricHint = browser && selected && !hasBarMetric
         ? '<p class="goal-hint">这类内容暂未采集弹幕/评论，先看内容。</p>'
         : '';
@@ -6674,7 +6685,7 @@
       var commentsSum = goalEpisodeSum(episodes, 'comments');
       if (danmakuSum !== null) totalParts.push('弹幕 ' + goalFormat(danmakuSum));
       if (commentsSum !== null) totalParts.push('评论 ' + goalFormat(commentsSum));
-      var totalLine = (!browser || hasBarMetric) && episodes.length > 1 && totalParts.length
+      var totalLine = !aggregate && (!browser || hasBarMetric) && episodes.length > 1 && totalParts.length
         ? '<p class="goal-total">合计：' + totalParts.join(' · ') + '</p>'
         : '';
       var tasks = Array.isArray(goal.tasks) ? goal.tasks.filter(function (task) { return task && task.id && task.label; }) : [];
@@ -6693,6 +6704,7 @@
         watchHtml +
         goalUpdatesHtml(metric) +
         tasksHtml +
+        aggregateHint +
         barsHtml +
         metricHint +
         totalLine +
