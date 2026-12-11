@@ -9,7 +9,7 @@
  *   - 评论量：节目视频页服务端渲染的 commentCount（公开页面展示值）
  *
  * 频率约束（与爱奇艺脚本一致，避免打扰对方）：
- *   - 弹幕：同一视频 6 小时内最多统计一次；
+ *   - 弹幕：上线 36 小时内的新内容 45 分钟刷新一次，其余同一视频 6 小时内最多统计一次；
  *   - 评论：同一视频 25 分钟内最多读取一次，访问受限后 6 小时内不重试；
  *   - 弹幕窗口请求并发 3，逐个之间留间隔；任一窗口重试仍失败则保留上一次真实值，
  *     不估算、不补数。
@@ -31,6 +31,8 @@ const PLATFORM = '芒果TV';
 const SEED_VID = process.env.MANGO_SEED_VID || '24850964';
 const MAX_ITEMS = 6;
 const DANMAKU_TTL = 6 * 60 * 60 * 1000;
+const DANMAKU_TTL_FRESH = 45 * 60 * 1000;
+const DANMAKU_FRESH_DAYS = 36 * 60 * 60 * 1000;
 const DANMAKU_ZERO_TTL = 30 * 60 * 1000;
 const DANMAKU_TTL_JITTER = 2 * 60 * 60 * 1000;
 const DANMAKU_REFRESH_PER_RUN = 5;
@@ -55,7 +57,12 @@ function recent(iso, ttl) {
   const t = Date.parse(iso || '');
   return Number.isFinite(t) && Date.now() - t < ttl;
 }
-function danmakuTtl(vid) {
+function freshRelease(date) {
+  const t = Date.parse(String(date || '').slice(0, 10) + 'T00:00:00+08:00');
+  return Number.isFinite(t) && Date.now() - t < DANMAKU_FRESH_DAYS;
+}
+function danmakuTtl(vid, date) {
+  if (freshRelease(date)) return DANMAKU_TTL_FRESH;
   const text = String(vid || '');
   let hash = 0;
   for (let i = 0; i < text.length; i += 1) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
@@ -406,7 +413,7 @@ function previousFor(prevItem, vid) {
   return prevItem.episodes.find((ep) => ep && ep.tvId === vid) || null;
 }
 
-async function collectMetrics(vid, durationSec, prev, notes) {
+async function collectMetrics(vid, durationSec, prev, notes, date) {
   const item = {
     danmaku: prev ? asNumber(prev.danmaku) : null,
     comments: prev ? asNumber(prev.comments) : null,
@@ -418,7 +425,7 @@ async function collectMetrics(vid, durationSec, prev, notes) {
   };
 
   const knownDuration = Number(durationSec) > 0;
-  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, item.danmaku === 0 ? DANMAKU_ZERO_TTL : danmakuTtl(vid));
+  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, item.danmaku === 0 ? DANMAKU_ZERO_TTL : danmakuTtl(vid, date));
   if (!knownDuration) {
     if (item.danmaku === null) notes.push('时长未知，弹幕暂未统计');
     log(vid, '时长未知，跳过弹幕量');
@@ -477,7 +484,7 @@ async function collectMetrics(vid, durationSec, prev, notes) {
 
 async function collectEpisode(ep, prevItem) {
   const prev = previousFor(prevItem, ep.tvId);
-  const metrics = await collectMetrics(ep.tvId, ep.duration, prev, []);
+  const metrics = await collectMetrics(ep.tvId, ep.duration, prev, [], ep.date);
   return {
     key: ep.tvId,
     tvId: ep.tvId,
@@ -495,7 +502,7 @@ async function collectEpisode(ep, prevItem) {
 
 async function collectClip(clip, prevItem) {
   const prev = previousFor(prevItem, clip.tvId);
-  const metrics = await collectMetrics(clip.tvId, clip.durationSec, prev, []);
+  const metrics = await collectMetrics(clip.tvId, clip.durationSec, prev, [], clip.date);
   return { ...clip, ...metrics };
 }
 
