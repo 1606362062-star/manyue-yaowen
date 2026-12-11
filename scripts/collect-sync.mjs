@@ -63,7 +63,7 @@ const musicDue = FORCE || (hour >= 20 && ageMin('music-platforms.json', ['meta.u
 const dailyDue = FORCE || (hour >= 16 && ageMin('daily-record.json', ['updatedAt']) > 23 * 60);
 const maoyanVarietyDue = FORCE || ageMin('maoyan-variety.json', ['meta.checked_at']) > 6 * 60;
 const taskProgressDue = FORCE || ageMin('task-progress.json', ['updatedAt']) > 14;
-const mangoDue = FORCE || ageMin('mango-metrics.json', ['updatedAt']) > 9;
+const mangoDue = FORCE || ageMin('mango-metrics.json', ['updatedAt']) > 4;
 
 console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' mango=' + mangoDue + ' profile=' + profileDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue + ' taskProgress=' + taskProgressDue);
 
@@ -91,7 +91,8 @@ if (suiteDue) {
 }
 
 if (maoyanVarietyDue) run('maoyan-variety', 'scripts/maoyan-variety-snapshot.mjs', [], 180);
-// 芒果弹幕/评论：约 10 分钟一轮；新上线 36 小时内弹幕按 20 分钟重算，其余仍按 6 小时。
+// 芒果弹幕/评论：每轮调度都检查（脚本内部按 10 分钟窗口各自节流）。
+// 新上线 36 小时内弹幕与评论同窗口刷新，其余弹幕仍按 6 小时抽样。
 if (mangoDue) run('mango', 'scripts/mango-metrics.mjs', [], 300);
 run('selected-hot', 'scripts/selected-hotsearch.mjs', [], 60);
 if (topicDue) run('topic-plays', 'scripts/topic-plays-snapshot.mjs', [], 240);

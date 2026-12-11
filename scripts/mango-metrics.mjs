@@ -9,7 +9,7 @@
  *   - 评论量：comment.mgtv.com/v4/comment/getCount（页面「讨论」Tab 展示的评论数）
  *
  * 频率约束（与爱奇艺脚本一致，避免打扰对方）：
- *   - 弹幕：上线 36 小时内的新内容 20 分钟刷新一次，其余同一视频 6 小时内最多统计一次；
+ *   - 弹幕：上线 36 小时内的新内容跟随评论 10 分钟窗口同步刷新，其余同一视频 6 小时内最多统计一次；
  *   - 评论：同一视频 10 分钟内最多读取一次，访问受限后 6 小时内不重试；
  *   - 弹幕窗口请求并发 3，逐个之间留间隔；任一窗口重试仍失败则保留上一次真实值，
  *     不估算、不补数。
@@ -31,11 +31,11 @@ const PLATFORM = '芒果TV';
 const SEED_VID = process.env.MANGO_SEED_VID || '24850964';
 const MAX_ITEMS = 6;
 const DANMAKU_TTL = 6 * 60 * 60 * 1000;
-const DANMAKU_TTL_FRESH = 20 * 60 * 1000;
+const DANMAKU_TTL_FRESH = 10 * 60 * 1000;
 const DANMAKU_FRESH_DAYS = 36 * 60 * 60 * 1000;
 const DANMAKU_ZERO_TTL = 30 * 60 * 1000;
 const DANMAKU_TTL_JITTER = 2 * 60 * 60 * 1000;
-const DANMAKU_REFRESH_PER_RUN = 5;
+const DANMAKU_REFRESH_PER_RUN = 8;
 const COMMENT_TTL = 10 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const WINDOW_MS = 60 * 1000;
@@ -44,6 +44,7 @@ const CONCURRENCY = 3;
 
 const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
+const FORCE_REFRESH = args.has('--force');
 const VERBOSE = args.has('--verbose') || DRY;
 const nowIso = () => new Date().toISOString();
 
@@ -402,6 +403,7 @@ async function fetchDanmakuTotal(vid, durationSec) {
 
 /* ---------- 评论量 ---------- */
 async function fetchCommentCount(vid) {
+  // 评论数走讨论接口，避免视频页 SSR 被 CDN 边缘缓存读到旧值。
   const url = apiUrl('https://comment.mgtv.com/v4/comment/getCount', {
     version: '2.6.8',
     platform: 'msite',
@@ -437,12 +439,17 @@ async function collectMetrics(vid, durationSec, prev, notes, date) {
   };
 
   const knownDuration = Number(durationSec) > 0;
-  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, item.danmaku === 0 ? DANMAKU_ZERO_TTL : danmakuTtl(vid, date));
+  const fresh = freshRelease(date);
+  const blocked = item.commentBlockedUntil && Date.parse(item.commentBlockedUntil) > Date.now();
+  const commentFresh = !FORCE_REFRESH && item.comments !== null && recent(item.commentCapturedAt, COMMENT_TTL);
+  // 新片弹幕跟随评论的 10 分钟心跳一起刷新，避免两个指标时间越差越远；评论退避时仍按自身窗口抽样。
+  const danmakuFresh = !FORCE_REFRESH && item.danmaku !== null &&
+    (fresh && !blocked ? commentFresh : recent(item.danmakuCapturedAt, item.danmaku === 0 ? DANMAKU_ZERO_TTL : danmakuTtl(vid, date)));
   if (!knownDuration) {
     if (item.danmaku === null) notes.push('时长未知，弹幕暂未统计');
     log(vid, '时长未知，跳过弹幕量');
   } else if (danmakuFresh) {
-    log(vid, '弹幕量仍在 6 小时窗口内，跳过');
+    log(vid, '弹幕量仍在新鲜期内，跳过');
   } else if (danmakuRefreshed >= DANMAKU_REFRESH_PER_RUN) {
     log(vid, '本轮弹幕刷新额度已用完，留到下轮');
   } else {
@@ -462,8 +469,6 @@ async function collectMetrics(vid, durationSec, prev, notes, date) {
     }
   }
 
-  const blocked = item.commentBlockedUntil && Date.parse(item.commentBlockedUntil) > Date.now();
-  const commentFresh = item.comments !== null && recent(item.commentCapturedAt, COMMENT_TTL);
   if (blocked || commentFresh) {
     log(vid, '评论量在退避/节流窗口内，跳过');
   } else {
