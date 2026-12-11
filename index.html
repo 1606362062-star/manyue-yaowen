@@ -9061,6 +9061,7 @@
   /* ---------- 精选热搜：两档综艺 + 猫眼综艺榜 ---------- */
   var SELECTED_HOT_URL = './selected-hotsearch.json';
   var MAOYAN_EVENTS_URL = './maoyan-events.json';
+  var MAOYAN_HIDE_NAMES = ['宋亚轩', '丁程鑫', '张真源', '严浩翔'];
   var selectedHotShows = [];
   var maoyanEventItems = [];
   var maoyanEventMeta = {};
@@ -9284,7 +9285,10 @@
         var data = res[0];
         if (!data || !Array.isArray(data.shows)) throw new Error('selected hot malformed');
         var ev = res[1];
-        maoyanEventItems = ev && Array.isArray(ev.items) ? ev.items : [];
+        maoyanEventItems = (ev && Array.isArray(ev.items) ? ev.items : []).filter(function (item) {
+          var title = String(item && item.title || '');
+          return !MAOYAN_HIDE_NAMES.some(function (name) { return title.indexOf(name) >= 0; });
+        });
         maoyanEventMeta = (ev && ev.meta) || {};
         renderSelectedHot(data);
       })

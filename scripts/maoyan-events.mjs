@@ -25,6 +25,7 @@ const ROOT = process.cwd();
 const OUT = path.resolve(ROOT, 'maoyan-events.json');
 const EVENT_URL = 'https://piaofang.maoyan.com/i/tv/1607387/event?barTheme=401D1D';
 const KEYWORD = '刘耀文';
+const HIDE_NAMES = ['宋亚轩', '丁程鑫', '张真源', '严浩翔'];
 const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
@@ -247,7 +248,8 @@ async function main() {
   const all = await fetchEvents();
   if (!all.length) throw new Error('no events parsed');
 
-  const matched = all.filter((it) => it.title.indexOf(KEYWORD) >= 0);
+  const matched = all.filter((it) => it.title.indexOf(KEYWORD) >= 0 &&
+    !HIDE_NAMES.some((name) => it.title.indexOf(name) >= 0));
   log('matched', matched.length, matched.map((it) => it.title).join(' | '));
 
   const picked = [];
@@ -268,7 +270,7 @@ async function main() {
       status: 'ok',
       total_events: all.length,
       matched: matched.length,
-      note: '来自猫眼专业版公开页面；仅保留标题含「刘耀文」的话题，按页面时间倒序排列，不补数。'
+      note: '来自猫眼专业版公开页面；仅保留标题含「刘耀文」且不含其他成员姓名的话题，按页面时间倒序排列，不补数。'
     },
     items: picked.map((it) => ({
       date: it.date,
