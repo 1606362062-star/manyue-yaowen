@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>满月陪耀文 · 日历记录站</title>
-<meta name="description" content="满月陪耀文，做你想做的。刘耀文的行程日历、月亮来信、任务打卡、外务数据与综艺更新记录。" />
+<meta name="description" content="满月陪耀文，做你想做的。刘耀文的行程日历、作品更新、任务打卡、外务数据与综艺更新记录。" />
 <meta name="theme-color" content="#ececed" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fcfcfd'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23b9c0c8' stroke-width='2'/%3E%3Ccircle cx='26' cy='27' r='2.6' fill='%23d9dfe7'/%3E%3Ccircle cx='38' cy='36' r='2' fill='%23e2e7ee'/%3E%3C/svg%3E" />
 <style>
@@ -4074,7 +4074,7 @@
       <section class="letter-notify card" id="letters" aria-labelledby="letters-title">
         <div class="notify-row">
           <div class="notify-main">
-            <span class="notify-label" id="letters-title">月亮来信</span>
+            <span class="notify-label" id="letters-title">刘耀文作品更新</span>
             <p class="notify-text" id="letterNotifyText"><span class="letter-platform platform-weibo">微博</span><b class="letter-name">FM月亮来信</b> · 读取中…</p>
             <p class="notify-meta"><span class="notify-unread" id="letterNotifyUnread">2 条未读</span><span id="letterNotifyMeta"> · 每 30 分钟同步</span></p>
           </div>
@@ -4701,7 +4701,7 @@
 <div class="notice-overlay" id="updateNotice" hidden>
   <div class="notice-dialog" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeDesc">
     <div class="notice-head">
-      <span class="notice-kicker">月亮来信</span>
+      <span class="notice-kicker">刘耀文作品更新</span>
       <button class="notice-close" id="noticeClose" type="button" aria-label="关闭">×</button>
     </div>
     <h3 class="notice-title" id="noticeTitle">今天有更新</h3>
@@ -6994,7 +6994,7 @@
       var textValue = text && !text.hidden ? text.textContent : '';
       letterNotifyText.innerHTML =
         letterPlatformHtml(platform) +
-        (nameEl ? letterNameHtml(nameEl.textContent) : '月亮来信') +
+        (nameEl ? letterNameHtml(nameEl.textContent) : '刘耀文作品更新') +
         (time ? ' · ' + esc(time.textContent) : '') +
         (textValue ? '：' + esc(textValue) : '');
     }
@@ -7795,7 +7795,7 @@
       var stamp = hasNew
         ? ((data.update.detected_at_bj || data.update.detected_at) || '')
         : ((data.meta && (data.meta.checked_at_bj || data.meta.checked_at)) || '');
-      if (timeEl) timeEl.textContent = fmtPostTime(stamp);
+      if (timeEl) timeEl.textContent = stamp ? ((hasNew ? '' : '已同步 ') + fmtPostTime(stamp)) : '同步中';
       if (textEl) {
         textEl.textContent = hasNew ? ('更新了（作品 ' + count + '）') : '';
         textEl.hidden = !hasNew;

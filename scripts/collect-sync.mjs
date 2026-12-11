@@ -4,7 +4,7 @@
  * 单个来源失败不影响其他来源，最后交给工作流一次性提交。
  *
  * 调度：cron-keeper 每 5 分钟派发本工作流一次。
- * 频率：热度 5 分钟、热搜/实时上升 10 分钟、微博套件/反黑 30 分钟、抖音话题 1 小时、
+ * 频率：热度 5 分钟、热搜/实时上升 10 分钟、微博套件/反黑/抖音主页 30 分钟、抖音话题 1 小时、
  *       正片热度跟随播出窗口、歌曲每日、每日记录每日 00:00（北京时间）。
  *
  * 用法：
@@ -57,12 +57,13 @@ function run(name, script, args = [], timeoutSec = 180) {
 // 微博套件同时刷新 hotsearch/rising/douyin/爱奇艺/芒果/榜单/猫眼/第三方，必须一起跑，保证同一时刻快照。
 const suiteDue = FORCE || ageMin('weibo.json', ['meta.checked_at']) > 25;
 const hotDue = FORCE || ageMin('hotsearch.json', ['meta.checked_at']) > 9;
+const profileDue = FORCE || ageMin('douyin-profile.json', ['meta.checked_at']) > 29;
 const topicDue = FORCE || ageMin('topic-plays.json', ['meta.last_ok_at', 'meta.updated_at']) > 50;
 const musicDue = FORCE || (hour >= 20 && ageMin('music-platforms.json', ['meta.updated_at']) > 23 * 60);
 const dailyDue = FORCE || (hour >= 16 && ageMin('daily-record.json', ['updatedAt']) > 23 * 60);
 const maoyanVarietyDue = FORCE || ageMin('maoyan-variety.json', ['meta.checked_at']) > 6 * 60;
 
-console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue);
+console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' profile=' + profileDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue);
 
 // 每次都跑：热度（脚本内部 8 分钟去重）、正片热度（脚本自身识别播出窗口）。
 run('heat', 'scripts/iqiyi-heat.mjs', [], 120);
@@ -73,6 +74,9 @@ if (hotDue) {
   run('hotsearch', 'scripts/hotsearch-snapshot.mjs', [], 120);
   run('rising', 'scripts/rising-hot-snapshot.mjs', [], 120);
 }
+
+// 抖音主页作品数：微博来信页的「已同步」时间依赖它，30 分钟刷新一次。
+if (profileDue) run('douyin-profile', 'scripts/douyin-profile.mjs', [], 120);
 
 if (suiteDue) {
   run('weibo', 'scripts/weibo-snapshot.mjs', [], 240);
