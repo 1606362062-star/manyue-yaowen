@@ -4092,6 +4092,23 @@
   /* 指定成员相关数据一律不展示 */
   .is-member-hidden { display: none !important; }
 
+  /* ---------- 大卡片封面照（用户本机图片，不上传） ---------- */
+  .card-bg-tools { display: flex; justify-content: flex-end; align-items: center; gap: 2px; margin: -4px -2px 4px; min-height: 18px; }
+  .card-bg-tools .card-bg-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; padding: 0; border: 0; border-radius: 6px;
+    background: transparent; color: #b0b4b9; cursor: pointer;
+  }
+  .card-bg-tools .card-bg-btn:hover { background: rgba(34, 36, 39, .08); color: #5d6064; }
+  .card-bg-tools .card-bg-btn svg { display: block; width: 14px; height: 14px; }
+  .card-bg-tools .card-bg-btn.is-clear { font-size: 13px; line-height: 1; }
+  .local-bg-cover {
+    height: 140px; margin: 0 0 10px; border-radius: 12px;
+    background: #10141c center / cover no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+  }
+  @media (min-width: 720px) { .local-bg-cover { height: 172px; } }
+
   /* ---------- 卡片本地背景图（只存在浏览器本机） ---------- */
   body.theme-b .goal-top-tools { flex: none; display: flex; align-items: center; gap: 4px; }
   body.theme-b .goal-bg-btn {
@@ -7043,6 +7060,183 @@
     event.preventDefault();
     goalBgPick(btn.getAttribute('data-goal-bg'));
   });
+
+  /* ---------- 其余大卡片：本机封面照 ---------- */
+  var CARD_BG_KEY = 'manyue.card.bg.v1';
+  var CARD_BG_SELECTOR = '.selected-hot-card, .xh-card, .board-card, .focus-card, .spot-card, .record-card, .index-card, .routine-card, .records-card, .puzzle-card, .cal-card';
+  var CARD_BG_CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="5.4" width="17.6" height="13.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.4 5.4l1.2-1.6h4.8l1.2 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  var cardBgCache = null;
+  var cardBgTimer = 0;
+  function cardBgMap() {
+    if (cardBgCache) return cardBgCache;
+    try {
+      var map = JSON.parse(localStorage.getItem(CARD_BG_KEY) || '{}');
+      cardBgCache = map && typeof map === 'object' ? map : {};
+    } catch (e) { cardBgCache = {}; }
+    return cardBgCache;
+  }
+  function cardBgSave(key, url) {
+    var map = cardBgMap();
+    map[key] = url;
+    try {
+      localStorage.setItem(CARD_BG_KEY, JSON.stringify(map));
+      return true;
+    } catch (e) {
+      delete map[key];
+      alert('本机存储空间不足，背景没有保存。换一张更小的图，或先移除其它背景。');
+      return false;
+    }
+  }
+  function cardBgRemove(key) {
+    var map = cardBgMap();
+    if (!map[key]) return;
+    delete map[key];
+    try { localStorage.setItem(CARD_BG_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function cardBgKey(el) {
+    var parts = [];
+    var node = el;
+    for (var depth = 0; depth < 4 && node && node !== document.body; depth++) {
+      var seg = node.tagName.toLowerCase();
+      if (node.id) {
+        seg += '#' + node.id;
+      } else if (node.classList.length) {
+        var cls = Array.prototype.slice.call(node.classList).filter(function (name) { return name.indexOf('is-') !== 0; }).slice(0, 2);
+        if (cls.length) seg += '.' + cls.join('.');
+      }
+      var parent = node.parentElement;
+      if (parent) {
+        var same = Array.prototype.filter.call(parent.children, function (child) { return child.tagName === node.tagName; });
+        seg += '[' + same.indexOf(node) + ']';
+      }
+      parts.unshift(seg);
+      node = parent;
+    }
+    return parts.join('>');
+  }
+  function ensureCardBgTools(card) {
+    var tools = card.querySelector(':scope > .card-bg-tools');
+    if (tools) return tools;
+    tools = document.createElement('div');
+    tools.className = 'card-bg-tools';
+    var pick = document.createElement('button');
+    pick.type = 'button';
+    pick.className = 'card-bg-btn';
+    pick.setAttribute('data-card-bg-pick', '');
+    pick.title = '设置背景照片（只存在本机）';
+    pick.setAttribute('aria-label', '设置背景照片（只存在本机）');
+    pick.innerHTML = CARD_BG_CAMERA;
+    var clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'card-bg-btn is-clear';
+    clear.setAttribute('data-card-bg-clear', '');
+    clear.title = '移除背景照片';
+    clear.setAttribute('aria-label', '移除背景照片');
+    clear.textContent = '×';
+    clear.hidden = true;
+    tools.appendChild(pick);
+    tools.appendChild(clear);
+    card.insertBefore(tools, card.firstChild);
+    return tools;
+  }
+  function applyCardBg(card) {
+    var key = card.getAttribute('data-card-bg');
+    if (!key) return;
+    var url = cardBgMap()[key];
+    var valid = typeof url === 'string' && /^data:image\//.test(url);
+    var cover = card.querySelector(':scope > .local-bg-cover');
+    var tools = ensureCardBgTools(card);
+    if (valid) {
+      if (!cover) {
+        cover = document.createElement('div');
+        cover.className = 'local-bg-cover';
+        card.insertBefore(cover, tools.nextSibling);
+      }
+      if (cover.getAttribute('data-url') !== url) {
+        cover.style.backgroundImage = 'url("' + url + '")';
+        cover.setAttribute('data-url', url);
+      }
+      card.classList.add('has-card-bg');
+    } else {
+      if (cover) cover.remove();
+      card.classList.remove('has-card-bg');
+    }
+    var clear = tools.querySelector('[data-card-bg-clear]');
+    if (clear) clear.hidden = !valid;
+  }
+  function setupCardBgs(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var cards = scope.querySelectorAll(CARD_BG_SELECTOR);
+    Array.prototype.forEach.call(cards, function (card) {
+      if (card.classList.contains('goal-card')) return;
+      if (!card.getAttribute('data-card-bg')) card.setAttribute('data-card-bg', cardBgKey(card));
+      applyCardBg(card);
+    });
+  }
+  function scheduleCardBgs() {
+    if (cardBgTimer) return;
+    cardBgTimer = setTimeout(function () {
+      cardBgTimer = 0;
+      setupCardBgs(document);
+    }, 120);
+  }
+  var cardBgInput = null;
+  function cardBgPick(key) {
+    if (!cardBgInput) {
+      cardBgInput = document.createElement('input');
+      cardBgInput.type = 'file';
+      cardBgInput.accept = 'image/*';
+      cardBgInput.style.display = 'none';
+      cardBgInput.addEventListener('change', function () {
+        var file = cardBgInput.files && cardBgInput.files[0];
+        var current = cardBgInput.getAttribute('data-key');
+        cardBgInput.value = '';
+        if (!file || !current) return;
+        goalBgPrepare(file, function (url) {
+          if (cardBgSave(current, url)) setupCardBgs(document);
+        });
+      });
+      document.body.appendChild(cardBgInput);
+    }
+    cardBgInput.setAttribute('data-key', key);
+    cardBgInput.click();
+  }
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest) return;
+    var clear = event.target.closest('[data-card-bg-clear]');
+    if (clear) {
+      var card = clear.closest('[data-card-bg]');
+      if (!card) return;
+      event.preventDefault();
+      cardBgRemove(card.getAttribute('data-card-bg'));
+      applyCardBg(card);
+      return;
+    }
+    var pick = event.target.closest('[data-card-bg-pick]');
+    if (!pick) return;
+    var host = pick.closest('[data-card-bg]');
+    if (!host) return;
+    event.preventDefault();
+    cardBgPick(host.getAttribute('data-card-bg'));
+  });
+  function bootCardBgs() {
+    setupCardBgs(document);
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        var added = records[i].addedNodes || [];
+        for (var j = 0; j < added.length; j++) {
+          if (added[j].nodeType !== 1) continue;
+          if (added[j].matches && (added[j].matches(CARD_BG_SELECTOR) || added[j].querySelector(CARD_BG_SELECTOR))) {
+            scheduleCardBgs();
+            return;
+          }
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCardBgs);
+  else bootCardBgs();
 
   function renderGoals(data) {
     var list = document.getElementById('goalList');
