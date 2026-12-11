@@ -4290,7 +4290,7 @@
               <div class="hotrise-group-head"><strong>在榜热搜</strong><span>微博</span></div>
               <ol class="hotrise-list" id="hotriseRisingList"></ol>
             </div>
-            <p class="fine hotrise-foot" id="hotriseFoot">来源：微博热搜 · 每 30 分钟更新</p>
+            <p class="fine hotrise-foot" id="hotriseFoot">来源：微博热搜 · 每 10 分钟采集</p>
           </article>
         </section>
 
@@ -9250,7 +9250,7 @@
       list.appendChild(hotriseNode(item));
     });
     if (foot) {
-      foot.textContent = '来源：微博热搜 · 每 30 分钟更新';
+      foot.textContent = '来源：微博热搜 · 每 10 分钟采集';
     }
   }
 
@@ -10836,6 +10836,20 @@
   loadSelectedHot();
   loadHotrise();
   loadIqiyiRank();
+
+  /* 数据页定时刷新：每 5 分钟重新拉取热搜/榜单快照（仅数据页可见时） */
+  var HOT_REFRESH_MS = 5 * 60 * 1000;
+  function refreshHotData() {
+    var view = document.getElementById('view-outbound');
+    if (!view || view.hidden || document.hidden) return;
+    loadHotrise();
+    loadSelectedHot();
+    loadExternalData().then(loadLiveData, loadLiveData);
+  }
+  setInterval(refreshHotData, HOT_REFRESH_MS);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) refreshHotData();
+  });
   loadYsFocus();
   loadThirdParty();
   loadDailyRecord();
