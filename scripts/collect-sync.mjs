@@ -65,7 +65,7 @@ const topicDue = FORCE || ageMin('topic-plays.json', ['meta.last_ok_at', 'meta.u
 const musicDue = FORCE || (hour >= 20 && ageMin('music-platforms.json', ['meta.updated_at']) > 23 * 60);
 const dailyDue = FORCE || (hour >= 16 && ageMin('daily-record.json', ['updatedAt']) > 23 * 60);
 const maoyanVarietyDue = FORCE || ageMin('maoyan-variety.json', ['meta.checked_at']) > 6 * 60;
-const taskProgressDue = FORCE || ageMin('task-progress.json', ['updatedAt']) > 14;
+const taskProgressDue = FORCE || ((min % 10) < 5 && ageMin('task-progress.json', ['updatedAt']) > 4);
 const mangoDue = FORCE || ageMin('mango-metrics.json', ['updatedAt']) > 4;
 
 console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' mango=' + mangoDue + ' profile=' + profileDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue + ' taskProgress=' + taskProgressDue);
@@ -78,6 +78,9 @@ if (!SKIP_IQIYI) {
   // 爱奇艺弹幕/评论：紧随热度先跑，保证同一轮的弹幕/评论和热度落在同一分钟。
   // 脚本在每个十分钟窗口的前半段采一次（单次只取 1 个分片 + 1 个批量评论）。
   run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
+
+  // 任务进度（目标值）：和爱奇艺同一批提交，时间戳落在整十分开头的几分钟内。
+  if (taskProgressDue) run('task-progress', 'scripts/task-metrics.mjs', [], 420);
 
   // 前置任务跑完就退出，让工作流先把这批数据提交、部署出去，不等后面的重来源。
   if (ONLY_IQIYI) {
@@ -114,7 +117,6 @@ if (maoyanVarietyDue) run('maoyan-variety', 'scripts/maoyan-variety-snapshot.mjs
 if (mangoDue) run('mango', 'scripts/mango-metrics.mjs', [], 300);
 run('selected-hot', 'scripts/selected-hotsearch.mjs', [], 60);
 if (topicDue) run('topic-plays', 'scripts/topic-plays-snapshot.mjs', [], 240);
-if (taskProgressDue) run('task-progress', 'scripts/task-metrics.mjs', [], 420);
 if (musicDue) run('music', 'scripts/music-platforms.mjs', ['--verbose'], 600);
 if (dailyDue) run('daily-record', 'scripts/daily-record.mjs', [], 240);
 
