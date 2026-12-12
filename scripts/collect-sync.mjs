@@ -4,8 +4,8 @@
  * 单个来源失败不影响其他来源，最后交给工作流一次性提交。
  *
  * 调度：cron-keeper 每 5 分钟派发本工作流一次。
- * 频率：热度 5 分钟、热搜/实时上升 10 分钟、芒果弹幕/评论 10 分钟、爱奇艺弹幕/评论每轮检查
- *       （统一 5 分钟窗口，脚本内部节流）、微博套件/反黑/抖音主页 30 分钟、
+ * 频率：爱奇艺热度/弹幕/评论对齐 10 分钟整格（每格至多一次）、热搜/实时上升 10 分钟、芒果弹幕/评论 10 分钟、
+ *       微博套件/反黑/抖音主页 30 分钟、
  *       抖音话题 1 小时、正片热度跟随播出窗口、歌曲每日、每日记录每日 00:00（北京时间）。
  *
  * 用法：
@@ -68,7 +68,7 @@ const mangoDue = FORCE || ageMin('mango-metrics.json', ['updatedAt']) > 4;
 
 console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' mango=' + mangoDue + ' profile=' + profileDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue + ' taskProgress=' + taskProgressDue);
 
-// 每次都跑：热度（脚本内部 8 分钟去重）、正片热度（脚本自身识别播出窗口）。
+// 每次都跑：热度（脚本内部按 10 分钟整格去重）、正片热度（脚本自身识别播出窗口）。
 run('heat', 'scripts/iqiyi-heat.mjs', [], 120);
 run('broadcast', 'scripts/broadcast-heat.mjs', [], 120);
 
@@ -100,7 +100,7 @@ if (taskProgressDue) run('task-progress', 'scripts/task-metrics.mjs', [], 420);
 if (musicDue) run('music', 'scripts/music-platforms.mjs', ['--verbose'], 600);
 if (dailyDue) run('daily-record', 'scripts/daily-record.mjs', [], 240);
 
-// 爱奇艺弹幕/评论：每轮都检查，脚本内部按 5 分钟窗口节流（单次只取 1 个分片 + 1 个批量评论）。
+// 爱奇艺弹幕/评论：每轮都检查，脚本内部按 10 分钟整格去重（单次只取 1 个分片 + 1 个批量评论）。
 // 放在最后跑，翻弹幕分页的耗时不会拖慢其它来源。
 run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
 
