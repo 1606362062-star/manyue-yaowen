@@ -71,6 +71,9 @@ jobs:
           done
           exit 1
 
+      - name: Wait for first deploy
+        run: sleep 35
+
       - name: Collect remaining sources
         id: collect_rest
         continue-on-error: true
