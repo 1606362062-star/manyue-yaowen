@@ -3366,15 +3366,25 @@
   body.theme-b .goal-browser-card.is-selected { border-color: rgba(245, 246, 248, .9); box-shadow: 0 6px 16px rgba(20, 22, 25, .3), 0 0 0 1px rgba(255, 255, 255, .18); }
   body.theme-b .goal-browser-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; font-weight: 500; line-height: 1.55; letter-spacing: .01em; }
   body.theme-b .goal-browser-empty { display: flex; flex: 0 0 100%; min-height: 66px; align-items: center; justify-content: center; border: 1px dashed rgba(34, 36, 39, .14); border-radius: 10px; background: rgba(255, 255, 255, .52); color: #9a9da2; font-size: 11px; line-height: 1.5; }
-body.theme-b .goal-tut .gt-tut-head { display: flex; align-items: center; gap: 7px; margin: 1px 1px 7px; }
+body.theme-b .goal-tut .gt-tut-head { display: flex; align-items: center; gap: 7px; width: 100%; margin: 0; padding: 8px 10px; border: 1px dashed rgba(198, 200, 204, .8); border-radius: 10px; background: rgba(255, 255, 255, .52); color: #3c3f43; font: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; }
+body.theme-b .goal-tut .gt-tut-head:hover { background: rgba(255, 255, 255, .8); }
+body.theme-b .goal-tut .gt-tut-head:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
 body.theme-b .goal-tut .gt-tut-head b { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; letter-spacing: .03em; }
 body.theme-b .goal-tut .gt-tut-head b::before { content: ""; width: 3px; height: 11px; border-radius: 2px; background: #8a6a52; }
-body.theme-b .goal-tut .gt-tut-head span.gt-count { margin-left: auto; color: #9a9da2; font-size: 8.5px; white-space: nowrap; }
+body.theme-b .goal-tut .gt-tut-head span.gt-count { margin-left: auto; color: #9a9da2; font-size: 9.5px; white-space: nowrap; }
+body.theme-b .goal-tut .gt-tut-cue { display: inline-flex; align-items: center; gap: 3px; flex: none; color: #8a8d92; font-size: 10px; white-space: nowrap; }
+body.theme-b .goal-tut .gt-cue-close { display: none; }
+body.theme-b .goal-tut.is-open .gt-cue-open { display: none; }
+body.theme-b .goal-tut.is-open .gt-cue-close { display: inline; }
+body.theme-b .goal-tut .gt-caret { display: inline-block; font-size: 12px; line-height: 1; transition: transform .2s ease; }
+body.theme-b .goal-tut.is-open .gt-caret { transform: rotate(180deg); }
+body.theme-b .goal-tut .gt-tut-body { margin-top: 8px; }
+body.theme-b .goal-tut .gt-tut-body[hidden] { display: none; }
 body.theme-b .goal-tut .gt-carousel { position: relative; }
 body.theme-b .goal-tut .gt-track { display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px 2px 4px; cursor: grab; }
 body.theme-b .goal-tut .gt-track::-webkit-scrollbar { display: none; }
 body.theme-b .goal-tut .gt-track.gt-dragging { cursor: grabbing; scroll-snap-type: none; }
-body.theme-b .goal-tut .gt-slide { position: relative; flex: 0 0 92%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px; scroll-snap-align: center; container-type: inline-size; background: #dfe2e6; box-shadow: 0 6px 16px rgba(20,22,26,.16); user-select: none; }
+body.theme-b .goal-tut .gt-slide { position: relative; flex: 0 0 78%; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px; scroll-snap-align: center; container-type: inline-size; background: #dfe2e6; box-shadow: 0 6px 16px rgba(20,22,26,.16); user-select: none; }
   body.theme-b .goal-tut .gt-photo { display: flex; align-items: center; justify-content: center; background: #e7e9ec; }
   body.theme-b .goal-tut .gt-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 body.theme-b .goal-tut .gt-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 6; width: 25px; height: 25px; border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: #3c3f43; font: inherit; font-size: 15px; line-height: 1; box-shadow: 0 2px 8px rgba(20,22,26,.18); }
@@ -5699,6 +5709,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   var broadcastHeat = null;
   var goalSelection = {};
   var goalTutIndex = 0;
+  var goalTutExpanded = false;
   var goalTutLbBound = false;
   var goalGroupSelection = {};
   var goalTab = 'ys2';
@@ -7611,23 +7622,38 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (!root) return;
     var track = root.querySelector('[data-goal-tut-track]');
     var dots = root.querySelector('[data-goal-tut-dots]');
-    if (!track || !dots) return;
+    var bodyWrap = root.querySelector('[data-goal-tut-body]');
+    var toggle = root.querySelector('[data-goal-tut-toggle]');
+    if (!track || !dots || !bodyWrap || !toggle) return;
     var slides = goalTutSlides(track);
     if (!slides.length) return;
-    if (!dots.children.length) {
-      slides.forEach(function (s, i) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', '第' + (i + 1) + '张');
-        b.addEventListener('click', function () {
-          track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: 'smooth' });
+    var laidOut = false;
+    function layout() {
+      if (laidOut) { goalTutSync(root); return; }
+      laidOut = true;
+      if (!dots.children.length) {
+        slides.forEach(function (s, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', '第' + (i + 1) + '张');
+          b.addEventListener('click', function () {
+            track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: 'smooth' });
+          });
+          dots.appendChild(b);
         });
-        dots.appendChild(b);
-      });
+      }
+      var target = slides[Math.max(0, Math.min(goalTutIndex, slides.length - 1))];
+      if (target) track.scrollLeft = Math.max(0, target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2);
+      goalTutSync(root);
     }
-    var target = slides[Math.max(0, Math.min(goalTutIndex, slides.length - 1))];
-    if (target) track.scrollLeft = Math.max(0, target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2);
-    goalTutSync(root);
+    function setOpen(open) {
+      goalTutExpanded = open;
+      root.classList.toggle('is-open', open);
+      bodyWrap.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) layout();
+    }
+    toggle.addEventListener('click', function () { setOpen(bodyWrap.hidden); });
     function step() { return slides[0].getBoundingClientRect().width + 9; }
     var prev = root.querySelector('[data-goal-tut-prev]');
     var next = root.querySelector('[data-goal-tut-next]');
@@ -7663,6 +7689,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       downSlide = null;
       if (s) goalTutOpen(s);
     });
+    setOpen(goalTutExpanded);
   }
   function renderGoals(data) {
     var list = document.getElementById('goalList');
@@ -13117,22 +13144,26 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
 </script>
 <template id="goalTutTpl">
 <div class="goal-tut">
-  <div class="gt-tut-head"><b>加热教程</b><span class="gt-count">7 张 · 左右滑动 · 点开看大图</span></div>
-  <div class="gt-carousel">
-    <button class="gt-arrow gt-prev" type="button" data-goal-tut-prev aria-label="上一张">‹</button>
-    <div class="gt-track" data-goal-tut-track>
-      <figure class="gt-slide gt-photo"><img src="./assets/heat/1.jpg" alt="下载正确的爱奇艺：手机 App 和 PC 客户端是对的" loading="eager" decoding="async"></figure>
-      <figure class="gt-slide gt-photo"><img src="./assets/heat/2.jpg" alt="每星期六日站内必做清单" loading="eager" decoding="async"></figure>
-      <figure class="gt-slide gt-photo"><img src="./assets/heat/3.jpg" alt="点击弹幕进入弹幕界面，发起投票弹幕" loading="eager" decoding="async"></figure>
-      <figure class="gt-slide gt-photo"><img src="./assets/heat/4.jpg" alt="弹幕看到就一键发送，直接暂停狂点" loading="eager" decoding="async"></figure>
-      <figure class="gt-slide gt-photo"><img src="./assets/heat/5.jpg" alt="片头尾用宇闪语录刷弹幕，片中发真实弹幕" loading="eager" decoding="async"></figure>
-      <figure class="gt-slide gt-photo"><img src="./assets/heat/6.jpg" alt="弹幕速度调最慢、显示区域 100%，点赞并回复互动" loading="eager" decoding="async"></figure>
-      <figure class="gt-slide gt-photo"><img src="./assets/heat/7.jpg" alt="显示频繁马上切号，人手至少 3 个号" loading="eager" decoding="async"></figure>
-    
+  <button class="gt-tut-head" type="button" data-goal-tut-toggle aria-expanded="false">
+    <b>加热教程</b><span class="gt-count">7 张</span>
+    <span class="gt-tut-cue"><span class="gt-cue-open">点开查看</span><span class="gt-cue-close">收起</span><span class="gt-caret" aria-hidden="true">⌄</span></span>
+  </button>
+  <div class="gt-tut-body" data-goal-tut-body hidden>
+    <div class="gt-carousel">
+      <button class="gt-arrow gt-prev" type="button" data-goal-tut-prev aria-label="上一张">‹</button>
+      <div class="gt-track" data-goal-tut-track>
+        <figure class="gt-slide gt-photo"><img src="./assets/heat/1.jpg" alt="下载正确的爱奇艺：手机 App 和 PC 客户端是对的" loading="lazy" decoding="async"></figure>
+        <figure class="gt-slide gt-photo"><img src="./assets/heat/2.jpg" alt="每星期六日站内必做清单" loading="lazy" decoding="async"></figure>
+        <figure class="gt-slide gt-photo"><img src="./assets/heat/3.jpg" alt="点击弹幕进入弹幕界面，发起投票弹幕" loading="lazy" decoding="async"></figure>
+        <figure class="gt-slide gt-photo"><img src="./assets/heat/4.jpg" alt="弹幕看到就一键发送，直接暂停狂点" loading="lazy" decoding="async"></figure>
+        <figure class="gt-slide gt-photo"><img src="./assets/heat/5.jpg" alt="片头尾用宇闪语录刷弹幕，片中发真实弹幕" loading="lazy" decoding="async"></figure>
+        <figure class="gt-slide gt-photo"><img src="./assets/heat/6.jpg" alt="弹幕速度调最慢、显示区域 100%，点赞并回复互动" loading="lazy" decoding="async"></figure>
+        <figure class="gt-slide gt-photo"><img src="./assets/heat/7.jpg" alt="显示频繁马上切号，人手至少 3 个号" loading="lazy" decoding="async"></figure>
+      </div>
+      <button class="gt-arrow gt-next" type="button" data-goal-tut-next aria-label="下一张">›</button>
     </div>
-    <button class="gt-arrow gt-next" type="button" data-goal-tut-next aria-label="下一张">›</button>
+    <div class="gt-dots" data-goal-tut-dots></div>
   </div>
-  <div class="gt-dots" data-goal-tut-dots></div>
 </div>
 </template>
 <div class="goal-tut-lb" id="goalTutLb" hidden>
