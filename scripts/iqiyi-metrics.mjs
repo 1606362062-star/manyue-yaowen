@@ -26,12 +26,14 @@ const OUT = path.resolve(process.cwd(), 'iqiyi-metrics.json');
 const SEARCH_KEY = '宇宙闪烁请注意第2季';
 const ALBUM_ID = '6206056351576301';
 const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
-const DANMAKU_TTL = 6 * 60 * 60 * 1000;
-const DANMAKU_TTL_FRESH = 10 * 60 * 1000;
-const DANMAKU_TTL_LONG_FRESH = 30 * 60 * 1000;
-const DANMAKU_TTL_JITTER = 2 * 60 * 60 * 1000;
-const COMMENT_TTL = 25 * 60 * 1000;
-const COMMENT_TTL_FRESH = 10 * 60 * 1000;
+/* 单次采集只要 1 个弹幕分片 + 1 个批量评论请求，成本很低，
+   所以统一按 5 分钟一轮刷新；用 4.5 分钟留出调度抖动，保证每轮都能跑到。 */
+const DANMAKU_TTL = 5 * 60 * 1000;
+const DANMAKU_TTL_FRESH = 5 * 60 * 1000;
+const DANMAKU_TTL_LONG_FRESH = 5 * 60 * 1000;
+const DANMAKU_TTL_JITTER = 60 * 1000;
+const COMMENT_TTL = 5 * 60 * 1000;
+const COMMENT_TTL_FRESH = 5 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const HEAT_TTL = 25 * 60 * 1000;
 const FRESH_WINDOW = 36 * 60 * 60 * 1000;
@@ -618,7 +620,7 @@ function danmakuTtlFor(item) {
     const pages = Number(item && item.danmakuPages) || 0;
     const short = (duration > 0 && duration <= 20 * 60) || (pages > 0 && pages <= 5);
     // 短物料翻页少，可以跟评论同频率；正片 / 发布会要翻几十页，降到 30 分钟。
-    return short ? DANMAKU_TTL_FRESH : DANMAKU_TTL_LONG_FRESH;
+    return Math.max(DANMAKU_TTL_FRESH, DANMAKU_TTL_LONG_FRESH);
   }
   const text = String((item && item.tvId) || '');
   let hash = 0;
