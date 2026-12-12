@@ -72,6 +72,10 @@ console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' mango=' + 
 run('heat', 'scripts/iqiyi-heat.mjs', [], 120);
 run('broadcast', 'scripts/broadcast-heat.mjs', [], 120);
 
+// 爱奇艺弹幕/评论：紧随热度先跑，保证同一轮的弹幕/评论和热度落在同一分钟。
+// 脚本内部按 7 分钟窗口节流（单次只取 1 个分片 + 1 个批量评论）。
+run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
+
 // 热搜/实时上升独立于微博套件，10 分钟内没有更新就刷新，保证榜单时效。
 if (hotDue) {
   run('hotsearch', 'scripts/hotsearch-snapshot.mjs', [], 120);
@@ -99,10 +103,6 @@ if (topicDue) run('topic-plays', 'scripts/topic-plays-snapshot.mjs', [], 240);
 if (taskProgressDue) run('task-progress', 'scripts/task-metrics.mjs', [], 420);
 if (musicDue) run('music', 'scripts/music-platforms.mjs', ['--verbose'], 600);
 if (dailyDue) run('daily-record', 'scripts/daily-record.mjs', [], 240);
-
-// 爱奇艺弹幕/评论：每轮都检查，脚本内部按 7 分钟窗口节流（单次只取 1 个分片 + 1 个批量评论）。
-// 放在最后跑，翻弹幕分页的耗时不会拖慢其它来源。
-run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
 
 if (failures.length) {
   console.log('[done] failures: ' + failures.join(', '));
