@@ -17,8 +17,8 @@ import path from 'node:path';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
 const OUT = path.resolve(process.cwd(), 'iqiyi-metrics.json');
-const MIN_GAP = 8 * 60 * 1000;
-const HEAT_TTL = MIN_GAP;
+/* 采样对齐 10 分钟整格：每格最多一个点，时间戳记格子的整十分。 */
+const SLOT_MS = 10 * 60 * 1000;
 const HEAT_FULL_MS = 7 * 24 * 60 * 60 * 1000;
 const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
 const HEAT_KEEP_MS = 3 * 365 * 24 * 60 * 60 * 1000;
@@ -28,6 +28,7 @@ const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
 const nowIso = () => new Date().toISOString();
+const slotIso = (t = Date.now()) => new Date(Math.floor(t / SLOT_MS) * SLOT_MS).toISOString();
 const log = (...parts) => { if (VERBOSE) console.log(...parts); };
 
 function readFile() {
@@ -103,8 +104,9 @@ async function main() {
   const history = trimHeat(Array.isArray(ys2.heatHistory) ? ys2.heatHistory : []);
   const last = history.length ? history[history.length - 1] : null;
 
-  if (last && Date.now() - Date.parse(last.t) < HEAT_TTL) {
-    console.log('heat: skip, last sample ' + last.t + ' is within ' + Math.round(MIN_GAP / 60000) + 'min');
+  const slot = slotIso();
+  if (last && Date.parse(last.t) >= Date.parse(slot)) {
+    console.log('heat: skip, slot ' + slot + ' already sampled');
     ys2.heatHistory = history;
     return;
   }
@@ -118,7 +120,7 @@ async function main() {
     return;
   }
 
-  const sample = { t: nowIso(), v: value };
+  const sample = { t: slot, v: value };
   const next = trimHeat(history.concat([sample]));
   ys2.heatHistory = next;
   ys2.heat = value;

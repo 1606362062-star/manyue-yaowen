@@ -26,17 +26,9 @@ const OUT = path.resolve(process.cwd(), 'iqiyi-metrics.json');
 const SEARCH_KEY = '宇宙闪烁请注意第2季';
 const ALBUM_ID = '6206056351576301';
 const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
-/* 单次采集只要 1 个弹幕分片 + 1 个批量评论请求，成本很低，
-   所以统一按 5 分钟一轮刷新；用 4.5 分钟留出调度抖动，保证每轮都能跑到。 */
-const DANMAKU_TTL = 270 * 1000;
-const DANMAKU_TTL_FRESH = 270 * 1000;
-const DANMAKU_TTL_LONG_FRESH = 270 * 1000;
-const DANMAKU_TTL_JITTER = 60 * 1000;
-const COMMENT_TTL = 270 * 1000;
-const COMMENT_TTL_FRESH = 270 * 1000;
-const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
-const HEAT_TTL = 25 * 60 * 1000;
-const FRESH_WINDOW = 36 * 60 * 60 * 1000;
+/* 所有时间点都对齐到 10 分钟整格（:00 / :10 / :20 …），
+   抓取时间落在哪一格就记哪一格，曲线和「数据截至」都只出现整十分。 */
+const SLOT_MS = 10 * 60 * 1000;
 const HEAT_FULL_MS = 7 * 24 * 60 * 60 * 1000;
 const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
 const HEAT_KEEP_MS = 3 * 365 * 24 * 60 * 60 * 1000;
@@ -56,6 +48,7 @@ const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
 const nowIso = () => new Date().toISOString();
+const slotIso = (t = Date.now()) => new Date(Math.floor(t / SLOT_MS) * SLOT_MS).toISOString();
 
 function log(...parts) {
   if (VERBOSE) console.log(...parts);
@@ -90,10 +83,6 @@ function maxIso(a, b) {
   if (!a) return b || null;
   if (!b) return a;
   return Date.parse(a) >= Date.parse(b) ? a : b;
-}
-function recent(iso, ttl) {
-  const t = Date.parse(iso || '');
-  return Number.isFinite(t) && Date.now() - t < ttl;
 }
 
 async function get(url, { timeout = 20000, headers = {} } = {}) {
@@ -608,26 +597,6 @@ function previousFor(prevItem, tvId) {
   if (prevItem.tvId === tvId) return prevItem;
   return null;
 }
-/* 新上线 36 小时内视为“新鲜内容”：评论 10 分钟、短视频弹幕 10 分钟、长视频弹幕 30 分钟；
-   其余内容弹幕按 6–8 小时抽样，避免频繁请求。 */
-function freshItem(item) {
-  const t = Date.parse((item && (item.firstSeenAt || item.capturedAt)) || '');
-  return Number.isFinite(t) && Date.now() - t < FRESH_WINDOW;
-}
-function danmakuTtlFor(item) {
-  if (freshItem(item)) {
-    const duration = Number(item && item.durationSec) || 0;
-    const pages = Number(item && item.danmakuPages) || 0;
-    const short = (duration > 0 && duration <= 20 * 60) || (pages > 0 && pages <= 5);
-    // 短物料翻页少，可以跟评论同频率；正片 / 发布会要翻几十页，降到 30 分钟。
-    return Math.max(DANMAKU_TTL_FRESH, DANMAKU_TTL_LONG_FRESH);
-  }
-  const text = String((item && item.tvId) || '');
-  let hash = 0;
-  for (let i = 0; i < text.length; i += 1) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
-  return DANMAKU_TTL + (hash % (DANMAKU_TTL_JITTER + 1));
-}
-
 async function collectCandidate(candidate, prevItem) {
   const prev = previousFor(prevItem, candidate.tvid);
   const key = candidate.tvid;
@@ -653,16 +622,16 @@ async function collectCandidate(candidate, prevItem) {
   };
   const notes = [];
 
-  const danmakuTtlMs = danmakuTtlFor(item);
-  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, danmakuTtlMs);
-  if (danmakuFresh) {
-    log(key, '弹幕量仍在 ' + Math.round(danmakuTtlMs / 60000) + ' 分钟窗口内，跳过');
+  const slot = slotIso();
+  const danmakuDone = item.danmakuCapturedAt && Date.parse(item.danmakuCapturedAt) >= Date.parse(slot);
+  if (danmakuDone) {
+    log(key, '弹幕量 ' + slot + ' 这一格已经采过，跳过');
   } else {
     try {
       const result = await fetchDanmaku(key, candidate.durationSec);
       if (result !== null) {
         item.danmaku = result.total;
-        item.danmakuCapturedAt = nowIso();
+        item.danmakuCapturedAt = slot;
         item.danmakuPages = result.pages;
         if (result.truncated) notes.push('弹幕分片较多，已统计前 ' + result.pages + ' 个分片');
       }
@@ -673,20 +642,19 @@ async function collectCandidate(candidate, prevItem) {
   }
 
   const commentBlocked = item.commentBlockedUntil && Date.parse(item.commentBlockedUntil) > Date.now();
-  const commentTtlMs = freshItem(item) ? COMMENT_TTL_FRESH : COMMENT_TTL;
-  const commentFresh = item.comments !== null && recent(item.commentCapturedAt, commentTtlMs);
-  const commentCheckedRecently = recent(item.commentCheckedAt, commentTtlMs);
-  if (commentBlocked || commentFresh || commentCheckedRecently) {
-    log(key, '评论量在退避/节流窗口内，跳过');
+  const commentDone = item.commentCapturedAt && Date.parse(item.commentCapturedAt) >= Date.parse(slot);
+  const commentCheckedThisSlot = item.commentCheckedAt && Date.parse(item.commentCheckedAt) >= Date.parse(slot);
+  if (commentBlocked || commentDone || commentCheckedThisSlot) {
+    log(key, '评论量在退避窗口内或这一格已采过，跳过');
   } else {
     try {
       const total = await fetchComments(key);
       if (total !== null) {
         item.comments = total;
-        item.commentCapturedAt = nowIso();
+        item.commentCapturedAt = slot;
         item.commentBlockedUntil = null;
       }
-      item.commentCheckedAt = nowIso();
+      item.commentCheckedAt = slot;
     } catch (e) {
       item.commentCheckedAt = nowIso();
       if (e.status === 403) {
@@ -800,14 +768,15 @@ async function main() {
   const prevHeat = trimHeat(Array.isArray(prevYs2 && prevYs2.heatHistory) ? prevYs2.heatHistory : []);
   let heatHistory = prevHeat;
   const lastHeat = heatHistory.length ? heatHistory[heatHistory.length - 1] : null;
-  if (lastHeat && Date.now() - Date.parse(lastHeat.t) < HEAT_TTL) {
+  const heatSlot = slotIso();
+  if (lastHeat && Date.parse(lastHeat.t) >= Date.parse(heatSlot)) {
     ys2.heat = Number(lastHeat.v);
     ys2.heatCapturedAt = lastHeat.t;
-    log('热度在 ' + Math.round(HEAT_TTL / 60000) + ' 分钟窗口内，跳过');
+    log('热度 ' + heatSlot + ' 这一格已经采过，跳过');
   } else {
     try {
       const value = await fetchHeat();
-      heatHistory = trimHeat(heatHistory.concat([{ t: nowIso(), v: value }]));
+      heatHistory = trimHeat(heatHistory.concat([{ t: heatSlot, v: value }]));
       ys2.heat = value;
       ys2.heatCapturedAt = heatHistory[heatHistory.length - 1].t;
     } catch (e) {
