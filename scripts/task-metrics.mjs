@@ -274,14 +274,20 @@ async function loadTasks() {
   const base = url + '/rest/v1/goal_tasks?active=eq.true&order=sort_order.asc&select=id,title,url,goal_id';
   const tries = [',progress_metrics,episode_key', ',progress_metrics', ''];
   let lastError = null;
+  let degraded = false;
   for (const extra of tries) {
     try {
       const data = await request(base + extra, { headers });
       if (!Array.isArray(data)) throw new Error('goal_tasks response invalid');
-      return data;
+      if (extra && data.length && !data.some((row) => row && Object.prototype.hasOwnProperty.call(row, 'progress_metrics'))) {
+        degraded = true;
+        throw new Error('progress_metrics 字段缺失');
+      }
+      return { rows: data, degraded };
     } catch (e) {
       lastError = e;
-      log('goal_tasks 字段降级（' + (e && e.message ? e.message : 'error') + '）');
+      degraded = true;
+      console.log('[goal_tasks 读字段失败] select' + extra + '：' + (e && e.message ? e.message : 'error'));
     }
   }
   throw lastError || new Error('goal_tasks request failed');
@@ -289,8 +295,11 @@ async function loadTasks() {
 
 async function main() {
   let rows = [];
+  let degraded = false;
   try {
-    rows = await loadTasks();
+    const loaded = await loadTasks();
+    rows = loaded.rows;
+    degraded = loaded.degraded;
   } catch (e) {
     console.log('读取任务失败，保留现有进度：' + e.message);
     return;
@@ -298,6 +307,7 @@ async function main() {
   const existing = readExisting();
   const next = {};
   let changed = false;
+  const existingCount = Object.keys(existing.tasks || {}).length;
 
   for (const row of rows) {
     const metrics = parseProgress(row && row.progress_metrics);
@@ -338,6 +348,11 @@ async function main() {
     next[id] = { title: String(row.title || ''), goalId: String(row.goal_id || ''), updatedAt, items };
     changed = true;
     await sleep(300);
+  }
+
+  if (degraded && !Object.keys(next).length && existingCount) {
+    console.log('进度指标读取降级且本轮无数据，保留现有进度（' + existingCount + ' 条）');
+    return;
   }
 
   const output = { updatedAt: nowIso(), tasks: next };
