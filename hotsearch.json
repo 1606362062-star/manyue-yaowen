@@ -1,20 +1,20 @@
 {
   "meta": {
-    "checked_at": "2026-12-12T04:26:33.013Z",
+    "checked_at": "2026-12-12T04:36:43.916Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-12T04:16:30.042Z",
+    "previous_checked_at": "2026-12-12T04:26:33.013Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
       "word": "四级翻译",
-      "hot": 10911877,
+      "hot": 9911881,
       "label": "爆",
       "category": "教育",
       "onboard_time": 1797046400,
@@ -25,7 +25,7 @@
     {
       "rank": 2,
       "word": "四级作文",
-      "hot": 2854892,
+      "hot": 2323137,
       "label": "热",
       "category": "教育",
       "onboard_time": 1797042559,
@@ -36,8 +36,8 @@
     {
       "rank": 3,
       "word": "青知讲说人",
-      "hot": 2118140,
-      "label": "新",
+      "hot": 1827799,
+      "label": "",
       "category": "国内时政",
       "onboard_time": 1797047240,
       "rank_delta": 0,
@@ -47,95 +47,95 @@
     {
       "rank": 4,
       "word": "四级 催婚",
-      "hot": 1745054,
+      "hot": 1789041,
       "label": "新",
       "category": "教育",
       "onboard_time": 1797047421,
-      "rank_delta": 2,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%9B%9B%E7%BA%A7%20%E5%82%AC%E5%A9%9A%23"
     },
     {
       "rank": 5,
       "word": "近十年真爆剧仅15部",
-      "hot": 1381763,
+      "hot": 1357773,
       "label": "新",
       "category": "剧集",
       "onboard_time": 1797045079,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%BF%91%E5%8D%81%E5%B9%B4%E7%9C%9F%E7%88%86%E5%89%A7%E4%BB%8515%E9%83%A8%23"
     },
     {
       "rank": 6,
       "word": "六级",
-      "hot": 794626,
+      "hot": 653376,
       "label": "沸",
       "category": "教育",
       "onboard_time": 1797032658,
-      "rank_delta": 5,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%23"
     },
     {
       "rank": 7,
-      "word": "第一个反对奶茶店苹果糖的人真好",
-      "hot": 462820,
-      "label": "",
-      "category": "美食",
-      "onboard_time": 1797043339,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%8F%8D%E5%AF%B9%E5%A5%B6%E8%8C%B6%E5%BA%97%E8%8B%B9%E6%9E%9C%E7%B3%96%E7%9A%84%E4%BA%BA%E7%9C%9F%E5%A5%BD%23"
-    },
-    {
-      "rank": 8,
       "word": "师生互扇事件舆论为何一边倒",
-      "hot": 460437,
+      "hot": 519127,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1797046880,
-      "rank_delta": 6,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%B8%88%E7%94%9F%E4%BA%92%E6%89%87%E4%BA%8B%E4%BB%B6%E8%88%86%E8%AE%BA%E4%B8%BA%E4%BD%95%E4%B8%80%E8%BE%B9%E5%80%92%23"
     },
     {
+      "rank": 8,
+      "word": "第一个反对奶茶店苹果糖的人真好",
+      "hot": 409177,
+      "label": "",
+      "category": "美食",
+      "onboard_time": 1797043339,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%8F%8D%E5%AF%B9%E5%A5%B6%E8%8C%B6%E5%BA%97%E8%8B%B9%E6%9E%9C%E7%B3%96%E7%9A%84%E4%BA%BA%E7%9C%9F%E5%A5%BD%23"
+    },
+    {
       "rank": 9,
       "word": "网友总结近十年真爆剧",
-      "hot": 393702,
-      "label": "热",
+      "hot": 318467,
+      "label": "",
       "category": "剧集",
       "onboard_time": 1797030436,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%BD%91%E5%8F%8B%E6%80%BB%E7%BB%93%E8%BF%91%E5%8D%81%E5%B9%B4%E7%9C%9F%E7%88%86%E5%89%A7%23"
     },
     {
       "rank": 10,
-      "word": "NBA杯决赛",
-      "hot": 320751,
+      "word": "塔图姆NBA杯MVP",
+      "hot": 313074,
       "label": "新",
       "category": "体育",
-      "onboard_time": 1797044238,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23NBA%E6%9D%AF%E5%86%B3%E8%B5%9B%23"
+      "onboard_time": 1797049699,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A1%94%E5%9B%BE%E5%A7%86NBA%E6%9D%AFMVP%23"
     },
     {
       "rank": 11,
       "word": "四级答案",
-      "hot": 320267,
+      "hot": 311322,
       "label": "新",
       "category": "教育",
       "onboard_time": 1797046460,
-      "rank_delta": -6,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%9B%9B%E7%BA%A7%E7%AD%94%E6%A1%88%23"
     },
     {
       "rank": 12,
       "word": "闲鱼拼多多月入六万",
-      "hot": 318315,
+      "hot": 308957,
       "label": "热",
       "category": "互联网",
       "onboard_time": 1797005121,
@@ -146,7 +146,7 @@
     {
       "rank": 13,
       "word": "张萌吃鱼生感染肝吸虫",
-      "hot": 317182,
+      "hot": 307344,
       "label": "热",
       "category": "艺人",
       "onboard_time": 1796989700,
@@ -157,73 +157,73 @@
     {
       "rank": 14,
       "word": "丞磊王楚然唇语被网友解读出来了",
-      "hot": 316481,
-      "label": "",
+      "hot": 306102,
+      "label": "热",
       "category": "艺人",
       "onboard_time": 1797033377,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%9E%E7%A3%8A%E7%8E%8B%E6%A5%9A%E7%84%B6%E5%94%87%E8%AF%AD%E8%A2%AB%E7%BD%91%E5%8F%8B%E8%A7%A3%E8%AF%BB%E5%87%BA%E6%9D%A5%E4%BA%86%23"
     },
     {
       "rank": 15,
-      "word": "六级预测",
-      "hot": 315324,
+      "word": "谷爱凌曾呼吁面对歧视要为亚裔站出来",
+      "hot": 304282,
       "label": "新",
-      "category": "教育",
-      "onboard_time": 1797049460,
+      "category": "体育",
+      "onboard_time": 1797049640,
       "rank_delta": null,
       "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E9%A2%84%E6%B5%8B%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%B0%B7%E7%88%B1%E5%87%8C%E6%9B%BE%E5%91%BC%E5%90%81%E9%9D%A2%E5%AF%B9%E6%AD%A7%E8%A7%86%E8%A6%81%E4%B8%BA%E4%BA%9A%E8%A3%94%E7%AB%99%E5%87%BA%E6%9D%A5%23"
     },
     {
       "rank": 16,
-      "word": "梁杰财儿子姐姐等亲属抵达纽约",
-      "hot": 313477,
-      "label": "",
-      "category": "海外新闻",
-      "onboard_time": 1797043220,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%A2%81%E6%9D%B0%E8%B4%A2%E5%84%BF%E5%AD%90%E5%A7%90%E5%A7%90%E7%AD%89%E4%BA%B2%E5%B1%9E%E6%8A%B5%E8%BE%BE%E7%BA%BD%E7%BA%A6%23"
-    },
-    {
-      "rank": 17,
-      "word": "吒宝",
-      "hot": 312201,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797047300,
-      "rank_delta": 6,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%90%92%E5%AE%9D%23"
-    },
-    {
-      "rank": 18,
       "word": "现在就出发",
-      "hot": 310788,
+      "hot": 302726,
       "label": "新",
       "category": "综艺",
       "onboard_time": 1797045678,
-      "rank_delta": 0,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%91%23"
     },
     {
-      "rank": 19,
-      "word": "法官裁定15岁被告未导致梁杰财死亡",
-      "hot": 309573,
-      "label": "新",
+      "rank": 17,
+      "word": "梁杰财儿子姐姐等亲属抵达纽约",
+      "hot": 302629,
+      "label": "",
       "category": "海外新闻",
-      "onboard_time": 1797048441,
-      "rank_delta": 0,
+      "onboard_time": 1797043220,
+      "rank_delta": -1,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%B3%95%E5%AE%98%E8%A3%81%E5%AE%9A15%E5%B2%81%E8%A2%AB%E5%91%8A%E6%9C%AA%E5%AF%BC%E8%87%B4%E6%A2%81%E6%9D%B0%E8%B4%A2%E6%AD%BB%E4%BA%A1%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%A2%81%E6%9D%B0%E8%B4%A2%E5%84%BF%E5%AD%90%E5%A7%90%E5%A7%90%E7%AD%89%E4%BA%B2%E5%B1%9E%E6%8A%B5%E8%BE%BE%E7%BA%BD%E7%BA%A6%23"
+    },
+    {
+      "rank": 18,
+      "word": "在抖音商城把双12过明白了",
+      "hot": 300392,
+      "label": "新",
+      "category": "互联网",
+      "onboard_time": 1797048379,
+      "rank_delta": 11,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%9C%A8%E6%8A%96%E9%9F%B3%E5%95%86%E5%9F%8E%E6%8A%8A%E5%8F%8C12%E8%BF%87%E6%98%8E%E7%99%BD%E4%BA%86%23"
+    },
+    {
+      "rank": 19,
+      "word": "王一博开的兰博基尼全球限量8台",
+      "hot": 299735,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797039439,
+      "rank_delta": 6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E5%BC%80%E7%9A%84%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%E5%85%A8%E7%90%83%E9%99%90%E9%87%8F8%E5%8F%B0%23"
     },
     {
       "rank": 20,
       "word": "gpt6.3astra发布",
-      "hot": 308891,
+      "hot": 298090,
       "label": "",
       "category": "互联网",
       "onboard_time": 1797042978,
@@ -233,107 +233,107 @@
     },
     {
       "rank": 21,
-      "word": "月老我讨厌你",
-      "hot": 307578,
+      "word": "四级翻译 新郎新娘",
+      "hot": 290951,
       "label": "新",
       "category": "教育",
-      "onboard_time": 1797047899,
-      "rank_delta": 4,
+      "onboard_time": 1797048679,
+      "rank_delta": 3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9C%88%E8%80%81%E6%88%91%E8%AE%A8%E5%8E%8C%E4%BD%A0%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%9B%E7%BA%A7%E7%BF%BB%E8%AF%91%20%E6%96%B0%E9%83%8E%E6%96%B0%E5%A8%98%23"
     },
     {
       "rank": 22,
       "word": "四六级",
-      "hot": 306670,
+      "hot": 290403,
       "label": "新",
       "category": "教育",
       "onboard_time": 1797047061,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%9B%9B%E5%85%AD%E7%BA%A7%23"
     },
     {
       "rank": 23,
+      "word": "六级预测",
+      "hot": 282138,
+      "label": "新",
+      "category": "教育",
+      "onboard_time": 1797049460,
+      "rank_delta": -8,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E9%A2%84%E6%B5%8B%23"
+    },
+    {
+      "rank": 24,
+      "word": "吒宝",
+      "hot": 277497,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797047300,
+      "rank_delta": -7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%90%92%E5%AE%9D%23"
+    },
+    {
+      "rank": 25,
       "word": "茶百道员工说做苹果糖近5小时",
-      "hot": 305690,
+      "hot": 277377,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797040638,
-      "rank_delta": -14,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%8C%B6%E7%99%BE%E9%81%93%E5%91%98%E5%B7%A5%E8%AF%B4%E5%81%9A%E8%8B%B9%E6%9E%9C%E7%B3%96%E8%BF%915%E5%B0%8F%E6%97%B6%23"
     },
     {
-      "rank": 24,
-      "word": "四级翻译 新郎新娘",
-      "hot": 305101,
-      "label": "新",
-      "category": "教育",
-      "onboard_time": 1797048679,
-      "rank_delta": 12,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%9B%E7%BA%A7%E7%BF%BB%E8%AF%91%20%E6%96%B0%E9%83%8E%E6%96%B0%E5%A8%98%23"
-    },
-    {
-      "rank": 25,
-      "word": "王一博开的兰博基尼全球限量8台",
-      "hot": 303064,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797039439,
-      "rank_delta": -8,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E5%BC%80%E7%9A%84%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%E5%85%A8%E7%90%83%E9%99%90%E9%87%8F8%E5%8F%B0%23"
-    },
-    {
       "rank": 26,
+      "word": "网红柒阿姨自曝挣着钱也守不住",
+      "hot": 264284,
+      "label": "新",
+      "category": "网红",
+      "onboard_time": 1797049160,
+      "rank_delta": 15,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%BD%91%E7%BA%A2%E6%9F%92%E9%98%BF%E5%A7%A8%E8%87%AA%E6%9B%9D%E6%8C%A3%E7%9D%80%E9%92%B1%E4%B9%9F%E5%AE%88%E4%B8%8D%E4%BD%8F%23"
+    },
+    {
+      "rank": 27,
       "word": "心诉定档",
-      "hot": 302077,
+      "hot": 262889,
       "label": "新",
       "category": "剧集",
       "onboard_time": 1797045079,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%BF%83%E8%AF%89%E5%AE%9A%E6%A1%A3%23"
     },
     {
-      "rank": 27,
+      "rank": 28,
       "word": "郭京飞肚子凸度和宋茜腰一样宽",
-      "hot": 298998,
+      "hot": 261401,
       "label": "",
       "category": "剧集",
       "onboard_time": 1797043698,
-      "rank_delta": 1,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%83%AD%E4%BA%AC%E9%A3%9E%E8%82%9A%E5%AD%90%E5%87%B8%E5%BA%A6%E5%92%8C%E5%AE%8B%E8%8C%9C%E8%85%B0%E4%B8%80%E6%A0%B7%E5%AE%BD%23"
     },
     {
-      "rank": 28,
+      "rank": 29,
       "word": "2027居民医保个人缴费标准400元",
-      "hot": 295862,
-      "label": "新",
+      "hot": 261112,
+      "label": "",
       "category": "民生新闻",
       "onboard_time": 1797044598,
-      "rank_delta": 1,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%232027%E5%B1%85%E6%B0%91%E5%8C%BB%E4%BF%9D%E4%B8%AA%E4%BA%BA%E7%BC%B4%E8%B4%B9%E6%A0%87%E5%87%86400%E5%85%83%23"
     },
     {
-      "rank": 29,
-      "word": "在抖音商城把双12过明白了",
-      "hot": 289442,
-      "label": "新",
-      "category": "互联网",
-      "onboard_time": 1797048379,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%9C%A8%E6%8A%96%E9%9F%B3%E5%95%86%E5%9F%8E%E6%8A%8A%E5%8F%8C12%E8%BF%87%E6%98%8E%E7%99%BD%E4%BA%86%23"
-    },
-    {
       "rank": 30,
       "word": "美媒称鲁比奥将离职竞选总统",
-      "hot": 287829,
+      "hot": 258439,
       "label": "",
       "category": "国际时政",
       "onboard_time": 1797039739,
@@ -343,184 +343,184 @@
     },
     {
       "rank": 31,
+      "word": "月老我讨厌你",
+      "hot": 257650,
+      "label": "新",
+      "category": "教育",
+      "onboard_time": 1797047899,
+      "rank_delta": -10,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9C%88%E8%80%81%E6%88%91%E8%AE%A8%E5%8E%8C%E4%BD%A0%23"
+    },
+    {
+      "rank": 32,
+      "word": "NBA杯决赛",
+      "hot": 256770,
+      "label": "",
+      "category": "体育",
+      "onboard_time": 1797044238,
+      "rank_delta": -22,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23NBA%E6%9D%AF%E5%86%B3%E8%B5%9B%23"
+    },
+    {
+      "rank": 33,
       "word": "四级",
-      "hot": 283079,
+      "hot": 255014,
       "label": "",
       "category": "教育",
       "onboard_time": 1797000322,
-      "rank_delta": 2,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%9B%9B%E7%BA%A7%23"
     },
     {
-      "rank": 32,
-      "word": "口服减重时代来了",
-      "hot": 279737,
-      "label": "新",
-      "category": "健康医疗",
-      "onboard_time": 1797045499,
-      "rank_delta": -5,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%8F%A3%E6%9C%8D%E5%87%8F%E9%87%8D%E6%97%B6%E4%BB%A3%E6%9D%A5%E4%BA%86%23"
-    },
-    {
-      "rank": 33,
-      "word": "四级听力",
-      "hot": 276033,
-      "label": "新",
-      "category": "教育",
-      "onboard_time": 1797047840,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%9B%E7%BA%A7%E5%90%AC%E5%8A%9B%23"
-    },
-    {
       "rank": 34,
       "word": "网友喊话茶百道下架苹果糖",
-      "hot": 275399,
+      "hot": 244688,
       "label": "",
       "category": "美食",
       "onboard_time": 1797009677,
-      "rank_delta": -12,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%BD%91%E5%8F%8B%E5%96%8A%E8%AF%9D%E8%8C%B6%E7%99%BE%E9%81%93%E4%B8%8B%E6%9E%B6%E8%8B%B9%E6%9E%9C%E7%B3%96%23"
     },
     {
       "rank": 35,
       "word": "一笙发文",
-      "hot": 270761,
+      "hot": 243425,
       "label": "新",
       "category": "电竞",
       "onboard_time": 1797046221,
-      "rank_delta": -11,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%80%E7%AC%99%E5%8F%91%E6%96%87%23"
     },
     {
       "rank": 36,
       "word": "刘耀文问马嘉祺今天有没有吃到生日面条",
-      "hot": 253067,
+      "hot": 240842,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1797049339,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 0,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E8%80%80%E6%96%87%E9%97%AE%E9%A9%AC%E5%98%89%E7%A5%BA%E4%BB%8A%E5%A4%A9%E6%9C%89%E6%B2%A1%E6%9C%89%E5%90%83%E5%88%B0%E7%94%9F%E6%97%A5%E9%9D%A2%E6%9D%A1%23"
     },
     {
       "rank": 37,
-      "word": "张萌回应孟子义身体状况",
-      "hot": 250118,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797030676,
-      "rank_delta": -3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E8%90%8C%E5%9B%9E%E5%BA%94%E5%AD%9F%E5%AD%90%E4%B9%89%E8%BA%AB%E4%BD%93%E7%8A%B6%E5%86%B5%23"
-    },
-    {
-      "rank": 38,
       "word": "白敬亭自创英语传到刘晓艳了",
-      "hot": 246575,
+      "hot": 227078,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797037880,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E6%95%AC%E4%BA%AD%E8%87%AA%E5%88%9B%E8%8B%B1%E8%AF%AD%E4%BC%A0%E5%88%B0%E5%88%98%E6%99%93%E8%89%B3%E4%BA%86%23"
     },
     {
+      "rank": 38,
+      "word": "张萌回应孟子义身体状况",
+      "hot": 218762,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797030676,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E8%90%8C%E5%9B%9E%E5%BA%94%E5%AD%9F%E5%AD%90%E4%B9%89%E8%BA%AB%E4%BD%93%E7%8A%B6%E5%86%B5%23"
+    },
+    {
       "rank": 39,
-      "word": "六个会字把美国人整懵了",
-      "hot": 230416,
-      "label": "",
-      "category": "幽默",
-      "onboard_time": 1797034638,
-      "rank_delta": -4,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E4%B8%AA%E4%BC%9A%E5%AD%97%E6%8A%8A%E7%BE%8E%E5%9B%BD%E4%BA%BA%E6%95%B4%E6%87%B5%E4%BA%86%23"
-    },
-    {
-      "rank": 40,
-      "word": "外卖小哥宁愿罚款都不走地库送餐",
-      "hot": 230279,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797042918,
-      "rank_delta": 6,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%96%E5%8D%96%E5%B0%8F%E5%93%A5%E5%AE%81%E6%84%BF%E7%BD%9A%E6%AC%BE%E9%83%BD%E4%B8%8D%E8%B5%B0%E5%9C%B0%E5%BA%93%E9%80%81%E9%A4%90%23"
-    },
-    {
-      "rank": 41,
-      "word": "网红柒阿姨自曝挣着钱也守不住",
-      "hot": 229986,
-      "label": "新",
-      "category": "网红",
-      "onboard_time": 1797049160,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%BD%91%E7%BA%A2%E6%9F%92%E9%98%BF%E5%A7%A8%E8%87%AA%E6%9B%9D%E6%8C%A3%E7%9D%80%E9%92%B1%E4%B9%9F%E5%AE%88%E4%B8%8D%E4%BD%8F%23"
-    },
-    {
-      "rank": 42,
-      "word": "王一博比赛",
-      "hot": 229320,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797044419,
-      "rank_delta": 3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E6%AF%94%E8%B5%9B%23"
-    },
-    {
-      "rank": 43,
-      "word": "甲亢哥飞踹机器人遭反杀",
-      "hot": 228877,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797044539,
-      "rank_delta": -6,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B2%E4%BA%A2%E5%93%A5%E9%A3%9E%E8%B8%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%81%AD%E5%8F%8D%E6%9D%80%23"
-    },
-    {
-      "rank": 44,
-      "word": "马刺",
-      "hot": 228529,
-      "label": "",
-      "category": "体育",
-      "onboard_time": 1797048080,
-      "rank_delta": -3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E5%88%BA%23"
-    },
-    {
-      "rank": 45,
-      "word": "白敬亭这盛世如你所愿啊",
-      "hot": 228202,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797046039,
-      "rank_delta": 4,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E6%95%AC%E4%BA%AD%E8%BF%99%E7%9B%9B%E4%B8%96%E5%A6%82%E4%BD%A0%E6%89%80%E6%84%BF%E5%95%8A%23"
-    },
-    {
-      "rank": 46,
       "word": "谷爱凌10天前还在发波司登广告",
-      "hot": 227850,
+      "hot": 211807,
       "label": "新",
       "category": "体育",
       "onboard_time": 1797045139,
-      "rank_delta": -4,
+      "rank_delta": 7,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%B0%B7%E7%88%B1%E5%87%8C10%E5%A4%A9%E5%89%8D%E8%BF%98%E5%9C%A8%E5%8F%91%E6%B3%A2%E5%8F%B8%E7%99%BB%E5%B9%BF%E5%91%8A%23"
     },
     {
+      "rank": 40,
+      "word": "六个会字把美国人整懵了",
+      "hot": 206810,
+      "label": "",
+      "category": "幽默",
+      "onboard_time": 1797034638,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E4%B8%AA%E4%BC%9A%E5%AD%97%E6%8A%8A%E7%BE%8E%E5%9B%BD%E4%BA%BA%E6%95%B4%E6%87%B5%E4%BA%86%23"
+    },
+    {
+      "rank": 41,
+      "word": "八一飞行表演队空中画彩虹",
+      "hot": 203180,
+      "label": "新",
+      "category": "军事",
+      "onboard_time": 1797050180,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AB%E4%B8%80%E9%A3%9E%E8%A1%8C%E8%A1%A8%E6%BC%94%E9%98%9F%E7%A9%BA%E4%B8%AD%E7%94%BB%E5%BD%A9%E8%99%B9%23"
+    },
+    {
+      "rank": 42,
+      "word": "甲亢哥飞踹机器人遭反杀",
+      "hot": 202029,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797044539,
+      "rank_delta": 1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B2%E4%BA%A2%E5%93%A5%E9%A3%9E%E8%B8%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%81%AD%E5%8F%8D%E6%9D%80%23"
+    },
+    {
+      "rank": 43,
+      "word": "王一博比赛",
+      "hot": 201528,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797044419,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E6%AF%94%E8%B5%9B%23"
+    },
+    {
+      "rank": 44,
+      "word": "外卖小哥宁愿罚款都不走地库送餐",
+      "hot": 201236,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797042918,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%96%E5%8D%96%E5%B0%8F%E5%93%A5%E5%AE%81%E6%84%BF%E7%BD%9A%E6%AC%BE%E9%83%BD%E4%B8%8D%E8%B5%B0%E5%9C%B0%E5%BA%93%E9%80%81%E9%A4%90%23"
+    },
+    {
+      "rank": 45,
+      "word": "喜人奇妙夜3",
+      "hot": 200316,
+      "label": "新",
+      "category": "综艺",
+      "onboard_time": 1797050180,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%96%9C%E4%BA%BA%E5%A5%87%E5%A6%99%E5%A4%9C3%23"
+    },
+    {
+      "rank": 46,
+      "word": "法官裁定15岁被告未导致梁杰财死亡",
+      "hot": 200208,
+      "label": "新",
+      "category": "海外新闻",
+      "onboard_time": 1797048441,
+      "rank_delta": -27,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B3%95%E5%AE%98%E8%A3%81%E5%AE%9A15%E5%B2%81%E8%A2%AB%E5%91%8A%E6%9C%AA%E5%AF%BC%E8%87%B4%E6%A2%81%E6%9D%B0%E8%B4%A2%E6%AD%BB%E4%BA%A1%23"
+    },
+    {
       "rank": 47,
       "word": "很少发烧的人是免疫力好还是差",
-      "hot": 227456,
+      "hot": 199500,
       "label": "",
       "category": "健康医疗",
       "onboard_time": 1797007339,
@@ -530,338 +530,338 @@
     },
     {
       "rank": 48,
-      "word": "杨紫老师的头发像瀑布一样",
-      "hot": 227056,
-      "label": "",
-      "category": "剧集",
-      "onboard_time": 1797042257,
-      "rank_delta": 0,
+      "word": "白敬亭这盛世如你所愿啊",
+      "hot": 198731,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797046039,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%A8%E7%B4%AB%E8%80%81%E5%B8%88%E7%9A%84%E5%A4%B4%E5%8F%91%E5%83%8F%E7%80%91%E5%B8%83%E4%B8%80%E6%A0%B7%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E6%95%AC%E4%BA%AD%E8%BF%99%E7%9B%9B%E4%B8%96%E5%A6%82%E4%BD%A0%E6%89%80%E6%84%BF%E5%95%8A%23"
     },
     {
       "rank": 49,
-      "word": "冯佳晶结局也终于获得了幸福",
-      "hot": 226673,
-      "label": "",
-      "category": "剧集",
-      "onboard_time": 1797043158,
-      "rank_delta": 1,
+      "word": "口服减重时代来了",
+      "hot": 198292,
+      "label": "新",
+      "category": "健康医疗",
+      "onboard_time": 1797045499,
+      "rank_delta": -17,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%86%AF%E4%BD%B3%E6%99%B6%E7%BB%93%E5%B1%80%E4%B9%9F%E7%BB%88%E4%BA%8E%E8%8E%B7%E5%BE%97%E4%BA%86%E5%B9%B8%E7%A6%8F%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8F%A3%E6%9C%8D%E5%87%8F%E9%87%8D%E6%97%B6%E4%BB%A3%E6%9D%A5%E4%BA%86%23"
     },
     {
       "rank": 50,
-      "word": "孙凡清回应新聊斋预告",
-      "hot": 226165,
-      "label": "新",
+      "word": "杨紫老师的头发像瀑布一样",
+      "hot": 197414,
+      "label": "",
       "category": "剧集",
-      "onboard_time": 1797048620,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E5%87%A1%E6%B8%85%E5%9B%9E%E5%BA%94%E6%96%B0%E8%81%8A%E6%96%8B%E9%A2%84%E5%91%8A%23"
+      "onboard_time": 1797042257,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%A8%E7%B4%AB%E8%80%81%E5%B8%88%E7%9A%84%E5%A4%B4%E5%8F%91%E5%83%8F%E7%80%91%E5%B8%83%E4%B8%80%E6%A0%B7%23"
     }
   ],
   "top": [
     {
       "rank": 1,
       "word": "四级翻译",
-      "hot": 10911877,
+      "hot": 9911881,
       "label": "爆"
     },
     {
       "rank": 2,
       "word": "四级作文",
-      "hot": 2854892,
+      "hot": 2323137,
       "label": "热"
     },
     {
       "rank": 3,
       "word": "青知讲说人",
-      "hot": 2118140,
-      "label": "新"
+      "hot": 1827799,
+      "label": ""
     },
     {
       "rank": 4,
       "word": "四级 催婚",
-      "hot": 1745054,
+      "hot": 1789041,
       "label": "新"
     },
     {
       "rank": 5,
       "word": "近十年真爆剧仅15部",
-      "hot": 1381763,
+      "hot": 1357773,
       "label": "新"
     },
     {
       "rank": 6,
       "word": "六级",
-      "hot": 794626,
+      "hot": 653376,
       "label": "沸"
     },
     {
       "rank": 7,
-      "word": "第一个反对奶茶店苹果糖的人真好",
-      "hot": 462820,
-      "label": ""
+      "word": "师生互扇事件舆论为何一边倒",
+      "hot": 519127,
+      "label": "新"
     },
     {
       "rank": 8,
-      "word": "师生互扇事件舆论为何一边倒",
-      "hot": 460437,
-      "label": "新"
+      "word": "第一个反对奶茶店苹果糖的人真好",
+      "hot": 409177,
+      "label": ""
     },
     {
       "rank": 9,
       "word": "网友总结近十年真爆剧",
-      "hot": 393702,
-      "label": "热"
+      "hot": 318467,
+      "label": ""
     },
     {
       "rank": 10,
-      "word": "NBA杯决赛",
-      "hot": 320751,
+      "word": "塔图姆NBA杯MVP",
+      "hot": 313074,
       "label": "新"
     },
     {
       "rank": 11,
       "word": "四级答案",
-      "hot": 320267,
+      "hot": 311322,
       "label": "新"
     },
     {
       "rank": 12,
       "word": "闲鱼拼多多月入六万",
-      "hot": 318315,
+      "hot": 308957,
       "label": "热"
     },
     {
       "rank": 13,
       "word": "张萌吃鱼生感染肝吸虫",
-      "hot": 317182,
+      "hot": 307344,
       "label": "热"
     },
     {
       "rank": 14,
       "word": "丞磊王楚然唇语被网友解读出来了",
-      "hot": 316481,
-      "label": ""
+      "hot": 306102,
+      "label": "热"
     },
     {
       "rank": 15,
-      "word": "六级预测",
-      "hot": 315324,
+      "word": "谷爱凌曾呼吁面对歧视要为亚裔站出来",
+      "hot": 304282,
       "label": "新"
     },
     {
       "rank": 16,
-      "word": "梁杰财儿子姐姐等亲属抵达纽约",
-      "hot": 313477,
-      "label": ""
-    },
-    {
-      "rank": 17,
-      "word": "吒宝",
-      "hot": 312201,
+      "word": "现在就出发",
+      "hot": 302726,
       "label": "新"
     },
     {
+      "rank": 17,
+      "word": "梁杰财儿子姐姐等亲属抵达纽约",
+      "hot": 302629,
+      "label": ""
+    },
+    {
       "rank": 18,
-      "word": "现在就出发",
-      "hot": 310788,
+      "word": "在抖音商城把双12过明白了",
+      "hot": 300392,
       "label": "新"
     },
     {
       "rank": 19,
-      "word": "法官裁定15岁被告未导致梁杰财死亡",
-      "hot": 309573,
-      "label": "新"
+      "word": "王一博开的兰博基尼全球限量8台",
+      "hot": 299735,
+      "label": ""
     },
     {
       "rank": 20,
       "word": "gpt6.3astra发布",
-      "hot": 308891,
+      "hot": 298090,
       "label": ""
     },
     {
       "rank": 21,
-      "word": "月老我讨厌你",
-      "hot": 307578,
+      "word": "四级翻译 新郎新娘",
+      "hot": 290951,
       "label": "新"
     },
     {
       "rank": 22,
       "word": "四六级",
-      "hot": 306670,
+      "hot": 290403,
       "label": "新"
     },
     {
       "rank": 23,
-      "word": "茶百道员工说做苹果糖近5小时",
-      "hot": 305690,
-      "label": ""
+      "word": "六级预测",
+      "hot": 282138,
+      "label": "新"
     },
     {
       "rank": 24,
-      "word": "四级翻译 新郎新娘",
-      "hot": 305101,
+      "word": "吒宝",
+      "hot": 277497,
       "label": "新"
     },
     {
       "rank": 25,
-      "word": "王一博开的兰博基尼全球限量8台",
-      "hot": 303064,
+      "word": "茶百道员工说做苹果糖近5小时",
+      "hot": 277377,
       "label": ""
     },
     {
       "rank": 26,
-      "word": "心诉定档",
-      "hot": 302077,
+      "word": "网红柒阿姨自曝挣着钱也守不住",
+      "hot": 264284,
       "label": "新"
     },
     {
       "rank": 27,
-      "word": "郭京飞肚子凸度和宋茜腰一样宽",
-      "hot": 298998,
-      "label": ""
+      "word": "心诉定档",
+      "hot": 262889,
+      "label": "新"
     },
     {
       "rank": 28,
-      "word": "2027居民医保个人缴费标准400元",
-      "hot": 295862,
-      "label": "新"
+      "word": "郭京飞肚子凸度和宋茜腰一样宽",
+      "hot": 261401,
+      "label": ""
     },
     {
       "rank": 29,
-      "word": "在抖音商城把双12过明白了",
-      "hot": 289442,
-      "label": "新"
+      "word": "2027居民医保个人缴费标准400元",
+      "hot": 261112,
+      "label": ""
     },
     {
       "rank": 30,
       "word": "美媒称鲁比奥将离职竞选总统",
-      "hot": 287829,
+      "hot": 258439,
       "label": ""
     },
     {
       "rank": 31,
-      "word": "四级",
-      "hot": 283079,
-      "label": ""
+      "word": "月老我讨厌你",
+      "hot": 257650,
+      "label": "新"
     },
     {
       "rank": 32,
-      "word": "口服减重时代来了",
-      "hot": 279737,
-      "label": "新"
+      "word": "NBA杯决赛",
+      "hot": 256770,
+      "label": ""
     },
     {
       "rank": 33,
-      "word": "四级听力",
-      "hot": 276033,
-      "label": "新"
+      "word": "四级",
+      "hot": 255014,
+      "label": ""
     },
     {
       "rank": 34,
       "word": "网友喊话茶百道下架苹果糖",
-      "hot": 275399,
+      "hot": 244688,
       "label": ""
     },
     {
       "rank": 35,
       "word": "一笙发文",
-      "hot": 270761,
+      "hot": 243425,
       "label": "新"
     },
     {
       "rank": 36,
       "word": "刘耀文问马嘉祺今天有没有吃到生日面条",
-      "hot": 253067,
+      "hot": 240842,
       "label": "新"
     },
     {
       "rank": 37,
-      "word": "张萌回应孟子义身体状况",
-      "hot": 250118,
+      "word": "白敬亭自创英语传到刘晓艳了",
+      "hot": 227078,
       "label": ""
     },
     {
       "rank": 38,
-      "word": "白敬亭自创英语传到刘晓艳了",
-      "hot": 246575,
+      "word": "张萌回应孟子义身体状况",
+      "hot": 218762,
       "label": ""
     },
     {
       "rank": 39,
-      "word": "六个会字把美国人整懵了",
-      "hot": 230416,
-      "label": ""
+      "word": "谷爱凌10天前还在发波司登广告",
+      "hot": 211807,
+      "label": "新"
     },
     {
       "rank": 40,
-      "word": "外卖小哥宁愿罚款都不走地库送餐",
-      "hot": 230279,
+      "word": "六个会字把美国人整懵了",
+      "hot": 206810,
       "label": ""
     },
     {
       "rank": 41,
-      "word": "网红柒阿姨自曝挣着钱也守不住",
-      "hot": 229986,
+      "word": "八一飞行表演队空中画彩虹",
+      "hot": 203180,
       "label": "新"
     },
     {
       "rank": 42,
-      "word": "王一博比赛",
-      "hot": 229320,
-      "label": "新"
+      "word": "甲亢哥飞踹机器人遭反杀",
+      "hot": 202029,
+      "label": ""
     },
     {
       "rank": 43,
-      "word": "甲亢哥飞踹机器人遭反杀",
-      "hot": 228877,
-      "label": "新"
+      "word": "王一博比赛",
+      "hot": 201528,
+      "label": ""
     },
     {
       "rank": 44,
-      "word": "马刺",
-      "hot": 228529,
+      "word": "外卖小哥宁愿罚款都不走地库送餐",
+      "hot": 201236,
       "label": ""
     },
     {
       "rank": 45,
-      "word": "白敬亭这盛世如你所愿啊",
-      "hot": 228202,
+      "word": "喜人奇妙夜3",
+      "hot": 200316,
       "label": "新"
     },
     {
       "rank": 46,
-      "word": "谷爱凌10天前还在发波司登广告",
-      "hot": 227850,
+      "word": "法官裁定15岁被告未导致梁杰财死亡",
+      "hot": 200208,
       "label": "新"
     },
     {
       "rank": 47,
       "word": "很少发烧的人是免疫力好还是差",
-      "hot": 227456,
+      "hot": 199500,
       "label": ""
     },
     {
       "rank": 48,
-      "word": "杨紫老师的头发像瀑布一样",
-      "hot": 227056,
-      "label": ""
+      "word": "白敬亭这盛世如你所愿啊",
+      "hot": 198731,
+      "label": "新"
     },
     {
       "rank": 49,
-      "word": "冯佳晶结局也终于获得了幸福",
-      "hot": 226673,
-      "label": ""
+      "word": "口服减重时代来了",
+      "hot": 198292,
+      "label": "新"
     },
     {
       "rank": 50,
-      "word": "孙凡清回应新聊斋预告",
-      "hot": 226165,
-      "label": "新"
+      "word": "杨紫老师的头发像瀑布一样",
+      "hot": 197414,
+      "label": ""
     }
   ]
 }
