@@ -1,21 +1,21 @@
 {
   "meta": {
-    "checked_at": "2026-12-12T10:55:19.364Z",
+    "checked_at": "2026-12-12T11:05:19.999Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-12T10:45:19.597Z",
+    "previous_checked_at": "2026-12-12T10:55:19.364Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
       "word": "六级",
-      "hot": 7531256,
-      "label": "爆",
+      "hot": 6465995,
+      "label": "沸",
       "category": "教育",
       "onboard_time": 1797065121,
       "rank_delta": 0,
@@ -25,7 +25,7 @@
     {
       "rank": 2,
       "word": "六级答案",
-      "hot": 1584414,
+      "hot": 1516145,
       "label": "新",
       "category": "教育",
       "onboard_time": 1797068963,
@@ -36,7 +36,7 @@
     {
       "rank": 3,
       "word": "中国经济主动背后的三大趋势",
-      "hot": 1307117,
+      "hot": 1176684,
       "label": "",
       "category": "国内时政",
       "onboard_time": 1797059060,
@@ -46,30 +46,41 @@
     },
     {
       "rank": 4,
-      "word": "白玉兰视帝预测",
-      "hot": 641356,
+      "word": "六级作文",
+      "hot": 813335,
       "label": "新",
-      "category": "剧集",
-      "onboard_time": 1797067701,
-      "rank_delta": 0,
+      "category": "教育",
+      "onboard_time": 1797068963,
+      "rank_delta": 4,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E7%8E%89%E5%85%B0%E8%A7%86%E5%B8%9D%E9%A2%84%E6%B5%8B%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E4%BD%9C%E6%96%87%23"
     },
     {
       "rank": 5,
       "word": "马斯克连发四个Wow",
-      "hot": 487732,
+      "hot": 710161,
       "label": "新",
       "category": "互联网",
       "onboard_time": 1797072562,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 0,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E6%96%AF%E5%85%8B%E8%BF%9E%E5%8F%91%E5%9B%9B%E4%B8%AAWow%23"
     },
     {
       "rank": 6,
+      "word": "白玉兰视帝预测",
+      "hot": 628182,
+      "label": "",
+      "category": "剧集",
+      "onboard_time": 1797067701,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E7%8E%89%E5%85%B0%E8%A7%86%E5%B8%9D%E9%A2%84%E6%B5%8B%23"
+    },
+    {
+      "rank": 7,
       "word": "六级作文 没看懂",
-      "hot": 406281,
+      "hot": 392229,
       "label": "新",
       "category": "教育",
       "onboard_time": 1797069382,
@@ -78,9 +89,9 @@
       "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E4%BD%9C%E6%96%87%20%E6%B2%A1%E7%9C%8B%E6%87%82%23"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "word": "金价60多年来罕见大跌",
-      "hot": 396990,
+      "hot": 364757,
       "label": "",
       "category": "财经",
       "onboard_time": 1797057800,
@@ -89,20 +100,9 @@
       "url": "https://s.weibo.com/weibo?q=%23%E9%87%91%E4%BB%B760%E5%A4%9A%E5%B9%B4%E6%9D%A5%E7%BD%95%E8%A7%81%E5%A4%A7%E8%B7%8C%23"
     },
     {
-      "rank": 8,
-      "word": "六级作文",
-      "hot": 389543,
-      "label": "新",
-      "category": "教育",
-      "onboard_time": 1797068963,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E4%BD%9C%E6%96%87%23"
-    },
-    {
       "rank": 9,
       "word": "塞尔维亚爆炸已有700人受伤",
-      "hot": 303792,
+      "hot": 363939,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797065781,
@@ -112,19 +112,19 @@
     },
     {
       "rank": 10,
-      "word": "付费AI短剧",
-      "hot": 303361,
+      "word": "塞尔维亚大爆炸瞬间被拍到",
+      "hot": 361910,
       "label": "",
-      "category": "剧集",
-      "onboard_time": 1797061281,
-      "rank_delta": 0,
+      "category": "国际时政",
+      "onboard_time": 1797067941,
+      "rank_delta": 20,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BB%98%E8%B4%B9AI%E7%9F%AD%E5%89%A7%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E5%A4%A7%E7%88%86%E7%82%B8%E7%9E%AC%E9%97%B4%E8%A2%AB%E6%8B%8D%E5%88%B0%23"
     },
     {
       "rank": 11,
       "word": "霍启山娜然婚礼",
-      "hot": 301163,
+      "hot": 360543,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1797071602,
@@ -135,52 +135,52 @@
     {
       "rank": 12,
       "word": "现发4不收官",
-      "hot": 297875,
+      "hot": 359674,
       "label": "热",
       "category": "综艺",
       "onboard_time": 1797066259,
-      "rank_delta": 2,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%8F%914%E4%B8%8D%E6%94%B6%E5%AE%98%23"
     },
     {
       "rank": 13,
-      "word": "六级段落匹配",
-      "hot": 294875,
-      "label": "新",
-      "category": "教育",
-      "onboard_time": 1797070282,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E6%AE%B5%E8%90%BD%E5%8C%B9%E9%85%8D%23"
-    },
-    {
-      "rank": 14,
       "word": "白鹿和替身同吃一根烤肠",
-      "hot": 292017,
+      "hot": 357842,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797066682,
-      "rank_delta": 3,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E9%B9%BF%E5%92%8C%E6%9B%BF%E8%BA%AB%E5%90%8C%E5%90%83%E4%B8%80%E6%A0%B9%E7%83%A4%E8%82%A0%23"
     },
     {
-      "rank": 15,
-      "word": "霍启刚酒店门口亲自迎接李家超",
-      "hot": 290829,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797068902,
-      "rank_delta": 12,
+      "rank": 14,
+      "word": "付费AI短剧",
+      "hot": 356178,
+      "label": "",
+      "category": "剧集",
+      "onboard_time": 1797061281,
+      "rank_delta": -4,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E5%90%AF%E5%88%9A%E9%85%92%E5%BA%97%E9%97%A8%E5%8F%A3%E4%BA%B2%E8%87%AA%E8%BF%8E%E6%8E%A5%E6%9D%8E%E5%AE%B6%E8%B6%85%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BB%98%E8%B4%B9AI%E7%9F%AD%E5%89%A7%23"
+    },
+    {
+      "rank": 15,
+      "word": "六级段落匹配",
+      "hot": 355893,
+      "label": "新",
+      "category": "教育",
+      "onboard_time": 1797070282,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E6%AE%B5%E8%90%BD%E5%8C%B9%E9%85%8D%23"
     },
     {
       "rank": 16,
       "word": "霍启刚为霍启山娜然婚礼迎宾",
-      "hot": 289060,
-      "label": "新",
+      "hot": 354179,
+      "label": "热",
       "category": "艺人",
       "onboard_time": 1797067941,
       "rank_delta": 0,
@@ -189,8 +189,63 @@
     },
     {
       "rank": 17,
+      "word": "霍启刚酒店门口亲自迎接李家超",
+      "hot": 353288,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797068902,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E5%90%AF%E5%88%9A%E9%85%92%E5%BA%97%E9%97%A8%E5%8F%A3%E4%BA%B2%E8%87%AA%E8%BF%8E%E6%8E%A5%E6%9D%8E%E5%AE%B6%E8%B6%85%23"
+    },
+    {
+      "rank": 18,
+      "word": "韩国30万个体户倒闭",
+      "hot": 310272,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797069382,
+      "rank_delta": 6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%9F%A9%E5%9B%BD30%E4%B8%87%E4%B8%AA%E4%BD%93%E6%88%B7%E5%80%92%E9%97%AD%23"
+    },
+    {
+      "rank": 19,
+      "word": "梁杰财案嫌疑人姓名或被禁公开",
+      "hot": 288832,
+      "label": "新",
+      "category": "海外新闻",
+      "onboard_time": 1797072862,
+      "rank_delta": 20,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%A2%81%E6%9D%B0%E8%B4%A2%E6%A1%88%E5%AB%8C%E7%96%91%E4%BA%BA%E5%A7%93%E5%90%8D%E6%88%96%E8%A2%AB%E7%A6%81%E5%85%AC%E5%BC%80%23"
+    },
+    {
+      "rank": 20,
+      "word": "冯小刚 你也没面子我也没面子",
+      "hot": 274075,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797061221,
+      "rank_delta": 0,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%86%AF%E5%B0%8F%E5%88%9A%20%E4%BD%A0%E4%B9%9F%E6%B2%A1%E9%9D%A2%E5%AD%90%E6%88%91%E4%B9%9F%E6%B2%A1%E9%9D%A2%E5%AD%90%23"
+    },
+    {
+      "rank": 21,
+      "word": "国家电网致歉",
+      "hot": 273752,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797071241,
+      "rank_delta": -3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E8%87%B4%E6%AD%89%23"
+    },
+    {
+      "rank": 22,
       "word": "国家电网报案",
-      "hot": 285389,
+      "hot": 271932,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1797069624,
@@ -199,174 +254,130 @@
       "url": "https://s.weibo.com/weibo?q=%23%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E6%8A%A5%E6%A1%88%23"
     },
     {
-      "rank": 18,
-      "word": "国家电网致歉",
-      "hot": 282701,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797071241,
-      "rank_delta": -11,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E8%87%B4%E6%AD%89%23"
-    },
-    {
-      "rank": 19,
-      "word": "WTT总决赛卫冕冠军全部出局",
-      "hot": 280301,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1797071781,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23WTT%E6%80%BB%E5%86%B3%E8%B5%9B%E5%8D%AB%E5%86%95%E5%86%A0%E5%86%9B%E5%85%A8%E9%83%A8%E5%87%BA%E5%B1%80%23"
-    },
-    {
-      "rank": 20,
-      "word": "冯小刚 你也没面子我也没面子",
-      "hot": 280093,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797061221,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%86%AF%E5%B0%8F%E5%88%9A%20%E4%BD%A0%E4%B9%9F%E6%B2%A1%E9%9D%A2%E5%AD%90%E6%88%91%E4%B9%9F%E6%B2%A1%E9%9D%A2%E5%AD%90%23"
-    },
-    {
-      "rank": 21,
-      "word": "别再被23点入睡骗了",
-      "hot": 275214,
-      "label": "",
-      "category": "健康医疗",
-      "onboard_time": 1797066381,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%88%AB%E5%86%8D%E8%A2%AB23%E7%82%B9%E5%85%A5%E7%9D%A1%E9%AA%97%E4%BA%86%23"
-    },
-    {
-      "rank": 22,
-      "word": "六级翻译 脱贫攻坚",
-      "hot": 269880,
-      "label": "新",
-      "category": "教育",
-      "onboard_time": 1797069323,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E7%BF%BB%E8%AF%91%20%E8%84%B1%E8%B4%AB%E6%94%BB%E5%9D%9A%23"
-    },
-    {
       "rank": 23,
-      "word": "淡水鱼生 肝吸虫",
-      "hot": 263380,
-      "label": "",
-      "category": "健康医疗",
-      "onboard_time": 1797063861,
-      "rank_delta": -4,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%B7%A1%E6%B0%B4%E9%B1%BC%E7%94%9F%20%E8%82%9D%E5%90%B8%E8%99%AB%23"
-    },
-    {
-      "rank": 24,
-      "word": "韩国30万个体户倒闭",
-      "hot": 253456,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797069382,
-      "rank_delta": 5,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%9F%A9%E5%9B%BD30%E4%B8%87%E4%B8%AA%E4%BD%93%E6%88%B7%E5%80%92%E9%97%AD%23"
-    },
-    {
-      "rank": 25,
-      "word": "张小斐文代会 体制内姐姐",
-      "hot": 241456,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797072742,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E5%B0%8F%E6%96%90%E6%96%87%E4%BB%A3%E4%BC%9A%20%E4%BD%93%E5%88%B6%E5%86%85%E5%A7%90%E5%A7%90%23"
-    },
-    {
-      "rank": 26,
-      "word": "贾冰胡先煦在享界G9上演爱的供氧",
-      "hot": 235956,
-      "label": "新",
-      "category": "综艺,汽车",
-      "onboard_time": 1797070402,
-      "rank_delta": -3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%B4%BE%E5%86%B0%E8%83%A1%E5%85%88%E7%85%A6%E5%9C%A8%E4%BA%AB%E7%95%8CG9%E4%B8%8A%E6%BC%94%E7%88%B1%E7%9A%84%E4%BE%9B%E6%B0%A7%23"
-    },
-    {
-      "rank": 27,
-      "word": "马斯克发Wow成网络热梗",
-      "hot": 233630,
-      "label": "新",
-      "category": "互联网",
-      "onboard_time": 1797069143,
-      "rank_delta": -14,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E6%96%AF%E5%85%8B%E5%8F%91Wow%E6%88%90%E7%BD%91%E7%BB%9C%E7%83%AD%E6%A2%97%23"
-    },
-    {
-      "rank": 28,
-      "word": "四六级",
-      "hot": 231055,
-      "label": "",
-      "category": "教育",
-      "onboard_time": 1797047061,
-      "rank_delta": -3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%9B%E5%85%AD%E7%BA%A7%23"
-    },
-    {
-      "rank": 29,
       "word": "王俊凯跨年场",
-      "hot": 229566,
+      "hot": 268277,
       "label": "新",
       "category": "电影",
       "onboard_time": 1797071720,
-      "rank_delta": -9,
+      "rank_delta": 6,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%BF%8A%E5%87%AF%E8%B7%A8%E5%B9%B4%E5%9C%BA%23"
     },
     {
-      "rank": 30,
-      "word": "塞尔维亚大爆炸瞬间被拍到",
-      "hot": 211319,
-      "label": "新",
-      "category": "国际时政",
-      "onboard_time": 1797067941,
-      "rank_delta": 0,
+      "rank": 24,
+      "word": "淡水鱼生 肝吸虫",
+      "hot": 261207,
+      "label": "",
+      "category": "健康医疗",
+      "onboard_time": 1797063861,
+      "rank_delta": -1,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E5%A4%A7%E7%88%86%E7%82%B8%E7%9E%AC%E9%97%B4%E8%A2%AB%E6%8B%8D%E5%88%B0%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B7%A1%E6%B0%B4%E9%B1%BC%E7%94%9F%20%E8%82%9D%E5%90%B8%E8%99%AB%23"
     },
     {
-      "rank": 31,
-      "word": "六级阅读",
-      "hot": 209820,
+      "rank": 25,
+      "word": "别再被23点入睡骗了",
+      "hot": 259277,
+      "label": "",
+      "category": "健康医疗",
+      "onboard_time": 1797066381,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%88%AB%E5%86%8D%E8%A2%AB23%E7%82%B9%E5%85%A5%E7%9D%A1%E9%AA%97%E4%BA%86%23"
+    },
+    {
+      "rank": 26,
+      "word": "六级翻译 脱贫攻坚",
+      "hot": 258120,
       "label": "新",
       "category": "教育",
       "onboard_time": 1797069323,
-      "rank_delta": 0,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E7%BF%BB%E8%AF%91%20%E8%84%B1%E8%B4%AB%E6%94%BB%E5%9D%9A%23"
+    },
+    {
+      "rank": 27,
+      "word": "惠英红 根正苗红",
+      "hot": 256708,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797072501,
+      "rank_delta": 19,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%83%A0%E8%8B%B1%E7%BA%A2%20%E6%A0%B9%E6%AD%A3%E8%8B%97%E7%BA%A2%23"
+    },
+    {
+      "rank": 28,
+      "word": "王橹杰 我的蛇根本不亲人",
+      "hot": 212787,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797064161,
+      "rank_delta": 9,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A9%B9%E6%9D%B0%20%E6%88%91%E7%9A%84%E8%9B%87%E6%A0%B9%E6%9C%AC%E4%B8%8D%E4%BA%B2%E4%BA%BA%23"
+    },
+    {
+      "rank": 29,
+      "word": "四六级",
+      "hot": 207329,
+      "label": "",
+      "category": "教育",
+      "onboard_time": 1797047061,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%9B%E5%85%AD%E7%BA%A7%23"
+    },
+    {
+      "rank": 30,
+      "word": "厉娜翻红后首场音乐节现状",
+      "hot": 197124,
+      "label": "新",
+      "category": "综艺",
+      "onboard_time": 1797072261,
+      "rank_delta": 17,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8E%89%E5%A8%9C%E7%BF%BB%E7%BA%A2%E5%90%8E%E9%A6%96%E5%9C%BA%E9%9F%B3%E4%B9%90%E8%8A%82%E7%8E%B0%E7%8A%B6%23"
+    },
+    {
+      "rank": 31,
+      "word": "贾冰胡先煦在享界G9上演爱的供氧",
+      "hot": 196739,
+      "label": "新",
+      "category": "综艺,汽车",
+      "onboard_time": 1797070402,
+      "rank_delta": -5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%B4%BE%E5%86%B0%E8%83%A1%E5%85%88%E7%85%A6%E5%9C%A8%E4%BA%AB%E7%95%8CG9%E4%B8%8A%E6%BC%94%E7%88%B1%E7%9A%84%E4%BE%9B%E6%B0%A7%23"
+    },
+    {
+      "rank": 32,
+      "word": "六级阅读",
+      "hot": 195489,
+      "label": "新",
+      "category": "教育",
+      "onboard_time": 1797069323,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E9%98%85%E8%AF%BB%23"
     },
     {
-      "rank": 32,
-      "word": "四级",
-      "hot": 209275,
+      "rank": 33,
+      "word": "ACTzz9身体不适",
+      "hot": 194974,
       "label": "新",
-      "category": "教育",
-      "onboard_time": 1797069382,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%9B%E7%BA%A7%23"
+      "category": "电竞",
+      "onboard_time": 1797073222,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23ACTzz9%E8%BA%AB%E4%BD%93%E4%B8%8D%E9%80%82%23"
     },
     {
-      "rank": 33,
+      "rank": 34,
       "word": "鸭鸭 云熠",
-      "hot": 207137,
+      "hot": 193986,
       "label": "新",
       "category": "时尚",
       "onboard_time": 1797070102,
@@ -375,20 +386,20 @@
       "url": "https://s.weibo.com/weibo?q=%23%E9%B8%AD%E9%B8%AD%20%E4%BA%91%E7%86%A0%23"
     },
     {
-      "rank": 34,
-      "word": "六级听力",
-      "hot": 206020,
+      "rank": 35,
+      "word": "四级",
+      "hot": 192903,
       "label": "新",
       "category": "教育",
-      "onboard_time": 1797070222,
-      "rank_delta": 1,
+      "onboard_time": 1797069382,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E5%90%AC%E5%8A%9B%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%9B%E7%BA%A7%23"
     },
     {
-      "rank": 35,
+      "rank": 36,
       "word": "近十年真爆剧仅15部",
-      "hot": 204520,
+      "hot": 192313,
       "label": "",
       "category": "剧集",
       "onboard_time": 1797045079,
@@ -397,31 +408,31 @@
       "url": "https://s.weibo.com/weibo?q=%23%E8%BF%91%E5%8D%81%E5%B9%B4%E7%9C%9F%E7%88%86%E5%89%A7%E4%BB%8515%E9%83%A8%23"
     },
     {
-      "rank": 36,
+      "rank": 37,
       "word": "许飞工作室回应音乐节取消",
-      "hot": 202829,
+      "hot": 191757,
       "label": "新",
-      "category": "艺人",
+      "category": "演出",
       "onboard_time": 1797069323,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%9B%9E%E5%BA%94%E9%9F%B3%E4%B9%90%E8%8A%82%E5%8F%96%E6%B6%88%23"
     },
     {
-      "rank": 37,
-      "word": "王橹杰 我的蛇根本不亲人",
-      "hot": 200794,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797064161,
-      "rank_delta": -9,
+      "rank": 38,
+      "word": "六级听力",
+      "hot": 190613,
+      "label": "新",
+      "category": "教育",
+      "onboard_time": 1797070222,
+      "rank_delta": -4,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A9%B9%E6%9D%B0%20%E6%88%91%E7%9A%84%E8%9B%87%E6%A0%B9%E6%9C%AC%E4%B8%8D%E4%BA%B2%E4%BA%BA%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%85%AD%E7%BA%A7%E5%90%AC%E5%8A%9B%23"
     },
     {
-      "rank": 38,
+      "rank": 39,
       "word": "警方通报国家电网招考疑似泄题",
-      "hot": 198857,
+      "hot": 190005,
       "label": "新",
       "category": "辟谣/通报",
       "onboard_time": 1797070761,
@@ -430,135 +441,124 @@
       "url": "https://s.weibo.com/weibo?q=%23%E8%AD%A6%E6%96%B9%E9%80%9A%E6%8A%A5%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E6%8B%9B%E8%80%83%E7%96%91%E4%BC%BC%E6%B3%84%E9%A2%98%23"
     },
     {
-      "rank": 39,
-      "word": "梁杰财案嫌疑人姓名或被禁公开",
-      "hot": 196833,
+      "rank": 40,
+      "word": "align",
+      "hot": 182292,
       "label": "新",
-      "category": "海外新闻",
-      "onboard_time": 1797072862,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%A2%81%E6%9D%B0%E8%B4%A2%E6%A1%88%E5%AB%8C%E7%96%91%E4%BA%BA%E5%A7%93%E5%90%8D%E6%88%96%E8%A2%AB%E7%A6%81%E5%85%AC%E5%BC%80%23"
+      "category": "教育",
+      "onboard_time": 1797071122,
+      "rank_delta": 3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23align%23"
     },
     {
-      "rank": 40,
+      "rank": 41,
       "word": "国家电网将重新组织电工类招考",
-      "hot": 196138,
+      "hot": 180903,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1797071062,
-      "rank_delta": -14,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E5%B0%86%E9%87%8D%E6%96%B0%E7%BB%84%E7%BB%87%E7%94%B5%E5%B7%A5%E7%B1%BB%E6%8B%9B%E8%80%83%23"
     },
     {
-      "rank": 41,
-      "word": "虞书欣莲花头像",
-      "hot": 183295,
-      "label": "新",
-      "category": "剧集",
-      "onboard_time": 1797072141,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E8%8E%B2%E8%8A%B1%E5%A4%B4%E5%83%8F%23"
-    },
-    {
       "rank": 42,
       "word": "甲亢哥打卡世界第一高桥",
-      "hot": 181158,
+      "hot": 178883,
       "label": "",
       "category": "旅游",
       "onboard_time": 1797065479,
-      "rank_delta": -2,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%94%B2%E4%BA%A2%E5%93%A5%E6%89%93%E5%8D%A1%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80%E9%AB%98%E6%A1%A5%23"
     },
     {
       "rank": 43,
-      "word": "align",
-      "hot": 177645,
-      "label": "新",
-      "category": "教育",
-      "onboard_time": 1797071122,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23align%23"
-    },
-    {
-      "rank": 44,
       "word": "王楚然问王安宇你是零吗",
-      "hot": 176812,
+      "hot": 173581,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797066981,
-      "rank_delta": -6,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B6%E9%97%AE%E7%8E%8B%E5%AE%89%E5%AE%87%E4%BD%A0%E6%98%AF%E9%9B%B6%E5%90%97%23"
     },
     {
-      "rank": 45,
-      "word": "婚礼前两天霍启山继祖母去世",
-      "hot": 169067,
-      "label": "",
+      "rank": 44,
+      "word": "马嘉祺生日记",
+      "hot": 172968,
+      "label": "新",
       "category": "艺人",
-      "onboard_time": 1797058819,
-      "rank_delta": 0,
+      "onboard_time": 1797073342,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E5%98%89%E7%A5%BA%E7%94%9F%E6%97%A5%E8%AE%B0%23"
+    },
+    {
+      "rank": 45,
+      "word": "张小斐文代会 体制内姐姐",
+      "hot": 162414,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797072742,
+      "rank_delta": -20,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A9%9A%E7%A4%BC%E5%89%8D%E4%B8%A4%E5%A4%A9%E9%9C%8D%E5%90%AF%E5%B1%B1%E7%BB%A7%E7%A5%96%E6%AF%8D%E5%8E%BB%E4%B8%96%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E5%B0%8F%E6%96%90%E6%96%87%E4%BB%A3%E4%BC%9A%20%E4%BD%93%E5%88%B6%E5%86%85%E5%A7%90%E5%A7%90%23"
     },
     {
       "rank": 46,
-      "word": "惠英红 根正苗红",
-      "hot": 166824,
+      "word": "厉娜香港citywalkvlog",
+      "hot": 149530,
       "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797072501,
+      "category": "综艺",
+      "onboard_time": 1797073103,
       "rank_delta": null,
       "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%83%A0%E8%8B%B1%E7%BA%A2%20%E6%A0%B9%E6%AD%A3%E8%8B%97%E7%BA%A2%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8E%89%E5%A8%9C%E9%A6%99%E6%B8%AFcitywalkvlog%23"
     },
     {
       "rank": 47,
-      "word": "厉娜翻红后首场音乐节现状",
-      "hot": 165605,
-      "label": "新",
-      "category": "综艺",
-      "onboard_time": 1797072261,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%8E%89%E5%A8%9C%E7%BF%BB%E7%BA%A2%E5%90%8E%E9%A6%96%E5%9C%BA%E9%9F%B3%E4%B9%90%E8%8A%82%E7%8E%B0%E7%8A%B6%23"
-    },
-    {
-      "rank": 48,
       "word": "孙颖莎回应把桥本帆乃香打哭",
-      "hot": 159678,
+      "hot": 149477,
       "label": "",
       "category": "体育",
       "onboard_time": 1797063139,
-      "rank_delta": -5,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E5%9B%9E%E5%BA%94%E6%8A%8A%E6%A1%A5%E6%9C%AC%E5%B8%86%E4%B9%83%E9%A6%99%E6%89%93%E5%93%AD%23"
     },
     {
-      "rank": 49,
-      "word": "许飞银河左岸音乐节取消",
-      "hot": 159394,
+      "rank": 48,
+      "word": "婚礼前两天霍启山继祖母去世",
+      "hot": 149428,
       "label": "",
-      "category": "演出",
-      "onboard_time": 1797063801,
-      "rank_delta": -8,
+      "category": "艺人",
+      "onboard_time": 1797058819,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E9%93%B6%E6%B2%B3%E5%B7%A6%E5%B2%B8%E9%9F%B3%E4%B9%90%E8%8A%82%E5%8F%96%E6%B6%88%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A9%9A%E7%A4%BC%E5%89%8D%E4%B8%A4%E5%A4%A9%E9%9C%8D%E5%90%AF%E5%B1%B1%E7%BB%A7%E7%A5%96%E6%AF%8D%E5%8E%BB%E4%B8%96%23"
+    },
+    {
+      "rank": 49,
+      "word": "阿黛尔的嗓子到底怎么了",
+      "hot": 149291,
+      "label": "新",
+      "category": "演出",
+      "onboard_time": 1797071002,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%98%BF%E9%BB%9B%E5%B0%94%E7%9A%84%E5%97%93%E5%AD%90%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E4%BA%86%23"
     },
     {
       "rank": 50,
       "word": "广电支持平台做付费AI短剧",
-      "hot": 158519,
+      "hot": 149121,
       "label": "新",
       "category": "互联网",
       "onboard_time": 1797068902,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 0,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%B9%BF%E7%94%B5%E6%94%AF%E6%8C%81%E5%B9%B3%E5%8F%B0%E5%81%9A%E4%BB%98%E8%B4%B9AI%E7%9F%AD%E5%89%A7%23"
     }
   ],
@@ -566,301 +566,301 @@
     {
       "rank": 1,
       "word": "六级",
-      "hot": 7531256,
-      "label": "爆"
+      "hot": 6465995,
+      "label": "沸"
     },
     {
       "rank": 2,
       "word": "六级答案",
-      "hot": 1584414,
+      "hot": 1516145,
       "label": "新"
     },
     {
       "rank": 3,
       "word": "中国经济主动背后的三大趋势",
-      "hot": 1307117,
+      "hot": 1176684,
       "label": ""
     },
     {
       "rank": 4,
-      "word": "白玉兰视帝预测",
-      "hot": 641356,
+      "word": "六级作文",
+      "hot": 813335,
       "label": "新"
     },
     {
       "rank": 5,
       "word": "马斯克连发四个Wow",
-      "hot": 487732,
+      "hot": 710161,
       "label": "新"
     },
     {
       "rank": 6,
-      "word": "六级作文 没看懂",
-      "hot": 406281,
-      "label": "新"
-    },
-    {
-      "rank": 7,
-      "word": "金价60多年来罕见大跌",
-      "hot": 396990,
+      "word": "白玉兰视帝预测",
+      "hot": 628182,
       "label": ""
     },
     {
-      "rank": 8,
-      "word": "六级作文",
-      "hot": 389543,
+      "rank": 7,
+      "word": "六级作文 没看懂",
+      "hot": 392229,
       "label": "新"
+    },
+    {
+      "rank": 8,
+      "word": "金价60多年来罕见大跌",
+      "hot": 364757,
+      "label": ""
     },
     {
       "rank": 9,
       "word": "塞尔维亚爆炸已有700人受伤",
-      "hot": 303792,
+      "hot": 363939,
       "label": ""
     },
     {
       "rank": 10,
-      "word": "付费AI短剧",
-      "hot": 303361,
+      "word": "塞尔维亚大爆炸瞬间被拍到",
+      "hot": 361910,
       "label": ""
     },
     {
       "rank": 11,
       "word": "霍启山娜然婚礼",
-      "hot": 301163,
+      "hot": 360543,
       "label": "新"
     },
     {
       "rank": 12,
       "word": "现发4不收官",
-      "hot": 297875,
+      "hot": 359674,
       "label": "热"
     },
     {
       "rank": 13,
-      "word": "六级段落匹配",
-      "hot": 294875,
-      "label": "新"
+      "word": "白鹿和替身同吃一根烤肠",
+      "hot": 357842,
+      "label": ""
     },
     {
       "rank": 14,
-      "word": "白鹿和替身同吃一根烤肠",
-      "hot": 292017,
+      "word": "付费AI短剧",
+      "hot": 356178,
       "label": ""
     },
     {
       "rank": 15,
-      "word": "霍启刚酒店门口亲自迎接李家超",
-      "hot": 290829,
+      "word": "六级段落匹配",
+      "hot": 355893,
       "label": "新"
     },
     {
       "rank": 16,
       "word": "霍启刚为霍启山娜然婚礼迎宾",
-      "hot": 289060,
-      "label": "新"
+      "hot": 354179,
+      "label": "热"
     },
     {
       "rank": 17,
-      "word": "国家电网报案",
-      "hot": 285389,
+      "word": "霍启刚酒店门口亲自迎接李家超",
+      "hot": 353288,
       "label": "新"
     },
     {
       "rank": 18,
-      "word": "国家电网致歉",
-      "hot": 282701,
+      "word": "韩国30万个体户倒闭",
+      "hot": 310272,
       "label": "新"
     },
     {
       "rank": 19,
-      "word": "WTT总决赛卫冕冠军全部出局",
-      "hot": 280301,
+      "word": "梁杰财案嫌疑人姓名或被禁公开",
+      "hot": 288832,
       "label": "新"
     },
     {
       "rank": 20,
       "word": "冯小刚 你也没面子我也没面子",
-      "hot": 280093,
+      "hot": 274075,
       "label": ""
     },
     {
       "rank": 21,
-      "word": "别再被23点入睡骗了",
-      "hot": 275214,
-      "label": ""
+      "word": "国家电网致歉",
+      "hot": 273752,
+      "label": "新"
     },
     {
       "rank": 22,
-      "word": "六级翻译 脱贫攻坚",
-      "hot": 269880,
+      "word": "国家电网报案",
+      "hot": 271932,
       "label": "新"
     },
     {
       "rank": 23,
-      "word": "淡水鱼生 肝吸虫",
-      "hot": 263380,
-      "label": ""
+      "word": "王俊凯跨年场",
+      "hot": 268277,
+      "label": "新"
     },
     {
       "rank": 24,
-      "word": "韩国30万个体户倒闭",
-      "hot": 253456,
-      "label": "新"
+      "word": "淡水鱼生 肝吸虫",
+      "hot": 261207,
+      "label": ""
     },
     {
       "rank": 25,
-      "word": "张小斐文代会 体制内姐姐",
-      "hot": 241456,
-      "label": "新"
+      "word": "别再被23点入睡骗了",
+      "hot": 259277,
+      "label": ""
     },
     {
       "rank": 26,
-      "word": "贾冰胡先煦在享界G9上演爱的供氧",
-      "hot": 235956,
+      "word": "六级翻译 脱贫攻坚",
+      "hot": 258120,
       "label": "新"
     },
     {
       "rank": 27,
-      "word": "马斯克发Wow成网络热梗",
-      "hot": 233630,
+      "word": "惠英红 根正苗红",
+      "hot": 256708,
       "label": "新"
     },
     {
       "rank": 28,
-      "word": "四六级",
-      "hot": 231055,
+      "word": "王橹杰 我的蛇根本不亲人",
+      "hot": 212787,
       "label": ""
     },
     {
       "rank": 29,
-      "word": "王俊凯跨年场",
-      "hot": 229566,
-      "label": "新"
+      "word": "四六级",
+      "hot": 207329,
+      "label": ""
     },
     {
       "rank": 30,
-      "word": "塞尔维亚大爆炸瞬间被拍到",
-      "hot": 211319,
+      "word": "厉娜翻红后首场音乐节现状",
+      "hot": 197124,
       "label": "新"
     },
     {
       "rank": 31,
-      "word": "六级阅读",
-      "hot": 209820,
+      "word": "贾冰胡先煦在享界G9上演爱的供氧",
+      "hot": 196739,
       "label": "新"
     },
     {
       "rank": 32,
-      "word": "四级",
-      "hot": 209275,
+      "word": "六级阅读",
+      "hot": 195489,
       "label": "新"
     },
     {
       "rank": 33,
-      "word": "鸭鸭 云熠",
-      "hot": 207137,
+      "word": "ACTzz9身体不适",
+      "hot": 194974,
       "label": "新"
     },
     {
       "rank": 34,
-      "word": "六级听力",
-      "hot": 206020,
+      "word": "鸭鸭 云熠",
+      "hot": 193986,
       "label": "新"
     },
     {
       "rank": 35,
-      "word": "近十年真爆剧仅15部",
-      "hot": 204520,
-      "label": ""
-    },
-    {
-      "rank": 36,
-      "word": "许飞工作室回应音乐节取消",
-      "hot": 202829,
+      "word": "四级",
+      "hot": 192903,
       "label": "新"
     },
     {
-      "rank": 37,
-      "word": "王橹杰 我的蛇根本不亲人",
-      "hot": 200794,
+      "rank": 36,
+      "word": "近十年真爆剧仅15部",
+      "hot": 192313,
       "label": ""
     },
     {
+      "rank": 37,
+      "word": "许飞工作室回应音乐节取消",
+      "hot": 191757,
+      "label": "新"
+    },
+    {
       "rank": 38,
-      "word": "警方通报国家电网招考疑似泄题",
-      "hot": 198857,
+      "word": "六级听力",
+      "hot": 190613,
       "label": "新"
     },
     {
       "rank": 39,
-      "word": "梁杰财案嫌疑人姓名或被禁公开",
-      "hot": 196833,
+      "word": "警方通报国家电网招考疑似泄题",
+      "hot": 190005,
       "label": "新"
     },
     {
       "rank": 40,
-      "word": "国家电网将重新组织电工类招考",
-      "hot": 196138,
+      "word": "align",
+      "hot": 182292,
       "label": "新"
     },
     {
       "rank": 41,
-      "word": "虞书欣莲花头像",
-      "hot": 183295,
+      "word": "国家电网将重新组织电工类招考",
+      "hot": 180903,
       "label": "新"
     },
     {
       "rank": 42,
       "word": "甲亢哥打卡世界第一高桥",
-      "hot": 181158,
+      "hot": 178883,
       "label": ""
     },
     {
       "rank": 43,
-      "word": "align",
-      "hot": 177645,
-      "label": "新"
+      "word": "王楚然问王安宇你是零吗",
+      "hot": 173581,
+      "label": ""
     },
     {
       "rank": 44,
-      "word": "王楚然问王安宇你是零吗",
-      "hot": 176812,
-      "label": ""
+      "word": "马嘉祺生日记",
+      "hot": 172968,
+      "label": "新"
     },
     {
       "rank": 45,
-      "word": "婚礼前两天霍启山继祖母去世",
-      "hot": 169067,
-      "label": ""
+      "word": "张小斐文代会 体制内姐姐",
+      "hot": 162414,
+      "label": "新"
     },
     {
       "rank": 46,
-      "word": "惠英红 根正苗红",
-      "hot": 166824,
+      "word": "厉娜香港citywalkvlog",
+      "hot": 149530,
       "label": "新"
     },
     {
       "rank": 47,
-      "word": "厉娜翻红后首场音乐节现状",
-      "hot": 165605,
-      "label": "新"
+      "word": "孙颖莎回应把桥本帆乃香打哭",
+      "hot": 149477,
+      "label": ""
     },
     {
       "rank": 48,
-      "word": "孙颖莎回应把桥本帆乃香打哭",
-      "hot": 159678,
+      "word": "婚礼前两天霍启山继祖母去世",
+      "hot": 149428,
       "label": ""
     },
     {
       "rank": 49,
-      "word": "许飞银河左岸音乐节取消",
-      "hot": 159394,
-      "label": ""
+      "word": "阿黛尔的嗓子到底怎么了",
+      "hot": 149291,
+      "label": "新"
     },
     {
       "rank": 50,
       "word": "广电支持平台做付费AI短剧",
-      "hot": 158519,
+      "hot": 149121,
       "label": "新"
     }
   ]
