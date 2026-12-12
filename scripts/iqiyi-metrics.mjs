@@ -292,9 +292,32 @@ function buildCandidates(album, baseRows) {
   const actual = baseRows.filter((row) => row.contentType === 1);
   if (actual.length) {
     actual.sort((a, b) => (a.order || 0) - (b.order || 0));
-    return actual.slice(-MAX_ITEMS).reverse().map((row, index) => {
-      return { tvid: row.tvid, kind: 'episode', label: episodeLabel(row.title), title: episodeTitle(row.title), cover: row.cover || '', pageUrl: ALBUM_URL };
+    /* 正片只放真正的期数（第N期 / 抢鲜）；发布会、宣传片这类按物料分组，
+       否则「正片」里会多出发布会，和爱奇艺的选集不一致。 */
+    const isEpisodeRow = (row) => /第\s*\d+\s*期|抢鲜|抢先看/.test(String(row.title || ''));
+    const episodes = actual.filter(isEpisodeRow);
+    const clips = actual.filter((row) => !isEpisodeRow(row));
+    const picks = episodes.slice(-MAX_ITEMS).reverse().map((row) => ({
+      tvid: row.tvid,
+      kind: 'episode',
+      label: episodeLabel(row.title),
+      title: episodeTitle(row.title),
+      cover: row.cover || '',
+      pageUrl: ALBUM_URL
+    }));
+    clips.reverse().forEach((row) => {
+      if (picks.some((p) => p.tvid === row.tvid)) return;
+      picks.push({
+        tvid: row.tvid,
+        kind: 'clip',
+        group: clipGroup(row.title),
+        label: clipLabel(row.title),
+        title: String(row.title || '').trim(),
+        cover: row.cover || '',
+        pageUrl: ALBUM_URL
+      });
     });
+    return picks;
   }
 
   // 没有正片时：预告片、抢先看、高能回顾、发布会、宣传片照常展示；
@@ -443,7 +466,31 @@ async function fetchCommentApi(tvId) {
   const data = await res.json();
   return asNumber(data && data.data && data.data.totalCount);
 }
+/* 爱奇艺页面「讨论」显示的就是 bulk_count 里的 commentReplyCount，
+   分享页的 comment_count 是含回复/互动的累计值，会偏大好几倍。 */
+async function fetchBulkComments(tvId) {
+  const url = 'https://sns-comment.iqiyi.com/v3/comment/get_bulk_count_data.action?content_ids=' +
+    encodeURIComponent(tvId) + '&business_type=17&agent_version=10.2&agent_type=30';
+  const res = await get(url, {
+    headers: {
+      origin: 'https://www.iqiyi.com',
+      referer: 'https://www.iqiyi.com/',
+      accept: 'application/json, text/plain, */*'
+    }
+  });
+  if (!res.ok) throw new Error('bulk comments HTTP ' + res.status);
+  const data = await res.json();
+  const row = Array.isArray(data && data.data) ? data.data[0] : null;
+  const n = asNumber(row && (row.commentReplyCount != null ? row.commentReplyCount : row.commentCount));
+  if (n === null) throw new Error('bulk comments empty');
+  return n;
+}
 async function fetchComments(tvId) {
+  try {
+    return await fetchBulkComments(tvId);
+  } catch (e) {
+    log(tvId, '评论总数接口失败，改用分享页：' + e.message);
+  }
   try {
     const url = 'https://m.iqiyi.com/mp/sharePlay.html?tvid=' + encodeURIComponent(tvId);
     const res = await get(url, {
