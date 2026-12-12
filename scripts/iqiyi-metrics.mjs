@@ -4,7 +4,7 @@
  *
  * 只读取公开页面与公开接口，不登录、不带账号信息。
  * 频率约束：
- *   - 评论 / 弹幕 / 热度：约每 10 分钟采集一次（脚本 9 分钟窗口节流），时间戳即实际采集时间；
+ *   - 评论 / 弹幕 / 热度：约每 10 分钟采集一次（脚本 7 分钟窗口节流），时间戳即实际采集时间；
  *   - 评论访问受限后至少 6 小时内不重试；
  *   - 历史压缩后保留约 3 年；
  *   - 所有请求串行，间隔 2.5–4 秒；403 / 风控一律视为“没有拿到数据”，
@@ -25,9 +25,9 @@ const OUT = path.resolve(process.cwd(), 'iqiyi-metrics.json');
 const SEARCH_KEY = '宇宙闪烁请注意第2季';
 const ALBUM_ID = '6206056351576301';
 const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
-/* 时间戳记实际采集时间；脚本按 9 分钟窗口节流，
-   配合调度对齐，约每 10 分钟采一次（常见 :00:2x / :10:2x）。 */
-const SAMPLE_GAP_MS = 9 * 60 * 1000;
+/* 时间戳记实际采集时间；脚本按 7 分钟窗口节流，
+   配合 5 分钟一轮的调度，约每 10 分钟采一次（常见 :00:2x / :10:2x）。 */
+const SAMPLE_GAP_MS = 7 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const HEAT_FULL_MS = 7 * 24 * 60 * 60 * 1000;
 const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
@@ -627,7 +627,7 @@ async function collectCandidate(candidate, prevItem) {
 
   const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, SAMPLE_GAP_MS);
   if (danmakuFresh) {
-    log(key, '弹幕量在 9 分钟窗口内，跳过');
+    log(key, '弹幕量在 7 分钟窗口内，跳过');
   } else {
     try {
       const result = await fetchDanmaku(key, candidate.durationSec);
@@ -773,7 +773,7 @@ async function main() {
   if (lastHeat && Date.now() - Date.parse(lastHeat.t) < SAMPLE_GAP_MS) {
     ys2.heat = Number(lastHeat.v);
     ys2.heatCapturedAt = lastHeat.t;
-    log('热度在 9 分钟窗口内，跳过');
+    log('热度在 7 分钟窗口内，跳过');
   } else {
     try {
       const value = await fetchHeat();

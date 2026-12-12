@@ -68,7 +68,7 @@ const mangoDue = FORCE || ageMin('mango-metrics.json', ['updatedAt']) > 4;
 
 console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' mango=' + mangoDue + ' profile=' + profileDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue + ' taskProgress=' + taskProgressDue);
 
-// 每次都跑：热度（脚本内部 9 分钟窗口节流）、正片热度（脚本自身识别播出窗口）。
+// 每次都跑：热度（脚本内部 7 分钟窗口节流）、正片热度（脚本自身识别播出窗口）。
 run('heat', 'scripts/iqiyi-heat.mjs', [], 120);
 run('broadcast', 'scripts/broadcast-heat.mjs', [], 120);
 
@@ -100,7 +100,7 @@ if (taskProgressDue) run('task-progress', 'scripts/task-metrics.mjs', [], 420);
 if (musicDue) run('music', 'scripts/music-platforms.mjs', ['--verbose'], 600);
 if (dailyDue) run('daily-record', 'scripts/daily-record.mjs', [], 240);
 
-// 爱奇艺弹幕/评论：每轮都检查，脚本内部按 9 分钟窗口节流（单次只取 1 个分片 + 1 个批量评论）。
+// 爱奇艺弹幕/评论：每轮都检查，脚本内部按 7 分钟窗口节流（单次只取 1 个分片 + 1 个批量评论）。
 // 放在最后跑，翻弹幕分页的耗时不会拖慢其它来源。
 run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
 
