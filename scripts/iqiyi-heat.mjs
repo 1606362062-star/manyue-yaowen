@@ -4,7 +4,7 @@
  *
  * 与 iqiyi-metrics.mjs 共用同一个 iqiyi-metrics.json：
  *   - 只追加 heatHistory，不改弹幕/评论/分集；
- *   - 约每 10 分钟采样一次（7 分钟窗口节流），时间戳即实际采样时间；
+ *   - 每个 10 分钟窗口只在前半段采一次，时间戳即实际采样时间；
  *   - 抓取失败不写入，保留上一次真实值，不估算、不补数。
  *
  * 用法：
@@ -17,8 +17,9 @@ import path from 'node:path';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
 const OUT = path.resolve(process.cwd(), 'iqiyi-metrics.json');
-/* 约每 10 分钟采样一次：7 分钟窗口节流，时间戳写实际采样时间。 */
-const MIN_GAP = 7 * 60 * 1000;
+/* 每个 10 分钟窗口只在前半段采一次：时间戳写实际采样时间，调度晚了也不漂移。 */
+const WINDOW_MS = 10 * 60 * 1000;
+const WINDOW_OPEN_MS = 5 * 60 * 1000;
 const HEAT_FULL_MS = 7 * 24 * 60 * 60 * 1000;
 const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
 const HEAT_KEEP_MS = 3 * 365 * 24 * 60 * 60 * 1000;
@@ -28,6 +29,8 @@ const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
 const nowIso = () => new Date().toISOString();
+const windowIndex = (t) => Math.floor(t / WINDOW_MS);
+const inSampleWindow = (t = Date.now()) => (t % WINDOW_MS) < WINDOW_OPEN_MS;
 const log = (...parts) => { if (VERBOSE) console.log(...parts); };
 
 function readFile() {
@@ -103,8 +106,9 @@ async function main() {
   const history = trimHeat(Array.isArray(ys2.heatHistory) ? ys2.heatHistory : []);
   const last = history.length ? history[history.length - 1] : null;
 
-  if (last && Date.now() - Date.parse(last.t) < MIN_GAP) {
-    console.log('heat: skip, last sample ' + last.t + ' is within 7min');
+  const sameWindow = last && windowIndex(Date.parse(last.t)) === windowIndex(Date.now());
+  if (!inSampleWindow() || sameWindow) {
+    console.log('heat: skip, ' + (sameWindow ? 'this window already sampled' : 'outside the first half of the window'));
     ys2.heatHistory = history;
     return;
   }

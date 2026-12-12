@@ -4,7 +4,7 @@
  *
  * 只读取公开页面与公开接口，不登录、不带账号信息。
  * 频率约束：
- *   - 评论 / 弹幕 / 热度：约每 10 分钟采集一次（脚本 7 分钟窗口节流），时间戳即实际采集时间；
+ *   - 评论 / 弹幕 / 热度：每个 10 分钟窗口只在前半段采一次，时间戳即实际采集时间；
  *   - 评论访问受限后至少 6 小时内不重试；
  *   - 历史压缩后保留约 3 年；
  *   - 所有请求串行，间隔 2.5–4 秒；403 / 风控一律视为“没有拿到数据”，
@@ -25,9 +25,10 @@ const OUT = path.resolve(process.cwd(), 'iqiyi-metrics.json');
 const SEARCH_KEY = '宇宙闪烁请注意第2季';
 const ALBUM_ID = '6206056351576301';
 const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
-/* 时间戳记实际采集时间；脚本按 7 分钟窗口节流，
-   配合 5 分钟一轮的调度，约每 10 分钟采一次（常见 :00:2x / :10:2x）。 */
-const SAMPLE_GAP_MS = 7 * 60 * 1000;
+/* 时间戳记实际采集时间。每个 10 分钟窗口只在前半段（:00–:04 / :10–:14 …）采一次，
+   这样调度偶尔晚几分钟也不会把采样时间拖离整十分。 */
+const WINDOW_MS = 10 * 60 * 1000;
+const WINDOW_OPEN_MS = 5 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const HEAT_FULL_MS = 7 * 24 * 60 * 60 * 1000;
 const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
@@ -48,6 +49,12 @@ const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
 const nowIso = () => new Date().toISOString();
+const windowIndex = (t) => Math.floor(t / WINDOW_MS);
+const inSampleWindow = (t = Date.now()) => (t % WINDOW_MS) < WINDOW_OPEN_MS;
+const sampledThisWindow = (iso, t = Date.now()) => {
+  const parsed = Date.parse(iso || '');
+  return Number.isFinite(parsed) && windowIndex(parsed) === windowIndex(t);
+};
 
 function log(...parts) {
   if (VERBOSE) console.log(...parts);
@@ -82,10 +89,6 @@ function maxIso(a, b) {
   if (!a) return b || null;
   if (!b) return a;
   return Date.parse(a) >= Date.parse(b) ? a : b;
-}
-function recent(iso, ttl) {
-  const t = Date.parse(iso || '');
-  return Number.isFinite(t) && Date.now() - t < ttl;
 }
 
 async function get(url, { timeout = 20000, headers = {} } = {}) {
@@ -625,9 +628,9 @@ async function collectCandidate(candidate, prevItem) {
   };
   const notes = [];
 
-  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, SAMPLE_GAP_MS);
-  if (danmakuFresh) {
-    log(key, '弹幕量在 7 分钟窗口内，跳过');
+  const danmakuDone = sampledThisWindow(item.danmakuCapturedAt);
+  if (!inSampleWindow() || danmakuDone) {
+    log(key, danmakuDone ? '弹幕量这一轮已经采过，跳过' : '弹幕量不在本十分钟窗口的前半段，跳过');
   } else {
     try {
       const result = await fetchDanmaku(key, candidate.durationSec);
@@ -644,10 +647,9 @@ async function collectCandidate(candidate, prevItem) {
   }
 
   const commentBlocked = item.commentBlockedUntil && Date.parse(item.commentBlockedUntil) > Date.now();
-  const commentFresh = item.comments !== null && recent(item.commentCapturedAt, SAMPLE_GAP_MS);
-  const commentChecked = recent(item.commentCheckedAt, SAMPLE_GAP_MS);
-  if (commentBlocked || commentFresh || commentChecked) {
-    log(key, '评论量在退避/节流窗口内，跳过');
+  const commentDone = sampledThisWindow(item.commentCapturedAt) || sampledThisWindow(item.commentCheckedAt);
+  if (commentBlocked || commentDone || !inSampleWindow()) {
+    log(key, commentBlocked ? '评论量在退避窗口内，跳过' : (commentDone ? '评论量这一轮已经采过，跳过' : '评论量不在本十分钟窗口的前半段，跳过'));
   } else {
     try {
       const total = await fetchComments(key);
@@ -770,10 +772,12 @@ async function main() {
   const prevHeat = trimHeat(Array.isArray(prevYs2 && prevYs2.heatHistory) ? prevYs2.heatHistory : []);
   let heatHistory = prevHeat;
   const lastHeat = heatHistory.length ? heatHistory[heatHistory.length - 1] : null;
-  if (lastHeat && Date.now() - Date.parse(lastHeat.t) < SAMPLE_GAP_MS) {
-    ys2.heat = Number(lastHeat.v);
-    ys2.heatCapturedAt = lastHeat.t;
-    log('热度在 7 分钟窗口内，跳过');
+  if (!inSampleWindow() || (lastHeat && sampledThisWindow(lastHeat.t))) {
+    if (lastHeat) {
+      ys2.heat = Number(lastHeat.v);
+      ys2.heatCapturedAt = lastHeat.t;
+    }
+    log('热度不在本十分钟窗口的前半段或已经采过，跳过');
   } else {
     try {
       const value = await fetchHeat();

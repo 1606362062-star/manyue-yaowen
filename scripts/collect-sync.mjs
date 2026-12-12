@@ -70,13 +70,13 @@ const mangoDue = FORCE || ageMin('mango-metrics.json', ['updatedAt']) > 4;
 
 console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' mango=' + mangoDue + ' profile=' + profileDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue + ' taskProgress=' + taskProgressDue);
 
-// 每次都跑：热度（脚本内部 7 分钟窗口节流）、正片热度（脚本自身识别播出窗口）。
+// 每次都跑：热度（每个十分钟窗口前半段采一次）、正片热度（脚本自身识别播出窗口）。
 if (!SKIP_IQIYI) {
   run('heat', 'scripts/iqiyi-heat.mjs', [], 120);
   run('broadcast', 'scripts/broadcast-heat.mjs', [], 120);
 
   // 爱奇艺弹幕/评论：紧随热度先跑，保证同一轮的弹幕/评论和热度落在同一分钟。
-  // 脚本内部按 7 分钟窗口节流（单次只取 1 个分片 + 1 个批量评论）。
+  // 脚本在每个十分钟窗口的前半段采一次（单次只取 1 个分片 + 1 个批量评论）。
   run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
 
   // 前置任务跑完就退出，让工作流先把这批数据提交、部署出去，不等后面的重来源。
