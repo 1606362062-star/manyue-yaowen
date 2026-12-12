@@ -5966,6 +5966,22 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     });
     return out;
   }
+  /* 默认定位到指定期数；改 goals.json 的 defaultEpisode 即可调整或撤销。 */
+  function goalPreferredPick(goal, groups, groupKeys) {
+    var want = goal && goal.defaultEpisode ? String(goal.defaultEpisode).trim() : '';
+    if (!want) return null;
+    var pools = [];
+    (groupKeys || []).forEach(function (key) { pools = pools.concat(groups[key] || []); });
+    for (var i = 0; i < pools.length; i++) {
+      var ep = pools[i] && pools[i].ep;
+      var label = ep && ep.label ? String(ep.label).trim() : '';
+      var title = ep && ep.title ? String(ep.title).trim() : '';
+      if (label === want || title.indexOf(want) === 0) {
+        return { group: metricGroup(ep), item: pools[i] };
+      }
+    }
+    return null;
+  }
   function goalBrowserPick(goal, metric, eps) {
     var groupKeys = metricBrowserGroups(metric);
     var groups = goalBrowserGroups(eps, groupKeys);
@@ -5986,6 +6002,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     groupKeys.forEach(function (key) { all = all.concat(groups[key]); });
     var savedItem = findByKey(all);
     if (savedItem) return { group: metricGroup(savedItem.ep), item: savedItem };
+    var preferred = goalPreferredPick(goal, groups, groupKeys);
+    if (preferred) return preferred;
     if (groups.main && groups.main.length) return { group: 'main', item: groups.main[0] };
     if (groups.press && groups.press.length) return { group: 'press', item: groups.press[0] };
     var latest = null;
