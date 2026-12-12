@@ -3366,6 +3366,24 @@
   body.theme-b .goal-browser-card.is-selected { border-color: rgba(245, 246, 248, .9); box-shadow: 0 6px 16px rgba(20, 22, 25, .3), 0 0 0 1px rgba(255, 255, 255, .18); }
   body.theme-b .goal-browser-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; font-weight: 500; line-height: 1.55; letter-spacing: .01em; }
   body.theme-b .goal-browser-empty { display: flex; flex: 0 0 100%; min-height: 66px; align-items: center; justify-content: center; border: 1px dashed rgba(34, 36, 39, .14); border-radius: 10px; background: rgba(255, 255, 255, .52); color: #9a9da2; font-size: 11px; line-height: 1.5; }
+body.theme-b .goal-danmaku { margin-top: 8px; border: 1px dashed rgba(198, 200, 204, .8); border-radius: 10px; background: rgba(255, 255, 255, .52); }
+body.theme-b .goal-danmaku.is-open { background: rgba(255, 255, 255, .68); }
+body.theme-b .goal-danmaku-head { display: flex; align-items: center; gap: 7px; width: 100%; margin: 0; padding: 8px 10px; border: 0; background: none; color: #3c3f43; font: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; }
+body.theme-b .goal-danmaku-head:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+body.theme-b .goal-danmaku-head b { display: inline-flex; align-items: center; gap: 5px; color: #1c1d20; font-size: 11.5px; letter-spacing: .03em; white-space: nowrap; }
+body.theme-b .goal-danmaku-head b::before { content: ""; width: 3px; height: 11px; border-radius: 2px; background: #b23a3a; }
+body.theme-b .goal-danmaku-round { margin-left: auto; color: #b23a3a; font-size: 10.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+body.theme-b .goal-danmaku-caret { flex: none; color: #8a8d92; font-size: 12px; font-weight: 400; line-height: 1; transition: transform .2s ease; }
+body.theme-b .goal-danmaku.is-open .goal-danmaku-caret { transform: rotate(180deg); }
+body.theme-b .goal-danmaku-body { padding: 0 10px 9px; }
+body.theme-b .goal-danmaku-body[hidden] { display: none; }
+body.theme-b .goal-danmaku-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+body.theme-b .goal-danmaku-list li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid rgba(215, 217, 221, .9); border-radius: 9px; background: rgba(255, 255, 255, .88); }
+body.theme-b .goal-danmaku-list span { flex: 1; min-width: 0; overflow: hidden; color: #2c2e31; font-size: 11.5px; white-space: nowrap; text-overflow: ellipsis; }
+body.theme-b .goal-danmaku-list button, body.theme-b .goal-danmaku-all { flex: none; padding: 3px 10px; border: 1px solid rgba(178, 58, 58, .34); border-radius: 999px; background: rgba(178, 58, 58, .07); color: #b23a3a; font: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer; -webkit-appearance: none; appearance: none; }
+body.theme-b .goal-danmaku-list button:active, body.theme-b .goal-danmaku-all:active { background: rgba(178, 58, 58, .16); }
+body.theme-b .goal-danmaku-foot { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+body.theme-b .goal-danmaku-foot small { flex: 1; color: #9a9da2; font-size: 9.5px; line-height: 1.45; }
 body.theme-b .goal-tut .gt-tut-head { display: flex; align-items: center; gap: 7px; width: 100%; margin: 0; padding: 8px 10px; border: 1px dashed rgba(198, 200, 204, .8); border-radius: 10px; background: rgba(255, 255, 255, .52); color: #3c3f43; font: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; }
 body.theme-b .goal-tut .gt-tut-head:hover { background: rgba(255, 255, 255, .8); }
 body.theme-b .goal-tut .gt-tut-head:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
@@ -6016,10 +6034,101 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (latest) return { group: metricGroup(latest.item.ep), item: latest.item };
     return { group: 'main', item: null };
   }
+  /* 弹幕口令：3 套文案跟着整十分钟轮换，头部显示下一轮倒计时，点开可一键复制。 */
+  var DANMAKU_ROUNDS = [
+    ['刘耀文开场这段太帅了', '第1期(一) 刘耀文这段循环十遍', '一开场就被刘耀文抓住了', '刘耀文这个笑谁顶得住', '片头必须刷满刘耀文'],
+    ['刘耀文这段反应太真实了', '被兄弟团起哄的刘耀文好好笑', '这段刘耀文太可爱了', '刘耀文：我很难解释', '这个名场面必须留名'],
+    ['刘耀文下一期快点来', '看完只想说刘耀文多来点', '第1期(一) 刷完打卡', '期待刘耀文下一期', '刘耀文我们一直在']
+  ];
+  var DANMAKU_ROUND_MS = 10 * 60 * 1000;
+  var danmakuOpen = false;
+  function danmakuRound(now) {
+    var slot = Math.floor(now / DANMAKU_ROUND_MS);
+    var index = ((slot % DANMAKU_ROUNDS.length) + DANMAKU_ROUNDS.length) % DANMAKU_ROUNDS.length;
+    var nextAt = (slot + 1) * DANMAKU_ROUND_MS;
+    return { index: index, lines: DANMAKU_ROUNDS[index], nextAt: nextAt, left: nextAt - now };
+  }
+  function danmakuCountdown(ms) {
+    var sec = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return (m > 0 ? m + ' 分 ' : '') + s + ' 秒';
+  }
+  function danmakuRoundText(r) {
+    return '第 ' + (r.index + 1) + ' / ' + DANMAKU_ROUNDS.length + ' 轮 · 下轮 ' + danmakuCountdown(r.left);
+  }
+  function danmakuBoardHtml() {
+    var r = danmakuRound(Date.now());
+    var rows = r.lines.map(function (line) {
+      return '<li><span>' + esc(line) + '</span><button type="button" data-danmaku-copy="' + esc(line) + '">复制</button></li>';
+    }).join('');
+    return '<div class="goal-danmaku' + (danmakuOpen ? ' is-open' : '') + '" data-danmaku-board data-round="' + r.index + '">' +
+      '<button class="goal-danmaku-head" type="button" data-danmaku-toggle aria-expanded="' + (danmakuOpen ? 'true' : 'false') + '"><b>弹幕口令</b>' +
+      '<span class="goal-danmaku-round" data-danmaku-round>' + danmakuRoundText(r) + '</span><span class="goal-danmaku-caret" aria-hidden="true">⌄</span></button>' +
+      '<div class="goal-danmaku-body"' + (danmakuOpen ? '' : ' hidden') + '>' +
+      '<ul class="goal-danmaku-list">' + rows + '</ul>' +
+      '<div class="goal-danmaku-foot"><button type="button" class="goal-danmaku-all" data-danmaku-copy-all>复制本轮全部</button><small>同一条别连发，5 条换着发；一轮发完等下一个整十分钟。</small></div>' +
+      '</div></div>';
+  }
+  function danmakuCopyLegacy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:-200px;left:0;opacity:0;';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(area);
+  }
+  function danmakuCopy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { danmakuCopyLegacy(text); });
+    }
+    danmakuCopyLegacy(text);
+    return Promise.resolve();
+  }
+  document.addEventListener('click', function (event) {
+    var target = event.target && event.target.closest ? event.target : null;
+    if (!target) return;
+    var toggle = target.closest('[data-danmaku-toggle]');
+    if (toggle) {
+      var panel = toggle.closest('[data-danmaku-board]');
+      var body = panel && panel.querySelector('.goal-danmaku-body');
+      if (!panel || !body) return;
+      danmakuOpen = !panel.classList.contains('is-open');
+      panel.classList.toggle('is-open', danmakuOpen);
+      body.hidden = !danmakuOpen;
+      toggle.setAttribute('aria-expanded', danmakuOpen ? 'true' : 'false');
+      return;
+    }
+    var all = target.closest('[data-danmaku-copy-all]');
+    var btn = all || target.closest('[data-danmaku-copy]');
+    if (!btn) return;
+    var text = all ? danmakuRound(Date.now()).lines.join('\n') : (btn.getAttribute('data-danmaku-copy') || '');
+    danmakuCopy(text).then(function () {
+      var label = btn.textContent;
+      btn.textContent = '已复制';
+      window.setTimeout(function () { btn.textContent = label; }, 1200);
+    });
+  });
+  function danmakuRefresh() {
+    var board = document.querySelector('[data-danmaku-board]');
+    if (!board) return;
+    var r = danmakuRound(Date.now());
+    if (board.getAttribute('data-round') !== String(r.index)) {
+      var host = document.createElement('div');
+      host.innerHTML = danmakuBoardHtml();
+      if (host.firstChild && board.parentNode) board.parentNode.replaceChild(host.firstChild, board);
+      return;
+    }
+    var label = board.querySelector('[data-danmaku-round]');
+    if (label) label.textContent = danmakuRoundText(r);
+  }
+  window.setInterval(danmakuRefresh, 1000);
   function goalTutorialHtml(goal) {
     if (!goal || goal.id !== 'ys2') return '';
     var tpl = document.getElementById('goalTutTpl');
-    return tpl ? tpl.innerHTML : '';
+    return (tpl ? tpl.innerHTML : '') + danmakuBoardHtml();
   }
   function goalBrowserHtml(goal, metric, eps, picked) {
     var groupKeys = metricBrowserGroups(metric);
