@@ -1,9 +1,9 @@
 name: Sync collect
 
-# 统一采集入口：由 cron-keeper 每 5 分钟派发一次。
-# 先跑爱奇艺（热度/弹幕/评论）并单独提交，让这批数据尽早部署；
-# 再跑其余来源并二次提交。单个来源失败不会影响其他来源。
-# 原有的各工作流 schedule 保留作兜底，手动 dispatch 也可以单独跑某个来源。
+# 统一采集入口：由 cron-keeper 每 5 分钟派发一次，内部按平台拆成 5 个并行任务，
+# 各自只跑自己那一组、各自提交自己的文件，互不阻塞。
+# 每个任务内部再按自己的到期时间/十分钟窗口决定这次要不要真采。
+# 原有的各工作流 schedule 保留作兜底，手动 dispatch 也可以只跑某一组。
 
 on:
   workflow_dispatch:
@@ -16,14 +16,28 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: site-data
-  cancel-in-progress: false
-
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: iqiyi
+            files: iqiyi-metrics.json ys2-broadcast-heat.json task-progress.json
+          - group: hot
+            files: hotsearch.json rising-hot.json selected-hotsearch.json
+          - group: mango
+            files: mango-metrics.json maoyan-variety.json
+          - group: weibo
+            files: weibo.json weibo-ent.json douyin-hot.json iqiyi-rank.json maoyan-heat.json third-party.json antiblack.json douyin-profile.json
+          - group: misc
+            files: topic-plays.json music-platforms.json daily-record.json daily-record-ys2.csv daily-record-ssbx.csv
+    # 同一组的上一次还没跑完时排队，避免同一文件并发写；不同组之间互不影响。
+    concurrency:
+      group: site-data-${{ matrix.group }}
+      cancel-in-progress: false
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -33,85 +47,22 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Collect iqiyi
-        id: collect_iqiyi
+      - name: Collect ${{ matrix.group }}
+        id: collect
         continue-on-error: true
         env:
           FORCE: ${{ inputs.force }}
         run: |
           if [ "$FORCE" = "true" ]; then
-            node scripts/collect-sync.mjs --force --only-iqiyi
+            node scripts/collect-sync.mjs --group=${{ matrix.group }} --force
           else
-            node scripts/collect-sync.mjs --only-iqiyi
+            node scripts/collect-sync.mjs --group=${{ matrix.group }}
           fi
 
-      - name: Commit iqiyi data
+      - name: Commit ${{ matrix.group }} data
         if: always()
-        run: |
-          files="iqiyi-metrics.json ys2-broadcast-heat.json task-progress.json"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- $files
-          if git diff --cached --quiet; then
-            echo "No content change; nothing to commit."
-            exit 0
-          fi
-          git commit -m "Sync iqiyi snapshots [skip ci]"
-          for i in 1 2 3 4 5; do
-            git fetch origin main
-            if ! git merge -X ours --no-edit origin/main; then
-              git merge --abort 2>/dev/null || true
-              sleep 5
-              continue
-            fi
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            sleep 5
-          done
-          exit 1
-
-      - name: Wait for first deploy
-        run: sleep 35
-
-      - name: Collect remaining sources
-        id: collect_rest
-        continue-on-error: true
-        env:
-          FORCE: ${{ inputs.force }}
-        run: |
-          if [ "$FORCE" = "true" ]; then
-            node scripts/collect-sync.mjs --force --skip-iqiyi
-          else
-            node scripts/collect-sync.mjs --skip-iqiyi
-          fi
-
-      - name: Commit remaining data
-        if: always()
-        run: |
-          files="weibo.json douyin-profile.json hotsearch.json rising-hot.json weibo-ent.json douyin-hot.json iqiyi-metrics.json mango-metrics.json iqiyi-rank.json maoyan-heat.json maoyan-variety.json selected-hotsearch.json third-party.json antiblack.json topic-plays.json ys2-broadcast-heat.json music-platforms.json daily-record.json daily-record-ys2.csv daily-record-ssbx.csv task-progress.json"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- $files
-          if git diff --cached --quiet; then
-            echo "No content change; nothing to commit."
-            exit 0
-          fi
-          git commit -m "Sync data snapshots [skip ci]"
-          for i in 1 2 3 4 5; do
-            git fetch origin main
-            if ! git merge -X ours --no-edit origin/main; then
-              git merge --abort 2>/dev/null || true
-              sleep 5
-              continue
-            fi
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            sleep 5
-          done
-          exit 1
+        run: bash scripts/commit-data.sh ${{ matrix.files }}
 
       - name: Mark collection failures
-        if: steps.collect_iqiyi.outcome == 'failure' || steps.collect_rest.outcome == 'failure'
+        if: steps.collect.outcome == 'failure'
         run: exit 1
