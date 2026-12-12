@@ -3419,6 +3419,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   body.theme-b .goal-bar-num i { color: #6f7277; font-style: normal; }
   body.theme-b .goal-bar-num .is-reached { margin-left: 3px; color: #4d6b52; }
   body.theme-b .goal-bar-head .goal-pct { flex: none; min-width: 36px; margin-left: 2px; font-size: 12px; }
+  body.theme-b .goal-bar-head .goal-delta { flex: none; color: #d05252; font-size: 10.5px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
   body.theme-b .goal-track { position: relative; height: 8px; border-radius: 999px; background: rgba(34, 36, 39, .1); }
   body.theme-b .goal-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4a4e54, #26282c); transition: width .45s ease; }
   body.theme-b .goal-hint, body.theme-b .goal-total { margin: 6px 0 0; color: #8b8e93; font-size: 10px; line-height: 1.55; }
@@ -4242,6 +4243,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   body.theme-b .goal-card.has-local-bg .goal-bar-num b { color: #fff; }
   body.theme-b .goal-card.has-local-bg .goal-bar-num em,
   body.theme-b .goal-card.has-local-bg .goal-bar-num i { color: rgba(214, 222, 238, .7); }
+  body.theme-b .goal-card.has-local-bg .goal-delta { color: #ff9d9d; }
   body.theme-b .goal-card.has-local-bg .goal-bar { background: rgba(255, 255, 255, .2); }
   body.theme-b .goal-card.has-local-bg .goal-bar span { background: linear-gradient(90deg, #9dc0ff, #d7b8ff); }
   body.theme-b .goal-card.has-local-bg .goal-track { background: rgba(255, 255, 255, .2); }
@@ -6908,8 +6910,23 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (key === 'comments') return selected.commentCapturedAt || '';
     return '';
   }
+  /* 今日涨幅：读取采集脚本写入的当日基线（北京时间）。 */
+  function goalShanghaiDay() {
+    var d = new Date(Date.now() + 8 * 60 * 60 * 1000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function goalBarDelta(selected, key) {
+    if (!selected || !key) return null;
+    var base = selected.dailyBase;
+    if (!base || String(base.day || '') !== goalShanghaiDay()) return null;
+    var from = Number(base[key]);
+    var to = Number(selected[key]);
+    if (!isFinite(from) || !isFinite(to) || to < from) return null;
+    return to - from;
+  }
   function goalBarState(bar, selected, goal) {
     var raw = selected && bar && bar.key ? selected[bar.key] : null;
+    var delta = goalBarDelta(selected, bar && bar.key);
     var hasCurrent = raw !== null && typeof raw !== 'undefined' && raw !== '' && isFinite(Number(raw)) && Number(raw) >= 0;
     var current = hasCurrent ? Number(raw) : 0;
     var custom = goalTargetValue(goal, selected, bar && bar.key);
@@ -6918,6 +6935,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         tiers: [custom], current: current, hasCurrent: hasCurrent, next: custom, prev: 0,
         reached: hasCurrent && current >= custom,
         capturedAt: goalBarCapturedAt(selected, bar && bar.key),
+        delta: delta,
         pct: hasCurrent ? Math.max(0, Math.min(100, (current / custom) * 100)) : 0
       };
     }
@@ -6941,7 +6959,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (hasCurrent && next) {
       pct = Math.max(0, Math.min(100, (current / next) * 100));
     }
-    return { tiers: tiers, current: current, hasCurrent: hasCurrent, next: next, prev: prev, reached: reached, pct: pct, capturedAt: goalBarCapturedAt(selected, bar && bar.key) };
+    return { tiers: tiers, current: current, hasCurrent: hasCurrent, next: next, prev: prev, reached: reached, pct: pct, capturedAt: goalBarCapturedAt(selected, bar && bar.key), delta: delta };
   }
   function goalBarHtml(bar, state, unit) {
     if (!bar || !bar.key) return '';
@@ -6949,13 +6967,17 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var target = state.next ? goalFormat(state.next) + unit : '—';
     var exact = state.hasCurrent ? goalExact(state.current) : '-';
     var tip = label + ' ' + exact + unit + (state.capturedAt ? ' · ' + goalCaptured(state.capturedAt) : '');
+    var deltaHtml = state.delta > 0
+      ? '<span class="goal-delta" title="今日涨幅 +' + goalExact(state.delta) + unit + '">+' + goalExact(state.delta) + '</span>'
+      : '';
     return '<div class="goal-bar-row">' +
       '<div class="goal-bar-head"><span class="goal-bar-label">' + esc(label) + '</span>' +
       '<span class="goal-bar-num" title="' + esc(tip) + '"><b>' + exact + '</b>' +
       '<em>/</em><i>' + target + '</i>' +
       (state.reached ? '<span class="is-reached">已达成</span>' : '') + '</span>' +
       '<span class="goal-pct' + (state.hasCurrent ? '' : ' is-empty') + '">' +
-      goalPercentText(state.pct, state.hasCurrent) + '</span></div>' +
+      goalPercentText(state.pct, state.hasCurrent) + '</span>' +
+      deltaHtml + '</div>' +
       '<div class="goal-track" role="progressbar" aria-label="' + esc(label) + '进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(state.pct) + '">' +
       '<span class="goal-fill" style="width:' + state.pct.toFixed(1) + '%"></span>' +
       '</div></div>';

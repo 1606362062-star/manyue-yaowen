@@ -90,6 +90,12 @@ function maxIso(a, b) {
   if (!b) return a;
   return Date.parse(a) >= Date.parse(b) ? a : b;
 }
+/* 北京时间当天日期（YYYY-MM-DD），用于「今日涨幅」的每日基线。 */
+function shanghaiDayKey(ms) {
+  const t = Number.isFinite(Number(ms)) ? Number(ms) : Date.now();
+  const d = new Date(t + 8 * 60 * 60 * 1000);
+  return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+}
 
 async function get(url, { timeout = 20000, headers = {} } = {}) {
   await pace();
@@ -606,6 +612,21 @@ function previousFor(prevItem, tvId) {
 async function collectCandidate(candidate, prevItem) {
   const prev = previousFor(prevItem, candidate.tvid);
   const key = candidate.tvid;
+  const dayKey = shanghaiDayKey();
+  const prevBase = prev && prev.dailyBase && prev.dailyBase.day === dayKey ? prev.dailyBase : null;
+  /* 今日涨幅基线：当天沿用当天首次记录；跨天以昨天最后一次采集值作为零点近似。 */
+  let baseDanmaku;
+  let baseComments;
+  if (prevBase) {
+    baseDanmaku = asNumber(prevBase.danmaku);
+    baseComments = asNumber(prevBase.comments);
+  } else if (prev) {
+    baseDanmaku = asNumber(prev.danmaku);
+    baseComments = asNumber(prev.comments);
+  } else {
+    baseDanmaku = 0;
+    baseComments = 0;
+  }
   const item = {
     key,
     tvId: candidate.tvid,
@@ -673,6 +694,10 @@ async function collectCandidate(candidate, prevItem) {
   if (!item.comments && item.comments !== 0) notes.push('评论量暂未获取');
   item.note = Array.from(new Set(notes)).join('；');
   item.capturedAt = maxIso(item.danmakuCapturedAt, item.commentCapturedAt);
+  /* 基线缺失时，用当天第一次成功采集值兜底，避免凭空放大涨幅。 */
+  if (baseDanmaku === null && item.danmaku !== null) baseDanmaku = item.danmaku;
+  if (baseComments === null && item.comments !== null) baseComments = item.comments;
+  item.dailyBase = { day: dayKey, danmaku: baseDanmaku, comments: baseComments };
   return item;
 }
 
