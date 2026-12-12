@@ -4,7 +4,7 @@
  *
  * 与 iqiyi-metrics.mjs 共用同一个 iqiyi-metrics.json：
  *   - 只追加 heatHistory，不改弹幕/评论/分集；
- *   - 两次采样至少间隔 8 分钟，避免和 30 分钟的全量任务重复写点；
+ *   - 采样对齐 10 分钟整格，每格最多写一个点，时间戳记为格子时间；
  *   - 抓取失败不写入，保留上一次真实值，不估算、不补数。
  *
  * 用法：
@@ -27,7 +27,6 @@ const HEAT_MAX_POINTS = 6000;
 const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
-const nowIso = () => new Date().toISOString();
 const slotIso = (t = Date.now()) => new Date(Math.floor(t / SLOT_MS) * SLOT_MS).toISOString();
 const log = (...parts) => { if (VERBOSE) console.log(...parts); };
 

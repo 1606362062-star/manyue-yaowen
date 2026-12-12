@@ -3,11 +3,10 @@
  * 爱奇艺公开数据整理：弹幕量、评论量与站内热度。
  *
  * 只读取公开页面与公开接口，不登录、不带账号信息。
- * 频率约束（新上线内容高频、老内容低频）：
- *   - 评论：上线 36 小时内的内容每 10 分钟最多一次，其余每 25 分钟一次；访问受限后至少 6 小时内不重试；
- *   - 弹幕：上线 36 小时内的短内容（≤20 分钟）每 10 分钟一次、长内容（正片/发布会）每 30 分钟一次；
- *     其余同一内容 6–8 小时内最多一次（按视频错开）；
- *   - 热度：全天采样，每 25 分钟最多一次；历史压缩后保留约 3 年；
+ * 频率约束（统一对齐 10 分钟整格）：
+ *   - 评论 / 弹幕 / 热度：每个 :00 / :10 / :20 … 的格子最多采集一次，时间戳记为格子时间；
+ *   - 评论访问受限后至少 6 小时内不重试；
+ *   - 历史压缩后保留约 3 年；
  *   - 所有请求串行，间隔 2.5–4 秒；403 / 风控一律视为“没有拿到数据”，
  *     保留上一次的真实数值，不估算、不补数。
  *
@@ -29,6 +28,7 @@ const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
 /* 所有时间点都对齐到 10 分钟整格（:00 / :10 / :20 …），
    抓取时间落在哪一格就记哪一格，曲线和「数据截至」都只出现整十分。 */
 const SLOT_MS = 10 * 60 * 1000;
+const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const HEAT_FULL_MS = 7 * 24 * 60 * 60 * 1000;
 const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
 const HEAT_KEEP_MS = 3 * 365 * 24 * 60 * 60 * 1000;
@@ -656,7 +656,7 @@ async function collectCandidate(candidate, prevItem) {
       }
       item.commentCheckedAt = slot;
     } catch (e) {
-      item.commentCheckedAt = nowIso();
+      item.commentCheckedAt = slot;
       if (e.status === 403) {
         item.commentBlockedUntil = new Date(Date.now() + COMMENT_BLOCK_TTL).toISOString();
       }
