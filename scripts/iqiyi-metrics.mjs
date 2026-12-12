@@ -29,6 +29,7 @@ const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
 /* 所有时间点都对齐到 10 分钟整格（:00 / :10 / :20 …），
    抓取时间落在哪一格就记哪一格，曲线和「数据截至」都只出现整十分。 */
 const SLOT_MS = 10 * 60 * 1000;
+const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const HEAT_FULL_MS = 7 * 24 * 60 * 60 * 1000;
 const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
 const HEAT_KEEP_MS = 3 * 365 * 24 * 60 * 60 * 1000;
@@ -656,7 +657,7 @@ async function collectCandidate(candidate, prevItem) {
       }
       item.commentCheckedAt = slot;
     } catch (e) {
-      item.commentCheckedAt = nowIso();
+      item.commentCheckedAt = slot;
       if (e.status === 403) {
         item.commentBlockedUntil = new Date(Date.now() + COMMENT_BLOCK_TTL).toISOString();
       }
