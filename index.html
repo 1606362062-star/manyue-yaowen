@@ -3691,6 +3691,7 @@ body.theme-b .goal-tut-lb-close { position: absolute; right: 14px; top: 14px; wi
   }
   body.theme-b .goal-admin-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   body.theme-b .goal-admin-date-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  body.theme-b .goal-admin-date-grid[hidden] { display: none !important; }
   body.theme-b .goal-admin-date-grid label { min-width: 0; }
   body.theme-b .goal-admin .anti-form input[type="date"],
   body.theme-b .goal-admin .anti-form input[type="datetime-local"] { min-width: 0; max-width: 100%; font-size: 12.5px; }
@@ -5116,11 +5117,18 @@ body.theme-b .goal-tut-lb-close { position: absolute; right: 14px; top: 14px; wi
           <label>开始时间<input type="datetime-local" id="goalTaskStart" /></label>
           <label>结束时间<input type="datetime-local" id="goalTaskEnd" /></label>
         </div>
-        <div class="goal-admin-date-grid">
-          <label>重置开始日期（选填）<input type="date" id="goalTaskResetStart" /></label>
-          <label>重置结束日期（选填）<input type="date" id="goalTaskResetEnd" /></label>
+        <label>重置方式
+          <select id="goalTaskResetMode">
+            <option value="daily">每天重置（不填日期）</option>
+            <option value="range">指定日期内每天重置</option>
+            <option value="none">不重置（只做一次）</option>
+          </select>
+        </label>
+        <div class="goal-admin-date-grid" id="goalTaskResetRange" hidden>
+          <label>重置开始日期<input type="date" id="goalTaskResetStart" /></label>
+          <label>重置结束日期<input type="date" id="goalTaskResetEnd" /></label>
         </div>
-        <p class="goal-admin-field-note">「重置日期范围」：在这段日期内，每天打开都会恢复为未打卡；范围之外打勾会保留。留空则和现在一样每天重置。</p>
+        <p class="goal-admin-field-note" id="goalTaskResetNote">「每天重置」：每天打开都会恢复为未打卡。</p>
         <div class="goal-admin-grid">
           <label class="goal-admin-check"><input type="checkbox" id="goalTaskBold" /> 标题加粗</label>
           <label class="goal-admin-check"><input type="checkbox" id="goalTaskRed" /> 标题标红</label>
@@ -11996,10 +12004,16 @@ body.theme-b .goal-tut-lb-close { position: absolute; right: 14px; top: 14px; wi
       var id = String(row.id || '');
       var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
       var resetRange = '';
-      if (row.reset_start || row.reset_end) {
-        var rs = row.reset_start ? String(row.reset_start).slice(5).replace('-', '/') : '';
-        var re = row.reset_end ? String(row.reset_end).slice(5).replace('-', '/') : '';
-        resetRange = rs && re ? ' · 重置 ' + rs + '–' + re : (rs ? ' · 重置 ' + rs + ' 起' : ' · 重置至 ' + re);
+      if (row.is_checkin !== false) {
+        if (String(row.reset_start || '') === '1970-01-01' || String(row.reset_end || '') === '1970-01-01') {
+          resetRange = ' · 不重置';
+        } else if (row.reset_start || row.reset_end) {
+          var rs = row.reset_start ? String(row.reset_start).slice(5).replace('-', '/') : '';
+          var re = row.reset_end ? String(row.reset_end).slice(5).replace('-', '/') : '';
+          resetRange = rs && re ? ' · 重置 ' + rs + '–' + re : (rs ? ' · 重置 ' + rs + ' 起' : ' · 重置至 ' + re);
+        } else {
+          resetRange = ' · 每天重置';
+        }
       }
       var typeInfo = GOAL_TASK_TYPES[String(row.task_type || '')];
       var typeText = '';
@@ -12068,6 +12082,17 @@ body.theme-b .goal-tut-lb-close { position: absolute; right: 14px; top: 14px; wi
     el.style.height = next + 'px';
     el.style.overflowY = el.scrollHeight > max ? 'auto' : 'hidden';
   }
+  function goalResetModeSync() {
+    var mode = String((goalAdminEl('goalTaskResetMode') || {}).value || 'daily');
+    var range = goalAdminEl('goalTaskResetRange');
+    if (range) range.hidden = mode !== 'range';
+    var note = goalAdminEl('goalTaskResetNote');
+    if (note) note.textContent = mode === 'none'
+      ? '「不重置」：打勾后一直保留，不会自动恢复。'
+      : (mode === 'range'
+        ? '「指定日期内每天重置」：只有这段日期内每天打开会恢复为未打卡；范围外打勾会保留。'
+        : '「每天重置」：每天打开都会恢复为未打卡。');
+  }
   function goalAdminResetForm() {
     var form = goalAdminEl('goalTaskForm');
     if (form) form.reset();
@@ -12079,6 +12104,8 @@ body.theme-b .goal-tut-lb-close { position: absolute; right: 14px; top: 14px; wi
     if (goalAdminEl('goalTaskBold')) goalAdminEl('goalTaskBold').checked = false;
     if (goalAdminEl('goalTaskRed')) goalAdminEl('goalTaskRed').checked = false;
     if (goalAdminEl('goalTaskTutorial')) goalAdminEl('goalTaskTutorial').checked = false;
+    if (goalAdminEl('goalTaskResetMode')) goalAdminEl('goalTaskResetMode').value = 'daily';
+    goalResetModeSync();
     goalClearImages();
     goalRenderThumbs();
     goalTutorialSync();
@@ -12103,8 +12130,15 @@ body.theme-b .goal-tut-lb-close { position: absolute; right: 14px; top: 14px; wi
     goalNoteAutoSize();
     if (goalAdminEl('goalTaskStart')) goalAdminEl('goalTaskStart').value = antiLocalValue(row.starts_at);
     if (goalAdminEl('goalTaskEnd')) goalAdminEl('goalTaskEnd').value = antiLocalValue(row.ends_at);
-    if (goalAdminEl('goalTaskResetStart')) goalAdminEl('goalTaskResetStart').value = row.reset_start || '';
-    if (goalAdminEl('goalTaskResetEnd')) goalAdminEl('goalTaskResetEnd').value = row.reset_end || '';
+    var resetStartValue = row.reset_start ? String(row.reset_start) : '';
+    var resetEndValue = row.reset_end ? String(row.reset_end) : '';
+    var resetMode = (resetStartValue === '1970-01-01' || resetEndValue === '1970-01-01')
+      ? 'none'
+      : ((resetStartValue || resetEndValue) ? 'range' : 'daily');
+    if (goalAdminEl('goalTaskResetMode')) goalAdminEl('goalTaskResetMode').value = resetMode;
+    if (goalAdminEl('goalTaskResetStart')) goalAdminEl('goalTaskResetStart').value = resetMode === 'range' ? resetStartValue : '';
+    if (goalAdminEl('goalTaskResetEnd')) goalAdminEl('goalTaskResetEnd').value = resetMode === 'range' ? resetEndValue : '';
+    goalResetModeSync();
     if (goalAdminEl('goalTaskSort')) goalAdminEl('goalTaskSort').value = String(Number(row.sort_order) || 0);
     if (goalAdminEl('goalTaskActive')) goalAdminEl('goalTaskActive').checked = row.active !== false;
     if (goalAdminEl('goalTaskCheckin')) goalAdminEl('goalTaskCheckin').checked = row.is_checkin !== false;
@@ -12373,6 +12407,8 @@ body.theme-b .goal-tut-lb-close { position: absolute; right: 14px; top: 14px; wi
         taskProgressRenderFields(taskProgressSelected());
       });
     }
+    var resetModeSelect = goalAdminEl('goalTaskResetMode');
+    if (resetModeSelect) resetModeSelect.addEventListener('change', goalResetModeSync);
     var taskForm = goalAdminEl('goalTaskForm');
     if (taskForm) {
       taskForm.addEventListener('submit', function (event) {
@@ -12392,10 +12428,18 @@ body.theme-b .goal-tut-lb-close { position: absolute; right: 14px; top: 14px; wi
         if (start && isNaN(start.getTime())) { goalAdminStatus('开始时间格式不对。', 'err'); return; }
         if (end && isNaN(end.getTime())) { goalAdminStatus('结束时间格式不对。', 'err'); return; }
         if (start && end && end <= start) { goalAdminStatus('结束时间要晚于开始时间。', 'err'); return; }
-        var resetStartValue = String((goalAdminEl('goalTaskResetStart') || {}).value || '');
-        var resetEndValue = String((goalAdminEl('goalTaskResetEnd') || {}).value || '');
-        if ((resetStartValue && !resetEndValue) || (!resetStartValue && resetEndValue)) { goalAdminStatus('重置日期范围要开始和结束一起填。', 'err'); return; }
-        if (resetStartValue && resetEndValue && resetEndValue < resetStartValue) { goalAdminStatus('重置结束日期不能早于开始日期。', 'err'); return; }
+        var resetMode = String((goalAdminEl('goalTaskResetMode') || {}).value || 'daily');
+        var resetStartValue = '';
+        var resetEndValue = '';
+        if (resetMode === 'range') {
+          resetStartValue = String((goalAdminEl('goalTaskResetStart') || {}).value || '');
+          resetEndValue = String((goalAdminEl('goalTaskResetEnd') || {}).value || '');
+          if (!resetStartValue || !resetEndValue) { goalAdminStatus('选「指定日期内每天重置」后，开始和结束日期都要填。', 'err'); return; }
+          if (resetEndValue < resetStartValue) { goalAdminStatus('重置结束日期不能早于开始日期。', 'err'); return; }
+        } else if (resetMode === 'none') {
+          resetStartValue = '1970-01-01';
+          resetEndValue = '1970-01-01';
+        }
         var progressMetrics = [];
         var progressError = '';
         Array.prototype.forEach.call(document.querySelectorAll('#goalTaskProgressFields [data-progress-metric]'), function (box) {
