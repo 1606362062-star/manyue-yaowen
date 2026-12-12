@@ -7838,7 +7838,10 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         saveGoalTasks(map);
         if (box.checked) {
           var dbAt = key.indexOf('|db:');
-          if (dbAt >= 0) flowerAdd(key.slice(dbAt + 4));
+          if (dbAt >= 0) {
+            flowerAdd(key.slice(dbAt + 4));
+            goalTaskCheckinDay(key.slice(dbAt + 4));
+          }
         }
         var card = box.closest('.goal-card');
         var count = card ? card.querySelector('.goal-tasks-count') : null;
@@ -11700,6 +11703,17 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       flowerLoadFailed = true;
     });
   }
+  function goalTaskCheckinDay(taskId) {
+    taskId = flowerTaskId(taskId);
+    if (!taskId || !antiConfigured() || !window.fetch) return;
+    fetch(ANTI_CONFIG.url + '/rest/v1/rpc/goal_task_checkin_day', {
+      method: 'POST',
+      cache: 'no-store',
+      keepalive: true,
+      headers: { apikey: ANTI_CONFIG.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_task: taskId, p_client: flowerClient() })
+    }).catch(function () {});
+  }
   /* ---------- 访问统计：每次页面加载上报一次（PV），同一浏览器哈希去重（近似 UV） ---------- */
   function siteVisitBeacon() {
     if (!antiConfigured() || !window.fetch) return;
@@ -11720,6 +11734,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var key = String(detail.key || '');
     if (!detail.on || key.indexOf('db:') !== 0) return;
     flowerAdd(key.slice(3));
+    goalTaskCheckinDay(key.slice(3));
   });
 
   function loadGoalDbTasks() {
