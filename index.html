@@ -4857,6 +4857,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
             <div class="puzzle-photos" role="group" aria-label="选择照片">
               <button class="puzzle-photo is-active" type="button" data-puzzle-photo="0" aria-pressed="true" aria-label="切换照片：银色头盔"><img src="./assets/puzzle-helmet.webp" alt="" loading="lazy" decoding="async"></button>
               <button class="puzzle-photo" type="button" data-puzzle-photo="1" aria-pressed="false" aria-label="切换照片：小憩"><img src="./assets/puzzle-rest.webp" alt="" loading="lazy" decoding="async"></button>
+              <button class="puzzle-photo" type="button" data-puzzle-photo="2" aria-pressed="false" aria-label="切换照片：白毛衣"><img src="./assets/puzzle-knit.webp" alt="" loading="lazy" decoding="async"></button>
               <span class="puzzle-photo-note" id="puzzlePhotoNote">银色头盔</span>
             </div>
 
@@ -12936,7 +12937,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   var photoBtns = Array.prototype.slice.call(document.querySelectorAll('[data-puzzle-photo]'));
   var PHOTOS = [
     { src: './assets/puzzle-helmet.webp', label: '银色头盔' },
-    { src: './assets/puzzle-rest.webp', label: '小憩' }
+    { src: './assets/puzzle-rest.webp', label: '小憩' },
+    { src: './assets/puzzle-knit.webp', label: '白毛衣' }
   ];
   var SIZE = 3;
   var BLANK = SIZE * SIZE - 1;
