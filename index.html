@@ -3419,7 +3419,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   body.theme-b .goal-bar-num i { color: #6f7277; font-style: normal; }
   body.theme-b .goal-bar-num .is-reached { margin-left: 3px; color: #4d6b52; }
   body.theme-b .goal-bar-head .goal-pct { flex: none; min-width: 36px; margin-left: 2px; font-size: 12px; }
-  body.theme-b .goal-bar-head .goal-delta { flex: none; color: #d05252; font-size: 10.5px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  body.theme-b .goal-bar-head .goal-delta { flex: none; color: #d05252; font-size: 10px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
   body.theme-b .goal-track { position: relative; height: 8px; border-radius: 999px; background: rgba(34, 36, 39, .1); }
   body.theme-b .goal-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4a4e54, #26282c); transition: width .45s ease; }
   body.theme-b .goal-hint, body.theme-b .goal-total { margin: 6px 0 0; color: #8b8e93; font-size: 10px; line-height: 1.55; }
@@ -6933,7 +6933,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var d = new Date(Date.now() + 8 * 60 * 60 * 1000);
     return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
   }
-  function goalBarDelta(selected, key) {
+  function goalDailyDelta(selected, key) {
     if (!selected || !key) return null;
     var base = selected.dailyBase;
     if (!base || String(base.day || '') !== goalShanghaiDay()) return null;
@@ -6942,9 +6942,32 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (!isFinite(from) || !isFinite(to) || to < from) return null;
     return to - from;
   }
+  /* 两次采样之间的增量：同时返回真实间隔，红色标注才不会把“多久的涨幅”说错。 */
+  function goalBarStep(selected, key) {
+    if (!selected || (key !== 'danmaku' && key !== 'comments')) return null;
+    var prevKey = key === 'comments' ? 'prevComments' : 'prevDanmaku';
+    var prevAtKey = key === 'comments' ? 'prevCommentsCapturedAt' : 'prevDanmakuCapturedAt';
+    var nowAtKey = key === 'comments' ? 'commentCapturedAt' : 'danmakuCapturedAt';
+    var from = Number(selected[prevKey]);
+    var to = Number(selected[key]);
+    if (!isFinite(from) || !isFinite(to) || to < from) return null;
+    var fromAt = Date.parse(selected[prevAtKey] || '');
+    var toAt = Date.parse(selected[nowAtKey] || '');
+    var spanMs = isFinite(fromAt) && isFinite(toAt) && toAt > fromAt ? toAt - fromAt : 0;
+    return { value: to - from, spanMs: spanMs };
+  }
+  function goalSpanText(ms) {
+    if (!(ms > 0)) return '上次';
+    var min = Math.max(1, Math.round(ms / 60000));
+    if (min < 60) return min + '分钟';
+    var hour = Math.round(min / 60);
+    if (hour < 36) return hour + '小时';
+    return Math.round(hour / 24) + '天';
+  }
   function goalBarState(bar, selected, goal) {
     var raw = selected && bar && bar.key ? selected[bar.key] : null;
-    var delta = goalBarDelta(selected, bar && bar.key);
+    var delta = goalBarStep(selected, bar && bar.key);
+    var dailyDelta = goalDailyDelta(selected, bar && bar.key);
     var hasCurrent = raw !== null && typeof raw !== 'undefined' && raw !== '' && isFinite(Number(raw)) && Number(raw) >= 0;
     var current = hasCurrent ? Number(raw) : 0;
     var custom = goalTargetValue(goal, selected, bar && bar.key);
@@ -6954,6 +6977,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         reached: hasCurrent && current >= custom,
         capturedAt: goalBarCapturedAt(selected, bar && bar.key),
         delta: delta,
+        dailyDelta: dailyDelta,
         pct: hasCurrent ? Math.max(0, Math.min(100, (current / custom) * 100)) : 0
       };
     }
@@ -6977,7 +7001,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (hasCurrent && next) {
       pct = Math.max(0, Math.min(100, (current / next) * 100));
     }
-    return { tiers: tiers, current: current, hasCurrent: hasCurrent, next: next, prev: prev, reached: reached, pct: pct, capturedAt: goalBarCapturedAt(selected, bar && bar.key), delta: delta };
+    return { tiers: tiers, current: current, hasCurrent: hasCurrent, next: next, prev: prev, reached: reached, pct: pct, capturedAt: goalBarCapturedAt(selected, bar && bar.key), delta: delta, dailyDelta: dailyDelta };
   }
   function goalBarHtml(bar, state, unit) {
     if (!bar || !bar.key) return '';
@@ -6985,9 +7009,13 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var target = state.next ? goalFormat(state.next) + unit : '—';
     var exact = state.hasCurrent ? goalExact(state.current) : '-';
     var tip = label + ' ' + exact + unit + (state.capturedAt ? ' · ' + goalCaptured(state.capturedAt) : '');
-    var deltaHtml = state.delta > 0
-      ? '<span class="goal-delta" title="今日涨幅 +' + goalExact(state.delta) + unit + '">+' + goalExact(state.delta) + '</span>'
-      : '';
+    var deltaHtml = '';
+    if (state.delta && state.delta.value > 0) {
+      var span = goalSpanText(state.delta.spanMs);
+      var deltaTip = span + ' +' + goalExact(state.delta.value) + unit +
+        (state.dailyDelta > 0 ? ' · 今日 +' + goalExact(state.dailyDelta) + unit : '');
+      deltaHtml = '<span class="goal-delta" title="' + esc(deltaTip) + '">' + span + ' +' + goalExact(state.delta.value) + '</span>';
+    }
     return '<div class="goal-bar-row">' +
       '<div class="goal-bar-head"><span class="goal-bar-label">' + esc(label) + '</span>' +
       '<span class="goal-bar-num" title="' + esc(tip) + '"><b>' + exact + '</b>' +
