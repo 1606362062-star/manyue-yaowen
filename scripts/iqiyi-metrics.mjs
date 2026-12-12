@@ -291,6 +291,19 @@ function episodeLabel(title) {
 function episodeTitle(title) {
   return String(title || '').trim().replace(/^第\s*\d+\s*期\s*(?=抢鲜|抢先看)/, '');
 }
+/* 选集顺序跟爱奇艺一致：从早到晚，第1期(一) 在第1期(二) 前面，抢鲜排在期数之后。 */
+const EPISODE_PARTS = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
+function episodeRank(label) {
+  const text = String(label || '').trim();
+  const m = text.match(/^第\s*(\d+)\s*期(?:\(([一二三四五六七八九十]+|\d+)\))?/);
+  if (m) {
+    const period = Number(m[1]) || 0;
+    const part = m[2] ? (EPISODE_PARTS[m[2]] || Number(m[2]) || 50) : 50;
+    return period * 100 + part;
+  }
+  if (/^抢鲜|^抢先看/.test(text)) return 900000;
+  return 950000;
+}
 function buildCandidates(album, baseRows) {
   const actual = baseRows.filter((row) => row.contentType === 1);
   if (actual.length) {
@@ -300,14 +313,14 @@ function buildCandidates(album, baseRows) {
     const isEpisodeRow = (row) => /第\s*\d+\s*期|抢鲜|抢先看/.test(String(row.title || ''));
     const episodes = actual.filter(isEpisodeRow);
     const clips = actual.filter((row) => !isEpisodeRow(row));
-    const picks = episodes.slice(-MAX_ITEMS).reverse().map((row) => ({
+    const picks = episodes.slice(-MAX_ITEMS).map((row) => ({
       tvid: row.tvid,
       kind: 'episode',
       label: episodeLabel(row.title),
       title: episodeTitle(row.title),
       cover: row.cover || '',
       pageUrl: ALBUM_URL
-    }));
+    })).sort((a, b) => episodeRank(a.label) - episodeRank(b.label));
     clips.reverse().forEach((row) => {
       if (picks.some((p) => p.tvid === row.tvid)) return;
       picks.push({
