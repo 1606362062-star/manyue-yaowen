@@ -3366,6 +3366,138 @@
   body.theme-b .goal-browser-card.is-selected { border-color: rgba(245, 246, 248, .9); box-shadow: 0 6px 16px rgba(20, 22, 25, .3), 0 0 0 1px rgba(255, 255, 255, .18); }
   body.theme-b .goal-browser-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; font-weight: 500; line-height: 1.55; letter-spacing: .01em; }
   body.theme-b .goal-browser-empty { display: flex; flex: 0 0 100%; min-height: 66px; align-items: center; justify-content: center; border: 1px dashed rgba(34, 36, 39, .14); border-radius: 10px; background: rgba(255, 255, 255, .52); color: #9a9da2; font-size: 11px; line-height: 1.5; }
+body.theme-b .goal-tut .gt-tut-head { display: flex; align-items: center; gap: 7px; margin: 1px 1px 7px; }
+body.theme-b .goal-tut .gt-tut-head b { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; letter-spacing: .03em; }
+body.theme-b .goal-tut .gt-tut-head b::before { content: ""; width: 3px; height: 11px; border-radius: 2px; background: #8a6a52; }
+body.theme-b .goal-tut .gt-tut-head span.gt-count { margin-left: auto; color: #9a9da2; font-size: 8.5px; white-space: nowrap; }
+body.theme-b .goal-tut .gt-carousel { position: relative; }
+body.theme-b .goal-tut .gt-track { display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px 2px 4px; cursor: grab; }
+body.theme-b .goal-tut .gt-track::-webkit-scrollbar { display: none; }
+body.theme-b .goal-tut .gt-track.gt-dragging { cursor: grabbing; scroll-snap-type: none; }
+body.theme-b .goal-tut .gt-slide { position: relative; flex: 0 0 92%; aspect-ratio: 1/1; overflow: hidden; border-radius: 12px; scroll-snap-align: center; container-type: inline-size; background: #dfe2e6; box-shadow: 0 6px 16px rgba(20,22,26,.16); user-select: none; }
+body.theme-b .goal-tut .gt-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 6; width: 25px; height: 25px; border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: #3c3f43; font: inherit; font-size: 15px; line-height: 1; box-shadow: 0 2px 8px rgba(20,22,26,.18); }
+body.theme-b .goal-tut .gt-arrow.gt-prev { left: -6px; }
+body.theme-b .goal-tut .gt-arrow.gt-next { right: -6px; }
+body.theme-b .goal-tut .gt-dots { display: flex; justify-content: center; gap: 4px; margin: 6px 0 5px; }
+body.theme-b .goal-tut .gt-dots button { width: 5px; height: 5px; padding: 0; border: 0; border-radius: 999px; background: #c9ccd1; transition: width .2s, background .2s; }
+body.theme-b .goal-tut .gt-dots button.gt-on { width: 13px; background: #3c4045; }
+body.theme-b .goal-tut .gt-silver {
+    background:
+      radial-gradient(90% 55% at 50% 0%, #fff 0%, rgba(255,255,255,0) 60%),
+      radial-gradient(60% 40% at 88% 8%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%),
+      linear-gradient(145deg, #fbfcfd 0%, #eceef2 34%, #d8dbe0 66%, #f3f4f6 100%);
+  }
+body.theme-b .goal-tut .gt-silver::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background:
+      linear-gradient(116deg, transparent 0 26%, rgba(255,255,255,.85) 30%, transparent 36%),
+      linear-gradient(116deg, transparent 0 64%, rgba(255,255,255,.55) 68%, transparent 74%); }
+body.theme-b .goal-tut .gt-silver::after { content: ""; position: absolute; inset: 3.2%; z-index: 0; border: 1px solid rgba(255,255,255,.85); border-radius: 1.6cqw; box-shadow: inset 0 0 0 1px rgba(120,124,130,.16); pointer-events: none; }
+body.theme-b .goal-tut .gt-moon { position: absolute; z-index: 4; right: 4.5%; top: 2.2%; width: 10.5cqw; height: 10.5cqw; border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #fff 0%, #f3f4f6 34%, #cfd2d7 66%, #a7abb1 100%);
+    box-shadow: 0 0 3cqw rgba(120,124,130,.4); }
+body.theme-b .goal-tut .gt-moon::after { content: ""; position: absolute; left: 22%; top: 26%; width: 18%; height: 18%; border-radius: 50%; background: rgba(150,154,160,.35); box-shadow: 3.4cqw 1.6cqw 0 -.4cqw rgba(150,154,160,.3), 1.2cqw 4.6cqw 0 -.6cqw rgba(150,154,160,.26); }
+body.theme-b .goal-tut .gt-sp { position: absolute; z-index: 1; width: 3.2cqw; height: 3.2cqw; background: #fff; transform: rotate(45deg); box-shadow: 0 0 2cqw #fff; opacity: .95; }
+body.theme-b .goal-tut .gt-sp::after { content: ""; position: absolute; left: 50%; top: -60%; width: 22%; height: 220%; transform: translateX(-50%); background: #fff; }
+body.theme-b .goal-tut .gt-sp::before { content: ""; position: absolute; top: 50%; left: -60%; width: 220%; height: 22%; transform: translateY(-50%); background: #fff; }
+body.theme-b .goal-tut .gt-plate { position: absolute; z-index: 3; left: 5.5%; right: 5.5%; top: 4.6%; height: 12.4%; display: flex; align-items: center; justify-content: center; }
+body.theme-b .goal-tut .gt-plate::before { content: ""; position: absolute; inset: 0; border-radius: 1cqw;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f5f7 44%, #dfe2e6 100%);
+    clip-path: polygon(3% 0, 97% 0, 100% 50%, 97% 100%, 3% 100%, 0 50%);
+    box-shadow: 0 1.2cqw 2.6cqw rgba(90,94,100,.22), inset 0 0 0 1px rgba(255,255,255,.9); }
+body.theme-b .goal-tut .gt-plate b { position: relative; z-index: 1; font-size: 5.1cqw; font-weight: 900; letter-spacing: .015em; white-space: nowrap; }
+body.theme-b .goal-tut .gt-plate.gt-sm b { font-size: 4.35cqw; }
+body.theme-b .goal-tut .gt-s1 .gt-plate b { font-size: 4.9cqw; }
+body.theme-b .goal-tut .gt-s1 .gt-moon { top: 28.5%; right: 3.6%; width: 9.5cqw; height: 9.5cqw; }
+body.theme-b .goal-tut .gt-s2 .gt-moon { display: none; }
+body.theme-b .goal-tut .gt-tbl { position: absolute; z-index: 2; left: 6.5%; right: 6.5%; border-radius: 1.2cqw; overflow: hidden;
+    background: rgba(255,255,255,.62); box-shadow: 0 1cqw 3cqw rgba(90,94,100,.14), inset 0 0 0 1px rgba(255,255,255,.9); }
+body.theme-b .goal-tut .gt-tr { display: grid; grid-template-columns: 27% 1fr; align-items: center; border-top: 1px solid rgba(120,124,130,.2); }
+body.theme-b .goal-tut .gt-tr:first-child { border-top: 0; background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(238,240,243,.85)); font-weight: 800; }
+body.theme-b .goal-tut .gt-tr > span { padding: 1.05cqw 1.5cqw; font-size: 2.55cqw; line-height: 1.4; }
+body.theme-b .goal-tut .gt-tr > span + span { border-left: 1px solid rgba(120,124,130,.2); }
+body.theme-b .goal-tut .gt-tr .gt-k { color: #2b2d31; font-weight: 700; }
+body.theme-b .goal-tut .table-head { position: absolute; z-index: 2; left: 6.5%; right: 6.5%; display: flex; align-items: baseline; justify-content: space-between; font-size: 2.35cqw; color: #5d6064; }
+body.theme-b .goal-tut .gt-sfoot { position: absolute; z-index: 2; left: 6.5%; right: 6.5%; bottom: 4.3%; padding: 1.35cqw 1.6cqw; border-radius: 1cqw;
+    background: rgba(255,255,255,.78); box-shadow: inset 0 0 0 1px rgba(255,255,255,.9); color: #3f4247; font-size: 2.5cqw; line-height: 1.45; text-align: center; }
+body.theme-b .goal-tut .gt-s1 .gt-sub { position: absolute; z-index: 2; left: 6.5%; right: 6.5%; top: 18.6%; padding: 1.7cqw 2cqw; border-radius: 1cqw;
+    background: rgba(255,255,255,.74); box-shadow: inset 0 0 0 1px rgba(255,255,255,.95); font-size: 2.6cqw; line-height: 1.5; }
+body.theme-b .goal-tut .gt-s1 .gt-sub i { color: #c0392b; font-style: normal; font-weight: 700; }
+body.theme-b .goal-tut .gt-s1 .gt-tbl { top: 32.5%; bottom: 15.4%; }
+body.theme-b .goal-tut .gt-s1 .gt-tr > span { padding: .85cqw 1.4cqw; font-size: 2.45cqw; }
+body.theme-b .goal-tut .gt-s1 .gt-sfoot { bottom: 3.4%; font-size: 2.45cqw; }
+body.theme-b .goal-tut .gt-s2 .gt-head { position: absolute; z-index: 2; left: 7%; right: 7%; top: 4.2%; height: 19%; }
+body.theme-b .goal-tut .gt-s2 .gt-head h4 { position: absolute; left: 1%; top: 8%; margin: 0; font-size: 6.6cqw; font-weight: 900; letter-spacing: .01em; }
+body.theme-b .goal-tut .gt-s2 .gt-head p { position: absolute; left: 1.5%; top: 56%; margin: 0; color: #55585d; font-size: 3.3cqw; letter-spacing: .02em; }
+body.theme-b .goal-tut .gt-s2 .gt-logo { position: absolute; right: -1%; top: 4%; width: 30%; height: 62%; display: grid; place-items: center; transform: rotate(-6deg);
+    border-radius: 2cqw; background: linear-gradient(135deg,#efe6ff,#d9ecff 50%,#ffe3f1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 1cqw 2.4cqw rgba(120,100,160,.18); color: #5b4bd1; text-align: center; font-weight: 900; line-height: 1.05; font-size: 3.5cqw; }
+body.theme-b .goal-tut .gt-s2 .gt-logo em { display: block; font-size: 2.4cqw; font-style: normal; letter-spacing: .1em; color: #7a6ee0; }
+body.theme-b .goal-tut .gt-s2 .gt-logo u { display: block; margin-top: .4cqw; color: #e0432f; font-size: 5.4cqw; line-height: .9; text-decoration: none; }
+body.theme-b .goal-tut .gt-s2 .gt-tbl { top: 25.5%; bottom: 15.8%; }
+body.theme-b .goal-tut .gt-s2 .gt-tr { grid-template-columns: 1fr 22%; }
+body.theme-b .goal-tut .gt-s2 .gt-tr > span { padding: 1.35cqw 1.6cqw; font-size: 2.6cqw; }
+body.theme-b .goal-tut .gt-s2 .gt-tr > span + span { text-align: center; }
+body.theme-b .goal-tut .gt-s2 .gt-app { display: inline-block; width: 4.2cqw; height: 4.2cqw; margin-right: .9cqw; border-radius: .9cqw; vertical-align: -1.35cqw;
+    background: linear-gradient(135deg,#00c96b,#00a3ff); color: #fff; text-align: center; font-size: 1.5cqw; font-weight: 800; line-height: 4.2cqw; }
+body.theme-b .goal-tut .gt-s2 .gt-app.gt-dark { background: linear-gradient(135deg,#26c281,#0a8fdc); }
+body.theme-b .goal-tut .gt-s2 .gt-ok,
+body.theme-b .goal-tut .gt-s2 .gt-no { font-size: 4.6cqw; font-weight: 900; }
+body.theme-b .goal-tut .gt-s2 .gt-ok { color: #1e9e57; }
+body.theme-b .goal-tut .gt-s2 .gt-no { color: #e03b2f; }
+body.theme-b .goal-tut .gt-s2 .gt-small { display: block; margin-top: .2cqw; color: #8b8e93; font-size: 2.05cqw; }
+body.theme-b .goal-tut .gt-danmaku { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+body.theme-b .goal-tut .gt-danmaku span { position: absolute; color: rgba(255,255,255,.6); font-size: 2.4cqw; white-space: nowrap; text-shadow: 0 .2cqw .6cqw rgba(0,0,0,.5); }
+body.theme-b .goal-tut .gt-s3d { background: radial-gradient(68% 48% at 50% 42%, rgba(154,116,72,.52), transparent 72%), radial-gradient(45% 34% at 74% 17%, rgba(82,112,146,.5), transparent 72%), linear-gradient(180deg,#15171a,#24262a 58%,#0f1114); }
+body.theme-b .goal-tut .gt-s3d .gt-label { position: absolute; left: 5%; right: 5%; z-index: 2; color: #fff; font-weight: 800; text-align: center; line-height: 1.25; text-shadow: 0 .4cqw 1.2cqw rgba(0,0,0,.85); }
+body.theme-b .goal-tut .gt-s3d .gt-l1 { top: 11%; font-size: 5.2cqw; }
+body.theme-b .goal-tut .gt-s3d .gt-l2 { top: 27%; font-size: 5.7cqw; }
+body.theme-b .goal-tut .gt-s3d .gt-l3 { top: 56%; font-size: 5.3cqw; }
+body.theme-b .goal-tut .gt-s3d .gt-l4 { top: 78%; font-size: 5.4cqw; }
+body.theme-b .goal-tut .gt-s3d .gt-l4 em { color: #ffe08a; font-style: normal; }
+body.theme-b .goal-tut .gt-s3d .gt-dinput { position: absolute; left: 7%; right: 7%; top: 42%; z-index: 2; height: 10%; display: flex; align-items: center; gap: 2.2cqw; padding: 0 2.4cqw; border: 1px solid rgba(255,255,255,.24); border-radius: 1.4cqw; background: rgba(18,20,24,.76); }
+body.theme-b .goal-tut .gt-s3d .gt-dinput i { width: 3.1cqw; height: 3.1cqw; border-radius: 50%; background: rgba(255,255,255,.34); }
+body.theme-b .goal-tut .gt-s3d .gt-dinput span { flex: 1; color: rgba(255,255,255,.55); font-size: 2.8cqw; }
+body.theme-b .goal-tut .gt-s3d .gt-dinput b { padding: .4cqw 1.9cqw; border-radius: 999px; background: #f4d35e; color: #1d1f23; font-size: 2.5cqw; }
+body.theme-b .goal-tut .gt-s3d .gt-tap { position: absolute; left: 48%; top: 54%; z-index: 3; width: 7cqw; height: 7cqw; border: .5cqw solid #fff; border-radius: 50%; background: rgba(255,255,255,.2); box-shadow: 0 0 0 1.2cqw rgba(255,255,255,.12); }
+body.theme-b .goal-tut .gt-s4d { background: linear-gradient(180deg,#1a1c20,#2a2d33 72%,#17191d); }
+body.theme-b .goal-tut .gt-s4d .gt-panel { position: absolute; right: 4%; top: 4.5%; z-index: 2; width: 52%; padding: 2.3cqw; border-radius: 1.6cqw; background: rgba(255,255,255,.94); box-shadow: 0 2cqw 5cqw rgba(0,0,0,.32); }
+body.theme-b .goal-tut .gt-s4d .gt-prow { display: flex; align-items: center; justify-content: space-between; gap: 1.5cqw; margin: 2.2cqw 0; color: #3b3e43; font-size: 2.35cqw; }
+body.theme-b .goal-tut .gt-s4d .gt-prow b { font-weight: 500; white-space: nowrap; }
+body.theme-b .goal-tut .gt-s4d .gt-slider { flex: 1; height: .8cqw; border-radius: 999px; background: #d9dcdf; position: relative; }
+body.theme-b .goal-tut .gt-s4d .gt-slider::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 78%; border-radius: inherit; background: #1fa463; }
+body.theme-b .goal-tut .gt-s4d .gt-slider::after { content: ""; position: absolute; right: 0; top: 50%; width: 2.5cqw; height: 2.5cqw; border: 1px solid #c9ccd1; border-radius: 50%; background: #fff; transform: translateY(-50%); }
+body.theme-b .goal-tut .gt-s4d .gt-toggle { position: relative; width: 6cqw; height: 3.3cqw; border-radius: 999px; background: #38b86a; }
+body.theme-b .goal-tut .gt-s4d .gt-toggle::after { content: ""; position: absolute; right: .35cqw; top: .35cqw; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: #fff; }
+body.theme-b .goal-tut .gt-s4d .gt-tag { position: absolute; z-index: 2; color: #fff; font-weight: 800; line-height: 1.35; text-shadow: 0 .3cqw 1cqw rgba(0,0,0,.85); }
+body.theme-b .goal-tut .gt-s4d .gt-t1 { left: 5%; top: 13%; width: 38%; font-size: 4.1cqw; }
+body.theme-b .goal-tut .gt-s4d .gt-t2 { left: 5%; top: 40%; width: 38%; font-size: 4.2cqw; }
+body.theme-b .goal-tut .gt-s4d .gt-t3 { left: 5%; bottom: 8%; width: 38%; font-size: 4.1cqw; }
+body.theme-b .goal-tut .gt-s4d .gt-heart { color: #ff5b6e; }
+body.theme-b .goal-tut .gt-mega { position: absolute; z-index: 2; left: 4%; right: 4%; top: 21%; bottom: 16%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.4cqw; text-align: center; }
+body.theme-b .goal-tut .gt-mega .gt-row { display: flex; align-items: center; justify-content: center; gap: 1.8cqw; width: 100%; }
+body.theme-b .goal-tut .gt-big { font-size: 8.4cqw; font-weight: 900; line-height: 1.06; letter-spacing: .01em; color: #1c1e21; white-space: nowrap;
+    -webkit-text-stroke: .55cqw #fff; paint-order: stroke fill; text-shadow: .55cqw .75cqw 0 rgba(95,99,105,.34); }
+body.theme-b .goal-tut .gt-big.gt-pink { color: #efa3c2; }
+body.theme-b .goal-tut .gt-big.gt-md { font-size: 7.2cqw; }
+body.theme-b .goal-tut .gt-send { display: inline-flex; align-items: center; gap: 1.4cqw; padding: 1.5cqw 2.4cqw; border-radius: 1.4cqw;
+    background: linear-gradient(180deg,#dff0ff,#bfe0fa); box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 .8cqw 2cqw rgba(80,120,170,.22); color: #22262b; font-size: 4.1cqw; font-weight: 800; white-space: nowrap; }
+body.theme-b .goal-tut .gt-send i { font-style: normal; font-size: 4.2cqw; }
+body.theme-b .goal-tut .gt-s5 .gt-big.gt-md { font-size: 8cqw; }
+body.theme-b .goal-tut .gt-s5 .gt-big { font-size: 9.4cqw; }
+body.theme-b .goal-tut .gt-s5 .gt-bottom { position: absolute; z-index: 2; left: 7%; right: 7%; bottom: 6%; display: flex; align-items: center; justify-content: center; gap: 2cqw;
+    padding: 2.3cqw 2.4cqw; border-radius: 1.2cqw; background: rgba(255,255,255,.72); box-shadow: inset 0 0 0 1px rgba(255,255,255,.95); font-size: 4.4cqw; font-weight: 800; white-space: nowrap; }
+body.theme-b .goal-tut .gt-s6 .gt-mega { gap: 3.2cqw; }
+body.theme-b .goal-tut .gt-s6 .gt-big { font-size: 6.9cqw; white-space: normal; }
+body.theme-b .goal-tut .gt-s7 .gt-mega { gap: 3.2cqw; }
+body.theme-b .goal-tut .gt-s7 .gt-big { font-size: 8.1cqw; }
+body.theme-b .goal-tut .gt-s7 .gt-big.gt-pink { font-size: 10.6cqw; }
+body.theme-b .goal-tut .gt-s7 .gt-big.gt-dark { font-size: 10.2cqw; }
+
+body.theme-b .goal-tut { position: relative; padding-bottom: 2px; }
+body.theme-b .goal-tut-lb { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 18px; background: rgba(10, 12, 16, .88); }
+body.theme-b .goal-tut-lb[hidden] { display: none; }
+body.theme-b .goal-tut-lb-stage { width: min(92vw, 430px); }
+body.theme-b .goal-tut-lb-stage .gt-slide { width: 100%; flex: none; }
+body.theme-b .goal-tut-lb-close { position: absolute; right: 14px; top: 14px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+
   body.theme-b .goal-material { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 9px 2px 0; color: #8b8e93; font-size: 10px; line-height: 1.5; }
   body.theme-b .goal-material b { color: #5d6064; font-weight: 500; }
   body.theme-b .goal-material a { color: #4b4e52; text-decoration: none; border-bottom: 1px solid rgba(122, 125, 130, .35); }
@@ -5661,6 +5793,8 @@
   var goalsCache = null;
   var broadcastHeat = null;
   var goalSelection = {};
+  var goalTutIndex = 0;
+  var goalTutLbBound = false;
   var goalGroupSelection = {};
   var goalTab = 'ys2';
 
@@ -5945,6 +6079,11 @@
     if (latest) return { group: metricGroup(latest.item.ep), item: latest.item };
     return { group: 'main', item: null };
   }
+  function goalTutorialHtml(goal) {
+    if (!goal || goal.id !== 'ys2') return '';
+    var tpl = document.getElementById('goalTutTpl');
+    return tpl ? tpl.innerHTML : '';
+  }
   function goalBrowserHtml(goal, metric, eps, picked) {
     var groupKeys = metricBrowserGroups(metric);
     var labels = metricBrowserLabels(metric);
@@ -5979,6 +6118,7 @@
       ? String(metric.browserHints[active])
       : '';
     return '<div class="goal-browser" aria-label="节目内容分组">' +
+      goalTutorialHtml(goal) +
       '<div class="goal-browser-tabs' + (groupKeys.length > 5 ? ' is-many' : '') + '" role="tablist">' + tabs + '</div>' +
       '<div class="goal-browser-rail' + (items.length === 1 ? ' is-single' : '') + '" role="listbox" aria-label="' + esc(labels[active] || '内容') + '">' + cards + '</div>' +
       (groupHint ? '<p class="goal-hint">' + esc(groupHint) + '</p>' : '') +
@@ -7465,6 +7605,113 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCardBgs);
   else bootCardBgs();
 
+  function goalTutSlides(track) {
+    return Array.prototype.filter.call(track.children, function (el) {
+      return el && el.classList && el.classList.contains('gt-slide');
+    });
+  }
+  function goalTutClose() {
+    var lb = document.getElementById('goalTutLb');
+    var stage = document.getElementById('goalTutLbStage');
+    if (stage) stage.innerHTML = '';
+    if (lb) lb.hidden = true;
+  }
+  function goalTutOpen(slide) {
+    var lb = document.getElementById('goalTutLb');
+    var stage = document.getElementById('goalTutLbStage');
+    if (!lb || !stage || !slide) return;
+    stage.innerHTML = '';
+    stage.appendChild(slide.cloneNode(true));
+    lb.hidden = false;
+  }
+  function goalTutBindLightbox() {
+    if (goalTutLbBound) return;
+    var lb = document.getElementById('goalTutLb');
+    if (!lb) return;
+    goalTutLbBound = true;
+    var close = document.getElementById('goalTutLbClose');
+    if (close) close.addEventListener('click', goalTutClose);
+    lb.addEventListener('click', function (e) { if (e.target === lb) goalTutClose(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) goalTutClose(); });
+  }
+  function goalTutSync(root) {
+    var track = root.querySelector('[data-goal-tut-track]');
+    var dots = root.querySelector('[data-goal-tut-dots]');
+    if (!track) return;
+    var slides = goalTutSlides(track);
+    if (!slides.length) return;
+    var center = track.scrollLeft + track.clientWidth / 2;
+    var best = 0, dist = Infinity;
+    slides.forEach(function (s, i) {
+      var x = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
+      if (x < dist) { dist = x; best = i; }
+    });
+    goalTutIndex = best;
+    if (dots) {
+      Array.prototype.forEach.call(dots.children, function (el, i) {
+        el.classList.toggle('gt-on', i === best);
+      });
+    }
+  }
+  function initGoalTutorial() {
+    goalTutBindLightbox();
+    var root = document.querySelector('.goal-card[data-goal-card="ys2"] .goal-tut');
+    if (!root) return;
+    var track = root.querySelector('[data-goal-tut-track]');
+    var dots = root.querySelector('[data-goal-tut-dots]');
+    if (!track || !dots) return;
+    var slides = goalTutSlides(track);
+    if (!slides.length) return;
+    if (!dots.children.length) {
+      slides.forEach(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', '第' + (i + 1) + '张');
+        b.addEventListener('click', function () {
+          track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: 'smooth' });
+        });
+        dots.appendChild(b);
+      });
+    }
+    var target = slides[Math.max(0, Math.min(goalTutIndex, slides.length - 1))];
+    if (target) track.scrollLeft = Math.max(0, target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2);
+    goalTutSync(root);
+    function step() { return slides[0].getBoundingClientRect().width + 9; }
+    var prev = root.querySelector('[data-goal-tut-prev]');
+    var next = root.querySelector('[data-goal-tut-next]');
+    if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    var ticking = false;
+    track.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; goalTutSync(root); });
+    });
+    var sx = 0, sl = 0, dragging = false, downSlide = null;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      dragging = false; sx = e.clientX; sl = track.scrollLeft;
+      downSlide = e.target.closest('.gt-slide');
+      track.classList.add('gt-dragging');
+      try { track.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!track.classList.contains('gt-dragging')) return;
+      var dx = e.clientX - sx;
+      if (Math.abs(dx) > 4) dragging = true;
+      track.scrollLeft = sl - dx;
+    });
+    track.addEventListener('pointerup', function (e) {
+      track.classList.remove('gt-dragging');
+      try { track.releasePointerCapture(e.pointerId); } catch (err) {}
+    });
+    track.addEventListener('click', function (e) {
+      if (dragging) { dragging = false; downSlide = null; return; }
+      var s = e.target.closest('.gt-slide') || downSlide;
+      downSlide = null;
+      if (s) goalTutOpen(s);
+    });
+  }
   function renderGoals(data) {
     var list = document.getElementById('goalList');
     if (!list) return;
@@ -7635,6 +7882,7 @@
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
+    initGoalTutorial();
     flowerSyncDom();
   }
   function routineWeight(item) {
@@ -12879,5 +13127,121 @@
   setTimeout(check, 2000);
 })();
 </script>
+<template id="goalTutTpl">
+<div class="goal-tut">
+  <div class="gt-tut-head"><b>加热教程</b><span class="gt-count">7 张 · 左右滑动</span></div>
+  <div class="gt-carousel">
+    <button class="gt-arrow gt-prev" type="button" data-goal-tut-prev aria-label="上一张">‹</button>
+    <div class="gt-track" data-goal-tut-track>
+
+      <!-- 1 每星期六日必做清单 -->
+      <article class="gt-slide gt-s1 gt-silver">
+        <div class="gt-moon"></div><div class="gt-sp" style="left:5%;top:23%;"></div><div class="gt-sp" style="right:9%;bottom:18%;"></div>
+        <div class="gt-plate gt-sm"><b>每星期六日站内必做清单</b></div>
+        <div class="gt-sub">周六日每天都做，因为 24 小时数据权重最高，<br><i>一天不做热度就掉。</i></div>
+        <div class="gt-tbl">
+          <div class="gt-tr"><span>做什么</span><span>做多少</span></div>
+          <div class="gt-tr"><span class="gt-k">挂播正片</span><span>原速 · 不跳片头尾 · 音量&gt;30%，1 期看完</span></div>
+          <div class="gt-tr"><span class="gt-k">弹幕</span><span>每期都发至少 30 条</span></div>
+          <div class="gt-tr"><span class="gt-k">评论</span><span>至少 30 条</span></div>
+          <div class="gt-tr"><span class="gt-k">点赞</span><span>所有视频点赞</span></div>
+          <div class="gt-tr"><span class="gt-k">分享</span><span>每期 5 次（换平台、换新链接）</span></div>
+          <div class="gt-tr"><span class="gt-k">收藏</span><span>1 次</span></div>
+          <div class="gt-tr"><span class="gt-k">搜索</span><span>站内搜“刘耀文宇宙闪烁请注意第二季”</span></div>
+        </div>
+        <div class="gt-sfoot">别做：倍速、静音、跳片头尾、复制粘贴刷屏——都不算数。</div>
+      </article>
+
+      <!-- 2 下载正确的爱奇艺 -->
+      <article class="gt-slide gt-s2 gt-silver">
+        <div class="gt-moon"></div><div class="gt-sp" style="left:6%;top:38%;"></div>
+        <div class="gt-head">
+          <h4>宇闪2攻略</h4>
+          <p>下载正确的爱奇艺</p>
+          <div class="gt-logo">宇宙闪烁<br><em>请注意</em><u>2</u></div>
+        </div>
+        <div class="gt-tbl">
+          <div class="gt-tr"><span>应用名称</span><span>正误</span></div>
+          <div class="gt-tr"><span><i class="gt-app">iQ</i>爱奇艺（手机App）</span><span class="gt-ok">✓</span></div>
+          <div class="gt-tr"><span><i class="gt-app gt-dark">iQ</i>爱奇艺PC客户端<span class="gt-small">畅享4K视频 杜比音效</span></span><span class="gt-ok">✓</span></div>
+          <div class="gt-tr"><span>爱奇艺PAD</span><span class="gt-no">✕</span></div>
+          <div class="gt-tr"><span>爱奇艺HD</span><span class="gt-no">✕</span></div>
+          <div class="gt-tr"><span>爱奇艺极速版</span><span class="gt-no">✕</span></div>
+        </div>
+        <div class="gt-sfoot">认准正版主版应用，避免下错版本。</div>
+      </article>
+
+      <!-- 3 弹幕互动教程 -->
+      <article class="gt-slide gt-s3d">
+        <div class="gt-danmaku">
+          <span style="left:4%;top:1.5%;">谁让两个人占一个坑的</span><span style="right:5%;top:2%;">什么雷霆姿势</span><span style="left:8%;top:4%;">防破防了哈哈哈哈</span><span style="right:6%;top:5.5%;">节目效果这不就有了嘛</span><span style="left:18%;top:7%;">没事儿不用管</span><span style="right:4%;top:8%;">文文发问：我们还去吗？</span>
+        </div>
+        <div class="gt-label gt-l1">点击弹幕 进入弹幕界面</div>
+        <div class="gt-label gt-l2">点击发起投票弹幕</div>
+        <div class="gt-dinput"><i></i><span>发个弹幕吧…</span><b>投票</b></div>
+        <div class="gt-tap"></div>
+        <div class="gt-label gt-l3">结合内容发起投票弹幕</div>
+        <div class="gt-label gt-l4">看到投票弹幕进行<em>投票互动</em></div>
+      </article>
+
+      <!-- 4 弹幕设置 + 点赞回复 -->
+      <article class="gt-slide gt-s4d">
+        <div class="gt-danmaku"><span style="left:4%;top:1.2%;">文呐文呐</span><span style="right:7%;top:2.6%;">看完正片来看先导</span><span style="left:9%;top:4.2%;">来二刷了特别好</span><span style="left:5%;top:6%;">鹤帝驾到</span><span style="left:22%;top:30%;">张依欣你真狠呀</span><span style="right:8%;top:48%;">好多金主啊</span><span style="left:7%;top:62%;">重复刷的第三次</span><span style="right:11%;top:76%;">真的太好笑了</span></div>
+        <div class="gt-panel">
+          <div class="gt-prow"><b>不透明度</b><span class="gt-slider"></span></div>
+          <div class="gt-prow"><b>弹幕速度</b><span class="gt-slider"></span></div>
+          <div class="gt-prow"><b>字号大小</b><span class="gt-slider"></span></div>
+          <div class="gt-prow"><b>显示区域</b><span class="gt-slider"></span></div>
+          <div class="gt-prow"><b>自动避让人像</b><span class="gt-toggle"></span></div>
+        </div>
+        <div class="gt-tag gt-t1">弹幕速度调到最慢<br>显示区域100%</div>
+        <div class="gt-tag gt-t2">点击弹幕 点赞<span class="gt-heart">♥</span></div>
+        <div class="gt-tag gt-t3">选择喜欢理由<br>回复互动</div>
+      </article>
+
+      <!-- 5 弹幕看到 一键发送 -->
+      <article class="gt-slide gt-s5 gt-silver">
+        <div class="gt-moon"></div><div class="gt-sp" style="left:6%;top:30%;"></div><div class="gt-sp" style="right:12%;bottom:14%;"></div>
+        <div class="gt-plate"><b>宇闪2大结果攻略</b></div>
+        <div class="gt-mega">
+          <div class="gt-row"><span class="gt-big gt-md">弹幕看到</span><span class="gt-send"><i>↩</i>一键发送</span></div>
+          <div class="gt-big">直接暂停狂点</div>
+          <div class="gt-big gt-md">提示频繁就继续播放</div>
+        </div>
+        <div class="gt-bottom">每轮都是 50 条左右</div>
+      </article>
+
+      <!-- 6 片头尾 / 片中 -->
+      <article class="gt-slide gt-s6 gt-silver">
+        <div class="gt-moon"></div><div class="gt-sp" style="left:5%;top:40%;"></div>
+        <div class="gt-plate"><b>宇闪2大结果攻略</b></div>
+        <div class="gt-mega">
+          <div class="gt-big gt-md">片头尾用宇闪语录刷弹幕</div>
+          <div class="gt-big gt-md">片中结合内容发真实弹幕</div>
+          <div class="gt-big gt-pink">不要在片中刷语录</div>
+        </div>
+      </article>
+
+      <!-- 7 显示频繁 切号 -->
+      <article class="gt-slide gt-s7 gt-silver">
+        <div class="gt-moon"></div><div class="gt-sp" style="left:6%;top:33%;"></div><div class="gt-sp" style="right:10%;bottom:16%;"></div>
+        <div class="gt-plate"><b>宇闪2大结果攻略</b></div>
+        <div class="gt-mega">
+          <div class="gt-big">显示频繁，马上切号</div>
+          <div class="gt-big gt-pink">没有原因</div>
+          <div class="gt-big gt-dark">人手至少3个号</div>
+        </div>
+      </article>
+
+    </div>
+    <button class="gt-arrow gt-next" type="button" data-goal-tut-next aria-label="下一张">›</button>
+  </div>
+  <div class="gt-dots" data-goal-tut-dots></div>
+</div>
+</template>
+<div class="goal-tut-lb" id="goalTutLb" hidden>
+  <button type="button" class="goal-tut-lb-close" id="goalTutLbClose" aria-label="关闭">×</button>
+  <div class="goal-tut goal-tut-lb-stage" id="goalTutLbStage"></div>
+</div>
 </body>
 </html>
