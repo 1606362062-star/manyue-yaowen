@@ -38,9 +38,12 @@ jobs:
               -d '{"ref":"main"}')
             printf '%s dispatch %s -> %s\n' "$(date -u +%H:%M:%S)" "$1" "$code"
           }
-          for i in $(seq 1 68); do
+          for i in $(seq 1 66); do
             dispatch sync-collect.yml
-            sleep 300
+            # 对齐到整 5 分（:00 / :05 / :10 …）再派发，让整十分钟的采样尽量落在同一分钟。
+            now=$(date +%s)
+            next=$(( (now / 300 + 1) * 300 + 10 ))
+            sleep $(( next - now ))
           done
 
       - name: Hand off to the next keeper

@@ -3,8 +3,8 @@
  * 爱奇艺公开数据整理：弹幕量、评论量与站内热度。
  *
  * 只读取公开页面与公开接口，不登录、不带账号信息。
- * 频率约束（统一对齐 10 分钟整格）：
- *   - 评论 / 弹幕 / 热度：每个 :00 / :10 / :20 … 的格子最多采集一次，时间戳记为格子时间；
+ * 频率约束：
+ *   - 评论 / 弹幕 / 热度：约每 10 分钟采集一次（脚本 9 分钟窗口节流），时间戳即实际采集时间；
  *   - 评论访问受限后至少 6 小时内不重试；
  *   - 历史压缩后保留约 3 年；
  *   - 所有请求串行，间隔 2.5–4 秒；403 / 风控一律视为“没有拿到数据”，
@@ -25,9 +25,9 @@ const OUT = path.resolve(process.cwd(), 'iqiyi-metrics.json');
 const SEARCH_KEY = '宇宙闪烁请注意第2季';
 const ALBUM_ID = '6206056351576301';
 const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
-/* 所有时间点都对齐到 10 分钟整格（:00 / :10 / :20 …），
-   抓取时间落在哪一格就记哪一格，曲线和「数据截至」都只出现整十分。 */
-const SLOT_MS = 10 * 60 * 1000;
+/* 时间戳记实际采集时间；脚本按 9 分钟窗口节流，
+   配合调度对齐，约每 10 分钟采一次（常见 :00:2x / :10:2x）。 */
+const SAMPLE_GAP_MS = 9 * 60 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const HEAT_FULL_MS = 7 * 24 * 60 * 60 * 1000;
 const HEAT_FINE_MS = 90 * 24 * 60 * 60 * 1000;
@@ -48,7 +48,6 @@ const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
 const nowIso = () => new Date().toISOString();
-const slotIso = (t = Date.now()) => new Date(Math.floor(t / SLOT_MS) * SLOT_MS).toISOString();
 
 function log(...parts) {
   if (VERBOSE) console.log(...parts);
@@ -83,6 +82,10 @@ function maxIso(a, b) {
   if (!a) return b || null;
   if (!b) return a;
   return Date.parse(a) >= Date.parse(b) ? a : b;
+}
+function recent(iso, ttl) {
+  const t = Date.parse(iso || '');
+  return Number.isFinite(t) && Date.now() - t < ttl;
 }
 
 async function get(url, { timeout = 20000, headers = {} } = {}) {
@@ -622,16 +625,15 @@ async function collectCandidate(candidate, prevItem) {
   };
   const notes = [];
 
-  const slot = slotIso();
-  const danmakuDone = item.danmakuCapturedAt && Date.parse(item.danmakuCapturedAt) >= Date.parse(slot);
-  if (danmakuDone) {
-    log(key, '弹幕量 ' + slot + ' 这一格已经采过，跳过');
+  const danmakuFresh = item.danmaku !== null && recent(item.danmakuCapturedAt, SAMPLE_GAP_MS);
+  if (danmakuFresh) {
+    log(key, '弹幕量在 9 分钟窗口内，跳过');
   } else {
     try {
       const result = await fetchDanmaku(key, candidate.durationSec);
       if (result !== null) {
         item.danmaku = result.total;
-        item.danmakuCapturedAt = slot;
+        item.danmakuCapturedAt = nowIso();
         item.danmakuPages = result.pages;
         if (result.truncated) notes.push('弹幕分片较多，已统计前 ' + result.pages + ' 个分片');
       }
@@ -642,21 +644,21 @@ async function collectCandidate(candidate, prevItem) {
   }
 
   const commentBlocked = item.commentBlockedUntil && Date.parse(item.commentBlockedUntil) > Date.now();
-  const commentDone = item.commentCapturedAt && Date.parse(item.commentCapturedAt) >= Date.parse(slot);
-  const commentCheckedThisSlot = item.commentCheckedAt && Date.parse(item.commentCheckedAt) >= Date.parse(slot);
-  if (commentBlocked || commentDone || commentCheckedThisSlot) {
-    log(key, '评论量在退避窗口内或这一格已采过，跳过');
+  const commentFresh = item.comments !== null && recent(item.commentCapturedAt, SAMPLE_GAP_MS);
+  const commentChecked = recent(item.commentCheckedAt, SAMPLE_GAP_MS);
+  if (commentBlocked || commentFresh || commentChecked) {
+    log(key, '评论量在退避/节流窗口内，跳过');
   } else {
     try {
       const total = await fetchComments(key);
       if (total !== null) {
         item.comments = total;
-        item.commentCapturedAt = slot;
+        item.commentCapturedAt = nowIso();
         item.commentBlockedUntil = null;
       }
-      item.commentCheckedAt = slot;
+      item.commentCheckedAt = nowIso();
     } catch (e) {
-      item.commentCheckedAt = slot;
+      item.commentCheckedAt = nowIso();
       if (e.status === 403) {
         item.commentBlockedUntil = new Date(Date.now() + COMMENT_BLOCK_TTL).toISOString();
       }
@@ -768,15 +770,14 @@ async function main() {
   const prevHeat = trimHeat(Array.isArray(prevYs2 && prevYs2.heatHistory) ? prevYs2.heatHistory : []);
   let heatHistory = prevHeat;
   const lastHeat = heatHistory.length ? heatHistory[heatHistory.length - 1] : null;
-  const heatSlot = slotIso();
-  if (lastHeat && Date.parse(lastHeat.t) >= Date.parse(heatSlot)) {
+  if (lastHeat && Date.now() - Date.parse(lastHeat.t) < SAMPLE_GAP_MS) {
     ys2.heat = Number(lastHeat.v);
     ys2.heatCapturedAt = lastHeat.t;
-    log('热度 ' + heatSlot + ' 这一格已经采过，跳过');
+    log('热度在 9 分钟窗口内，跳过');
   } else {
     try {
       const value = await fetchHeat();
-      heatHistory = trimHeat(heatHistory.concat([{ t: heatSlot, v: value }]));
+      heatHistory = trimHeat(heatHistory.concat([{ t: nowIso(), v: value }]));
       ys2.heat = value;
       ys2.heatCapturedAt = heatHistory[heatHistory.length - 1].t;
     } catch (e) {
