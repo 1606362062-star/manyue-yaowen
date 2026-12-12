@@ -274,14 +274,26 @@ function clipGroup(title) {
   if (/^宣传片/.test(text)) return 'promo';
   return 'material';
 }
+/* 选集名对齐爱奇艺：第1期(一) / 第1期(二) / 抢鲜 / 发布会，不再把物料标成「正片 N」。 */
+function episodeLabel(title) {
+  const text = String(title || '').trim();
+  let m = text.match(/^(第\s*\d+\s*期)\s*[（(]\s*([一二三四五六七八九十]+|\d+)\s*[）)]/);
+  if (m) return m[1].replace(/\s+/g, '') + '(' + m[2] + ')';
+  if (/^第\s*\d+\s*期\s*(抢鲜|抢先看)/.test(text)) return '抢鲜';
+  m = text.match(/^(第\s*\d+\s*期)/);
+  if (m) return m[1].replace(/\s+/g, '');
+  if (/^(抢鲜|抢先看)/.test(text)) return '抢鲜';
+  return clipLabel(text);
+}
+function episodeTitle(title) {
+  return String(title || '').trim().replace(/^第\s*\d+\s*期\s*(?=抢鲜|抢先看)/, '');
+}
 function buildCandidates(album, baseRows) {
   const actual = baseRows.filter((row) => row.contentType === 1);
   if (actual.length) {
     actual.sort((a, b) => (a.order || 0) - (b.order || 0));
     return actual.slice(-MAX_ITEMS).reverse().map((row, index) => {
-      const match = String(row.title || '').match(/第\s*(\d+)\s*期/);
-      const label = match ? '第' + match[1] + '期' : '正片 ' + (index + 1);
-      return { tvid: row.tvid, kind: 'episode', label, title: row.title, cover: row.cover || '', pageUrl: ALBUM_URL };
+      return { tvid: row.tvid, kind: 'episode', label: episodeLabel(row.title), title: episodeTitle(row.title), cover: row.cover || '', pageUrl: ALBUM_URL };
     });
   }
 
@@ -399,14 +411,16 @@ async function fetchDanmaku(tvId, durationSec) {
     const pageSum = sumField ? parseInt(sumField.bytes.toString('utf8'), 10) : null;
     const pageValid = validField ? parseInt(validField.bytes.toString('utf8'), 10) : null;
     const pageItems = fields.filter((f) => f.number === 6).length;
-    if (Number.isFinite(pageSum)) sum += pageSum;
-    if (Number.isFinite(pageValid)) valid += pageValid;
+    /* 每个分页返回的 sum / valid 都是该视频的累计总数（各页相同），
+       只能取最大值；累加会按页数把总数放大几十倍。 */
+    if (Number.isFinite(pageSum)) sum = Math.max(sum, pageSum);
+    if (Number.isFinite(pageValid)) valid = Math.max(valid, pageValid);
     items += pageItems;
     pages += 1;
     if (page === maxPages) truncated = true;
   }
   if (!pages) return null;
-  const total = Math.max(sum, valid);
+  const total = valid > 0 ? valid : sum;
   return { total, sum, valid, items, pages, truncated };
 }
 
