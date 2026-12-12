@@ -1,8 +1,8 @@
 name: Sync collect
 
 # 统一采集入口：由 cron-keeper 每 5 分钟派发一次。
-# 脚本会按各来源的到期时间决定跑什么，单个来源失败不会影响其他来源；
-# 所有变动最后由本工作流一次性提交，保证同一轮数据的时间戳对齐。
+# 先跑爱奇艺（热度/弹幕/评论）并单独提交，让这批数据尽早部署；
+# 再跑其余来源并二次提交。单个来源失败不会影响其他来源。
 # 原有的各工作流 schedule 保留作兜底，手动 dispatch 也可以单独跑某个来源。
 
 on:
@@ -33,19 +33,57 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Collect due sources
-        id: collect
+      - name: Collect iqiyi
+        id: collect_iqiyi
         continue-on-error: true
         env:
           FORCE: ${{ inputs.force }}
         run: |
           if [ "$FORCE" = "true" ]; then
-            node scripts/collect-sync.mjs --force
+            node scripts/collect-sync.mjs --force --only-iqiyi
           else
-            node scripts/collect-sync.mjs
+            node scripts/collect-sync.mjs --only-iqiyi
           fi
 
-      - name: Commit changed data
+      - name: Commit iqiyi data
+        if: always()
+        run: |
+          files="iqiyi-metrics.json ys2-broadcast-heat.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- $files
+          if git diff --cached --quiet; then
+            echo "No content change; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Sync iqiyi snapshots [skip ci]"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git merge -X ours --no-edit origin/main; then
+              git merge --abort 2>/dev/null || true
+              sleep 5
+              continue
+            fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+
+      - name: Collect remaining sources
+        id: collect_rest
+        continue-on-error: true
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            node scripts/collect-sync.mjs --force --skip-iqiyi
+          else
+            node scripts/collect-sync.mjs --skip-iqiyi
+          fi
+
+      - name: Commit remaining data
         if: always()
         run: |
           files="weibo.json douyin-profile.json hotsearch.json rising-hot.json weibo-ent.json douyin-hot.json iqiyi-metrics.json mango-metrics.json iqiyi-rank.json maoyan-heat.json maoyan-variety.json selected-hotsearch.json third-party.json antiblack.json topic-plays.json ys2-broadcast-heat.json music-platforms.json daily-record.json daily-record-ys2.csv daily-record-ssbx.csv task-progress.json"
@@ -72,5 +110,5 @@ jobs:
           exit 1
 
       - name: Mark collection failures
-        if: steps.collect.outcome == 'failure'
+        if: steps.collect_iqiyi.outcome == 'failure' || steps.collect_rest.outcome == 'failure'
         run: exit 1

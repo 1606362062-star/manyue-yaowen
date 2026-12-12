@@ -16,6 +16,8 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 
 const FORCE = process.argv.includes('--force');
+const ONLY_IQIYI = process.argv.includes('--only-iqiyi');
+const SKIP_IQIYI = process.argv.includes('--skip-iqiyi');
 const now = new Date();
 const min = now.getUTCMinutes();
 const hour = now.getUTCHours();
@@ -69,12 +71,24 @@ const mangoDue = FORCE || ageMin('mango-metrics.json', ['updatedAt']) > 4;
 console.log('[start] ' + now.toISOString() + ' suite=' + suiteDue + ' mango=' + mangoDue + ' profile=' + profileDue + ' topic=' + topicDue + ' music=' + musicDue + ' daily=' + dailyDue + ' maoyanVariety=' + maoyanVarietyDue + ' taskProgress=' + taskProgressDue);
 
 // 每次都跑：热度（脚本内部 7 分钟窗口节流）、正片热度（脚本自身识别播出窗口）。
-run('heat', 'scripts/iqiyi-heat.mjs', [], 120);
-run('broadcast', 'scripts/broadcast-heat.mjs', [], 120);
+if (!SKIP_IQIYI) {
+  run('heat', 'scripts/iqiyi-heat.mjs', [], 120);
+  run('broadcast', 'scripts/broadcast-heat.mjs', [], 120);
 
-// 爱奇艺弹幕/评论：紧随热度先跑，保证同一轮的弹幕/评论和热度落在同一分钟。
-// 脚本内部按 7 分钟窗口节流（单次只取 1 个分片 + 1 个批量评论）。
-run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
+  // 爱奇艺弹幕/评论：紧随热度先跑，保证同一轮的弹幕/评论和热度落在同一分钟。
+  // 脚本内部按 7 分钟窗口节流（单次只取 1 个分片 + 1 个批量评论）。
+  run('iqiyi-metrics', 'scripts/iqiyi-metrics.mjs', [], 600);
+
+  // 前置任务跑完就退出，让工作流先把这批数据提交、部署出去，不等后面的重来源。
+  if (ONLY_IQIYI) {
+    if (failures.length) {
+      console.log('[done] iqiyi failures: ' + failures.join(', '));
+      process.exit(1);
+    }
+    console.log('[done] iqiyi only');
+    process.exit(0);
+  }
+}
 
 // 热搜/实时上升独立于微博套件，10 分钟内没有更新就刷新，保证榜单时效。
 if (hotDue) {

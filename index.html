@@ -8002,7 +8002,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       if (goalsCache) renderGoals(goalsCache);
     });
   }
-  setInterval(function () { if (!document.hidden) refreshGoalDataSilently(); }, 2 * 60 * 1000);
+  setInterval(function () { if (!document.hidden) refreshGoalDataSilently(); }, 60 * 1000);
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) refreshGoalDataSilently();
   });
