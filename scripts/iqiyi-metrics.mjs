@@ -644,6 +644,10 @@ async function collectCandidate(candidate, prevItem) {
     commentCapturedAt: prev ? prev.commentCapturedAt || null : null,
     commentCheckedAt: prev ? prev.commentCheckedAt || null : null,
     commentBlockedUntil: prev ? prev.commentBlockedUntil || null : null,
+    prevDanmaku: prev ? asNumber(prev.prevDanmaku) : null,
+    prevDanmakuCapturedAt: prev ? prev.prevDanmakuCapturedAt || null : null,
+    prevComments: prev ? asNumber(prev.prevComments) : null,
+    prevCommentsCapturedAt: prev ? prev.prevCommentsCapturedAt || null : null,
     firstSeenAt: prev ? (prev.firstSeenAt || prev.capturedAt || prev.commentCapturedAt || null) : nowIso(),
     note: ''
   };
@@ -656,6 +660,8 @@ async function collectCandidate(candidate, prevItem) {
     try {
       const result = await fetchDanmaku(key, candidate.durationSec);
       if (result !== null) {
+        item.prevDanmaku = asNumber(item.danmaku);
+        item.prevDanmakuCapturedAt = item.danmakuCapturedAt;
         item.danmaku = result.total;
         item.danmakuCapturedAt = nowIso();
         item.danmakuPages = result.pages;
@@ -675,6 +681,8 @@ async function collectCandidate(candidate, prevItem) {
     try {
       const total = await fetchComments(key);
       if (total !== null) {
+        item.prevComments = asNumber(item.comments);
+        item.prevCommentsCapturedAt = item.commentCapturedAt;
         item.comments = total;
         item.commentCapturedAt = nowIso();
         item.commentBlockedUntil = null;
