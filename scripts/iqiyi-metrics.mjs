@@ -440,11 +440,15 @@ async function fetchDanmaku(tvId, durationSec) {
     if (Number.isFinite(pageValid)) valid = Math.max(valid, pageValid);
     items += pageItems;
     pages += 1;
+    /* 第一页就带了整条视频的累计总数，后面几十页的数字完全一样，
+       没必要再翻；分片数量按时长估算，只用于决定多久刷新一次。 */
+    if (Number.isFinite(pageSum) || Number.isFinite(pageValid)) break;
     if (page === maxPages) truncated = true;
   }
   if (!pages) return null;
   const total = valid > 0 ? valid : sum;
-  return { total, sum, valid, items, pages, truncated };
+  const estimatedPages = knownDuration ? Math.max(1, Math.ceil(wanted) + 1) : pages;
+  return { total, sum, valid, items, pages: estimatedPages, truncated };
 }
 
 /* ---------- 评论：分享页 entityInfo.comment_count（与 App 显示一致） ---------- */
@@ -485,7 +489,35 @@ async function fetchBulkComments(tvId) {
   if (n === null) throw new Error('bulk comments empty');
   return n;
 }
+const bulkCommentCache = new Map();
+/* 一次请求拿回全部期数的评论数，四期只花一个请求。 */
+async function primeBulkComments(tvIds) {
+  const ids = Array.from(new Set((tvIds || []).map((id) => String(id || '')).filter(Boolean)));
+  if (!ids.length) return;
+  try {
+    const url = 'https://sns-comment.iqiyi.com/v3/comment/get_bulk_count_data.action?content_ids=' +
+      encodeURIComponent(ids.join(',')) + '&business_type=17&agent_version=10.2&agent_type=30';
+    const res = await get(url, {
+      headers: {
+        origin: 'https://www.iqiyi.com',
+        referer: 'https://www.iqiyi.com/',
+        accept: 'application/json, text/plain, */*'
+      }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    for (const row of (Array.isArray(data && data.data) ? data.data : [])) {
+      const n = asNumber(row && (row.commentReplyCount != null ? row.commentReplyCount : row.commentCount));
+      if (n !== null) bulkCommentCache.set(String(row.contentId || ''), n);
+    }
+    log('批量评论已取 ' + bulkCommentCache.size + ' 条');
+  } catch (e) {
+    log('批量评论失败，逐条重试：' + e.message);
+  }
+}
 async function fetchComments(tvId) {
+  const cached = bulkCommentCache.get(String(tvId || ''));
+  if (cached !== undefined) return cached;
   try {
     return await fetchBulkComments(tvId);
   } catch (e) {
@@ -739,6 +771,7 @@ async function main() {
       ys2.status = 'empty';
       ys2.note = '暂无刘耀文相关公开物料；数值保持「-」。';
     }
+    await primeBulkComments(candidates.map((c) => c.tvid));
     for (const candidate of candidates) {
       const item = await collectCandidate(candidate, prevYs2);
       ys2.episodes.push(item);
