@@ -28,12 +28,12 @@ const ALBUM_ID = '6206056351576301';
 const ALBUM_URL = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
 /* 单次采集只要 1 个弹幕分片 + 1 个批量评论请求，成本很低，
    所以统一按 5 分钟一轮刷新；用 4.5 分钟留出调度抖动，保证每轮都能跑到。 */
-const DANMAKU_TTL = 5 * 60 * 1000;
-const DANMAKU_TTL_FRESH = 5 * 60 * 1000;
-const DANMAKU_TTL_LONG_FRESH = 5 * 60 * 1000;
+const DANMAKU_TTL = 270 * 1000;
+const DANMAKU_TTL_FRESH = 270 * 1000;
+const DANMAKU_TTL_LONG_FRESH = 270 * 1000;
 const DANMAKU_TTL_JITTER = 60 * 1000;
-const COMMENT_TTL = 5 * 60 * 1000;
-const COMMENT_TTL_FRESH = 5 * 60 * 1000;
+const COMMENT_TTL = 270 * 1000;
+const COMMENT_TTL_FRESH = 270 * 1000;
 const COMMENT_BLOCK_TTL = 6 * 60 * 60 * 1000;
 const HEAT_TTL = 25 * 60 * 1000;
 const FRESH_WINDOW = 36 * 60 * 60 * 1000;
