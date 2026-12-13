@@ -3359,6 +3359,8 @@
   body.theme-b .goal-browser-item.has-jump .goal-browser-card { padding-right: 32px; }
   body.theme-b .goal-browser-kicker { position: relative; z-index: 1; }
   body.theme-b .goal-browser-title { position: relative; z-index: 1; }
+  body.theme-b .goal-browser-time { position: relative; z-index: 1; display: block; margin-top: 4px; color: rgba(244, 245, 247, .56); font-size: 9.5px; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.theme-b .goal-browser-item.has-jump .goal-browser-time { margin-right: -20px; }
   body.theme-b .goal-browser-jump { position: absolute; top: 7px; right: 7px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #eef0f3; font-size: 10px; line-height: 1; text-decoration: none; }
   body.theme-b .goal-browser-jump:hover,
   body.theme-b .goal-browser-jump:focus-visible { background: #f2f3f5; color: #26282c; }
@@ -4221,6 +4223,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   body.theme-b .goal-card.has-local-bg .goal-browser-tab.is-active { background: rgba(255, 255, 255, .24); color: #fff; box-shadow: none; }
   body.theme-b .goal-card.has-local-bg .goal-browser-kicker { color: rgba(206, 215, 232, .68); }
   body.theme-b .goal-card.has-local-bg .goal-browser-title { color: #f5f8fd; }
+  body.theme-b .goal-card.has-local-bg .goal-browser-time { color: rgba(206, 215, 232, .68); }
   body.theme-b .goal-card.has-local-bg .goal-browser-card { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .18); }
   body.theme-b .goal-card.has-local-bg .goal-update { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .16); color: #e9eef8; }
   body.theme-b .goal-card.has-local-bg .goal-update-text { color: #eef2f9; }
@@ -5757,6 +5760,17 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var one = goalCapturedStamp(selected.danmakuCapturedAt) || goalCapturedStamp(selected.commentCapturedAt) || goalCapturedStamp(selected.capturedAt);
     return one ? '采集于 ' + one : '';
   }
+  function goalCapturedTime(selected) {
+    if (!selected) return 0;
+    var d = Date.parse(selected.danmakuCapturedAt || '');
+    var c = Date.parse(selected.commentCapturedAt || '');
+    /* 两个指标各自节流，取较旧的一个作为“数据截至”，避免时间往前走了、数字却没动。 */
+    if (isFinite(d) && isFinite(c) && d !== c) return Math.min(d, c);
+    if (isFinite(d)) return d;
+    if (isFinite(c)) return c;
+    var t = Date.parse(selected.capturedAt || '');
+    return isFinite(t) ? t : 0;
+  }
   function taskProgressEntry(taskId) {
     var id = String(taskId || '').replace(/^db:/, '');
     var tasks = taskProgressCache && taskProgressCache.tasks;
@@ -6035,10 +6049,29 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         ' role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' + esc(labels[key] || METRIC_GROUP_LABELS[key]) + '</button>';
     }).join('');
     var items = groups[active] || [];
+    var withTime = goal && goal.metric === 'ys2';
+    if (withTime && active === 'main') {
+      /* 正片期数按更新时间倒序；时间相同按列表靠后的期数在前；抢鲜等非期数内容排在期数之后。 */
+      var numbered = [];
+      var rest = [];
+      items.forEach(function (item) {
+        var text = String(item.ep.label || item.ep.title || '');
+        (/^第\s*\d+\s*期/.test(text) ? numbered : rest).push(item);
+      });
+      numbered.sort(function (a, b) {
+        var ta = goalCapturedTime(a.ep);
+        var tb = goalCapturedTime(b.ep);
+        if (ta !== tb) return tb - ta;
+        /* 同一批采集时间相同时，列表靠后的更新期数排前面。 */
+        return b.index - a.index;
+      });
+      items = numbered.concat(rest);
+    }
     var cards = items.length ? items.map(function (item) {
       var ep = item.ep;
       var on = item.index === selectedIndex;
       var parts = goalCardParts(ep);
+      var captured = withTime ? goalCapturedTime(ep) : 0;
       var title = goalTitleHasFocus(ep) ? (ep.title || ep.label || ('第 ' + (item.index + 1) + ' 期')) : (ep.label || ep.title || ('第 ' + (item.index + 1) + ' 期'));
       var jump = /^https?:\/\//i.test(String(ep.pageUrl || '')) ? String(ep.pageUrl) : '';
       return '<div class="goal-browser-item' + (jump ? ' has-jump' : '') + '">' +
@@ -6047,7 +6080,9 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         ' data-group="' + active + '" role="option" aria-selected="' + (on ? 'true' : 'false') + '"' +
         ' title="' + esc(title) + '">' +
         (parts.kicker ? '<span class="goal-browser-kicker">' + esc(parts.kicker) + '</span>' : '') +
-        '<span class="goal-browser-title">' + esc(parts.topic) + '</span></button>' +
+        '<span class="goal-browser-title">' + esc(parts.topic) + '</span>' +
+        (captured ? '<span class="goal-browser-time">更新 ' + esc(goalCapturedStamp(captured)) + '</span>' : '') +
+        '</button>' +
         (jump ? '<a class="goal-browser-jump" href="' + esc(jump) + '" target="_blank" rel="noopener" title="打开节目页" aria-label="打开节目页">↗</a>' : '') +
         '</div>';
     }).join('') : '<div class="goal-browser-empty">这组还没有上线内容</div>';
@@ -6410,6 +6445,19 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     out.sort(function (a, b) { return a.t - b.t; });
     return out;
   }
+  /* 热度按半小时展示：每个整点/半点只取最接近该时刻的一条真实采样；不插值、不估算。 */
+  function xhHalfHour(points) {
+    var slots = {};
+    var order = [];
+    (points || []).forEach(function (p) {
+      var boundary = Math.round((p.t + 8 * 3600 * 1000) / 1800000) * 1800000 - 8 * 3600 * 1000;
+      var cur = slots[boundary];
+      if (!cur) { slots[boundary] = p; order.push(boundary); }
+      else if (Math.abs(p.t - boundary) < Math.abs(cur.t - boundary)) { slots[boundary] = p; }
+    });
+    order.sort(function (a, b) { return a - b; });
+    return order.map(function (key) { return slots[key]; });
+  }
   function xhDayPoints(all, key) {
     var start = xhDayStart(key);
     if (!isFinite(start)) return [];
@@ -6458,7 +6506,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var delta = null;
     var deltaFrom = null;
     if (latest) {
-      var match = xhNearestByMinute(prevPts, latest.m, 10);
+      var match = xhNearestByMinute(prevPts, latest.m, 15);
       if (match) { delta = latest.v - match.v; deltaFrom = match; }
     }
     return {
@@ -6636,7 +6684,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var board = document.getElementById('xhBoard');
     if (!board) return;
     var metrics = (goalMetrics && goalMetrics.items) || {};
-    var all = xhParsePoints(metrics.ys2);
+    var all = xhHalfHour(xhParsePoints(metrics.ys2));
     var days = xhDays(all);
     var today = xhTodayKey();
     if (!xhState.selected || !isFinite(xhDayStart(xhState.selected)) || xhState.selected > today) {
@@ -6694,7 +6742,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       var prev = priorByT[p.t] || null;
       var adj = prev ? p.v - prev.v : null;
       var adjText = xhDeltaText(adj);
-      var same = xhNearestByMinute(prevPts, p.m, 10);
+      var same = xhNearestByMinute(prevPts, p.m, 15);
       var sameText = xhDeltaText(same ? p.v - same.v : null);
       return '<tr><td>' + esc(heatClock(p.t)) + '</td><td>' + xhNum(p.v) + '</td>' +
         '<td class="' + adjText.cls + '">' + adjText.text + '</td>' +
@@ -6709,7 +6757,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     board.innerHTML =
       '<section class="card xh-card xh-overview">' +
         '<div class="xh-card-head"><div><h3>宇宙闪烁请注意2 · 热度看板</h3>' +
-          '<p class="xh-card-sub">爱奇艺站内公开热度 · 按实际采样呈现</p></div>' +
+          '<p class="xh-card-sub">爱奇艺站内公开热度 · 按半小时采样呈现</p></div>' +
           '<span class="xh-status' + (stale ? ' is-stale' : '') + '"' + (stale ? ' title="最近一次成功采样已超过 40 分钟未更新，可能采集延迟"' : '') + '>' + esc(statusText) + '</span></div>' +
         '<div class="xh-now">' +
           '<div class="xh-now-main"><span class="xh-now-label">' + (selected === today ? '当前热度' : '所选日最新') + '</span>' +
@@ -6724,7 +6772,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
           '<div class="xh-mini-item"><span class="xh-mini-label">' + esc(xhDayShort(selected)) + ' 峰值</span><span class="xh-mini-value' + (stats.selectedPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.selectedPeak) + '</span></div>' +
           '<div class="xh-mini-item"><span class="xh-mini-label">历史峰值</span><span class="xh-mini-value' + (stats.historyPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.historyPeak) + '</span></div>' +
         '</div>' +
-        '<p class="xh-note">同期差值匹配前一日 ±10 分钟内最近采样；历史峰值按当前保留的采样计算；无匹配显示「—」，不做估算。</p>' +
+        '<p class="xh-note">同期差值匹配前一日 ±15 分钟内最近采样；当前值、峰值与涨幅均按半小时采样点计算；无匹配显示「—」，不做估算。</p>' +
       '</section>' +
       '<section class="card xh-card xh-trend">' +
         '<div class="xh-card-head"><div><h4>日内走势</h4><p class="xh-card-sub">' + esc(xhDayShort(selected)) + ' 对比 ' + esc(xhDayShort(xhDayAdd(selected, -1))) + '</p></div>' +
@@ -6733,15 +6781,15 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         xhSeriesLegend(trendSeries) +
         (trendChart ? '<div class="xh-chart">' + trendChart + '<div class="xh-tip" role="status" hidden></div></div>' : trendEmpty) +
         insuff +
-        '<p class="xh-note">断点处不连线，按实际采样间隔呈现；当前约 10 分钟一次自动采样，缺采处如实断开。</p>' +
+        '<p class="xh-note">断点处不连线；热度每 30 分钟取最接近整点/半点的真实采样，缺采处如实断开。</p>' +
       '</section>' +
       '<section class="card xh-card xh-detail">' +
-        '<div class="xh-card-head"><div><h4>每日明细</h4><p class="xh-card-sub">' + esc(xhDayFull(selected)) + ' · ' + selPts.length + ' 个采样</p></div>' +
+        '<div class="xh-card-head"><div><h4>每日明细</h4><p class="xh-card-sub">' + esc(xhDayFull(selected)) + ' · ' + selPts.length + ' 个半小时点</p></div>' +
           '<button type="button" class="xh-compare' + (xhState.compare ? ' is-on' : '') + '" id="xhCompareBtn" aria-pressed="' + (xhState.compare ? 'true' : 'false') + '">与前一日对比</button></div>' +
         '<div class="xh-table-wrap"><table class="xh-table"><thead><tr><th>时间</th><th>热度值</th><th>相邻时刻变化</th>' +
           (xhState.compare ? '<th>同时刻变化</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<p class="xh-note">按时间倒序展示；暂未达到 5 分钟粒度。「相邻时刻变化」为与时间上最近的上一次实际采样之差（可跨日），无更早采样显示「—」。' +
-          (xhState.compare ? '「同时刻变化」为与前一日 ±10 分钟内最近采样之差，无匹配显示「—」。' : '') + '</p>' +
+        '<p class="xh-note">按时间倒序展示；每 30 分钟取最接近整点/半点的真实采样。「相邻时刻变化」为与上一个半小时采样之差（可跨日），无更早采样显示「—」。' +
+          (xhState.compare ? '「同时刻变化」为与前一日 ±15 分钟内最近采样之差，无匹配显示「—」。' : '') + '</p>' +
       '</section>';
 
     var dateInput = document.getElementById('xhDateInput');
@@ -7807,7 +7855,6 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       var episode = !browser && selected && selected.title
         ? '<p class="goal-sub"><span class="goal-sub-text" title="' + esc(selected.title) + '">' + esc(selected.title) + '</span></p>'
         : '';
-      var captured = goalCapturedLine(selected);
       var watchTarget = goalWatchTarget(metric, episodes, selected);
       var watchHtml = goalWatchHtml(watchTarget);
       var selector = browser
@@ -7828,6 +7875,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       var totalLine = (!browser || hasBarMetric) && episodes.length > 1 && totalParts.length
         ? '<p class="goal-total">合计：' + totalParts.join(' · ') + '</p>'
         : '';
+      var capturedLine = goal.metric === 'ys2' ? '' : goalCapturedLine(selected);
       var tasks = Array.isArray(goal.tasks) ? goal.tasks.filter(function (task) { return task && task.id && task.label; }) : [];
       goalDbForGoal(goal.id).forEach(function (row) {
         var extra = goalDbTask(row);
@@ -7850,8 +7898,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         barsHtml +
         metricHint +
         totalLine +
-        '<div class="goal-meta">' +
-        '<span>' + (captured ? esc(captured) : '数据接入中') + '</span></div>' +
+        (capturedLine ? '<div class="goal-meta"><span>' + esc(capturedLine) + '</span></div>' : '') +
+        (episodes.length ? '' : '<div class="goal-meta"><span>数据接入中</span></div>') +
         '</article>';
     }).join('');
     applyGoalBackgrounds();
@@ -7886,18 +7934,15 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         goalGroupSelection[metricKey] = btn.getAttribute('data-group');
         goalSelection[metricKey] = btn.getAttribute('data-goal-key');
         renderGoals(goalsCache);
+        var pickedCard = list.querySelector('.goal-browser-card.is-selected');
+        var pickedRail = pickedCard ? pickedCard.closest('.goal-browser-rail') : null;
+        if (pickedRail) {
+          var railRect = pickedRail.getBoundingClientRect();
+          var cardRect = pickedCard.getBoundingClientRect();
+          pickedRail.scrollLeft = Math.max(0, pickedRail.scrollLeft + (cardRect.left - railRect.left) - (pickedRail.clientWidth - cardRect.width) / 2);
+        }
       });
     });
-    var activeBrowserCard = list.querySelector('.goal-browser-card.is-selected');
-    if (activeBrowserCard) {
-      var rail = activeBrowserCard.closest('.goal-browser-rail');
-      if (rail) {
-        var railRect = rail.getBoundingClientRect();
-        var cardRect = activeBrowserCard.getBoundingClientRect();
-        var delta = cardRect.left - railRect.left;
-        rail.scrollLeft = Math.max(0, rail.scrollLeft + delta - (rail.clientWidth - cardRect.width) / 2);
-      }
-    }
     Array.prototype.forEach.call(list.querySelectorAll('.goal-task-check input[data-goal-key]'), function (box) {
       box.addEventListener('change', function () {
         var map = loadGoalTasks();
