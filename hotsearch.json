@@ -1,42 +1,42 @@
 {
   "meta": {
-    "checked_at": "2026-12-13T13:15:19.197Z",
+    "checked_at": "2026-12-13T13:25:18.867Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-13T13:05:18.399Z",
+    "previous_checked_at": "2026-12-13T13:15:19.197Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
       "word": "仅3C认证的充电宝或不能登机",
-      "hot": 1070635,
+      "hot": 1073735,
       "label": "",
       "category": "民生新闻,数码",
       "onboard_time": 1797152661,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BB%853C%E8%AE%A4%E8%AF%81%E7%9A%84%E5%85%85%E7%94%B5%E5%AE%9D%E6%88%96%E4%B8%8D%E8%83%BD%E7%99%BB%E6%9C%BA%23"
     },
     {
       "rank": 2,
       "word": "医保不再为价高药多付费",
-      "hot": 768139,
+      "hot": 796159,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797156920,
-      "rank_delta": 2,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%8C%BB%E4%BF%9D%E4%B8%8D%E5%86%8D%E4%B8%BA%E4%BB%B7%E9%AB%98%E8%8D%AF%E5%A4%9A%E4%BB%98%E8%B4%B9%23"
     },
     {
       "rank": 3,
       "word": "中央经济工作会议五个深意",
-      "hot": 642112,
+      "hot": 619976,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1797166700,
@@ -46,41 +46,52 @@
     },
     {
       "rank": 4,
-      "word": "孙颖莎vs王艺迪决赛",
-      "hot": 343883,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1797164660,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8Evs%E7%8E%8B%E8%89%BA%E8%BF%AA%E5%86%B3%E8%B5%9B%23"
-    },
-    {
-      "rank": 5,
       "word": "曝友且仅友拟邀阵容",
-      "hot": 343540,
+      "hot": 432619,
       "label": "新",
       "category": "综艺",
       "onboard_time": 1797165261,
-      "rank_delta": 30,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E5%8F%8B%E4%B8%94%E4%BB%85%E5%8F%8B%E6%8B%9F%E9%82%80%E9%98%B5%E5%AE%B9%23"
     },
     {
+      "rank": 5,
+      "word": "医保局通报集采药支付新规",
+      "hot": 410303,
+      "label": "",
+      "category": "健康医疗",
+      "onboard_time": 1797157819,
+      "rank_delta": 11,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8C%BB%E4%BF%9D%E5%B1%80%E9%80%9A%E6%8A%A5%E9%9B%86%E9%87%87%E8%8D%AF%E6%94%AF%E4%BB%98%E6%96%B0%E8%A7%84%23"
+    },
+    {
       "rank": 6,
       "word": "网传乘风2027确认嘉宾",
-      "hot": 343097,
+      "hot": 410073,
       "label": "新",
       "category": "综艺",
       "onboard_time": 1797165621,
-      "rank_delta": -5,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%BD%91%E4%BC%A0%E4%B9%98%E9%A3%8E2027%E7%A1%AE%E8%AE%A4%E5%98%89%E5%AE%BE%23"
     },
     {
       "rank": 7,
+      "word": "现在就出发5原班人马2027回归",
+      "hot": 410053,
+      "label": "新",
+      "category": "综艺",
+      "onboard_time": 1797163519,
+      "rank_delta": 1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%915%E5%8E%9F%E7%8F%AD%E4%BA%BA%E9%A9%AC2027%E5%9B%9E%E5%BD%92%23"
+    },
+    {
+      "rank": 8,
       "word": "奥迪A4L跌到19.5万",
-      "hot": 342331,
+      "hot": 409710,
       "label": "",
       "category": "汽车",
       "onboard_time": 1797151158,
@@ -89,20 +100,9 @@
       "url": "https://s.weibo.com/weibo?q=%23%E5%A5%A5%E8%BF%AAA4L%E8%B7%8C%E5%88%B019.5%E4%B8%87%23"
     },
     {
-      "rank": 8,
-      "word": "现在就出发5原班人马2027回归",
-      "hot": 341401,
-      "label": "新",
-      "category": "综艺",
-      "onboard_time": 1797163519,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%915%E5%8E%9F%E7%8F%AD%E4%BA%BA%E9%A9%AC2027%E5%9B%9E%E5%BD%92%23"
-    },
-    {
       "rank": 9,
       "word": "中国航空航天持续突破",
-      "hot": 340412,
+      "hot": 387235,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1797166700,
@@ -112,19 +112,19 @@
     },
     {
       "rank": 10,
-      "word": "云初令删掉了施暴镜头",
-      "hot": 340309,
+      "word": "孙颖莎vs王艺迪决赛",
+      "hot": 379264,
       "label": "新",
-      "category": "剧集",
-      "onboard_time": 1797166041,
-      "rank_delta": 0,
+      "category": "体育",
+      "onboard_time": 1797164660,
+      "rank_delta": -6,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%E5%88%A0%E6%8E%89%E4%BA%86%E6%96%BD%E6%9A%B4%E9%95%9C%E5%A4%B4%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8Evs%E7%8E%8B%E8%89%BA%E8%BF%AA%E5%86%B3%E8%B5%9B%23"
     },
     {
       "rank": 11,
       "word": "曝娜然婚纱价格一万多",
-      "hot": 339023,
+      "hot": 378335,
       "label": "热",
       "category": "艺人",
       "onboard_time": 1797151520,
@@ -134,19 +134,19 @@
     },
     {
       "rank": 12,
-      "word": "王皓失望摇头",
-      "hot": 338505,
-      "label": "热",
-      "category": "体育",
-      "onboard_time": 1797161361,
-      "rank_delta": 0,
+      "word": "央视曝光成瘾药网上暗语交易",
+      "hot": 373634,
+      "label": "新",
+      "category": "舆论监督",
+      "onboard_time": 1797167241,
+      "rank_delta": 7,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E7%9A%93%E5%A4%B1%E6%9C%9B%E6%91%87%E5%A4%B4%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%AE%E8%A7%86%E6%9B%9D%E5%85%89%E6%88%90%E7%98%BE%E8%8D%AF%E7%BD%91%E4%B8%8A%E6%9A%97%E8%AF%AD%E4%BA%A4%E6%98%93%23"
     },
     {
       "rank": 13,
       "word": "金晨综艺效果口碑",
-      "hot": 337761,
+      "hot": 372415,
       "label": "热",
       "category": "综艺",
       "onboard_time": 1797162020,
@@ -157,7 +157,7 @@
     {
       "rank": 14,
       "word": "后会友期",
-      "hot": 336848,
+      "hot": 369341,
       "label": "沸",
       "category": "综艺",
       "onboard_time": 1797151461,
@@ -167,63 +167,63 @@
     },
     {
       "rank": 15,
-      "word": "星光大赏各剧组出席演员",
-      "hot": 336786,
+      "word": "云初令删掉了施暴镜头",
+      "hot": 367217,
       "label": "新",
       "category": "剧集",
+      "onboard_time": 1797166041,
+      "rank_delta": -5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%E5%88%A0%E6%8E%89%E4%BA%86%E6%96%BD%E6%9A%B4%E9%95%9C%E5%A4%B4%23"
+    },
+    {
+      "rank": 16,
+      "word": "星光大赏各剧组出席演员",
+      "hot": 318123,
+      "label": "",
+      "category": "剧集",
       "onboard_time": 1797162561,
-      "rank_delta": -7,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F%E5%90%84%E5%89%A7%E7%BB%84%E5%87%BA%E5%B8%AD%E6%BC%94%E5%91%98%23"
     },
     {
-      "rank": 16,
-      "word": "医保局通报集采药支付新规",
-      "hot": 324016,
-      "label": "",
-      "category": "健康医疗",
-      "onboard_time": 1797157819,
-      "rank_delta": 7,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%8C%BB%E4%BF%9D%E5%B1%80%E9%80%9A%E6%8A%A5%E9%9B%86%E9%87%87%E8%8D%AF%E6%94%AF%E4%BB%98%E6%96%B0%E8%A7%84%23"
-    },
-    {
       "rank": 17,
       "word": "买黄金是有风险的",
-      "hot": 304831,
+      "hot": 313972,
       "label": "新",
       "category": "财经",
       "onboard_time": 1797164180,
-      "rank_delta": 14,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B9%B0%E9%BB%84%E9%87%91%E6%98%AF%E6%9C%89%E9%A3%8E%E9%99%A9%E7%9A%84%23"
     },
     {
       "rank": 18,
-      "word": "女大学生在遇难同胞纪念馆外痛哭",
-      "hot": 303610,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797166882,
-      "rank_delta": 14,
+      "word": "内娱流量是不是老龄化了",
+      "hot": 313413,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797158719,
+      "rank_delta": 6,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%9C%A8%E9%81%87%E9%9A%BE%E5%90%8C%E8%83%9E%E7%BA%AA%E5%BF%B5%E9%A6%86%E5%A4%96%E7%97%9B%E5%93%AD%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%86%85%E5%A8%B1%E6%B5%81%E9%87%8F%E6%98%AF%E4%B8%8D%E6%98%AF%E8%80%81%E9%BE%84%E5%8C%96%E4%BA%86%23"
     },
     {
       "rank": 19,
-      "word": "央视曝光成瘾药网上暗语交易",
-      "hot": 303124,
+      "word": "网友港迪偶遇娜然妈妈和妹妹",
+      "hot": 270182,
       "label": "新",
-      "category": "舆论监督",
-      "onboard_time": 1797167241,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%AE%E8%A7%86%E6%9B%9D%E5%85%89%E6%88%90%E7%98%BE%E8%8D%AF%E7%BD%91%E4%B8%8A%E6%9A%97%E8%AF%AD%E4%BA%A4%E6%98%93%23"
+      "category": "艺人",
+      "onboard_time": 1797164720,
+      "rank_delta": 6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%BD%91%E5%8F%8B%E6%B8%AF%E8%BF%AA%E5%81%B6%E9%81%87%E5%A8%9C%E7%84%B6%E5%A6%88%E5%A6%88%E5%92%8C%E5%A6%B9%E5%A6%B9%23"
     },
     {
       "rank": 20,
       "word": "冯骥评GPT6.3 5分钟搓王者",
-      "hot": 301838,
+      "hot": 267223,
       "label": "",
       "category": "互联网",
       "onboard_time": 1797160160,
@@ -233,327 +233,327 @@
     },
     {
       "rank": 21,
-      "word": "蔡徐坤病了",
-      "hot": 299448,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797166760,
-      "rank_delta": 8,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%94%A1%E5%BE%90%E5%9D%A4%E7%97%85%E4%BA%86%23"
-    },
-    {
-      "rank": 22,
       "word": "现在就出发5",
-      "hot": 298760,
+      "hot": 256394,
       "label": "热",
       "category": "综艺",
       "onboard_time": 1797143541,
-      "rank_delta": -1,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%915%23"
     },
     {
+      "rank": 22,
+      "word": "蔡徐坤病了",
+      "hot": 251001,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797166760,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%94%A1%E5%BE%90%E5%9D%A4%E7%97%85%E4%BA%86%23"
+    },
+    {
       "rank": 23,
       "word": "为什么婚后经济会更紧张",
-      "hot": 296887,
+      "hot": 242322,
       "label": "新",
       "category": "情感",
       "onboard_time": 1797163221,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A9%9A%E5%90%8E%E7%BB%8F%E6%B5%8E%E4%BC%9A%E6%9B%B4%E7%B4%A7%E5%BC%A0%23"
     },
     {
       "rank": 24,
-      "word": "内娱流量是不是老龄化了",
-      "hot": 296062,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797158719,
-      "rank_delta": -9,
+      "word": "煮荷包蛋千万不要水开直接放锅里",
+      "hot": 231976,
+      "label": "新",
+      "category": "美食",
+      "onboard_time": 1797167361,
+      "rank_delta": 10,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%86%85%E5%A8%B1%E6%B5%81%E9%87%8F%E6%98%AF%E4%B8%8D%E6%98%AF%E8%80%81%E9%BE%84%E5%8C%96%E4%BA%86%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%85%AE%E8%8D%B7%E5%8C%85%E8%9B%8B%E5%8D%83%E4%B8%87%E4%B8%8D%E8%A6%81%E6%B0%B4%E5%BC%80%E7%9B%B4%E6%8E%A5%E6%94%BE%E9%94%85%E9%87%8C%23"
     },
     {
       "rank": 25,
-      "word": "网友港迪偶遇娜然妈妈和妹妹",
-      "hot": 294961,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797164720,
-      "rank_delta": -9,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%BD%91%E5%8F%8B%E6%B8%AF%E8%BF%AA%E5%81%B6%E9%81%87%E5%A8%9C%E7%84%B6%E5%A6%88%E5%A6%88%E5%92%8C%E5%A6%B9%E5%A6%B9%23"
-    },
-    {
-      "rank": 26,
       "word": "孟子义 我不吃生的东西了",
-      "hot": 260268,
+      "hot": 225004,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797158180,
-      "rank_delta": -8,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%AD%9F%E5%AD%90%E4%B9%89%20%E6%88%91%E4%B8%8D%E5%90%83%E7%94%9F%E7%9A%84%E4%B8%9C%E8%A5%BF%E4%BA%86%23"
     },
     {
-      "rank": 27,
-      "word": "女子回国发现鞋底藏寄居蟹上报海关",
-      "hot": 242775,
-      "label": "",
+      "rank": 26,
+      "word": "劳力士绿金迪从120万跌到41万",
+      "hot": 221713,
+      "label": "新",
       "category": "民生新闻",
-      "onboard_time": 1797160941,
-      "rank_delta": -3,
+      "onboard_time": 1797165981,
+      "rank_delta": 3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%AD%90%E5%9B%9E%E5%9B%BD%E5%8F%91%E7%8E%B0%E9%9E%8B%E5%BA%95%E8%97%8F%E5%AF%84%E5%B1%85%E8%9F%B9%E4%B8%8A%E6%8A%A5%E6%B5%B7%E5%85%B3%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8A%B3%E5%8A%9B%E5%A3%AB%E7%BB%BF%E9%87%91%E8%BF%AA%E4%BB%8E120%E4%B8%87%E8%B7%8C%E5%88%B041%E4%B8%87%23"
+    },
+    {
+      "rank": 27,
+      "word": "王楚然说我都想为金晨辩解了",
+      "hot": 219739,
+      "label": "",
+      "category": "综艺",
+      "onboard_time": 1797159381,
+      "rank_delta": 5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B6%E8%AF%B4%E6%88%91%E9%83%BD%E6%83%B3%E4%B8%BA%E9%87%91%E6%99%A8%E8%BE%A9%E8%A7%A3%E4%BA%86%23"
     },
     {
       "rank": 28,
       "word": "发明这个烤肉吃法的人是天才",
-      "hot": 237760,
+      "hot": 212326,
       "label": "",
       "category": "美食",
       "onboard_time": 1797154339,
-      "rank_delta": -3,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%8F%91%E6%98%8E%E8%BF%99%E4%B8%AA%E7%83%A4%E8%82%89%E5%90%83%E6%B3%95%E7%9A%84%E4%BA%BA%E6%98%AF%E5%A4%A9%E6%89%8D%23"
     },
     {
       "rank": 29,
-      "word": "劳力士绿金迪从120万跌到41万",
-      "hot": 228563,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797165981,
-      "rank_delta": -3,
+      "word": "没想到郭晶晶家的厨房也这么小",
+      "hot": 200367,
+      "label": "",
+      "category": "体育",
+      "onboard_time": 1797159200,
+      "rank_delta": 6,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%8A%B3%E5%8A%9B%E5%A3%AB%E7%BB%BF%E9%87%91%E8%BF%AA%E4%BB%8E120%E4%B8%87%E8%B7%8C%E5%88%B041%E4%B8%87%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B2%A1%E6%83%B3%E5%88%B0%E9%83%AD%E6%99%B6%E6%99%B6%E5%AE%B6%E7%9A%84%E5%8E%A8%E6%88%BF%E4%B9%9F%E8%BF%99%E4%B9%88%E5%B0%8F%23"
     },
     {
       "rank": 30,
       "word": "伊朗股市重返1000万点关口",
-      "hot": 227272,
-      "label": "新",
+      "hot": 192578,
+      "label": "",
       "category": "财经",
       "onboard_time": 1797162680,
-      "rank_delta": -13,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BC%8A%E6%9C%97%E8%82%A1%E5%B8%82%E9%87%8D%E8%BF%941000%E4%B8%87%E7%82%B9%E5%85%B3%E5%8F%A3%23"
     },
     {
       "rank": 31,
       "word": "刘诗雯为孙颖莎王艺迪决赛挑边",
-      "hot": 226841,
+      "hot": 192024,
       "label": "新",
       "category": "体育",
       "onboard_time": 1797166341,
-      "rank_delta": 3,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E8%AF%97%E9%9B%AF%E4%B8%BA%E5%AD%99%E9%A2%96%E8%8E%8E%E7%8E%8B%E8%89%BA%E8%BF%AA%E5%86%B3%E8%B5%9B%E6%8C%91%E8%BE%B9%23"
     },
     {
       "rank": 32,
-      "word": "王楚然说我都想为金晨辩解了",
-      "hot": 226139,
-      "label": "",
-      "category": "综艺",
-      "onboard_time": 1797159381,
-      "rank_delta": -5,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B6%E8%AF%B4%E6%88%91%E9%83%BD%E6%83%B3%E4%B8%BA%E9%87%91%E6%99%A8%E8%BE%A9%E8%A7%A3%E4%BA%86%23"
-    },
-    {
-      "rank": 33,
       "word": "友且仅友",
-      "hot": 216956,
+      "hot": 190796,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797147080,
-      "rank_delta": -5,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%8F%8B%E4%B8%94%E4%BB%85%E5%8F%8B%23"
     },
     {
-      "rank": 34,
-      "word": "煮荷包蛋千万不要水开直接放锅里",
-      "hot": 216378,
-      "label": "新",
-      "category": "美食",
-      "onboard_time": 1797167361,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%85%AE%E8%8D%B7%E5%8C%85%E8%9B%8B%E5%8D%83%E4%B8%87%E4%B8%8D%E8%A6%81%E6%B0%B4%E5%BC%80%E7%9B%B4%E6%8E%A5%E6%94%BE%E9%94%85%E9%87%8C%23"
-    },
-    {
-      "rank": 35,
-      "word": "没想到郭晶晶家的厨房也这么小",
-      "hot": 192609,
-      "label": "",
-      "category": "体育",
-      "onboard_time": 1797159200,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%B2%A1%E6%83%B3%E5%88%B0%E9%83%AD%E6%99%B6%E6%99%B6%E5%AE%B6%E7%9A%84%E5%8E%A8%E6%88%BF%E4%B9%9F%E8%BF%99%E4%B9%88%E5%B0%8F%23"
-    },
-    {
-      "rank": 36,
-      "word": "甘比闺蜜回应被拦下给李嘉欣让路",
-      "hot": 176848,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797165024,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%94%98%E6%AF%94%E9%97%BA%E8%9C%9C%E5%9B%9E%E5%BA%94%E8%A2%AB%E6%8B%A6%E4%B8%8B%E7%BB%99%E6%9D%8E%E5%98%89%E6%AC%A3%E8%AE%A9%E8%B7%AF%23"
-    },
-    {
-      "rank": 37,
+      "rank": 33,
       "word": "感觉田曦薇王安宇可以参加友且仅友",
-      "hot": 175483,
+      "hot": 188529,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797161779,
-      "rank_delta": -1,
+      "rank_delta": 4,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%84%9F%E8%A7%89%E7%94%B0%E6%9B%A6%E8%96%87%E7%8E%8B%E5%AE%89%E5%AE%87%E5%8F%AF%E4%BB%A5%E5%8F%82%E5%8A%A0%E5%8F%8B%E4%B8%94%E4%BB%85%E5%8F%8B%23"
     },
     {
+      "rank": 34,
+      "word": "女子回国发现鞋底藏寄居蟹上报海关",
+      "hot": 188167,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797160941,
+      "rank_delta": -7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%AD%90%E5%9B%9E%E5%9B%BD%E5%8F%91%E7%8E%B0%E9%9E%8B%E5%BA%95%E8%97%8F%E5%AF%84%E5%B1%85%E8%9F%B9%E4%B8%8A%E6%8A%A5%E6%B5%B7%E5%85%B3%23"
+    },
+    {
+      "rank": 35,
+      "word": "英国首相囤大量水和狗粮备战风险",
+      "hot": 167389,
+      "label": "新",
+      "category": "国际时政",
+      "onboard_time": 1797167481,
+      "rank_delta": 9,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%8B%B1%E5%9B%BD%E9%A6%96%E7%9B%B8%E5%9B%A4%E5%A4%A7%E9%87%8F%E6%B0%B4%E5%92%8C%E7%8B%97%E7%B2%AE%E5%A4%87%E6%88%98%E9%A3%8E%E9%99%A9%23"
+    },
+    {
+      "rank": 36,
+      "word": "肠癌来临时上厕所会有4个异常",
+      "hot": 161926,
+      "label": "新",
+      "category": "健康医疗",
+      "onboard_time": 1797168082,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%82%A0%E7%99%8C%E6%9D%A5%E4%B8%B4%E6%97%B6%E4%B8%8A%E5%8E%95%E6%89%80%E4%BC%9A%E6%9C%894%E4%B8%AA%E5%BC%82%E5%B8%B8%23"
+    },
+    {
+      "rank": 37,
+      "word": "王一博素颜穿人字拖",
+      "hot": 157238,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797167901,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E7%B4%A0%E9%A2%9C%E7%A9%BF%E4%BA%BA%E5%AD%97%E6%8B%96%23"
+    },
+    {
       "rank": 38,
+      "word": "郭晶晶和霍启刚几乎不吵架",
+      "hot": 152104,
+      "label": "新",
+      "category": "体育",
+      "onboard_time": 1797168202,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%83%AD%E6%99%B6%E6%99%B6%E5%92%8C%E9%9C%8D%E5%90%AF%E5%88%9A%E5%87%A0%E4%B9%8E%E4%B8%8D%E5%90%B5%E6%9E%B6%23"
+    },
+    {
+      "rank": 39,
+      "word": "女大学生在遇难同胞纪念馆外痛哭",
+      "hot": 151406,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797166882,
+      "rank_delta": -21,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%9C%A8%E9%81%87%E9%9A%BE%E5%90%8C%E8%83%9E%E7%BA%AA%E5%BF%B5%E9%A6%86%E5%A4%96%E7%97%9B%E5%93%AD%23"
+    },
+    {
+      "rank": 40,
+      "word": "高市早苗说不是亲历者就不用反省",
+      "hot": 151092,
+      "label": "新",
+      "category": "海外新闻",
+      "onboard_time": 1797165142,
+      "rank_delta": 3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E8%AF%B4%E4%B8%8D%E6%98%AF%E4%BA%B2%E5%8E%86%E8%80%85%E5%B0%B1%E4%B8%8D%E7%94%A8%E5%8F%8D%E7%9C%81%23"
+    },
+    {
+      "rank": 41,
       "word": "纯稚",
-      "hot": 154968,
+      "hot": 147614,
       "label": "",
       "category": "电竞",
       "onboard_time": 1797153440,
-      "rank_delta": -1,
+      "rank_delta": -3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%BA%AF%E7%A8%9A%23"
     },
     {
-      "rank": 39,
-      "word": "G20峰会",
-      "hot": 142742,
-      "label": "",
-      "category": "国内时政",
-      "onboard_time": 1797161961,
-      "rank_delta": -20,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23G20%E5%B3%B0%E4%BC%9A%23"
-    },
-    {
-      "rank": 40,
-      "word": "合肥大雪到暴雪非必要不出行",
-      "hot": 139380,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797163340,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%90%88%E8%82%A5%E5%A4%A7%E9%9B%AA%E5%88%B0%E6%9A%B4%E9%9B%AA%E9%9D%9E%E5%BF%85%E8%A6%81%E4%B8%8D%E5%87%BA%E8%A1%8C%23"
-    },
-    {
-      "rank": 41,
-      "word": "钟丽缇张伦硕谈王嘉尔生病情况",
-      "hot": 137621,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797166582,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%92%9F%E4%B8%BD%E7%BC%87%E5%BC%A0%E4%BC%A6%E7%A1%95%E8%B0%88%E7%8E%8B%E5%98%89%E5%B0%94%E7%94%9F%E7%97%85%E6%83%85%E5%86%B5%23"
-    },
-    {
       "rank": 42,
       "word": "友且仅友 凤凰传奇",
-      "hot": 133258,
+      "hot": 137363,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797160460,
-      "rank_delta": -3,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%8F%8B%E4%B8%94%E4%BB%85%E5%8F%8B%20%E5%87%A4%E5%87%B0%E4%BC%A0%E5%A5%87%23"
     },
     {
       "rank": 43,
-      "word": "高市早苗说不是亲历者就不用反省",
-      "hot": 132156,
+      "word": "合肥大雪到暴雪非必要不出行",
+      "hot": 135511,
       "label": "新",
-      "category": "海外新闻",
-      "onboard_time": 1797165142,
-      "rank_delta": -13,
+      "category": "民生新闻",
+      "onboard_time": 1797163340,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E8%AF%B4%E4%B8%8D%E6%98%AF%E4%BA%B2%E5%8E%86%E8%80%85%E5%B0%B1%E4%B8%8D%E7%94%A8%E5%8F%8D%E7%9C%81%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%90%88%E8%82%A5%E5%A4%A7%E9%9B%AA%E5%88%B0%E6%9A%B4%E9%9B%AA%E9%9D%9E%E5%BF%85%E8%A6%81%E4%B8%8D%E5%87%BA%E8%A1%8C%23"
     },
     {
       "rank": 44,
-      "word": "英国首相囤大量水和狗粮备战风险",
-      "hot": 130109,
-      "label": "新",
-      "category": "国际时政",
-      "onboard_time": 1797167481,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%8B%B1%E5%9B%BD%E9%A6%96%E7%9B%B8%E5%9B%A4%E5%A4%A7%E9%87%8F%E6%B0%B4%E5%92%8C%E7%8B%97%E7%B2%AE%E5%A4%87%E6%88%98%E9%A3%8E%E9%99%A9%23"
+      "word": "G20峰会",
+      "hot": 130469,
+      "label": "",
+      "category": "国内时政",
+      "onboard_time": 1797161961,
+      "rank_delta": -5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23G20%E5%B3%B0%E4%BC%9A%23"
     },
     {
       "rank": 45,
+      "word": "甘比闺蜜回应被拦下给李嘉欣让路",
+      "hot": 128180,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797165024,
+      "rank_delta": -9,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%94%98%E6%AF%94%E9%97%BA%E8%9C%9C%E5%9B%9E%E5%BA%94%E8%A2%AB%E6%8B%A6%E4%B8%8B%E7%BB%99%E6%9D%8E%E5%98%89%E6%AC%A3%E8%AE%A9%E8%B7%AF%23"
+    },
+    {
+      "rank": 46,
+      "word": "田曦薇王安宇拥抱被喊上友且仅友",
+      "hot": 119123,
+      "label": "新",
+      "category": "综艺",
+      "onboard_time": 1797164961,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B0%E6%9B%A6%E8%96%87%E7%8E%8B%E5%AE%89%E5%AE%87%E6%8B%A5%E6%8A%B1%E8%A2%AB%E5%96%8A%E4%B8%8A%E5%8F%8B%E4%B8%94%E4%BB%85%E5%8F%8B%23"
+    },
+    {
+      "rank": 47,
+      "word": "郭晶晶居然拿着针线把旧书包改造",
+      "hot": 115415,
+      "label": "",
+      "category": "体育",
+      "onboard_time": 1797157279,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%83%AD%E6%99%B6%E6%99%B6%E5%B1%85%E7%84%B6%E6%8B%BF%E7%9D%80%E9%92%88%E7%BA%BF%E6%8A%8A%E6%97%A7%E4%B9%A6%E5%8C%85%E6%94%B9%E9%80%A0%23"
+    },
+    {
+      "rank": 48,
       "word": "李沁唐艺昕跑男结缘",
-      "hot": 119801,
+      "hot": 112881,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797159740,
-      "rank_delta": -1,
+      "rank_delta": -3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9D%8E%E6%B2%81%E5%94%90%E8%89%BA%E6%98%95%E8%B7%91%E7%94%B7%E7%BB%93%E7%BC%98%23"
     },
     {
-      "rank": 46,
-      "word": "郭晶晶居然拿着针线把旧书包改造",
-      "hot": 118754,
-      "label": "",
-      "category": "体育",
-      "onboard_time": 1797157279,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%83%AD%E6%99%B6%E6%99%B6%E5%B1%85%E7%84%B6%E6%8B%BF%E7%9D%80%E9%92%88%E7%BA%BF%E6%8A%8A%E6%97%A7%E4%B9%A6%E5%8C%85%E6%94%B9%E9%80%A0%23"
-    },
-    {
-      "rank": 47,
+      "rank": 49,
       "word": "王一博赛车真的太拼了",
-      "hot": 114455,
+      "hot": 102448,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1797165921,
-      "rank_delta": 1,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E8%B5%9B%E8%BD%A6%E7%9C%9F%E7%9A%84%E5%A4%AA%E6%8B%BC%E4%BA%86%23"
     },
     {
-      "rank": 48,
-      "word": "国羽总决赛3冠2亚",
-      "hot": 110760,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1797167481,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%BD%E7%BE%BD%E6%80%BB%E5%86%B3%E8%B5%9B3%E5%86%A02%E4%BA%9A%23"
-    },
-    {
-      "rank": 49,
-      "word": "恭喜国乒包揽WTT总决赛女单冠亚军",
-      "hot": 109070,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1797167661,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%81%AD%E5%96%9C%E5%9B%BD%E4%B9%92%E5%8C%85%E6%8F%BDWTT%E6%80%BB%E5%86%B3%E8%B5%9B%E5%A5%B3%E5%8D%95%E5%86%A0%E4%BA%9A%E5%86%9B%23"
-    },
-    {
       "rank": 50,
       "word": "AI预测2027LCK冠军",
-      "hot": 108941,
+      "hot": 102443,
       "label": "新",
       "category": "电竞",
       "onboard_time": 1797164720,
@@ -566,301 +566,301 @@
     {
       "rank": 1,
       "word": "仅3C认证的充电宝或不能登机",
-      "hot": 1070635,
+      "hot": 1073735,
       "label": ""
     },
     {
       "rank": 2,
       "word": "医保不再为价高药多付费",
-      "hot": 768139,
+      "hot": 796159,
       "label": ""
     },
     {
       "rank": 3,
       "word": "中央经济工作会议五个深意",
-      "hot": 642112,
+      "hot": 619976,
       "label": "新"
     },
     {
       "rank": 4,
-      "word": "孙颖莎vs王艺迪决赛",
-      "hot": 343883,
+      "word": "曝友且仅友拟邀阵容",
+      "hot": 432619,
       "label": "新"
     },
     {
       "rank": 5,
-      "word": "曝友且仅友拟邀阵容",
-      "hot": 343540,
-      "label": "新"
+      "word": "医保局通报集采药支付新规",
+      "hot": 410303,
+      "label": ""
     },
     {
       "rank": 6,
       "word": "网传乘风2027确认嘉宾",
-      "hot": 343097,
+      "hot": 410073,
       "label": "新"
     },
     {
       "rank": 7,
-      "word": "奥迪A4L跌到19.5万",
-      "hot": 342331,
-      "label": ""
+      "word": "现在就出发5原班人马2027回归",
+      "hot": 410053,
+      "label": "新"
     },
     {
       "rank": 8,
-      "word": "现在就出发5原班人马2027回归",
-      "hot": 341401,
-      "label": "新"
+      "word": "奥迪A4L跌到19.5万",
+      "hot": 409710,
+      "label": ""
     },
     {
       "rank": 9,
       "word": "中国航空航天持续突破",
-      "hot": 340412,
+      "hot": 387235,
       "label": "新"
     },
     {
       "rank": 10,
-      "word": "云初令删掉了施暴镜头",
-      "hot": 340309,
+      "word": "孙颖莎vs王艺迪决赛",
+      "hot": 379264,
       "label": "新"
     },
     {
       "rank": 11,
       "word": "曝娜然婚纱价格一万多",
-      "hot": 339023,
+      "hot": 378335,
       "label": "热"
     },
     {
       "rank": 12,
-      "word": "王皓失望摇头",
-      "hot": 338505,
-      "label": "热"
+      "word": "央视曝光成瘾药网上暗语交易",
+      "hot": 373634,
+      "label": "新"
     },
     {
       "rank": 13,
       "word": "金晨综艺效果口碑",
-      "hot": 337761,
+      "hot": 372415,
       "label": "热"
     },
     {
       "rank": 14,
       "word": "后会友期",
-      "hot": 336848,
+      "hot": 369341,
       "label": "沸"
     },
     {
       "rank": 15,
-      "word": "星光大赏各剧组出席演员",
-      "hot": 336786,
+      "word": "云初令删掉了施暴镜头",
+      "hot": 367217,
       "label": "新"
     },
     {
       "rank": 16,
-      "word": "医保局通报集采药支付新规",
-      "hot": 324016,
+      "word": "星光大赏各剧组出席演员",
+      "hot": 318123,
       "label": ""
     },
     {
       "rank": 17,
       "word": "买黄金是有风险的",
-      "hot": 304831,
+      "hot": 313972,
       "label": "新"
     },
     {
       "rank": 18,
-      "word": "女大学生在遇难同胞纪念馆外痛哭",
-      "hot": 303610,
-      "label": "新"
+      "word": "内娱流量是不是老龄化了",
+      "hot": 313413,
+      "label": ""
     },
     {
       "rank": 19,
-      "word": "央视曝光成瘾药网上暗语交易",
-      "hot": 303124,
+      "word": "网友港迪偶遇娜然妈妈和妹妹",
+      "hot": 270182,
       "label": "新"
     },
     {
       "rank": 20,
       "word": "冯骥评GPT6.3 5分钟搓王者",
-      "hot": 301838,
+      "hot": 267223,
       "label": ""
     },
     {
       "rank": 21,
-      "word": "蔡徐坤病了",
-      "hot": 299448,
-      "label": "新"
+      "word": "现在就出发5",
+      "hot": 256394,
+      "label": "热"
     },
     {
       "rank": 22,
-      "word": "现在就出发5",
-      "hot": 298760,
-      "label": "热"
+      "word": "蔡徐坤病了",
+      "hot": 251001,
+      "label": "新"
     },
     {
       "rank": 23,
       "word": "为什么婚后经济会更紧张",
-      "hot": 296887,
+      "hot": 242322,
       "label": "新"
     },
     {
       "rank": 24,
-      "word": "内娱流量是不是老龄化了",
-      "hot": 296062,
-      "label": ""
-    },
-    {
-      "rank": 25,
-      "word": "网友港迪偶遇娜然妈妈和妹妹",
-      "hot": 294961,
+      "word": "煮荷包蛋千万不要水开直接放锅里",
+      "hot": 231976,
       "label": "新"
     },
     {
-      "rank": 26,
+      "rank": 25,
       "word": "孟子义 我不吃生的东西了",
-      "hot": 260268,
+      "hot": 225004,
       "label": ""
     },
     {
+      "rank": 26,
+      "word": "劳力士绿金迪从120万跌到41万",
+      "hot": 221713,
+      "label": "新"
+    },
+    {
       "rank": 27,
-      "word": "女子回国发现鞋底藏寄居蟹上报海关",
-      "hot": 242775,
+      "word": "王楚然说我都想为金晨辩解了",
+      "hot": 219739,
       "label": ""
     },
     {
       "rank": 28,
       "word": "发明这个烤肉吃法的人是天才",
-      "hot": 237760,
+      "hot": 212326,
       "label": ""
     },
     {
       "rank": 29,
-      "word": "劳力士绿金迪从120万跌到41万",
-      "hot": 228563,
-      "label": "新"
+      "word": "没想到郭晶晶家的厨房也这么小",
+      "hot": 200367,
+      "label": ""
     },
     {
       "rank": 30,
       "word": "伊朗股市重返1000万点关口",
-      "hot": 227272,
-      "label": "新"
+      "hot": 192578,
+      "label": ""
     },
     {
       "rank": 31,
       "word": "刘诗雯为孙颖莎王艺迪决赛挑边",
-      "hot": 226841,
+      "hot": 192024,
       "label": "新"
     },
     {
       "rank": 32,
-      "word": "王楚然说我都想为金晨辩解了",
-      "hot": 226139,
+      "word": "友且仅友",
+      "hot": 190796,
       "label": ""
     },
     {
       "rank": 33,
-      "word": "友且仅友",
-      "hot": 216956,
+      "word": "感觉田曦薇王安宇可以参加友且仅友",
+      "hot": 188529,
       "label": ""
     },
     {
       "rank": 34,
-      "word": "煮荷包蛋千万不要水开直接放锅里",
-      "hot": 216378,
-      "label": "新"
-    },
-    {
-      "rank": 35,
-      "word": "没想到郭晶晶家的厨房也这么小",
-      "hot": 192609,
+      "word": "女子回国发现鞋底藏寄居蟹上报海关",
+      "hot": 188167,
       "label": ""
     },
     {
+      "rank": 35,
+      "word": "英国首相囤大量水和狗粮备战风险",
+      "hot": 167389,
+      "label": "新"
+    },
+    {
       "rank": 36,
-      "word": "甘比闺蜜回应被拦下给李嘉欣让路",
-      "hot": 176848,
+      "word": "肠癌来临时上厕所会有4个异常",
+      "hot": 161926,
       "label": "新"
     },
     {
       "rank": 37,
-      "word": "感觉田曦薇王安宇可以参加友且仅友",
-      "hot": 175483,
-      "label": ""
+      "word": "王一博素颜穿人字拖",
+      "hot": 157238,
+      "label": "新"
     },
     {
       "rank": 38,
-      "word": "纯稚",
-      "hot": 154968,
-      "label": ""
+      "word": "郭晶晶和霍启刚几乎不吵架",
+      "hot": 152104,
+      "label": "新"
     },
     {
       "rank": 39,
-      "word": "G20峰会",
-      "hot": 142742,
-      "label": ""
+      "word": "女大学生在遇难同胞纪念馆外痛哭",
+      "hot": 151406,
+      "label": "新"
     },
     {
       "rank": 40,
-      "word": "合肥大雪到暴雪非必要不出行",
-      "hot": 139380,
+      "word": "高市早苗说不是亲历者就不用反省",
+      "hot": 151092,
       "label": "新"
     },
     {
       "rank": 41,
-      "word": "钟丽缇张伦硕谈王嘉尔生病情况",
-      "hot": 137621,
-      "label": "新"
+      "word": "纯稚",
+      "hot": 147614,
+      "label": ""
     },
     {
       "rank": 42,
       "word": "友且仅友 凤凰传奇",
-      "hot": 133258,
+      "hot": 137363,
       "label": ""
     },
     {
       "rank": 43,
-      "word": "高市早苗说不是亲历者就不用反省",
-      "hot": 132156,
+      "word": "合肥大雪到暴雪非必要不出行",
+      "hot": 135511,
       "label": "新"
     },
     {
       "rank": 44,
-      "word": "英国首相囤大量水和狗粮备战风险",
-      "hot": 130109,
-      "label": "新"
+      "word": "G20峰会",
+      "hot": 130469,
+      "label": ""
     },
     {
       "rank": 45,
-      "word": "李沁唐艺昕跑男结缘",
-      "hot": 119801,
-      "label": ""
+      "word": "甘比闺蜜回应被拦下给李嘉欣让路",
+      "hot": 128180,
+      "label": "新"
     },
     {
       "rank": 46,
-      "word": "郭晶晶居然拿着针线把旧书包改造",
-      "hot": 118754,
-      "label": ""
+      "word": "田曦薇王安宇拥抱被喊上友且仅友",
+      "hot": 119123,
+      "label": "新"
     },
     {
       "rank": 47,
-      "word": "王一博赛车真的太拼了",
-      "hot": 114455,
-      "label": "新"
+      "word": "郭晶晶居然拿着针线把旧书包改造",
+      "hot": 115415,
+      "label": ""
     },
     {
       "rank": 48,
-      "word": "国羽总决赛3冠2亚",
-      "hot": 110760,
-      "label": "新"
+      "word": "李沁唐艺昕跑男结缘",
+      "hot": 112881,
+      "label": ""
     },
     {
       "rank": 49,
-      "word": "恭喜国乒包揽WTT总决赛女单冠亚军",
-      "hot": 109070,
+      "word": "王一博赛车真的太拼了",
+      "hot": 102448,
       "label": "新"
     },
     {
       "rank": 50,
       "word": "AI预测2027LCK冠军",
-      "hot": 108941,
+      "hot": 102443,
       "label": "新"
     }
   ]
