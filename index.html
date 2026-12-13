@@ -10088,7 +10088,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   }
   function srcBuildRow(song, platform) {
     var data = (song.platforms && song.platforms[platform]) || {};
-    var value = platform === 'kugou' ? data.ownercount : data.comments;
+    var value = platform === 'kugou' ? (data.ownercount != null ? data.ownercount : data.favorites) : data.comments;
     var meta = MUSIC_PLATFORM_META[platform];
     var row = document.createElement('div');
     row.className = 'song-row';
@@ -10155,12 +10155,12 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       var summary = document.querySelector('[data-src-summary="' + platform + '"]');
       if (!list) return;
       var meta = MUSIC_PLATFORM_META[platform];
-      var field = platform === 'kugou' ? 'ownercount' : 'comments';
       var found = 0;
       var total = 0;
       list.textContent = '';
       songs.forEach(function (song) {
-        var value = song.platforms && song.platforms[platform] ? song.platforms[platform][field] : null;
+        var data = song.platforms && song.platforms[platform] ? song.platforms[platform] : null;
+        var value = data ? (platform === 'kugou' ? (data.ownercount != null ? data.ownercount : data.favorites) : data.comments) : null;
         if (value != null) { found++; total += Number(value) || 0; }
         list.appendChild(srcBuildRow(song, platform));
       });

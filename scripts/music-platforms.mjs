@@ -228,7 +228,7 @@ async function kugouSearchAlbums() {
           hash: s.hash || '',
           album: album.name,
           duration: safeInt(s.duration),
-          ownercount: safeInt((s.trans_param || {}).ownercount)
+          favorites: safeInt((s.trans_param || {}).ownercount)
         };
       });
       log('kugou album', album.name, hit.albumid, songs.length);
@@ -256,7 +256,7 @@ async function kugouSearchSong(song) {
             hash: exact.hash || '',
             album: exact.album_name || '',
             duration: safeInt(exact.duration),
-            ownercount: safeInt(exact.ownercount)
+            favorites: safeInt(exact.ownercount)
           };
         }
       }
@@ -270,7 +270,7 @@ async function kugouSearchSong(song) {
         hash: hit.hash || '',
         album: hit.album_name || '',
         duration: safeInt(hit.duration),
-        ownercount: safeInt(hit.ownercount)
+        favorites: safeInt(hit.ownercount)
       };
     } catch (e) {
       log('kugou song error', song.name, kw, e.message);
@@ -432,7 +432,7 @@ async function main() {
       platforms: {
         qq: { comments: null, mid: null, url: null },
         netease: { comments: null, popularity: meta.popularity != null ? meta.popularity : null, id: item.netease != null ? String(item.netease) : null, url: item.netease != null ? 'https://music.163.com/#/song?id=' + item.netease : null },
-        kugou: { ownercount: null, hash: null, url: null }
+        kugou: { favorites: null, hash: null, url: null }
       }
     };
   });
@@ -447,23 +447,25 @@ async function main() {
   }
   log('netease comments ok', neteaseOk);
 
-  /* 酷狗：先专辑曲目，再逐曲搜索收藏数 */
+  /* 酷狗：先专辑曲目，再逐曲搜索。
+     注意：写进 favorites 键的是接口的 ownercount，它是滚动热度（会随时间上下浮动），
+     不是收藏数；页面因此把它显示为「热度」。字段名沿用 favorites 只为兼容旧页面缓存。 */
   let kugouOk = 0;
   try {
     const albumTracks = await kugouSearchAlbums();
     for (const song of songs) {
       const fromAlbum = albumTracks[norm(song.name)] || null;
       const searched = await kugouSearchSong(CATALOG.find((s) => s.key === song.key));
-      const ownercount = searched && searched.ownercount != null ? searched.ownercount : (fromAlbum ? fromAlbum.ownercount : null);
+      const ownercount = searched && searched.favorites != null ? searched.favorites : (fromAlbum ? fromAlbum.favorites : null);
       if (ownercount != null) {
         song.platforms.kugou = {
-          ownercount,
+          favorites: ownercount,
           hash: (searched && searched.hash) || (fromAlbum && fromAlbum.hash) || null,
           url: null
         };
         kugouOk++;
       } else {
-        song.platforms.kugou.ownercount = prevValue(song.key, 'kugou', 'ownercount');
+        song.platforms.kugou.favorites = prevValue(song.key, 'kugou', 'favorites');
         song.platforms.kugou.hash = prevValue(song.key, 'kugou', 'hash');
         song.platforms.kugou.url = prevValue(song.key, 'kugou', 'url');
       }
@@ -472,7 +474,7 @@ async function main() {
     log('kugou fatal', e.message);
     songs.forEach((song) => {
       song.platforms.kugou = {
-        ownercount: prevValue(song.key, 'kugou', 'ownercount'),
+        favorites: prevValue(song.key, 'kugou', 'favorites'),
         hash: prevValue(song.key, 'kugou', 'hash'),
         url: prevValue(song.key, 'kugou', 'url')
       };
@@ -526,7 +528,7 @@ async function main() {
 
   const totals = {};
   Object.keys(PLATFORMS).forEach((key) => {
-    const field = key === 'kugou' ? 'ownercount' : 'comments';
+    const field = key === 'kugou' ? 'favorites' : 'comments';
     let sum = 0;
     let found = 0;
     songs.forEach((song) => {
