@@ -264,6 +264,23 @@ function main() {
       if (j >= 0) rows[j] = { ...rows[j], values: mergeValues(rows[j].values, valuesObj) };
       else rows.push({ date: day, recorded_at: now.toISOString(), values: mergeValues(null, valuesObj) });
     }
+    // 站内热度：按 heatHistory 的日期补建缺失行，避免漏跑一整天后无法自愈
+    if (key === 'ys2' && files.iqiyi && files.iqiyi.items && files.iqiyi.items.ys2) {
+      const history = files.iqiyi.items.ys2.heatHistory;
+      const days = new Set();
+      (Array.isArray(history) ? history : []).forEach((p) => {
+        const t = Date.parse(p && p.t);
+        if (isFinite(t)) days.add(bjDate(new Date(t)));
+      });
+      for (const day of days) {
+        if (day >= date) continue;
+        const peak = heatPeak(history, day);
+        if (peak === null) continue;
+        const j = rows.findIndex((r) => r && r.date === day);
+        if (j >= 0) rows[j] = { ...rows[j], values: mergeValues(rows[j].values, { heat_max: peak }) };
+        else rows.push({ date: day, recorded_at: now.toISOString(), values: { heat_max: peak }, episode: '' });
+      }
+    }
 
     rows.sort((a, b) => String(a.date).localeCompare(String(b.date)));
     rows.forEach((r) => {

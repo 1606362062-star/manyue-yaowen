@@ -46,6 +46,10 @@ function ageMin(file, paths) {
   return t ? (Date.now() - t) / 60000 : Infinity;
 }
 
+function bjDay(date = new Date()) {
+  return new Date(date.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
 function run(name, script, args = [], timeoutSec = 180) {
   for (let attempt = 1; attempt <= 2; attempt++) {
     const res = spawnSync('timeout', [String(timeoutSec), process.execPath, script, ...args], { stdio: 'inherit' });
@@ -65,7 +69,8 @@ const hotDue = FORCE || ageMin('hotsearch.json', ['meta.checked_at']) > 9;
 const profileDue = FORCE || ageMin('douyin-profile.json', ['meta.checked_at']) > 29;
 const topicDue = FORCE || ageMin('topic-plays.json', ['meta.last_ok_at', 'meta.updated_at']) > 50;
 const musicDue = FORCE || (hour >= 20 && ageMin('music-platforms.json', ['meta.updated_at']) > 23 * 60);
-const dailyDue = FORCE || (hour >= 16 && ageMin('daily-record.json', ['updatedAt']) > 23 * 60);
+const dailyRecord = readJson('daily-record.json');
+const dailyDue = FORCE || (hour >= 16 && (!dailyRecord || dailyRecord.date !== bjDay(now)));
 const maoyanVarietyDue = FORCE || ageMin('maoyan-variety.json', ['meta.checked_at']) > 6 * 60;
 const taskProgressDue = FORCE || ((min % 10) < 5 && ageMin('task-progress.json', ['updatedAt']) > 4);
 const mangoDue = FORCE || ageMin('mango-metrics.json', ['updatedAt']) > 4;
