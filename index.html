@@ -4707,11 +4707,12 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
           <div class="src-panel" data-src-panel="kugou" hidden>
             <div class="src-summary" data-src-summary="kugou">
               <span data-role="found">读取中…</span>
-              <span><span data-role="metric">收藏</span>合计 <b data-role="total">—</b></span>
+              <span><span data-role="metric">热度</span>合计 <b data-role="total">—</b></span>
             </div>
+            <p class="fine" id="kugouNote">酷狗公开接口只返回滚动热度值（ownercount），会随时间上下浮动，和 App 里显示的「收藏」不是同一口径；这里展示的是热度，不是收藏数。</p>
             <div class="song-list" data-src-list="kugou"><p class="song-empty">读取中…</p></div>
           </div>
-          <p class="fine" id="srcNote">统计范围：刘耀文个人发行专辑 / 单曲，以及《声生不息·天涯共此时》现场与合作曲；只展示各平台公开页面实际可获取的评论数 / 收藏数，平台未上架或取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。数据来源：<a href="https://y.qq.com/n/ryqq/singer/000mko8y2eLTEx" target="_blank" rel="noopener">QQ音乐</a> · <a href="https://music.163.com/#/artist?id=31155501" target="_blank" rel="noopener">网易云音乐</a> · <a href="https://www.kugou.com/singer/777554.html" target="_blank" rel="noopener">酷狗音乐</a>。</p>
+          <p class="fine" id="srcNote">统计范围：刘耀文个人发行专辑 / 单曲，以及《声生不息·天涯共此时》现场与合作曲；只展示各平台公开页面实际可获取的数值：QQ音乐、网易云为评论数，酷狗为接口滚动热度值（ownercount，不是收藏数）；平台未上架或取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。数据来源：<a href="https://y.qq.com/n/ryqq/singer/000mko8y2eLTEx" target="_blank" rel="noopener">QQ音乐</a> · <a href="https://music.163.com/#/artist?id=31155501" target="_blank" rel="noopener">网易云音乐</a> · <a href="https://www.kugou.com/singer/777554.html" target="_blank" rel="noopener">酷狗音乐</a>。</p>
         </div><!-- /数据 · 音源 -->
 
       </section>
@@ -10036,7 +10037,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   var MUSIC_PLATFORM_META = {
     qq: { name: 'QQ音乐', metric: '评论' },
     netease: { name: '网易云音乐', metric: '评论' },
-    kugou: { name: '酷狗音乐', metric: '收藏' }
+    kugou: { name: '酷狗音乐', metric: '热度' }
   };
   var MUSIC_KIND_LABEL = { single: '单曲', album: '专辑', collab: '合作', instrumental: '伴奏', live: '现场', 'live-collab': '合作现场' };
   var srcTabs = Array.prototype.slice.call(document.querySelectorAll('.src-tab[data-src-tab]'));
@@ -10087,7 +10088,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   }
   function srcBuildRow(song, platform) {
     var data = (song.platforms && song.platforms[platform]) || {};
-    var value = platform === 'kugou' ? data.favorites : data.comments;
+    var value = platform === 'kugou' ? data.ownercount : data.comments;
     var meta = MUSIC_PLATFORM_META[platform];
     var row = document.createElement('div');
     row.className = 'song-row';
@@ -10154,7 +10155,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       var summary = document.querySelector('[data-src-summary="' + platform + '"]');
       if (!list) return;
       var meta = MUSIC_PLATFORM_META[platform];
-      var field = platform === 'kugou' ? 'favorites' : 'comments';
+      var field = platform === 'kugou' ? 'ownercount' : 'comments';
       var found = 0;
       var total = 0;
       list.textContent = '';

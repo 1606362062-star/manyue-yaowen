@@ -6,7 +6,7 @@
  * 只写入公开页面/接口实际能取到的指标：
  *   - QQ音乐：歌曲评论数（需要无头 Chrome 渲染歌曲页）
  *   - 网易云音乐：歌曲评论数
- *   - 酷狗音乐：歌曲收藏数（ownercount）
+ *   - 酷狗音乐：接口滚动热度值 ownercount（不是收藏数，会随时间上下浮动）
  * 取不到的字段保持 null，页面显示 “—”，不编造数据。
  *
  * 输出 music-platforms.json。单个平台失败时沿用旧文件里该平台的数值。
@@ -69,7 +69,7 @@ const PLATFORMS = {
   },
   kugou: {
     name: '酷狗音乐',
-    metric: '收藏',
+    metric: '热度',
     artistUrl: 'https://www.kugou.com/singer/777554.html'
   }
 };
@@ -228,7 +228,7 @@ async function kugouSearchAlbums() {
           hash: s.hash || '',
           album: album.name,
           duration: safeInt(s.duration),
-          favorites: safeInt((s.trans_param || {}).ownercount)
+          ownercount: safeInt((s.trans_param || {}).ownercount)
         };
       });
       log('kugou album', album.name, hit.albumid, songs.length);
@@ -256,7 +256,7 @@ async function kugouSearchSong(song) {
             hash: exact.hash || '',
             album: exact.album_name || '',
             duration: safeInt(exact.duration),
-            favorites: safeInt(exact.ownercount)
+            ownercount: safeInt(exact.ownercount)
           };
         }
       }
@@ -270,7 +270,7 @@ async function kugouSearchSong(song) {
         hash: hit.hash || '',
         album: hit.album_name || '',
         duration: safeInt(hit.duration),
-        favorites: safeInt(hit.ownercount)
+        ownercount: safeInt(hit.ownercount)
       };
     } catch (e) {
       log('kugou song error', song.name, kw, e.message);
@@ -432,7 +432,7 @@ async function main() {
       platforms: {
         qq: { comments: null, mid: null, url: null },
         netease: { comments: null, popularity: meta.popularity != null ? meta.popularity : null, id: item.netease != null ? String(item.netease) : null, url: item.netease != null ? 'https://music.163.com/#/song?id=' + item.netease : null },
-        kugou: { favorites: null, hash: null, url: null }
+        kugou: { ownercount: null, hash: null, url: null }
       }
     };
   });
@@ -454,16 +454,16 @@ async function main() {
     for (const song of songs) {
       const fromAlbum = albumTracks[norm(song.name)] || null;
       const searched = await kugouSearchSong(CATALOG.find((s) => s.key === song.key));
-      const favorites = searched && searched.favorites != null ? searched.favorites : (fromAlbum ? fromAlbum.favorites : null);
-      if (favorites != null) {
+      const ownercount = searched && searched.ownercount != null ? searched.ownercount : (fromAlbum ? fromAlbum.ownercount : null);
+      if (ownercount != null) {
         song.platforms.kugou = {
-          favorites,
+          ownercount,
           hash: (searched && searched.hash) || (fromAlbum && fromAlbum.hash) || null,
           url: null
         };
         kugouOk++;
       } else {
-        song.platforms.kugou.favorites = prevValue(song.key, 'kugou', 'favorites');
+        song.platforms.kugou.ownercount = prevValue(song.key, 'kugou', 'ownercount');
         song.platforms.kugou.hash = prevValue(song.key, 'kugou', 'hash');
         song.platforms.kugou.url = prevValue(song.key, 'kugou', 'url');
       }
@@ -472,7 +472,7 @@ async function main() {
     log('kugou fatal', e.message);
     songs.forEach((song) => {
       song.platforms.kugou = {
-        favorites: prevValue(song.key, 'kugou', 'favorites'),
+        ownercount: prevValue(song.key, 'kugou', 'ownercount'),
         hash: prevValue(song.key, 'kugou', 'hash'),
         url: prevValue(song.key, 'kugou', 'url')
       };
@@ -526,7 +526,7 @@ async function main() {
 
   const totals = {};
   Object.keys(PLATFORMS).forEach((key) => {
-    const field = key === 'kugou' ? 'favorites' : 'comments';
+    const field = key === 'kugou' ? 'ownercount' : 'comments';
     let sum = 0;
     let found = 0;
     songs.forEach((song) => {
@@ -542,7 +542,7 @@ async function main() {
       updated_at: nowIso(),
       artist: '刘耀文',
       scope: '个人发行专辑 / 单曲 + 声生不息 Live / 合作曲：' + albumCount + ' 张专辑、' + songs.length + ' 首曲目（含伴奏）',
-      note: '数据来自各平台公开页面与接口，仅展示实际可获取的评论数 / 收藏数；平台未上架或取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。',
+      note: '数据来自各平台公开页面与接口，仅展示实际可获取的数值（QQ音乐 / 网易云为评论数，酷狗为滚动热度 ownercount，非收藏数）；平台未上架或取不到的字段显示为“—”。QQ音乐「巅峰制作人」是巅峰潮流榜的粉丝认证等级，公开网页不展示各等级人数，未纳入统计。',
       counts: { albums: albumCount, songs: songs.length },
       platforms: PLATFORMS,
       totals
