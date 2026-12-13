@@ -1,42 +1,42 @@
 {
   "meta": {
-    "checked_at": "2026-12-13T16:15:21.641Z",
+    "checked_at": "2026-12-13T16:25:18.462Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-13T16:05:17.921Z",
+    "previous_checked_at": "2026-12-13T16:15:21.641Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
+      "word": "AG和平精英发文",
+      "hot": 962690,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797177800,
+      "rank_delta": 4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23AG%E5%92%8C%E5%B9%B3%E7%B2%BE%E8%8B%B1%E5%8F%91%E6%96%87%23"
+    },
+    {
+      "rank": 2,
       "word": "青稚PEL第一且唯一二连FMVP",
-      "hot": 1027710,
+      "hot": 858140,
       "label": "新",
       "category": "电竞",
       "onboard_time": 1797176000,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%9D%92%E7%A8%9APEL%E7%AC%AC%E4%B8%80%E4%B8%94%E5%94%AF%E4%B8%80%E4%BA%8C%E8%BF%9EFMVP%23"
     },
     {
-      "rank": 2,
-      "word": "2026最具幸福感城市发布",
-      "hot": 756659,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797174142,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%232026%E6%9C%80%E5%85%B7%E5%B9%B8%E7%A6%8F%E6%84%9F%E5%9F%8E%E5%B8%82%E5%8F%91%E5%B8%83%23"
-    },
-    {
       "rank": 3,
       "word": "中央经济工作会议五个深意",
-      "hot": 612556,
+      "hot": 530525,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797166700,
@@ -47,7 +47,7 @@
     {
       "rank": 4,
       "word": "山东地震",
-      "hot": 612285,
+      "hot": 503799,
       "label": "热",
       "category": "突发/灾害",
       "onboard_time": 1797171982,
@@ -57,52 +57,52 @@
     },
     {
       "rank": 5,
-      "word": "AG和平精英发文",
-      "hot": 609117,
+      "word": "2026最具幸福感城市发布",
+      "hot": 411535,
       "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797177800,
-      "rank_delta": 23,
+      "category": "民生新闻",
+      "onboard_time": 1797174142,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23AG%E5%92%8C%E5%B9%B3%E7%B2%BE%E8%8B%B1%E5%8F%91%E6%96%87%23"
+      "url": "https://s.weibo.com/weibo?q=%232026%E6%9C%80%E5%85%B7%E5%B9%B8%E7%A6%8F%E6%84%9F%E5%9F%8E%E5%B8%82%E5%8F%91%E5%B8%83%23"
     },
     {
       "rank": 6,
       "word": "现在就出发",
-      "hot": 507006,
+      "hot": 375173,
       "label": "新",
       "category": "综艺",
       "onboard_time": 1797175402,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%91%23"
     },
     {
       "rank": 7,
-      "word": "雨果总决赛冠军",
-      "hot": 451840,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1797177200,
-      "rank_delta": 20,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%9B%A8%E6%9E%9C%E6%80%BB%E5%86%B3%E8%B5%9B%E5%86%A0%E5%86%9B%23"
-    },
-    {
-      "rank": 8,
       "word": "外媒评青稚世界第一",
-      "hot": 447392,
+      "hot": 322348,
       "label": "新",
       "category": "电竞",
       "onboard_time": 1797178279,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 1,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%A4%96%E5%AA%92%E8%AF%84%E9%9D%92%E7%A8%9A%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80%23"
+    },
+    {
+      "rank": 8,
+      "word": "孙颖莎夺冠",
+      "hot": 322318,
+      "label": "沸",
+      "category": "体育",
+      "onboard_time": 1797168801,
+      "rank_delta": 16,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E5%A4%BA%E5%86%A0%23"
     },
     {
       "rank": 9,
       "word": "中国航空航天持续突破",
-      "hot": 434930,
+      "hot": 322285,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797166700,
@@ -113,7 +113,7 @@
     {
       "rank": 10,
       "word": "亲爱的热爱的集均播放近2亿",
-      "hot": 422499,
+      "hot": 322213,
       "label": "新",
       "category": "剧集",
       "onboard_time": 1797177620,
@@ -124,29 +124,29 @@
     {
       "rank": 11,
       "word": "第一个反对苹果糖的是天使吧",
-      "hot": 414104,
+      "hot": 322173,
       "label": "新",
       "category": "美食",
       "onboard_time": 1797174801,
-      "rank_delta": -5,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%8F%8D%E5%AF%B9%E8%8B%B9%E6%9E%9C%E7%B3%96%E7%9A%84%E6%98%AF%E5%A4%A9%E4%BD%BF%E5%90%A7%23"
     },
     {
       "rank": 12,
       "word": "曝娜然婚纱价格一万多",
-      "hot": 406012,
+      "hot": 322164,
       "label": "热",
       "category": "艺人",
       "onboard_time": 1797151520,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%BA%B1%E4%BB%B7%E6%A0%BC%E4%B8%80%E4%B8%87%E5%A4%9A%23"
     },
     {
       "rank": 13,
       "word": "韩男团发半分钟接吻视频预热新歌",
-      "hot": 399353,
+      "hot": 322113,
       "label": "热",
       "category": "音乐",
       "onboard_time": 1797170303,
@@ -156,151 +156,162 @@
     },
     {
       "rank": 14,
-      "word": "人民日报评师生互扇耳光辞退教师",
-      "hot": 386801,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797170723,
-      "rank_delta": -2,
+      "word": "孙颖莎王艺迪握手都笑了",
+      "hot": 322045,
+      "label": "新",
+      "category": "体育",
+      "onboard_time": 1797173903,
+      "rank_delta": 18,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E5%B8%88%E7%94%9F%E4%BA%92%E6%89%87%E8%80%B3%E5%85%89%E8%BE%9E%E9%80%80%E6%95%99%E5%B8%88%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E7%8E%8B%E8%89%BA%E8%BF%AA%E6%8F%A1%E6%89%8B%E9%83%BD%E7%AC%91%E4%BA%86%23"
     },
     {
       "rank": 15,
       "word": "金晨综艺效果口碑",
-      "hot": 370824,
+      "hot": 322022,
       "label": "热",
       "category": "综艺",
       "onboard_time": 1797162020,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%87%91%E6%99%A8%E7%BB%BC%E8%89%BA%E6%95%88%E6%9E%9C%E5%8F%A3%E7%A2%91%23"
     },
     {
       "rank": 16,
-      "word": "孙颖莎哽咽快哭了",
-      "hot": 367404,
-      "label": "",
+      "word": "雨果总决赛冠军",
+      "hot": 321974,
+      "label": "新",
       "category": "体育",
-      "onboard_time": 1797172702,
-      "rank_delta": -1,
+      "onboard_time": 1797177200,
+      "rank_delta": -9,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E5%93%BD%E5%92%BD%E5%BF%AB%E5%93%AD%E4%BA%86%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E9%9B%A8%E6%9E%9C%E6%80%BB%E5%86%B3%E8%B5%9B%E5%86%A0%E5%86%9B%23"
     },
     {
       "rank": 17,
-      "word": "张伦硕说王嘉尔病得比较严重",
-      "hot": 359491,
-      "label": "热",
-      "category": "艺人",
-      "onboard_time": 1797168981,
-      "rank_delta": -1,
+      "word": "人民日报评师生互扇耳光辞退教师",
+      "hot": 321933,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797170723,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E4%BC%A6%E7%A1%95%E8%AF%B4%E7%8E%8B%E5%98%89%E5%B0%94%E7%97%85%E5%BE%97%E6%AF%94%E8%BE%83%E4%B8%A5%E9%87%8D%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E5%B8%88%E7%94%9F%E4%BA%92%E6%89%87%E8%80%B3%E5%85%89%E8%BE%9E%E9%80%80%E6%95%99%E5%B8%88%23"
     },
     {
       "rank": 18,
       "word": "英国首相囤大量水和狗粮备战风险",
-      "hot": 357649,
+      "hot": 321888,
       "label": "",
       "category": "国际时政",
       "onboard_time": 1797167481,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%8B%B1%E5%9B%BD%E9%A6%96%E7%9B%B8%E5%9B%A4%E5%A4%A7%E9%87%8F%E6%B0%B4%E5%92%8C%E7%8B%97%E7%B2%AE%E5%A4%87%E6%88%98%E9%A3%8E%E9%99%A9%23"
     },
     {
       "rank": 19,
+      "word": "日本相机在中国卖不动了",
+      "hot": 321804,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797178638,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%97%A5%E6%9C%AC%E7%9B%B8%E6%9C%BA%E5%9C%A8%E4%B8%AD%E5%9B%BD%E5%8D%96%E4%B8%8D%E5%8A%A8%E4%BA%86%23"
+    },
+    {
+      "rank": 20,
       "word": "冯骥评GPT6.3 5分钟搓王者",
-      "hot": 351119,
+      "hot": 321789,
       "label": "",
       "category": "互联网",
       "onboard_time": 1797160160,
-      "rank_delta": 1,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%86%AF%E9%AA%A5%E8%AF%84GPT6.3%205%E5%88%86%E9%92%9F%E6%90%93%E7%8E%8B%E8%80%85%23"
     },
     {
-      "rank": 20,
-      "word": "河南一景区演员大雪中跳水",
-      "hot": 343273,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797177439,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%B2%B3%E5%8D%97%E4%B8%80%E6%99%AF%E5%8C%BA%E6%BC%94%E5%91%98%E5%A4%A7%E9%9B%AA%E4%B8%AD%E8%B7%B3%E6%B0%B4%23"
-    },
-    {
       "rank": 21,
       "word": "肠癌来临时上厕所会有4个异常",
-      "hot": 338545,
+      "hot": 321723,
       "label": "",
       "category": "健康医疗",
       "onboard_time": 1797168082,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%82%A0%E7%99%8C%E6%9D%A5%E4%B8%B4%E6%97%B6%E4%B8%8A%E5%8E%95%E6%89%80%E4%BC%9A%E6%9C%894%E4%B8%AA%E5%BC%82%E5%B8%B8%23"
     },
     {
       "rank": 22,
-      "word": "网传乘风2027确认嘉宾",
-      "hot": 328274,
-      "label": "",
-      "category": "综艺",
-      "onboard_time": 1797165621,
-      "rank_delta": 1,
+      "word": "多部门介入初中生体测后离世",
+      "hot": 321710,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797173720,
+      "rank_delta": 4,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%BD%91%E4%BC%A0%E4%B9%98%E9%A3%8E2027%E7%A1%AE%E8%AE%A4%E5%98%89%E5%AE%BE%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%9A%E9%83%A8%E9%97%A8%E4%BB%8B%E5%85%A5%E5%88%9D%E4%B8%AD%E7%94%9F%E4%BD%93%E6%B5%8B%E5%90%8E%E7%A6%BB%E4%B8%96%23"
     },
     {
       "rank": 23,
       "word": "为什么婚后经济会更紧张",
-      "hot": 322786,
+      "hot": 321624,
       "label": "",
       "category": "情感",
       "onboard_time": 1797163221,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A9%9A%E5%90%8E%E7%BB%8F%E6%B5%8E%E4%BC%9A%E6%9B%B4%E7%B4%A7%E5%BC%A0%23"
     },
     {
       "rank": 24,
-      "word": "孙颖莎夺冠",
-      "hot": 317508,
-      "label": "沸",
-      "category": "体育",
-      "onboard_time": 1797168801,
-      "rank_delta": -19,
+      "word": "网传乘风2027确认嘉宾",
+      "hot": 321597,
+      "label": "",
+      "category": "综艺",
+      "onboard_time": 1797165621,
+      "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E5%A4%BA%E5%86%A0%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%BD%91%E4%BC%A0%E4%B9%98%E9%A3%8E2027%E7%A1%AE%E8%AE%A4%E5%98%89%E5%AE%BE%23"
     },
     {
       "rank": 25,
+      "word": "孙颖莎哽咽快哭了",
+      "hot": 321560,
+      "label": "",
+      "category": "体育",
+      "onboard_time": 1797172702,
+      "rank_delta": -9,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E5%93%BD%E5%92%BD%E5%BF%AB%E5%93%AD%E4%BA%86%23"
+    },
+    {
+      "rank": 26,
       "word": "煮荷包蛋千万不要水开直接放锅里",
-      "hot": 308242,
+      "hot": 321532,
       "label": "",
       "category": "美食",
       "onboard_time": 1797167361,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%85%AE%E8%8D%B7%E5%8C%85%E8%9B%8B%E5%8D%83%E4%B8%87%E4%B8%8D%E8%A6%81%E6%B0%B4%E5%BC%80%E7%9B%B4%E6%8E%A5%E6%94%BE%E9%94%85%E9%87%8C%23"
     },
     {
-      "rank": 26,
-      "word": "多部门介入初中生体测后离世",
-      "hot": 305200,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797173720,
-      "rank_delta": -8,
+      "rank": 27,
+      "word": "张伦硕说王嘉尔病得比较严重",
+      "hot": 318138,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797168981,
+      "rank_delta": -10,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%9A%E9%83%A8%E9%97%A8%E4%BB%8B%E5%85%A5%E5%88%9D%E4%B8%AD%E7%94%9F%E4%BD%93%E6%B5%8B%E5%90%8E%E7%A6%BB%E4%B8%96%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E4%BC%A6%E7%A1%95%E8%AF%B4%E7%8E%8B%E5%98%89%E5%B0%94%E7%97%85%E5%BE%97%E6%AF%94%E8%BE%83%E4%B8%A5%E9%87%8D%23"
     },
     {
-      "rank": 27,
+      "rank": 28,
       "word": "现在就出发5原班人马2027回归",
-      "hot": 272783,
+      "hot": 241576,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797163519,
@@ -309,31 +320,20 @@
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%915%E5%8E%9F%E7%8F%AD%E4%BA%BA%E9%A9%AC2027%E5%9B%9E%E5%BD%92%23"
     },
     {
-      "rank": 28,
-      "word": "医保不再为价高药多付费",
-      "hot": 271795,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797156920,
-      "rank_delta": 7,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%8C%BB%E4%BF%9D%E4%B8%8D%E5%86%8D%E4%B8%BA%E4%BB%B7%E9%AB%98%E8%8D%AF%E5%A4%9A%E4%BB%98%E8%B4%B9%23"
-    },
-    {
       "rank": 29,
       "word": "甘比回应参加霍启山娜然婚礼被拦路",
-      "hot": 271747,
+      "hot": 240095,
       "label": "",
       "category": "网红",
       "onboard_time": 1797172342,
-      "rank_delta": -12,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%94%98%E6%AF%94%E5%9B%9E%E5%BA%94%E5%8F%82%E5%8A%A0%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC%E8%A2%AB%E6%8B%A6%E8%B7%AF%23"
     },
     {
       "rank": 30,
       "word": "买黄金是有风险的",
-      "hot": 252059,
+      "hot": 199026,
       "label": "",
       "category": "财经",
       "onboard_time": 1797164180,
@@ -344,7 +344,7 @@
     {
       "rank": 31,
       "word": "AG第四",
-      "hot": 249709,
+      "hot": 198380,
       "label": "",
       "category": "电竞",
       "onboard_time": 1797172942,
@@ -354,162 +354,162 @@
     },
     {
       "rank": 32,
-      "word": "孙颖莎王艺迪握手都笑了",
-      "hot": 243577,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1797173903,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E7%8E%8B%E8%89%BA%E8%BF%AA%E6%8F%A1%E6%89%8B%E9%83%BD%E7%AC%91%E4%BA%86%23"
-    },
-    {
-      "rank": 33,
       "word": "云初令主母把小三嫁了",
-      "hot": 210738,
+      "hot": 194603,
       "label": "新",
       "category": "剧集",
       "onboard_time": 1797174741,
-      "rank_delta": -4,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%E4%B8%BB%E6%AF%8D%E6%8A%8A%E5%B0%8F%E4%B8%89%E5%AB%81%E4%BA%86%23"
     },
     {
-      "rank": 34,
+      "rank": 33,
       "word": "王一博素颜穿人字拖",
-      "hot": 203479,
+      "hot": 177053,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797167901,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E7%B4%A0%E9%A2%9C%E7%A9%BF%E4%BA%BA%E5%AD%97%E6%8B%96%23"
     },
     {
+      "rank": 34,
+      "word": "孙颖莎重返女单世界第一",
+      "hot": 175310,
+      "label": "",
+      "category": "体育",
+      "onboard_time": 1797173482,
+      "rank_delta": 2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E9%87%8D%E8%BF%94%E5%A5%B3%E5%8D%95%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80%23"
+    },
+    {
       "rank": 35,
       "word": "曝友且仅友拟邀阵容",
-      "hot": 196830,
+      "hot": 174036,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797165261,
-      "rank_delta": -3,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E5%8F%8B%E4%B8%94%E4%BB%85%E5%8F%8B%E6%8B%9F%E9%82%80%E9%98%B5%E5%AE%B9%23"
     },
     {
       "rank": 36,
-      "word": "孙颖莎重返女单世界第一",
-      "hot": 187570,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1797173482,
-      "rank_delta": 0,
+      "word": "医保不再为价高药多付费",
+      "hot": 170452,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797156920,
+      "rank_delta": -8,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E9%87%8D%E8%BF%94%E5%A5%B3%E5%8D%95%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8C%BB%E4%BF%9D%E4%B8%8D%E5%86%8D%E4%B8%BA%E4%BB%B7%E9%AB%98%E8%8D%AF%E5%A4%9A%E4%BB%98%E8%B4%B9%23"
     },
     {
       "rank": 37,
       "word": "许飞解释为啥出事后没给厉娜打电话",
-      "hot": 175192,
+      "hot": 158350,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1797174322,
-      "rank_delta": 8,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E8%A7%A3%E9%87%8A%E4%B8%BA%E5%95%A5%E5%87%BA%E4%BA%8B%E5%90%8E%E6%B2%A1%E7%BB%99%E5%8E%89%E5%A8%9C%E6%89%93%E7%94%B5%E8%AF%9D%23"
     },
     {
       "rank": 38,
       "word": "劳力士绿金迪从120万跌到41万",
-      "hot": 167068,
+      "hot": 150029,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797165981,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%8A%B3%E5%8A%9B%E5%A3%AB%E7%BB%BF%E9%87%91%E8%BF%AA%E4%BB%8E120%E4%B8%87%E8%B7%8C%E5%88%B041%E4%B8%87%23"
     },
     {
       "rank": 39,
-      "word": "2026和平精英全球总决赛",
-      "hot": 157800,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797174982,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%232026%E5%92%8C%E5%B9%B3%E7%B2%BE%E8%8B%B1%E5%85%A8%E7%90%83%E6%80%BB%E5%86%B3%E8%B5%9B%23"
-    },
-    {
-      "rank": 40,
-      "word": "奥迪A6L降至26万",
-      "hot": 156983,
-      "label": "",
-      "category": "汽车",
-      "onboard_time": 1797171502,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%A5%E8%BF%AAA6L%E9%99%8D%E8%87%B326%E4%B8%87%23"
-    },
-    {
-      "rank": 41,
       "word": "小酒窝朝玉阶饰演小陆昭熹",
-      "hot": 152517,
+      "hot": 147792,
       "label": "",
       "category": "剧集",
       "onboard_time": 1797172223,
-      "rank_delta": 6,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E9%85%92%E7%AA%9D%E6%9C%9D%E7%8E%89%E9%98%B6%E9%A5%B0%E6%BC%94%E5%B0%8F%E9%99%86%E6%98%AD%E7%86%B9%23"
     },
     {
-      "rank": 42,
-      "word": "王一博组别亚军",
-      "hot": 148893,
+      "rank": 40,
+      "word": "王楚钦重返男单世界第二",
+      "hot": 146165,
       "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797173961,
-      "rank_delta": 1,
+      "category": "体育",
+      "onboard_time": 1797177560,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E9%92%A6%E9%87%8D%E8%BF%94%E7%94%B7%E5%8D%95%E4%B8%96%E7%95%8C%E7%AC%AC%E4%BA%8C%23"
+    },
+    {
+      "rank": 41,
+      "word": "奥迪A6L降至26万",
+      "hot": 145479,
+      "label": "",
+      "category": "汽车",
+      "onboard_time": 1797171502,
+      "rank_delta": -1,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E7%BB%84%E5%88%AB%E4%BA%9A%E5%86%9B%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%A5%E8%BF%AAA6L%E9%99%8D%E8%87%B326%E4%B8%87%23"
+    },
+    {
+      "rank": 42,
+      "word": "2026和平精英全球总决赛",
+      "hot": 136531,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797174982,
+      "rank_delta": -3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%232026%E5%92%8C%E5%B9%B3%E7%B2%BE%E8%8B%B1%E5%85%A8%E7%90%83%E6%80%BB%E5%86%B3%E8%B5%9B%23"
     },
     {
       "rank": 43,
+      "word": "喜人3拿防弹少年团玩梗合适吗",
+      "hot": 130648,
+      "label": "新",
+      "category": "综艺",
+      "onboard_time": 1797177020,
+      "rank_delta": 1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%96%9C%E4%BA%BA3%E6%8B%BF%E9%98%B2%E5%BC%B9%E5%B0%91%E5%B9%B4%E5%9B%A2%E7%8E%A9%E6%A2%97%E5%90%88%E9%80%82%E5%90%97%23"
+    },
+    {
+      "rank": 44,
+      "word": "任达华晒孙颖莎入场照",
+      "hot": 130394,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797176360,
+      "rank_delta": 4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BB%BB%E8%BE%BE%E5%8D%8E%E6%99%92%E5%AD%99%E9%A2%96%E8%8E%8E%E5%85%A5%E5%9C%BA%E7%85%A7%23"
+    },
+    {
+      "rank": 45,
       "word": "蔡徐坤病了",
-      "hot": 142078,
+      "hot": 129533,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797166760,
-      "rank_delta": -1,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%94%A1%E5%BE%90%E5%9D%A4%E7%97%85%E4%BA%86%23"
     },
     {
-      "rank": 44,
-      "word": "喜人3拿防弹少年团玩梗合适吗",
-      "hot": 141161,
-      "label": "新",
-      "category": "综艺",
-      "onboard_time": 1797177020,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%96%9C%E4%BA%BA3%E6%8B%BF%E9%98%B2%E5%BC%B9%E5%B0%91%E5%B9%B4%E5%9B%A2%E7%8E%A9%E6%A2%97%E5%90%88%E9%80%82%E5%90%97%23"
-    },
-    {
-      "rank": 45,
-      "word": "仅3C认证的充电宝或不能登机",
-      "hot": 138827,
-      "label": "",
-      "category": "民生新闻,数码",
-      "onboard_time": 1797152661,
-      "rank_delta": -4,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BB%853C%E8%AE%A4%E8%AF%81%E7%9A%84%E5%85%85%E7%94%B5%E5%AE%9D%E6%88%96%E4%B8%8D%E8%83%BD%E7%99%BB%E6%9C%BA%23"
-    },
-    {
       "rank": 46,
       "word": "云初令删掉了施暴镜头",
-      "hot": 131043,
+      "hot": 122662,
       "label": "",
       "category": "剧集",
       "onboard_time": 1797166041,
@@ -519,30 +519,30 @@
     },
     {
       "rank": 47,
-      "word": "孙颖莎庆祝动作",
-      "hot": 130083,
+      "word": "仅3C认证的充电宝或不能登机",
+      "hot": 119154,
       "label": "",
-      "category": "体育",
-      "onboard_time": 1797171443,
-      "rank_delta": -3,
+      "category": "民生新闻,数码",
+      "onboard_time": 1797152661,
+      "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E5%BA%86%E7%A5%9D%E5%8A%A8%E4%BD%9C%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BB%853C%E8%AE%A4%E8%AF%81%E7%9A%84%E5%85%85%E7%94%B5%E5%AE%9D%E6%88%96%E4%B8%8D%E8%83%BD%E7%99%BB%E6%9C%BA%23"
     },
     {
       "rank": 48,
-      "word": "任达华晒孙颖莎入场照",
-      "hot": 129571,
+      "word": "王一博组别亚军",
+      "hot": 114298,
       "label": "新",
       "category": "艺人",
-      "onboard_time": 1797176360,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BB%BB%E8%BE%BE%E5%8D%8E%E6%99%92%E5%AD%99%E9%A2%96%E8%8E%8E%E5%85%A5%E5%9C%BA%E7%85%A7%23"
+      "onboard_time": 1797173961,
+      "rank_delta": -6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E7%BB%84%E5%88%AB%E4%BA%9A%E5%86%9B%23"
     },
     {
       "rank": 49,
       "word": "孟加拉红金每克5美元",
-      "hot": 129352,
+      "hot": 114137,
       "label": "",
       "category": "财经",
       "onboard_time": 1797168442,
@@ -552,315 +552,315 @@
     },
     {
       "rank": 50,
-      "word": "王楚钦输球后久久凝望大屏记分牌",
-      "hot": 128658,
+      "word": "冯骥谈AI自主生成动画",
+      "hot": 113456,
       "label": "新",
-      "category": "体育",
-      "onboard_time": 1797177200,
-      "rank_delta": -10,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E9%92%A6%E8%BE%93%E7%90%83%E5%90%8E%E4%B9%85%E4%B9%85%E5%87%9D%E6%9C%9B%E5%A4%A7%E5%B1%8F%E8%AE%B0%E5%88%86%E7%89%8C%23"
+      "category": "互联网",
+      "onboard_time": 1797176600,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%86%AF%E9%AA%A5%E8%B0%88AI%E8%87%AA%E4%B8%BB%E7%94%9F%E6%88%90%E5%8A%A8%E7%94%BB%23"
     }
   ],
   "top": [
     {
       "rank": 1,
-      "word": "青稚PEL第一且唯一二连FMVP",
-      "hot": 1027710,
+      "word": "AG和平精英发文",
+      "hot": 962690,
       "label": "新"
     },
     {
       "rank": 2,
-      "word": "2026最具幸福感城市发布",
-      "hot": 756659,
+      "word": "青稚PEL第一且唯一二连FMVP",
+      "hot": 858140,
       "label": "新"
     },
     {
       "rank": 3,
       "word": "中央经济工作会议五个深意",
-      "hot": 612556,
+      "hot": 530525,
       "label": ""
     },
     {
       "rank": 4,
       "word": "山东地震",
-      "hot": 612285,
+      "hot": 503799,
       "label": "热"
     },
     {
       "rank": 5,
-      "word": "AG和平精英发文",
-      "hot": 609117,
+      "word": "2026最具幸福感城市发布",
+      "hot": 411535,
       "label": "新"
     },
     {
       "rank": 6,
       "word": "现在就出发",
-      "hot": 507006,
+      "hot": 375173,
       "label": "新"
     },
     {
       "rank": 7,
-      "word": "雨果总决赛冠军",
-      "hot": 451840,
+      "word": "外媒评青稚世界第一",
+      "hot": 322348,
       "label": "新"
     },
     {
       "rank": 8,
-      "word": "外媒评青稚世界第一",
-      "hot": 447392,
-      "label": "新"
+      "word": "孙颖莎夺冠",
+      "hot": 322318,
+      "label": "沸"
     },
     {
       "rank": 9,
       "word": "中国航空航天持续突破",
-      "hot": 434930,
+      "hot": 322285,
       "label": ""
     },
     {
       "rank": 10,
       "word": "亲爱的热爱的集均播放近2亿",
-      "hot": 422499,
+      "hot": 322213,
       "label": "新"
     },
     {
       "rank": 11,
       "word": "第一个反对苹果糖的是天使吧",
-      "hot": 414104,
+      "hot": 322173,
       "label": "新"
     },
     {
       "rank": 12,
       "word": "曝娜然婚纱价格一万多",
-      "hot": 406012,
+      "hot": 322164,
       "label": "热"
     },
     {
       "rank": 13,
       "word": "韩男团发半分钟接吻视频预热新歌",
-      "hot": 399353,
+      "hot": 322113,
       "label": "热"
     },
     {
       "rank": 14,
-      "word": "人民日报评师生互扇耳光辞退教师",
-      "hot": 386801,
-      "label": ""
+      "word": "孙颖莎王艺迪握手都笑了",
+      "hot": 322045,
+      "label": "新"
     },
     {
       "rank": 15,
       "word": "金晨综艺效果口碑",
-      "hot": 370824,
+      "hot": 322022,
       "label": "热"
     },
     {
       "rank": 16,
-      "word": "孙颖莎哽咽快哭了",
-      "hot": 367404,
-      "label": ""
+      "word": "雨果总决赛冠军",
+      "hot": 321974,
+      "label": "新"
     },
     {
       "rank": 17,
-      "word": "张伦硕说王嘉尔病得比较严重",
-      "hot": 359491,
-      "label": "热"
+      "word": "人民日报评师生互扇耳光辞退教师",
+      "hot": 321933,
+      "label": ""
     },
     {
       "rank": 18,
       "word": "英国首相囤大量水和狗粮备战风险",
-      "hot": 357649,
+      "hot": 321888,
       "label": ""
     },
     {
       "rank": 19,
-      "word": "冯骥评GPT6.3 5分钟搓王者",
-      "hot": 351119,
-      "label": ""
+      "word": "日本相机在中国卖不动了",
+      "hot": 321804,
+      "label": "新"
     },
     {
       "rank": 20,
-      "word": "河南一景区演员大雪中跳水",
-      "hot": 343273,
-      "label": "新"
+      "word": "冯骥评GPT6.3 5分钟搓王者",
+      "hot": 321789,
+      "label": ""
     },
     {
       "rank": 21,
       "word": "肠癌来临时上厕所会有4个异常",
-      "hot": 338545,
+      "hot": 321723,
       "label": ""
     },
     {
       "rank": 22,
-      "word": "网传乘风2027确认嘉宾",
-      "hot": 328274,
-      "label": ""
+      "word": "多部门介入初中生体测后离世",
+      "hot": 321710,
+      "label": "新"
     },
     {
       "rank": 23,
       "word": "为什么婚后经济会更紧张",
-      "hot": 322786,
+      "hot": 321624,
       "label": ""
     },
     {
       "rank": 24,
-      "word": "孙颖莎夺冠",
-      "hot": 317508,
-      "label": "沸"
+      "word": "网传乘风2027确认嘉宾",
+      "hot": 321597,
+      "label": ""
     },
     {
       "rank": 25,
-      "word": "煮荷包蛋千万不要水开直接放锅里",
-      "hot": 308242,
+      "word": "孙颖莎哽咽快哭了",
+      "hot": 321560,
       "label": ""
     },
     {
       "rank": 26,
-      "word": "多部门介入初中生体测后离世",
-      "hot": 305200,
-      "label": "新"
+      "word": "煮荷包蛋千万不要水开直接放锅里",
+      "hot": 321532,
+      "label": ""
     },
     {
       "rank": 27,
-      "word": "现在就出发5原班人马2027回归",
-      "hot": 272783,
+      "word": "张伦硕说王嘉尔病得比较严重",
+      "hot": 318138,
       "label": ""
     },
     {
       "rank": 28,
-      "word": "医保不再为价高药多付费",
-      "hot": 271795,
+      "word": "现在就出发5原班人马2027回归",
+      "hot": 241576,
       "label": ""
     },
     {
       "rank": 29,
       "word": "甘比回应参加霍启山娜然婚礼被拦路",
-      "hot": 271747,
+      "hot": 240095,
       "label": ""
     },
     {
       "rank": 30,
       "word": "买黄金是有风险的",
-      "hot": 252059,
+      "hot": 199026,
       "label": ""
     },
     {
       "rank": 31,
       "word": "AG第四",
-      "hot": 249709,
+      "hot": 198380,
       "label": ""
     },
     {
       "rank": 32,
-      "word": "孙颖莎王艺迪握手都笑了",
-      "hot": 243577,
+      "word": "云初令主母把小三嫁了",
+      "hot": 194603,
       "label": "新"
     },
     {
       "rank": 33,
-      "word": "云初令主母把小三嫁了",
-      "hot": 210738,
-      "label": "新"
+      "word": "王一博素颜穿人字拖",
+      "hot": 177053,
+      "label": ""
     },
     {
       "rank": 34,
-      "word": "王一博素颜穿人字拖",
-      "hot": 203479,
+      "word": "孙颖莎重返女单世界第一",
+      "hot": 175310,
       "label": ""
     },
     {
       "rank": 35,
       "word": "曝友且仅友拟邀阵容",
-      "hot": 196830,
+      "hot": 174036,
       "label": ""
     },
     {
       "rank": 36,
-      "word": "孙颖莎重返女单世界第一",
-      "hot": 187570,
-      "label": "新"
+      "word": "医保不再为价高药多付费",
+      "hot": 170452,
+      "label": ""
     },
     {
       "rank": 37,
       "word": "许飞解释为啥出事后没给厉娜打电话",
-      "hot": 175192,
+      "hot": 158350,
       "label": "新"
     },
     {
       "rank": 38,
       "word": "劳力士绿金迪从120万跌到41万",
-      "hot": 167068,
+      "hot": 150029,
       "label": ""
     },
     {
       "rank": 39,
-      "word": "2026和平精英全球总决赛",
-      "hot": 157800,
-      "label": "新"
-    },
-    {
-      "rank": 40,
-      "word": "奥迪A6L降至26万",
-      "hot": 156983,
+      "word": "小酒窝朝玉阶饰演小陆昭熹",
+      "hot": 147792,
       "label": ""
     },
     {
+      "rank": 40,
+      "word": "王楚钦重返男单世界第二",
+      "hot": 146165,
+      "label": "新"
+    },
+    {
       "rank": 41,
-      "word": "小酒窝朝玉阶饰演小陆昭熹",
-      "hot": 152517,
+      "word": "奥迪A6L降至26万",
+      "hot": 145479,
       "label": ""
     },
     {
       "rank": 42,
-      "word": "王一博组别亚军",
-      "hot": 148893,
+      "word": "2026和平精英全球总决赛",
+      "hot": 136531,
       "label": "新"
     },
     {
       "rank": 43,
-      "word": "蔡徐坤病了",
-      "hot": 142078,
-      "label": ""
+      "word": "喜人3拿防弹少年团玩梗合适吗",
+      "hot": 130648,
+      "label": "新"
     },
     {
       "rank": 44,
-      "word": "喜人3拿防弹少年团玩梗合适吗",
-      "hot": 141161,
+      "word": "任达华晒孙颖莎入场照",
+      "hot": 130394,
       "label": "新"
     },
     {
       "rank": 45,
-      "word": "仅3C认证的充电宝或不能登机",
-      "hot": 138827,
+      "word": "蔡徐坤病了",
+      "hot": 129533,
       "label": ""
     },
     {
       "rank": 46,
       "word": "云初令删掉了施暴镜头",
-      "hot": 131043,
+      "hot": 122662,
       "label": ""
     },
     {
       "rank": 47,
-      "word": "孙颖莎庆祝动作",
-      "hot": 130083,
+      "word": "仅3C认证的充电宝或不能登机",
+      "hot": 119154,
       "label": ""
     },
     {
       "rank": 48,
-      "word": "任达华晒孙颖莎入场照",
-      "hot": 129571,
+      "word": "王一博组别亚军",
+      "hot": 114298,
       "label": "新"
     },
     {
       "rank": 49,
       "word": "孟加拉红金每克5美元",
-      "hot": 129352,
+      "hot": 114137,
       "label": ""
     },
     {
       "rank": 50,
-      "word": "王楚钦输球后久久凝望大屏记分牌",
-      "hot": 128658,
+      "word": "冯骥谈AI自主生成动画",
+      "hot": 113456,
       "label": "新"
     }
   ]
