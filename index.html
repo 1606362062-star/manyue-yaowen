@@ -4042,9 +4042,6 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   .xh-now-label { display: block; color: #8b8e93; font-size: 10px; letter-spacing: .08em; line-height: 1.5; }
   .xh-now-value { margin-top: 1px; color: #24262a; font-size: 32px; font-weight: 300; line-height: 1.08; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
   .xh-now-value.is-empty { color: #b9bcc1; }
-  .xh-now-goal { text-align: right; }
-  .xh-now-goal .xh-now-label { color: #c0392b; font-weight: 700; }
-  .xh-now-goal .xh-now-value { text-align: right; color: #c0392b; font-weight: 700; }
   .xh-now-delta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 3px; color: #6f7277; font-size: 10.5px; line-height: 1.5; }
   .xh-now-delta b { color: #3c3f43; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .xh-now-delta b.is-up { color: #4d6b52; }
@@ -4590,14 +4587,6 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               <div class="tp-list" id="ysThirdParty"><p class="tp-empty">读取中…</p></div>
             </article>
 
-            <div class="data-section-label"><h3>宇宙闪烁请注意2 · 每日记录</h3><span id="ysRecordTag">每日 03:00 汇总</span></div>
-            <article class="index-card record-card">
-              <div class="record-scroll">
-                <table class="record-table" id="ysRecordTable"><tbody><tr><td class="record-empty">读取中…</td></tr></tbody></table>
-              </div>
-              <p class="record-note">自动：站内峰值（每天取最高采样）</p>
-              <p class="record-foot"><a href="./daily-record-ys2.csv" download="宇宙闪烁请注意2-每日记录.csv">下载表格 CSV ↗</a></p>
-            </article>
           </div>
 
           <div class="pg-panel" data-program-panel="shengsheng" hidden>
@@ -6384,7 +6373,6 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   var XH_COLOR_SELECTED = '#2f6fed';
   var XH_COLOR_PREV = '#d98a2b';
   var xhState = { selected: '', grid: true, compare: false };
-  var XH_SEASON_GOAL = 9000;
   var teamBuildCache = null;
 
   function xhNum(value) {
@@ -6763,9 +6751,6 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
           '<div class="xh-now-main"><span class="xh-now-label">' + (selected === today ? '当前热度' : '所选日最新') + '</span>' +
             '<div class="xh-now-value' + (stats.current === null ? ' is-empty' : '') + '">' + currentText + '</div>' +
             '<div class="xh-now-delta"><span>较前一日同期 <b class="' + delta.cls + '">' + delta.text + '</b></span></div></div>' +
-          '<div class="xh-now-goal"><span class="xh-now-label">本季目标热度</span>' +
-            '<div class="xh-now-value">' + xhNum(XH_SEASON_GOAL) + '</div>' +
-            '<span class="xh-captured">' + esc(stats.latest ? heatClock(stats.latest.t, true) : '—') + '</span></div>' +
         '</div>' +
         '<div class="xh-mini">' +
           '<div class="xh-mini-item"><span class="xh-mini-label">' + esc(xhDayShort(xhDayAdd(selected, -1))) + ' 峰值</span><span class="xh-mini-value' + (stats.prevPeak === null ? ' is-empty' : '') + '">' + xhValue(stats.prevPeak) + '</span></div>' +
