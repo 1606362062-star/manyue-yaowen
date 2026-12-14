@@ -334,7 +334,7 @@
       <p class="msg" id="ovMsg" role="status"></p>
 
       <div class="grid" style="margin-top:14px">
-        <article class="card">
+        <article class="card span-all">
           <div class="panel-head"><h2>快捷入口</h2><span class="tag">常用</span></div>
           <p class="panel-note">任务与反黑都可以在管理页直接增删改，不必再回首页。</p>
           <div class="tools">
@@ -344,17 +344,6 @@
             <button type="button" class="ghost" data-go-to="data">数据与新鲜度</button>
             <button type="button" class="ghost" id="ovRefresh">刷新概览</button>
           </div>
-        </article>
-
-        <article class="card">
-          <div class="panel-head"><h2>运维提示</h2><span class="tag">迁移</span></div>
-          <p class="panel-note">管理页写入依赖以下 SQL 已执行（按文件名顺序）：</p>
-          <ul class="sub-note" style="margin:0;padding-left:18px">
-            <li><code>20261210130000_goal_tasks.sql</code> 及后续任务字段迁移</li>
-            <li><code>20261209120000_antiblack_tasks.sql</code> / <code>20261209160000_antiblack_images.sql</code></li>
-            <li><code>20261214130000_site_config.sql</code> 站点配置</li>
-          </ul>
-          <p class="sub-note" style="margin-top:8px">未执行时，对应板块会提示缺表；其余板块不受影响。</p>
         </article>
       </div>
     </section>
