@@ -1,42 +1,42 @@
 {
   "meta": {
-    "checked_at": "2026-12-14T04:35:17.716Z",
+    "checked_at": "2026-12-14T04:45:21.732Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-14T04:25:20.107Z",
+    "previous_checked_at": "2026-12-14T04:35:17.716Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
+      "word": "孙颖莎总结2026年",
+      "hot": 1113599,
+      "label": "新",
+      "category": "体育",
+      "onboard_time": 1797223281,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E6%80%BB%E7%BB%932026%E5%B9%B4%23"
+    },
+    {
+      "rank": 2,
       "word": "长城汽车获41亿补贴引爆股价",
-      "hot": 1075647,
+      "hot": 782393,
       "label": "新",
       "category": "财经",
       "onboard_time": 1797220461,
-      "rank_delta": 4,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%95%BF%E5%9F%8E%E6%B1%BD%E8%BD%A6%E8%8E%B741%E4%BA%BF%E8%A1%A5%E8%B4%B4%E5%BC%95%E7%88%86%E8%82%A1%E4%BB%B7%23"
     },
     {
-      "rank": 2,
-      "word": "文班亚马绝杀超时",
-      "hot": 759740,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1797219381,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%96%87%E7%8F%AD%E4%BA%9A%E9%A9%AC%E7%BB%9D%E6%9D%80%E8%B6%85%E6%97%B6%23"
-    },
-    {
       "rank": 3,
       "word": "多方救援力量集结赶往震区",
-      "hot": 628121,
+      "hot": 621437,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797216740,
@@ -46,63 +46,63 @@
     },
     {
       "rank": 4,
-      "word": "PEL刺激杯单挑王名单",
-      "hot": 625576,
+      "word": "文班亚马绝杀超时",
+      "hot": 384156,
       "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797222082,
-      "rank_delta": 34,
+      "category": "体育",
+      "onboard_time": 1797219381,
+      "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23PEL%E5%88%BA%E6%BF%80%E6%9D%AF%E5%8D%95%E6%8C%91%E7%8E%8B%E5%90%8D%E5%8D%95%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%96%87%E7%8F%AD%E4%BA%9A%E9%A9%AC%E7%BB%9D%E6%9D%80%E8%B6%85%E6%97%B6%23"
     },
     {
       "rank": 5,
       "word": "甘肃省委书记省长赶赴震区",
-      "hot": 621731,
+      "hot": 364316,
       "label": "",
       "category": "突发/灾害",
       "onboard_time": 1797215241,
-      "rank_delta": 24,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%94%98%E8%82%83%E7%9C%81%E5%A7%94%E4%B9%A6%E8%AE%B0%E7%9C%81%E9%95%BF%E8%B5%B6%E8%B5%B4%E9%9C%87%E5%8C%BA%23"
     },
     {
       "rank": 6,
       "word": "家长群里一句精神疾病致孩子被迫休学",
-      "hot": 619973,
+      "hot": 362830,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797214641,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%AE%B6%E9%95%BF%E7%BE%A4%E9%87%8C%E4%B8%80%E5%8F%A5%E7%B2%BE%E7%A5%9E%E7%96%BE%E7%97%85%E8%87%B4%E5%AD%A9%E5%AD%90%E8%A2%AB%E8%BF%AB%E4%BC%91%E5%AD%A6%23"
     },
     {
       "rank": 7,
       "word": "甘肃会宁地震已致39人遇难",
-      "hot": 617345,
+      "hot": 355167,
       "label": "沸",
       "category": "突发/灾害",
       "onboard_time": 1797210021,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%87%E5%B7%B2%E8%87%B439%E4%BA%BA%E9%81%87%E9%9A%BE%23"
     },
     {
       "rank": 8,
-      "word": "特斯拉FSD遭俄罗斯车主破解",
-      "hot": 613534,
-      "label": "",
-      "category": "汽车",
-      "onboard_time": 1797213319,
-      "rank_delta": 0,
+      "word": "PEL刺激杯单挑王名单",
+      "hot": 346064,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797222082,
+      "rank_delta": -4,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%96%AF%E6%8B%89FSD%E9%81%AD%E4%BF%84%E7%BD%97%E6%96%AF%E8%BD%A6%E4%B8%BB%E7%A0%B4%E8%A7%A3%23"
+      "url": "https://s.weibo.com/weibo?q=%23PEL%E5%88%BA%E6%BF%80%E6%9D%AF%E5%8D%95%E6%8C%91%E7%8E%8B%E5%90%8D%E5%8D%95%23"
     },
     {
       "rank": 9,
       "word": "浙江跨年首波阵容官宣",
-      "hot": 609758,
+      "hot": 345933,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797216861,
@@ -113,7 +113,7 @@
     {
       "rank": 10,
       "word": "云初令",
-      "hot": 606088,
+      "hot": 343722,
       "label": "新",
       "category": "剧集",
       "onboard_time": 1797218661,
@@ -124,161 +124,150 @@
     {
       "rank": 11,
       "word": "曝霍启山娜然伴手礼75块",
-      "hot": 602316,
+      "hot": 342345,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1797220281,
-      "rank_delta": 3,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E4%BC%B4%E6%89%8B%E7%A4%BC75%E5%9D%97%23"
     },
     {
       "rank": 12,
       "word": "班级群接龙驱逐9岁学生",
-      "hot": 600817,
+      "hot": 341944,
       "label": "热",
       "category": "民生新闻",
       "onboard_time": 1797208761,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8F%AD%E7%BA%A7%E7%BE%A4%E6%8E%A5%E9%BE%99%E9%A9%B1%E9%80%909%E5%B2%81%E5%AD%A6%E7%94%9F%23"
     },
     {
       "rank": 13,
       "word": "现发5王楚然常驻金晨不在常驻名单",
-      "hot": 598157,
+      "hot": 340753,
       "label": "热",
       "category": "综艺",
       "onboard_time": 1797214040,
-      "rank_delta": 2,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%8F%915%E7%8E%8B%E6%A5%9A%E7%84%B6%E5%B8%B8%E9%A9%BB%E9%87%91%E6%99%A8%E4%B8%8D%E5%9C%A8%E5%B8%B8%E9%A9%BB%E5%90%8D%E5%8D%95%23"
     },
     {
       "rank": 14,
       "word": "高市早苗访美无红毯无高官接机",
-      "hot": 565804,
+      "hot": 338876,
       "label": "新",
       "category": "国际时政",
       "onboard_time": 1797219982,
-      "rank_delta": -12,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E8%AE%BF%E7%BE%8E%E6%97%A0%E7%BA%A2%E6%AF%AF%E6%97%A0%E9%AB%98%E5%AE%98%E6%8E%A5%E6%9C%BA%23"
     },
     {
       "rank": 15,
       "word": "茶百道的苹果糖为何惹众怒",
-      "hot": 556705,
+      "hot": 337876,
       "label": "新",
       "category": "美食",
       "onboard_time": 1797218300,
-      "rank_delta": 13,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%8C%B6%E7%99%BE%E9%81%93%E7%9A%84%E8%8B%B9%E6%9E%9C%E7%B3%96%E4%B8%BA%E4%BD%95%E6%83%B9%E4%BC%97%E6%80%92%23"
     },
     {
       "rank": 16,
-      "word": "霍启山娜然小岛求婚照",
-      "hot": 548606,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797217580,
-      "rank_delta": 3,
+      "word": "特斯拉FSD遭俄罗斯车主破解",
+      "hot": 336059,
+      "label": "",
+      "category": "汽车",
+      "onboard_time": 1797213319,
+      "rank_delta": -8,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%B0%8F%E5%B2%9B%E6%B1%82%E5%A9%9A%E7%85%A7%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%96%AF%E6%8B%89FSD%E9%81%AD%E4%BF%84%E7%BD%97%E6%96%AF%E8%BD%A6%E4%B8%BB%E7%A0%B4%E8%A7%A3%23"
     },
     {
       "rank": 17,
+      "word": "特朗普启程前往迈阿密",
+      "hot": 335400,
+      "label": "新",
+      "category": "国际时政",
+      "onboard_time": 1797223221,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E5%90%AF%E7%A8%8B%E5%89%8D%E5%BE%80%E8%BF%88%E9%98%BF%E5%AF%86%23"
+    },
+    {
+      "rank": 18,
       "word": "甘肃地震亲历者说吓得心脏快跳出来",
-      "hot": 422062,
+      "hot": 333980,
       "label": "新",
       "category": "突发/灾害",
       "onboard_time": 1797222263,
-      "rank_delta": 22,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%94%98%E8%82%83%E5%9C%B0%E9%9C%87%E4%BA%B2%E5%8E%86%E8%80%85%E8%AF%B4%E5%90%93%E5%BE%97%E5%BF%83%E8%84%8F%E5%BF%AB%E8%B7%B3%E5%87%BA%E6%9D%A5%23"
     },
     {
-      "rank": 18,
+      "rank": 19,
       "word": "为什么叫G20却有21个成员",
-      "hot": 392263,
+      "hot": 332264,
       "label": "新",
       "category": "国际时政",
       "onboard_time": 1797222441,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": -1,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%ABG20%E5%8D%B4%E6%9C%8921%E4%B8%AA%E6%88%90%E5%91%98%23"
     },
     {
-      "rank": 19,
+      "rank": 20,
       "word": "白银之城开服",
-      "hot": 370300,
+      "hot": 331900,
       "label": "新",
       "category": "游戏",
       "onboard_time": 1797221121,
-      "rank_delta": -3,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E9%93%B6%E4%B9%8B%E5%9F%8E%E5%BC%80%E6%9C%8D%23"
     },
     {
-      "rank": 20,
-      "word": "曝郭宇欣顶替周洁琼出演野兔嘶叫",
-      "hot": 369315,
-      "label": "",
-      "category": "剧集",
-      "onboard_time": 1797211881,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E9%83%AD%E5%AE%87%E6%AC%A3%E9%A1%B6%E6%9B%BF%E5%91%A8%E6%B4%81%E7%90%BC%E5%87%BA%E6%BC%94%E9%87%8E%E5%85%94%E5%98%B6%E5%8F%AB%23"
-    },
-    {
       "rank": 21,
-      "word": "王嘉尔发长文道歉",
-      "hot": 366175,
-      "label": "沸",
-      "category": "演出",
-      "onboard_time": 1797211761,
-      "rank_delta": 0,
+      "word": "霍启山娜然小岛求婚照",
+      "hot": 329874,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797217580,
+      "rank_delta": -5,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E5%98%89%E5%B0%94%E5%8F%91%E9%95%BF%E6%96%87%E9%81%93%E6%AD%89%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%B0%8F%E5%B2%9B%E6%B1%82%E5%A9%9A%E7%85%A7%23"
     },
     {
       "rank": 22,
-      "word": "会宁5.8级地震居民光脚往外跑",
-      "hot": 352776,
-      "label": "",
-      "category": "突发/灾害",
-      "onboard_time": 1797217281,
-      "rank_delta": 22,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BC%9A%E5%AE%815.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E5%B1%85%E6%B0%91%E5%85%89%E8%84%9A%E5%BE%80%E5%A4%96%E8%B7%91%23"
-    },
-    {
-      "rank": 23,
       "word": "90后创始人凌晨潜逃机场被抓",
-      "hot": 351086,
+      "hot": 329331,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797214460,
-      "rank_delta": -6,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%2390%E5%90%8E%E5%88%9B%E5%A7%8B%E4%BA%BA%E5%87%8C%E6%99%A8%E6%BD%9C%E9%80%83%E6%9C%BA%E5%9C%BA%E8%A2%AB%E6%8A%93%23"
     },
     {
-      "rank": 24,
-      "word": "金晨 资源",
-      "hot": 339204,
-      "label": "热",
-      "category": "综艺",
-      "onboard_time": 1797208040,
-      "rank_delta": 1,
+      "rank": 23,
+      "word": "王嘉尔发长文道歉",
+      "hot": 327202,
+      "label": "沸",
+      "category": "演出",
+      "onboard_time": 1797211761,
+      "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%87%91%E6%99%A8%20%E8%B5%84%E6%BA%90%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E5%98%89%E5%B0%94%E5%8F%91%E9%95%BF%E6%96%87%E9%81%93%E6%AD%89%23"
     },
     {
-      "rank": 25,
+      "rank": 24,
       "word": "9点睡5小时还是12点睡8小时",
-      "hot": 336794,
+      "hot": 325954,
       "label": "",
       "category": "科学科普",
       "onboard_time": 1797212780,
@@ -287,581 +276,592 @@
       "url": "https://s.weibo.com/weibo?q=%239%E7%82%B9%E7%9D%A15%E5%B0%8F%E6%97%B6%E8%BF%98%E6%98%AF12%E7%82%B9%E7%9D%A18%E5%B0%8F%E6%97%B6%23"
     },
     {
-      "rank": 26,
-      "word": "香港女首富甘比是真的喜欢钩织",
-      "hot": 321714,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797212421,
-      "rank_delta": 1,
+      "rank": 25,
+      "word": "金晨 资源",
+      "hot": 325601,
+      "label": "热",
+      "category": "综艺",
+      "onboard_time": 1797208040,
+      "rank_delta": -1,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%A6%99%E6%B8%AF%E5%A5%B3%E9%A6%96%E5%AF%8C%E7%94%98%E6%AF%94%E6%98%AF%E7%9C%9F%E7%9A%84%E5%96%9C%E6%AC%A2%E9%92%A9%E7%BB%87%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E9%87%91%E6%99%A8%20%E8%B5%84%E6%BA%90%23"
+    },
+    {
+      "rank": 26,
+      "word": "曝郭宇欣顶替周洁琼出演野兔嘶叫",
+      "hot": 323893,
+      "label": "",
+      "category": "剧集",
+      "onboard_time": 1797211881,
+      "rank_delta": -6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E9%83%AD%E5%AE%87%E6%AC%A3%E9%A1%B6%E6%9B%BF%E5%91%A8%E6%B4%81%E7%90%BC%E5%87%BA%E6%BC%94%E9%87%8E%E5%85%94%E5%98%B6%E5%8F%AB%23"
     },
     {
       "rank": 27,
       "word": "胡先煦被王楚然拎着衣领拽走",
-      "hot": 309783,
+      "hot": 323230,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797217040,
-      "rank_delta": 5,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%83%A1%E5%85%88%E7%85%A6%E8%A2%AB%E7%8E%8B%E6%A5%9A%E7%84%B6%E6%8B%8E%E7%9D%80%E8%A1%A3%E9%A2%86%E6%8B%BD%E8%B5%B0%23"
     },
     {
       "rank": 28,
-      "word": "减掉内脏脂肪才是减肥的关键",
-      "hot": 305600,
-      "label": "",
-      "category": "运动健身",
-      "onboard_time": 1797209960,
-      "rank_delta": 3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%87%8F%E6%8E%89%E5%86%85%E8%84%8F%E8%84%82%E8%82%AA%E6%89%8D%E6%98%AF%E5%87%8F%E8%82%A5%E7%9A%84%E5%85%B3%E9%94%AE%23"
-    },
-    {
-      "rank": 29,
-      "word": "家长回应9岁学生遭班级群接龙驱逐",
-      "hot": 295791,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797222022,
-      "rank_delta": 11,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AE%B6%E9%95%BF%E5%9B%9E%E5%BA%949%E5%B2%81%E5%AD%A6%E7%94%9F%E9%81%AD%E7%8F%AD%E7%BA%A7%E7%BE%A4%E6%8E%A5%E9%BE%99%E9%A9%B1%E9%80%90%23"
-    },
-    {
-      "rank": 30,
-      "word": "复旦研究生新生1.3万是本科三倍",
-      "hot": 286784,
-      "label": "",
-      "category": "教育",
-      "onboard_time": 1797211640,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%8D%E6%97%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E6%96%B0%E7%94%9F1.3%E4%B8%87%E6%98%AF%E6%9C%AC%E7%A7%91%E4%B8%89%E5%80%8D%23"
-    },
-    {
-      "rank": 31,
-      "word": "瑞幸联名原神",
-      "hot": 285525,
-      "label": "新",
-      "category": "游戏",
-      "onboard_time": 1797219680,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%91%9E%E5%B9%B8%E8%81%94%E5%90%8D%E5%8E%9F%E7%A5%9E%23"
-    },
-    {
-      "rank": 32,
-      "word": "青稚Wonderland",
-      "hot": 275628,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797222862,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%9D%92%E7%A8%9AWonderland%23"
-    },
-    {
-      "rank": 33,
       "word": "郭晶晶披肩配四十万首饰",
-      "hot": 262842,
+      "hot": 318782,
       "label": "",
       "category": "体育",
       "onboard_time": 1797216920,
-      "rank_delta": 2,
+      "rank_delta": 5,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%83%AD%E6%99%B6%E6%99%B6%E6%8A%AB%E8%82%A9%E9%85%8D%E5%9B%9B%E5%8D%81%E4%B8%87%E9%A6%96%E9%A5%B0%23"
     },
     {
-      "rank": 34,
-      "word": "第一个反对苹果糖的是天使吧",
-      "hot": 253457,
+      "rank": 29,
+      "word": "香港女首富甘比是真的喜欢钩织",
+      "hot": 317781,
       "label": "",
-      "category": "美食",
-      "onboard_time": 1797174801,
-      "rank_delta": 0,
+      "category": "艺人",
+      "onboard_time": 1797212421,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%8F%8D%E5%AF%B9%E8%8B%B9%E6%9E%9C%E7%B3%96%E7%9A%84%E6%98%AF%E5%A4%A9%E4%BD%BF%E5%90%A7%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E9%A6%99%E6%B8%AF%E5%A5%B3%E9%A6%96%E5%AF%8C%E7%94%98%E6%AF%94%E6%98%AF%E7%9C%9F%E7%9A%84%E5%96%9C%E6%AC%A2%E9%92%A9%E7%BB%87%23"
     },
     {
-      "rank": 35,
-      "word": "怪不得珍妮机的出现会引起工人不满",
-      "hot": 244651,
-      "label": "新",
-      "category": "休闲",
-      "onboard_time": 1797217521,
-      "rank_delta": 2,
+      "rank": 30,
+      "word": "会宁5.8级地震居民光脚往外跑",
+      "hot": 307295,
+      "label": "",
+      "category": "突发/灾害",
+      "onboard_time": 1797217281,
+      "rank_delta": -8,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%80%AA%E4%B8%8D%E5%BE%97%E7%8F%8D%E5%A6%AE%E6%9C%BA%E7%9A%84%E5%87%BA%E7%8E%B0%E4%BC%9A%E5%BC%95%E8%B5%B7%E5%B7%A5%E4%BA%BA%E4%B8%8D%E6%BB%A1%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BC%9A%E5%AE%815.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E5%B1%85%E6%B0%91%E5%85%89%E8%84%9A%E5%BE%80%E5%A4%96%E8%B7%91%23"
     },
     {
-      "rank": 36,
-      "word": "吴宣仪家在澳门定档",
-      "hot": 237792,
-      "label": "新",
-      "category": "剧集",
-      "onboard_time": 1797218601,
-      "rank_delta": 6,
+      "rank": 31,
+      "word": "减掉内脏脂肪才是减肥的关键",
+      "hot": 304751,
+      "label": "",
+      "category": "运动健身",
+      "onboard_time": 1797209960,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%90%B4%E5%AE%A3%E4%BB%AA%E5%AE%B6%E5%9C%A8%E6%BE%B3%E9%97%A8%E5%AE%9A%E6%A1%A3%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%87%8F%E6%8E%89%E5%86%85%E8%84%8F%E8%84%82%E8%82%AA%E6%89%8D%E6%98%AF%E5%87%8F%E8%82%A5%E7%9A%84%E5%85%B3%E9%94%AE%23"
     },
     {
-      "rank": 37,
+      "rank": 32,
       "word": "甘肃会宁地震致甘肃6380间房屋倒损",
-      "hot": 235385,
+      "hot": 297130,
       "label": "新",
       "category": "突发/灾害",
       "onboard_time": 1797222142,
-      "rank_delta": 12,
+      "rank_delta": 5,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%94%98%E8%82%83%E4%BC%9A%E5%AE%81%E5%9C%B0%E9%9C%87%E8%87%B4%E7%94%98%E8%82%836380%E9%97%B4%E6%88%BF%E5%B1%8B%E5%80%92%E6%8D%9F%23"
     },
     {
+      "rank": 33,
+      "word": "PEL单挑王",
+      "hot": 279953,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797222981,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23PEL%E5%8D%95%E6%8C%91%E7%8E%8B%23"
+    },
+    {
+      "rank": 34,
+      "word": "复旦研究生新生1.3万是本科三倍",
+      "hot": 272007,
+      "label": "",
+      "category": "教育",
+      "onboard_time": 1797211640,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%8D%E6%97%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E6%96%B0%E7%94%9F1.3%E4%B8%87%E6%98%AF%E6%9C%AC%E7%A7%91%E4%B8%89%E5%80%8D%23"
+    },
+    {
+      "rank": 35,
+      "word": "原来王嘉尔11号晚上状态已经不对了",
+      "hot": 261469,
+      "label": "新",
+      "category": "演出",
+      "onboard_time": 1797221962,
+      "rank_delta": 5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8E%9F%E6%9D%A5%E7%8E%8B%E5%98%89%E5%B0%9411%E5%8F%B7%E6%99%9A%E4%B8%8A%E7%8A%B6%E6%80%81%E5%B7%B2%E7%BB%8F%E4%B8%8D%E5%AF%B9%E4%BA%86%23"
+    },
+    {
+      "rank": 36,
+      "word": "家长回应9岁学生遭班级群接龙驱逐",
+      "hot": 248338,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797222022,
+      "rank_delta": -7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AE%B6%E9%95%BF%E5%9B%9E%E5%BA%949%E5%B2%81%E5%AD%A6%E7%94%9F%E9%81%AD%E7%8F%AD%E7%BA%A7%E7%BE%A4%E6%8E%A5%E9%BE%99%E9%A9%B1%E9%80%90%23"
+    },
+    {
+      "rank": 37,
+      "word": "GPT6.3复原圆明园",
+      "hot": 245410,
+      "label": "新",
+      "category": "互联网",
+      "onboard_time": 1797223041,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23GPT6.3%E5%A4%8D%E5%8E%9F%E5%9C%86%E6%98%8E%E5%9B%AD%23"
+    },
+    {
       "rank": 38,
+      "word": "吴宣仪家在澳门定档",
+      "hot": 241148,
+      "label": "新",
+      "category": "剧集",
+      "onboard_time": 1797218601,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%90%B4%E5%AE%A3%E4%BB%AA%E5%AE%B6%E5%9C%A8%E6%BE%B3%E9%97%A8%E5%AE%9A%E6%A1%A3%23"
+    },
+    {
+      "rank": 39,
+      "word": "瑞幸联名原神",
+      "hot": 235618,
+      "label": "新",
+      "category": "游戏",
+      "onboard_time": 1797219680,
+      "rank_delta": -8,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%91%9E%E5%B9%B8%E8%81%94%E5%90%8D%E5%8E%9F%E7%A5%9E%23"
+    },
+    {
+      "rank": 40,
+      "word": "青稚Wonderland",
+      "hot": 231305,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797222862,
+      "rank_delta": -8,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%9D%92%E7%A8%9AWonderland%23"
+    },
+    {
+      "rank": 41,
+      "word": "第一个反对苹果糖的是天使吧",
+      "hot": 231179,
+      "label": "",
+      "category": "美食",
+      "onboard_time": 1797174801,
+      "rank_delta": -7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%8F%8D%E5%AF%B9%E8%8B%B9%E6%9E%9C%E7%B3%96%E7%9A%84%E6%98%AF%E5%A4%A9%E4%BD%BF%E5%90%A7%23"
+    },
+    {
+      "rank": 42,
+      "word": "多地现改装货车安装宠物焚化炉",
+      "hot": 225442,
+      "label": "新",
+      "category": "舆论监督",
+      "onboard_time": 1797223341,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%9A%E5%9C%B0%E7%8E%B0%E6%94%B9%E8%A3%85%E8%B4%A7%E8%BD%A6%E5%AE%89%E8%A3%85%E5%AE%A0%E7%89%A9%E7%84%9A%E5%8C%96%E7%82%89%23"
+    },
+    {
+      "rank": 43,
+      "word": "怪不得珍妮机的出现会引起工人不满",
+      "hot": 225368,
+      "label": "",
+      "category": "休闲",
+      "onboard_time": 1797217521,
+      "rank_delta": -8,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%80%AA%E4%B8%8D%E5%BE%97%E7%8F%8D%E5%A6%AE%E6%9C%BA%E7%9A%84%E5%87%BA%E7%8E%B0%E4%BC%9A%E5%BC%95%E8%B5%B7%E5%B7%A5%E4%BA%BA%E4%B8%8D%E6%BB%A1%23"
+    },
+    {
+      "rank": 44,
+      "word": "云初令吻戏好癫",
+      "hot": 220106,
+      "label": "新",
+      "category": "剧集",
+      "onboard_time": 1797220882,
+      "rank_delta": -5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%E5%90%BB%E6%88%8F%E5%A5%BD%E7%99%AB%23"
+    },
+    {
+      "rank": 45,
       "word": "特朗普发文欢迎后补充专机抵达画面",
-      "hot": 233954,
+      "hot": 219932,
       "label": "",
       "category": "国内时政",
       "onboard_time": 1797209839,
-      "rank_delta": -2,
+      "rank_delta": -7,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E5%8F%91%E6%96%87%E6%AC%A2%E8%BF%8E%E5%90%8E%E8%A1%A5%E5%85%85%E4%B8%93%E6%9C%BA%E6%8A%B5%E8%BE%BE%E7%94%BB%E9%9D%A2%23"
     },
     {
-      "rank": 39,
-      "word": "云初令吻戏好癫",
-      "hot": 202454,
-      "label": "新",
-      "category": "剧集",
-      "onboard_time": 1797220882,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%E5%90%BB%E6%88%8F%E5%A5%BD%E7%99%AB%23"
-    },
-    {
-      "rank": 40,
-      "word": "原来王嘉尔11号晚上状态已经不对了",
-      "hot": 193019,
-      "label": "新",
-      "category": "演出",
-      "onboard_time": 1797221962,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%8E%9F%E6%9D%A5%E7%8E%8B%E5%98%89%E5%B0%9411%E5%8F%B7%E6%99%9A%E4%B8%8A%E7%8A%B6%E6%80%81%E5%B7%B2%E7%BB%8F%E4%B8%8D%E5%AF%B9%E4%BA%86%23"
-    },
-    {
-      "rank": 41,
-      "word": "普京将在G20峰会发表线上讲话",
-      "hot": 183505,
-      "label": "新",
-      "category": "国际时政",
-      "onboard_time": 1797221481,
-      "rank_delta": -21,
+      "rank": 46,
+      "word": "朱玲玲才是豪门理想中的婆婆",
+      "hot": 202882,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797217640,
+      "rank_delta": 3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%99%AE%E4%BA%AC%E5%B0%86%E5%9C%A8G20%E5%B3%B0%E4%BC%9A%E5%8F%91%E8%A1%A8%E7%BA%BF%E4%B8%8A%E8%AE%B2%E8%AF%9D%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9C%B1%E7%8E%B2%E7%8E%B2%E6%89%8D%E6%98%AF%E8%B1%AA%E9%97%A8%E7%90%86%E6%83%B3%E4%B8%AD%E7%9A%84%E5%A9%86%E5%A9%86%23"
     },
     {
-      "rank": 42,
+      "rank": 47,
+      "word": "贾跃亭身负巨额债务",
+      "hot": 196137,
+      "label": "新",
+      "category": "汽车",
+      "onboard_time": 1797223041,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%B4%BE%E8%B7%83%E4%BA%AD%E8%BA%AB%E8%B4%9F%E5%B7%A8%E9%A2%9D%E5%80%BA%E5%8A%A1%23"
+    },
+    {
+      "rank": 48,
       "word": "Jennie和Lisa大粉发文",
-      "hot": 182339,
+      "hot": 174281,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797210801,
-      "rank_delta": 3,
+      "rank_delta": -6,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23Jennie%E5%92%8CLisa%E5%A4%A7%E7%B2%89%E5%8F%91%E6%96%87%23"
     },
     {
-      "rank": 43,
-      "word": "霍家 外貌基因",
-      "hot": 168200,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797207259,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E5%AE%B6%20%E5%A4%96%E8%B2%8C%E5%9F%BA%E5%9B%A0%23"
-    },
-    {
-      "rank": 44,
-      "word": "朱玲玲好年轻",
-      "hot": 166417,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797222800,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9C%B1%E7%8E%B2%E7%8E%B2%E5%A5%BD%E5%B9%B4%E8%BD%BB%23"
-    },
-    {
-      "rank": 45,
-      "word": "甘肃雪中救出地震被困人员",
-      "hot": 163779,
-      "label": "新",
-      "category": "突发/灾害",
-      "onboard_time": 1797221001,
-      "rank_delta": -33,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%94%98%E8%82%83%E9%9B%AA%E4%B8%AD%E6%95%91%E5%87%BA%E5%9C%B0%E9%9C%87%E8%A2%AB%E5%9B%B0%E4%BA%BA%E5%91%98%23"
-    },
-    {
-      "rank": 46,
-      "word": "82岁老人被震醒雪地光脚喊儿子",
-      "hot": 162221,
-      "label": "新",
-      "category": "突发/灾害",
-      "onboard_time": 1797221062,
-      "rank_delta": -23,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%2382%E5%B2%81%E8%80%81%E4%BA%BA%E8%A2%AB%E9%9C%87%E9%86%92%E9%9B%AA%E5%9C%B0%E5%85%89%E8%84%9A%E5%96%8A%E5%84%BF%E5%AD%90%23"
-    },
-    {
-      "rank": 47,
-      "word": "许飞好友发文",
-      "hot": 158625,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797214340,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%A5%BD%E5%8F%8B%E5%8F%91%E6%96%87%23"
-    },
-    {
-      "rank": 48,
-      "word": "金价下800金饰价格没降",
-      "hot": 155215,
-      "label": "",
-      "category": "财经",
-      "onboard_time": 1797211881,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%87%91%E4%BB%B7%E4%B8%8B800%E9%87%91%E9%A5%B0%E4%BB%B7%E6%A0%BC%E6%B2%A1%E9%99%8D%23"
-    },
-    {
       "rank": 49,
-      "word": "朱玲玲才是豪门理想中的婆婆",
-      "hot": 154962,
+      "word": "奥迪A6L降16万仍卖不动",
+      "hot": 167283,
       "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797217640,
+      "category": "汽车",
+      "onboard_time": 1797223221,
       "rank_delta": null,
       "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9C%B1%E7%8E%B2%E7%8E%B2%E6%89%8D%E6%98%AF%E8%B1%AA%E9%97%A8%E7%90%86%E6%83%B3%E4%B8%AD%E7%9A%84%E5%A9%86%E5%A9%86%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%A5%E8%BF%AAA6L%E9%99%8D16%E4%B8%87%E4%BB%8D%E5%8D%96%E4%B8%8D%E5%8A%A8%23"
     },
     {
       "rank": 50,
-      "word": "小米18真的卖爆了吗",
-      "hot": 154650,
-      "label": "",
-      "category": "互联网",
-      "onboard_time": 1797214700,
+      "word": "王楚钦成国乒男单唯一世界前十",
+      "hot": 158837,
+      "label": "新",
+      "category": "体育",
+      "onboard_time": 1797218661,
       "rank_delta": null,
       "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E7%B1%B318%E7%9C%9F%E7%9A%84%E5%8D%96%E7%88%86%E4%BA%86%E5%90%97%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E9%92%A6%E6%88%90%E5%9B%BD%E4%B9%92%E7%94%B7%E5%8D%95%E5%94%AF%E4%B8%80%E4%B8%96%E7%95%8C%E5%89%8D%E5%8D%81%23"
     }
   ],
   "top": [
     {
       "rank": 1,
-      "word": "长城汽车获41亿补贴引爆股价",
-      "hot": 1075647,
+      "word": "孙颖莎总结2026年",
+      "hot": 1113599,
       "label": "新"
     },
     {
       "rank": 2,
-      "word": "文班亚马绝杀超时",
-      "hot": 759740,
+      "word": "长城汽车获41亿补贴引爆股价",
+      "hot": 782393,
       "label": "新"
     },
     {
       "rank": 3,
       "word": "多方救援力量集结赶往震区",
-      "hot": 628121,
+      "hot": 621437,
       "label": ""
     },
     {
       "rank": 4,
-      "word": "PEL刺激杯单挑王名单",
-      "hot": 625576,
+      "word": "文班亚马绝杀超时",
+      "hot": 384156,
       "label": "新"
     },
     {
       "rank": 5,
       "word": "甘肃省委书记省长赶赴震区",
-      "hot": 621731,
+      "hot": 364316,
       "label": ""
     },
     {
       "rank": 6,
       "word": "家长群里一句精神疾病致孩子被迫休学",
-      "hot": 619973,
+      "hot": 362830,
       "label": ""
     },
     {
       "rank": 7,
       "word": "甘肃会宁地震已致39人遇难",
-      "hot": 617345,
+      "hot": 355167,
       "label": "沸"
     },
     {
       "rank": 8,
-      "word": "特斯拉FSD遭俄罗斯车主破解",
-      "hot": 613534,
-      "label": ""
+      "word": "PEL刺激杯单挑王名单",
+      "hot": 346064,
+      "label": "新"
     },
     {
       "rank": 9,
       "word": "浙江跨年首波阵容官宣",
-      "hot": 609758,
+      "hot": 345933,
       "label": ""
     },
     {
       "rank": 10,
       "word": "云初令",
-      "hot": 606088,
+      "hot": 343722,
       "label": "新"
     },
     {
       "rank": 11,
       "word": "曝霍启山娜然伴手礼75块",
-      "hot": 602316,
+      "hot": 342345,
       "label": "新"
     },
     {
       "rank": 12,
       "word": "班级群接龙驱逐9岁学生",
-      "hot": 600817,
+      "hot": 341944,
       "label": "热"
     },
     {
       "rank": 13,
       "word": "现发5王楚然常驻金晨不在常驻名单",
-      "hot": 598157,
+      "hot": 340753,
       "label": "热"
     },
     {
       "rank": 14,
       "word": "高市早苗访美无红毯无高官接机",
-      "hot": 565804,
+      "hot": 338876,
       "label": "新"
     },
     {
       "rank": 15,
       "word": "茶百道的苹果糖为何惹众怒",
-      "hot": 556705,
+      "hot": 337876,
       "label": "新"
     },
     {
       "rank": 16,
-      "word": "霍启山娜然小岛求婚照",
-      "hot": 548606,
-      "label": "新"
+      "word": "特斯拉FSD遭俄罗斯车主破解",
+      "hot": 336059,
+      "label": ""
     },
     {
       "rank": 17,
-      "word": "甘肃地震亲历者说吓得心脏快跳出来",
-      "hot": 422062,
+      "word": "特朗普启程前往迈阿密",
+      "hot": 335400,
       "label": "新"
     },
     {
       "rank": 18,
-      "word": "为什么叫G20却有21个成员",
-      "hot": 392263,
+      "word": "甘肃地震亲历者说吓得心脏快跳出来",
+      "hot": 333980,
       "label": "新"
     },
     {
       "rank": 19,
-      "word": "白银之城开服",
-      "hot": 370300,
+      "word": "为什么叫G20却有21个成员",
+      "hot": 332264,
       "label": "新"
     },
     {
       "rank": 20,
-      "word": "曝郭宇欣顶替周洁琼出演野兔嘶叫",
-      "hot": 369315,
-      "label": ""
+      "word": "白银之城开服",
+      "hot": 331900,
+      "label": "新"
     },
     {
       "rank": 21,
-      "word": "王嘉尔发长文道歉",
-      "hot": 366175,
-      "label": "沸"
+      "word": "霍启山娜然小岛求婚照",
+      "hot": 329874,
+      "label": ""
     },
     {
       "rank": 22,
-      "word": "会宁5.8级地震居民光脚往外跑",
-      "hot": 352776,
+      "word": "90后创始人凌晨潜逃机场被抓",
+      "hot": 329331,
       "label": ""
     },
     {
       "rank": 23,
-      "word": "90后创始人凌晨潜逃机场被抓",
-      "hot": 351086,
-      "label": ""
+      "word": "王嘉尔发长文道歉",
+      "hot": 327202,
+      "label": "沸"
     },
     {
       "rank": 24,
-      "word": "金晨 资源",
-      "hot": 339204,
-      "label": "热"
-    },
-    {
-      "rank": 25,
       "word": "9点睡5小时还是12点睡8小时",
-      "hot": 336794,
+      "hot": 325954,
       "label": ""
     },
     {
+      "rank": 25,
+      "word": "金晨 资源",
+      "hot": 325601,
+      "label": "热"
+    },
+    {
       "rank": 26,
-      "word": "香港女首富甘比是真的喜欢钩织",
-      "hot": 321714,
+      "word": "曝郭宇欣顶替周洁琼出演野兔嘶叫",
+      "hot": 323893,
       "label": ""
     },
     {
       "rank": 27,
       "word": "胡先煦被王楚然拎着衣领拽走",
-      "hot": 309783,
+      "hot": 323230,
       "label": ""
     },
     {
       "rank": 28,
-      "word": "减掉内脏脂肪才是减肥的关键",
-      "hot": 305600,
+      "word": "郭晶晶披肩配四十万首饰",
+      "hot": 318782,
       "label": ""
     },
     {
       "rank": 29,
-      "word": "家长回应9岁学生遭班级群接龙驱逐",
-      "hot": 295791,
-      "label": "新"
+      "word": "香港女首富甘比是真的喜欢钩织",
+      "hot": 317781,
+      "label": ""
     },
     {
       "rank": 30,
-      "word": "复旦研究生新生1.3万是本科三倍",
-      "hot": 286784,
+      "word": "会宁5.8级地震居民光脚往外跑",
+      "hot": 307295,
       "label": ""
     },
     {
       "rank": 31,
-      "word": "瑞幸联名原神",
-      "hot": 285525,
-      "label": "新"
+      "word": "减掉内脏脂肪才是减肥的关键",
+      "hot": 304751,
+      "label": ""
     },
     {
       "rank": 32,
-      "word": "青稚Wonderland",
-      "hot": 275628,
+      "word": "甘肃会宁地震致甘肃6380间房屋倒损",
+      "hot": 297130,
       "label": "新"
     },
     {
       "rank": 33,
-      "word": "郭晶晶披肩配四十万首饰",
-      "hot": 262842,
-      "label": ""
+      "word": "PEL单挑王",
+      "hot": 279953,
+      "label": "新"
     },
     {
       "rank": 34,
-      "word": "第一个反对苹果糖的是天使吧",
-      "hot": 253457,
+      "word": "复旦研究生新生1.3万是本科三倍",
+      "hot": 272007,
       "label": ""
     },
     {
       "rank": 35,
-      "word": "怪不得珍妮机的出现会引起工人不满",
-      "hot": 244651,
+      "word": "原来王嘉尔11号晚上状态已经不对了",
+      "hot": 261469,
       "label": "新"
     },
     {
       "rank": 36,
-      "word": "吴宣仪家在澳门定档",
-      "hot": 237792,
+      "word": "家长回应9岁学生遭班级群接龙驱逐",
+      "hot": 248338,
       "label": "新"
     },
     {
       "rank": 37,
-      "word": "甘肃会宁地震致甘肃6380间房屋倒损",
-      "hot": 235385,
+      "word": "GPT6.3复原圆明园",
+      "hot": 245410,
       "label": "新"
     },
     {
       "rank": 38,
-      "word": "特朗普发文欢迎后补充专机抵达画面",
-      "hot": 233954,
-      "label": ""
+      "word": "吴宣仪家在澳门定档",
+      "hot": 241148,
+      "label": "新"
     },
     {
       "rank": 39,
-      "word": "云初令吻戏好癫",
-      "hot": 202454,
+      "word": "瑞幸联名原神",
+      "hot": 235618,
       "label": "新"
     },
     {
       "rank": 40,
-      "word": "原来王嘉尔11号晚上状态已经不对了",
-      "hot": 193019,
+      "word": "青稚Wonderland",
+      "hot": 231305,
       "label": "新"
     },
     {
       "rank": 41,
-      "word": "普京将在G20峰会发表线上讲话",
-      "hot": 183505,
-      "label": "新"
-    },
-    {
-      "rank": 42,
-      "word": "Jennie和Lisa大粉发文",
-      "hot": 182339,
+      "word": "第一个反对苹果糖的是天使吧",
+      "hot": 231179,
       "label": ""
     },
     {
+      "rank": 42,
+      "word": "多地现改装货车安装宠物焚化炉",
+      "hot": 225442,
+      "label": "新"
+    },
+    {
       "rank": 43,
-      "word": "霍家 外貌基因",
-      "hot": 168200,
+      "word": "怪不得珍妮机的出现会引起工人不满",
+      "hot": 225368,
       "label": ""
     },
     {
       "rank": 44,
-      "word": "朱玲玲好年轻",
-      "hot": 166417,
+      "word": "云初令吻戏好癫",
+      "hot": 220106,
       "label": "新"
     },
     {
       "rank": 45,
-      "word": "甘肃雪中救出地震被困人员",
-      "hot": 163779,
-      "label": "新"
-    },
-    {
-      "rank": 46,
-      "word": "82岁老人被震醒雪地光脚喊儿子",
-      "hot": 162221,
-      "label": "新"
-    },
-    {
-      "rank": 47,
-      "word": "许飞好友发文",
-      "hot": 158625,
+      "word": "特朗普发文欢迎后补充专机抵达画面",
+      "hot": 219932,
       "label": ""
     },
     {
+      "rank": 46,
+      "word": "朱玲玲才是豪门理想中的婆婆",
+      "hot": 202882,
+      "label": ""
+    },
+    {
+      "rank": 47,
+      "word": "贾跃亭身负巨额债务",
+      "hot": 196137,
+      "label": "新"
+    },
+    {
       "rank": 48,
-      "word": "金价下800金饰价格没降",
-      "hot": 155215,
+      "word": "Jennie和Lisa大粉发文",
+      "hot": 174281,
       "label": ""
     },
     {
       "rank": 49,
-      "word": "朱玲玲才是豪门理想中的婆婆",
-      "hot": 154962,
+      "word": "奥迪A6L降16万仍卖不动",
+      "hot": 167283,
       "label": "新"
     },
     {
       "rank": 50,
-      "word": "小米18真的卖爆了吗",
-      "hot": 154650,
-      "label": ""
+      "word": "王楚钦成国乒男单唯一世界前十",
+      "hot": 158837,
+      "label": "新"
     }
   ]
 }
