@@ -100,6 +100,32 @@ create policy "goal targets admin delete"
   to authenticated
   using (public.is_admin());
 
+-- ---------- goal_task_checkin_day_counts（管理页打卡面板）----------
+-- 原函数硬编码旧 UID，换管理员后打卡面板会静默返回空。这里改用 is_admin()。
+create or replace function public.goal_task_checkin_day_counts(p_day date default null)
+returns table (task_id uuid, total integer)
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if not public.is_admin() then
+    return;
+  end if;
+  return query
+    select c.task_id, count(*)::integer
+    from public.goal_task_daily_checkins c
+    join public.goal_tasks t on t.id = c.task_id
+    where t.active is not false
+      and c.check_day = coalesce(p_day, (now() at time zone 'Asia/Shanghai')::date)
+    group by c.task_id;
+end;
+$$;
+
+revoke all on function public.goal_task_checkin_day_counts(date) from public;
+revoke all on function public.goal_task_checkin_day_counts(date) from anon;
+grant execute on function public.goal_task_checkin_day_counts(date) to authenticated;
+
 -- ---------- antiblack_tasks ----------
 drop policy if exists "antiblack admin insert" on public.antiblack_tasks;
 create policy "antiblack admin insert"
@@ -187,6 +213,7 @@ create policy "goal task images admin delete"
 --      )
 --    order by tablename, policyname;
 -- 3) 函数是否存在：
---    select proname, prosecdef, proacl from pg_proc where proname = 'is_admin';
+--    select proname, prosecdef, proacl from pg_proc
+--    where proname in ('is_admin', 'goal_task_checkin_day_counts');
 -- 注意：SQL Editor 默认没有 auth.uid()，所以直接 select public.is_admin(); 会返回 false，这是正常的。
 --       真实判断要在登录后的管理页或带 JWT 的请求里做。
