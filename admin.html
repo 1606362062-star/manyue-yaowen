@@ -3749,12 +3749,12 @@
           setTimeout(refresh, 45000);
           return;
         }
-        if (tries < 40) {
+        if (tries < 60) {
           setTimeout(tick, 10000);
         } else if (button) {
           button.disabled = false;
           button.textContent = '等待超时，可重试';
-          setMsg('triggerMsg', 'err', '请求已提交，但 6 分钟内没有看到派发记录；后台同步可能延迟，请稍后刷新。');
+          setMsg('triggerMsg', 'err', '请求已提交，但 10 分钟内没有看到派发记录；后台同步可能延迟，请稍后刷新。');
         }
       });
     }
@@ -3852,7 +3852,7 @@
           if (isFinite(at) && isFinite(stampMs) && stampMs >= at) {
             delete state.recentTriggers[source.file];
             saveRecentTriggers();
-          } else if (!isFinite(at) || Date.now() - at > 20 * 60 * 1000) {
+          } else if (!isFinite(at) || Date.now() - at > 10 * 60 * 1000) {
             delete state.recentTriggers[source.file];
             saveRecentTriggers();
           } else {
