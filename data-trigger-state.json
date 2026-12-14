@@ -1,8 +1,17 @@
 {
-  "last_id": "1797243125981-iwf5",
-  "workflow": "broadcast-heat.yml",
-  "inputs": {},
-  "label": "宇闪播出热度",
-  "requested_at": "2026-12-14T10:12:05.981Z",
-  "handled_at": "2026-12-14T10:15:44.725Z"
+  "last_id": "1797244609940-4gbbir",
+  "handled_ids": [
+    "1797243125981-iwf5",
+    "1797244609940-4gbbir"
+  ],
+  "workflow": "weibo-comments.yml",
+  "inputs": {
+    "max": "10",
+    "url": "https://weibo.com/8222263269/RvTMXFfij",
+    "keywords": "刘耀文",
+    "request_id": "1797244609940-4gbbir"
+  },
+  "label": "微博评论提取",
+  "requested_at": "2026-12-14T10:36:49.940Z",
+  "handled_at": "2026-12-14T10:41:36.061Z"
 }

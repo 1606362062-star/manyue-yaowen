@@ -1,8 +1,18 @@
 {
-  "updatedAt": "2026-12-14T10:11:09.301Z",
-  "checkedAt": "2026-12-14T10:11:08.380Z",
+  "updatedAt": "2026-12-14T10:41:24.079Z",
+  "checkedAt": "2026-12-14T10:41:23.047Z",
   "programs": {
     "ys2": [
+      {
+        "key": "yunhe",
+        "source": "云合数据",
+        "board": "综艺霸屏榜",
+        "status": "ok",
+        "rank": 5,
+        "value": "",
+        "date": "2026-12-13",
+        "url": "https://www.enlightent.cn/"
+      },
       {
         "key": "maoyan",
         "source": "猫眼专业版",
@@ -11,8 +21,18 @@
         "rank": 2,
         "value": "6669.26",
         "date": "2026-12-14",
-        "time": "18:10",
+        "time": "18:41",
         "url": "https://piaofang.maoyan.com/dashboard/web-heat"
+      },
+      {
+        "key": "dengta",
+        "source": "灯塔专业版",
+        "board": "正片播放市占",
+        "status": "ok",
+        "rank": 5,
+        "value": "",
+        "date": "2026-12-13",
+        "url": "https://www.dengta.com/"
       }
     ],
     "ssbx": [
@@ -20,10 +40,10 @@
         "key": "yunhe",
         "source": "云合数据",
         "board": "综艺霸屏榜",
-        "status": "not_ranked",
-        "rank": null,
+        "status": "ok",
+        "rank": 10,
         "value": "",
-        "date": "2026-12-09",
+        "date": "2026-12-13",
         "url": "https://www.enlightent.cn/"
       },
       {
@@ -34,7 +54,7 @@
         "rank": 7,
         "value": "6143.92",
         "date": "2026-12-14",
-        "time": "18:10",
+        "time": "18:41",
         "url": "https://piaofang.maoyan.com/dashboard/web-heat"
       },
       {
@@ -42,9 +62,9 @@
         "source": "灯塔专业版",
         "board": "正片播放市占",
         "status": "ok",
-        "rank": 11,
+        "rank": 10,
         "value": "",
-        "date": "2026-12-09",
+        "date": "2026-12-13",
         "url": "https://www.dengta.com/"
       }
     ]
