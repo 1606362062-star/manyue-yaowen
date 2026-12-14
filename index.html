@@ -4255,10 +4255,37 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   body.theme-b .goal-card.has-local-bg .task-progress-fill { background: linear-gradient(90deg, #9dc0ff, #d7b8ff); }
   body.theme-b .goal-card.has-local-bg .goal-task-note p,
   body.theme-b .goal-card.has-local-bg .goal-task-steps { color: rgba(226, 232, 244, .82); }
+
+  /* ---------- 配置化模块 / 顶部公告 ---------- */
+  .cfg-pending [data-cfg-module] { visibility: hidden !important; }
+  [data-cfg-module].cfg-off { display: none !important; }
+  .site-announce { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; margin: 0 2px 12px; font-size: 13px; line-height: 1.55; color: var(--site-fg); }
+  .site-announce[hidden] { display: none !important; }
+  .site-announce-tag { flex: none; margin-top: 1px; padding: 1px 7px; border-radius: 999px; background: rgba(34, 36, 39, .06); color: var(--site-muted); font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+  .site-announce-text { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  .site-announce-text a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .site-announce-text a::after { content: " ↗"; font-size: 11px; }
+  .site-announce-close { flex: none; width: 26px; height: 26px; margin: -3px -3px 0 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--site-muted); font-size: 18px; line-height: 1; cursor: pointer; }
+  .site-announce-close:hover { background: rgba(34, 36, 39, .07); color: var(--site-fg); }
+  .site-announce[data-level="warn"] { background: #fdf5e7; border-color: #eeddba; color: #6b4715; }
+  .site-announce[data-level="warn"] .site-announce-tag { background: rgba(138, 90, 31, .12); color: #8a5a1f; }
 </style>
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('cfg-pending');
+    setTimeout(function () { root.classList.remove('cfg-pending'); }, 2200);
+  })();
+</script>
 </head>
 <body class="theme-b">
 <div class="wrap">
+
+  <div class="site-announce card" id="siteAnnounce" role="status" hidden>
+    <span class="site-announce-tag" id="siteAnnounceTag">公告</span>
+    <p class="site-announce-text" id="siteAnnounceText"></p>
+    <button class="site-announce-close" id="siteAnnounceClose" type="button" aria-label="关闭公告">×</button>
+  </div>
 
   <header class="hero">
     <div class="hero-top">
@@ -4289,7 +4316,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   <main class="views">
 
     <!-- ==================== 行程 ==================== -->
-    <section class="view" id="view-calendar" data-view="calendar" role="tabpanel" aria-labelledby="tab-calendar">
+    <section class="view" id="view-calendar" data-view="calendar" data-cfg-module="calendar" role="tabpanel" aria-labelledby="tab-calendar">
       <!-- 月亮来信通知条 -->
       <section class="letter-notify card" id="letters" aria-labelledby="letters-title">
         <div class="notify-row">
@@ -4383,7 +4410,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     </section>
 
     <!-- ==================== 任务 ==================== -->
-    <section class="view" id="view-tasks" data-view="tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+    <section class="view" id="view-tasks" data-view="tasks" data-cfg-module="tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
       <div class="narrow">
         <div class="section-head">
           <div>
@@ -4468,7 +4495,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     </section>
 
     <!-- ==================== 外务数据 ==================== -->
-    <section class="view" id="view-outbound" data-view="outbound" role="tabpanel" aria-labelledby="tab-outbound" hidden>
+    <section class="view" id="view-outbound" data-view="outbound" data-cfg-module="outbound" role="tabpanel" aria-labelledby="tab-outbound" hidden>
       <section class="section" id="outbound">
         <section class="lyw-today" id="lywToday" aria-labelledby="lywTodayTitle" hidden>
           <div class="section-head section-head-sm">
@@ -4719,7 +4746,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     </section>
 
     <!-- ==================== 反黑 ==================== -->
-    <section class="view" id="view-variety" data-view="variety" role="tabpanel" aria-labelledby="tab-variety" hidden>
+    <section class="view" id="view-variety" data-view="variety" data-cfg-module="variety" role="tabpanel" aria-labelledby="tab-variety" hidden>
       <div class="narrow" id="antiPublic">
         <div class="section-head">
           <div>
@@ -4798,7 +4825,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     </section>
 
     <!-- ==================== 我的记录 ==================== -->
-    <section class="view" id="view-records" data-view="records" role="tabpanel" aria-labelledby="tab-records" hidden>
+    <section class="view" id="view-records" data-view="records" data-cfg-module="records" role="tabpanel" aria-labelledby="tab-records" hidden>
       <div class="narrow">
         <div class="section-head">
           <div>
@@ -4889,23 +4916,23 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
 
 <nav class="tabbar" aria-label="页面切换">
   <div class="tabbar-inner" role="tablist" aria-label="页面">
-    <button class="tab-btn" type="button" role="tab" id="tab-calendar" data-view-target="calendar" aria-controls="view-calendar" aria-selected="true">
+    <button class="tab-btn" type="button" role="tab" id="tab-calendar" data-view-target="calendar" data-cfg-module="calendar" aria-controls="view-calendar" aria-selected="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.8" width="17" height="15.7" rx="2.4"/><path d="M3.5 9.2h17M8 2.8v3.8M16 2.8v3.8"/><path d="M7.5 13h2M12 13h2M16.5 13h.1M7.5 16.5h2M12 16.5h2M16.5 16.5h.1"/></svg>
       <span>行程</span>
     </button>
-    <button class="tab-btn" type="button" role="tab" id="tab-outbound" data-view-target="outbound" aria-controls="view-outbound" aria-selected="false">
+    <button class="tab-btn" type="button" role="tab" id="tab-outbound" data-view-target="outbound" data-cfg-module="outbound" aria-controls="view-outbound" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5M4 19.5h16"/><path d="M8 16v-4.2M12.5 16V7.8M17 16v-6.5"/></svg>
       <span>数据</span>
     </button>
-    <button class="tab-btn" type="button" role="tab" id="tab-tasks" data-view-target="tasks" aria-controls="view-tasks" aria-selected="false">
+    <button class="tab-btn" type="button" role="tab" id="tab-tasks" data-view-target="tasks" data-cfg-module="tasks" aria-controls="view-tasks" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="m8.2 9.2 1.5 1.5 2.4-2.4M8.2 15.2l1.5 1.5 2.4-2.4M14 10h2.2M14 16h2.2"/></svg>
       <span>任务</span>
     </button>
-    <button class="tab-btn" type="button" role="tab" id="tab-variety" data-view-target="variety" aria-controls="view-variety" aria-selected="false">
+    <button class="tab-btn" type="button" role="tab" id="tab-variety" data-view-target="variety" data-cfg-module="variety" aria-controls="view-variety" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5.2 5.9v5.2c0 4.2 2.8 7.4 6.8 8.5 4-1.1 6.8-4.3 6.8-8.5V5.9z"/><path d="m9.1 11.6 2 2 3.9-3.9"/></svg>
       <span>反黑</span>
     </button>
-    <button class="tab-btn" type="button" role="tab" id="tab-records" data-view-target="records" aria-controls="view-records" aria-selected="false">
+    <button class="tab-btn" type="button" role="tab" id="tab-records" data-view-target="records" data-cfg-module="records" aria-controls="view-records" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 4.2h8.3l3.3 3.3v12.3H6.2z"/><path d="M14.2 4.5v3.4h3.4M9.2 10.4h5.6M9.2 13.4h5.6M9.2 16.4h3.6"/></svg>
       <span>我的</span>
     </button>
@@ -5235,6 +5262,19 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn[data-view-target]'));
   var viewPanels = Array.prototype.slice.call(document.querySelectorAll('.view[data-view]'));
   var activeView = 'calendar';
+  var cfgModules = null;
+  var cfgOrder = [];
+
+  function isModuleEnabled(name) {
+    return !cfgModules || !cfgModules[name] || cfgModules[name].enabled;
+  }
+
+  function firstEnabledView() {
+    for (var i = 0; i < cfgOrder.length; i += 1) {
+      if (cfgOrder[i].enabled) return cfgOrder[i].id;
+    }
+    return 'calendar';
+  }
 
   function savedView() {
     try {
@@ -5246,7 +5286,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   }
 
   function activateView(name, opts) {
-    if (TAB_NAMES.indexOf(name) < 0) name = 'calendar';
+    if (TAB_NAMES.indexOf(name) < 0 || !isModuleEnabled(name)) name = firstEnabledView();
     activeView = name;
     tabButtons.forEach(function (button) {
       var on = button.dataset.viewTarget === name;
@@ -5272,7 +5312,9 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       var dir = event.key === 'ArrowRight' ? 1 : (event.key === 'ArrowLeft' ? -1 : 0);
       if (!dir) return;
       event.preventDefault();
-      var next = (index + dir + tabButtons.length) % tabButtons.length;
+      var current = tabButtons.indexOf(button);
+      if (current < 0) return;
+      var next = (current + dir + tabButtons.length) % tabButtons.length;
       tabButtons[next].focus();
       activateView(tabButtons[next].dataset.viewTarget);
     });
@@ -12679,6 +12721,213 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   }
   initGoalAdmin();
   loadGoalFlowerCounts();
+
+  /* ---------- 站点配置：模块显隐 + 顶部公告 ---------- */
+  var CFG_CACHE_KEY = 'manyue.site.config.v1';
+  var ANN_CLOSED_KEY = 'manyue.announce.closed.v1';
+  var CFG_DEFAULT_ORDER = { calendar: 10, outbound: 20, tasks: 30, variety: 40, records: 50 };
+  var cfgAnnSig = '';
+
+  function readCfgCache() {
+    try {
+      var raw = localStorage.getItem(CFG_CACHE_KEY);
+      var data = raw ? JSON.parse(raw) : null;
+      return data && typeof data === 'object' ? data : null;
+    } catch (e) { return null; }
+  }
+
+  function writeCfgCache(modules, announcement) {
+    try {
+      localStorage.setItem(CFG_CACHE_KEY, JSON.stringify({ modules: modules, announcement: announcement }));
+    } catch (e) {}
+  }
+
+  function cfgFinish() {
+    document.documentElement.classList.remove('cfg-pending');
+  }
+
+  function normalizeModules(value) {
+    var items = value && Array.isArray(value.items) ? value.items : [];
+    var given = {};
+    items.forEach(function (item) {
+      if (!item || !CFG_DEFAULT_ORDER.hasOwnProperty(item.id)) return;
+      var order = Number(item.order);
+      given[item.id] = {
+        enabled: item.enabled !== false,
+        order: isFinite(order) ? order : CFG_DEFAULT_ORDER[item.id]
+      };
+    });
+    var list = Object.keys(CFG_DEFAULT_ORDER).map(function (id) {
+      var row = given[id];
+      return {
+        id: id,
+        enabled: row ? row.enabled : true,
+        order: row ? row.order : CFG_DEFAULT_ORDER[id]
+      };
+    });
+    list.sort(function (a, b) {
+      return a.order - b.order || CFG_DEFAULT_ORDER[a.id] - CFG_DEFAULT_ORDER[b.id];
+    });
+    var anyEnabled = false;
+    list.forEach(function (item) { if (item.enabled) anyEnabled = true; });
+    if (!anyEnabled) {
+      list.forEach(function (item) { if (item.id === 'calendar') item.enabled = true; });
+    }
+    return list;
+  }
+
+  function applyModules(value) {
+    var list = normalizeModules(value);
+    cfgModules = {};
+    cfgOrder = list;
+    var enabled = 0;
+    list.forEach(function (item) {
+      cfgModules[item.id] = item;
+      if (item.enabled) enabled += 1;
+    });
+    var inner = document.querySelector('.tabbar-inner');
+    list.forEach(function (item) {
+      var button = document.querySelector('.tab-btn[data-cfg-module="' + item.id + '"]');
+      var view = document.getElementById('view-' + item.id);
+      if (button) {
+        button.classList.toggle('cfg-off', !item.enabled);
+        if (inner) inner.appendChild(button);
+      }
+      if (view) view.classList.toggle('cfg-off', !item.enabled);
+    });
+    tabButtons.sort(function (a, b) {
+      var left = cfgModules[a.getAttribute('data-cfg-module')];
+      var right = cfgModules[b.getAttribute('data-cfg-module')];
+      return (left ? left.order : 999) - (right ? right.order : 999);
+    });
+    if (inner) {
+      var columns = Math.max(enabled, 1);
+      inner.style.gridTemplateColumns = 'repeat(' + columns + ', minmax(0, 1fr))';
+      inner.style.maxWidth = Math.min(540, columns * 108 + 12) + 'px';
+    }
+    if (cfgModules[activeView] && !cfgModules[activeView].enabled) {
+      activateView(firstEnabledView(), { keepScroll: true });
+    }
+  }
+
+  function announceHref(link) {
+    if (!link) return '';
+    try {
+      var url = new URL(link, location.href);
+      if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+    } catch (e) {}
+    return '';
+  }
+
+  function applyAnnouncement(value) {
+    var box = document.getElementById('siteAnnounce');
+    if (!box) return;
+    var text = value && typeof value.text === 'string' ? value.text.trim() : '';
+    var enabled = !!(value && value.enabled) && !!text;
+    if (!enabled) {
+      box.hidden = true;
+      cfgAnnSig = '';
+      return;
+    }
+    var level = value.level === 'warn' ? 'warn' : 'info';
+    var href = announceHref(value.link);
+    cfgAnnSig = [text, level, href].join('\n');
+    try {
+      if (localStorage.getItem(ANN_CLOSED_KEY) === cfgAnnSig) {
+        box.hidden = true;
+        return;
+      }
+    } catch (e) {}
+    box.setAttribute('data-level', level);
+    var tag = document.getElementById('siteAnnounceTag');
+    if (tag) tag.textContent = level === 'warn' ? '提醒' : '公告';
+    var textEl = document.getElementById('siteAnnounceText');
+    if (textEl) {
+      textEl.textContent = '';
+      if (href) {
+        var a = document.createElement('a');
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = text;
+        textEl.appendChild(a);
+      } else {
+        textEl.textContent = text;
+      }
+    }
+    box.hidden = false;
+  }
+
+  var siteAnnounceClose = document.getElementById('siteAnnounceClose');
+  if (siteAnnounceClose) {
+    siteAnnounceClose.addEventListener('click', function () {
+      var box = document.getElementById('siteAnnounce');
+      if (box) box.hidden = true;
+      if (cfgAnnSig) {
+        try { localStorage.setItem(ANN_CLOSED_KEY, cfgAnnSig); } catch (e) {}
+      }
+    });
+  }
+
+  function bootSiteConfig() {
+    var cached = readCfgCache();
+    if (cached) {
+      applyModules(cached.modules);
+      applyAnnouncement(cached.announcement);
+      cfgFinish();
+    }
+
+    function finish(rows) {
+      var map = {};
+      (rows || []).forEach(function (row) {
+        if (row && row.key) map[row.key] = row.value;
+      });
+      var modules = map.modules !== undefined ? map.modules : (cached ? cached.modules : null);
+      var announcement = map.announcement !== undefined ? map.announcement : (cached ? cached.announcement : null);
+      applyModules(modules);
+      applyAnnouncement(announcement);
+      if (map.modules !== undefined || map.announcement !== undefined) writeCfgCache(modules, announcement);
+      cfgFinish();
+    }
+
+    if (!window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) {
+      finish(null);
+      return;
+    }
+
+    var done = false;
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      if (done) return;
+      done = true;
+      if (controller) { try { controller.abort(); } catch (e) {} }
+      finish(null);
+    }, 1500);
+
+    function settle(rows) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      finish(rows);
+    }
+
+    var url = String(window.SUPABASE_URL).replace(/\/+$/, '') +
+      '/rest/v1/site_config?select=key,value&key=in.(modules,announcement)';
+    fetch(url, {
+      headers: { apikey: String(window.SUPABASE_ANON_KEY) },
+      signal: controller ? controller.signal : undefined,
+      cache: 'no-store'
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (rows) {
+      settle(rows);
+    }).catch(function () {
+      settle(null);
+    });
+  }
+
+  bootSiteConfig();
   siteVisitBeacon();
 
   snapshotTasks();

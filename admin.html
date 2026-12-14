@@ -101,8 +101,23 @@
   .state-err { color: var(--err); }
   .sub-note { color: var(--muted); font-size: 11px; }
   footer.page-foot { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; }
+  .panel-wide { grid-column: 1 / -1; }
+  .cfg-block + .cfg-block { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .cfg-block h3 { margin: 0 0 6px; font-size: 13px; }
+  .cfg-form label { display: block; margin: 0 0 9px; }
+  .cfg-form input[type="text"], .cfg-form input[type="url"], .cfg-form input[type="number"], .cfg-form textarea, .cfg-form select {
+    display: block; width: 100%; margin-top: 4px; padding: 7px 9px;
+    border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 12.5px;
+  }
+  .cfg-form textarea { resize: vertical; min-height: 54px; }
+  .cfg-form input.cfg-order { width: 74px; margin: 0; }
+  .cfg-check { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--ink); font-size: 12.5px; }
+  .cfg-check input { width: auto; margin: 0; }
+  .cfg-modules td { vertical-align: middle; }
+  .cfg-actions { margin-top: 12px; }
   @media (min-width: 900px) {
     .grid { grid-template-columns: 1fr 1fr; }
+    .cfg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
     .login { margin-top: 12vh; }
   }
   @media (max-width: 640px) {
@@ -169,7 +184,7 @@
 
     <article class="card panel" id="panel-modules">
       <div class="panel-head"><h2>模块当前显隐状态</h2><span class="tag" id="modulesTag">静态检查</span></div>
-      <p class="panel-note">读取线上 index.html 结构判断；运行时仍可能因无数据隐藏。P1 会改为远程开关。</p>
+      <p class="panel-note">静态检查线上 index.html 结构；实际显隐以「内容配置」为准，运行时仍可能因无数据隐藏。</p>
       <div class="tools">
         <button type="button" class="ghost" id="modulesReload">重新检查</button>
       </div>
@@ -184,10 +199,16 @@
       </div>
       <div id="sourcesBody"><p class="empty">登录后加载。</p></div>
     </article>
+
+    <article class="card panel panel-wide" id="panel-config">
+      <div class="panel-head"><h2>内容配置</h2><span class="tag" id="configTag">—</span></div>
+      <p class="panel-note">控制首页底部模块的显隐与顺序、顶部公告；保存后访客刷新页面即生效，至少保留一个模块。</p>
+      <div id="configBody"><p class="empty">登录后加载。</p></div>
+    </article>
   </section>
 
   <footer class="page-foot">
-    <span>只读管理页 · P0</span>
+    <span>管理页 · P1</span>
     <span><a href="./index.html">返回首页</a></span>
   </footer>
 </div>
@@ -202,7 +223,7 @@
     key: String(window.SUPABASE_ANON_KEY || '').trim()
   };
   var SESSION_KEY = 'manyue.anti.session.v1';
-  var state = { session: null, role: '', loaded: false };
+  var state = { session: null, role: '', loaded: false, config: null };
   var $ = function (id) { return document.getElementById(id); };
 
   var SOURCES = [
@@ -235,6 +256,14 @@
     { name: '任务管理入口', sel: '#goalAdminBtn', mode: '静态可见（P0 保留）' },
     { name: '反黑管理员通道', sel: '#antiAdminBtn', mode: '静态可见（P0 保留）' },
     { name: '宇闪每日记录', text: '宇宙闪烁请注意2 · 每日记录', mode: '已删除' }
+  ];
+
+  var CONFIG_MODULES = [
+    { id: 'calendar', name: '行程', order: 10 },
+    { id: 'outbound', name: '数据页', order: 20 },
+    { id: 'tasks', name: '任务打卡', order: 30 },
+    { id: 'variety', name: '反黑公示', order: 40 },
+    { id: 'records', name: '我的', order: 50 }
   ];
 
   function esc(value) {
@@ -309,7 +338,7 @@
       return '当前账号没有管理权限（403），请让站长把账号加入 admin_users。';
     }
     if (err.status === 404 || (err.data && String(err.data.code || '').indexOf('PGRST205') === 0)) {
-      return '数据表或函数还没创建，请先执行运维手册里的两个 SQL 文件。';
+      return '数据表或函数还没创建，请先按运维手册执行迁移 SQL。';
     }
     if (err.status === 429) return '请求太频繁，请稍后再试。';
     return '读取失败：' + (err.message || '网络错误');
@@ -351,6 +380,7 @@
     return ensureFresh().then(function (session) {
       var headers = { apikey: CFG.key };
       if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+      if (opts.prefer) headers.Prefer = opts.prefer;
       if (session && session.access_token) headers.Authorization = 'Bearer ' + session.access_token;
       return fetch(CFG.url + path, {
         method: opts.method || 'GET',
@@ -435,7 +465,7 @@
   }
 
   function blockedPanels(text) {
-    ['checkinBody', 'visitsBody', 'modulesBody', 'sourcesBody'].forEach(function (id) {
+    ['checkinBody', 'visitsBody', 'modulesBody', 'sourcesBody', 'configBody'].forEach(function (id) {
       var el = $(id);
       if (el) el.innerHTML = '<p class="empty blocked">' + esc(text) + '</p>';
     });
@@ -492,6 +522,7 @@
       saveSession(null);
       state.role = '';
       state.loaded = false;
+      state.config = null;
       renderAuth();
       setNotice('', '');
       blockedPanels('已退出登录。');
@@ -502,6 +533,11 @@
     $('visitsReload').addEventListener('click', function () { loadVisits(); });
     $('modulesReload').addEventListener('click', function () { loadModules(); });
     $('sourcesReload').addEventListener('click', function () { loadSources(); });
+    $('configBody').addEventListener('click', function (event) {
+      var id = event.target && event.target.id;
+      if (id === 'cfgSave') saveConfig();
+      else if (id === 'cfgReload') loadConfig();
+    });
 
     document.addEventListener('visibilitychange', function () {
       if (document.hidden || !state.session) return;
@@ -740,6 +776,217 @@
     });
   }
 
+  function configDefaultOrder(id) {
+    for (var i = 0; i < CONFIG_MODULES.length; i += 1) {
+      if (CONFIG_MODULES[i].id === id) return CONFIG_MODULES[i].order;
+    }
+    return 999;
+  }
+
+  function configModuleList(value) {
+    var items = value && Array.isArray(value.items) ? value.items : [];
+    var given = {};
+    items.forEach(function (item) {
+      if (!item || typeof item.id !== 'string') return;
+      if (configDefaultOrder(item.id) === 999) return;
+      var order = Number(item.order);
+      given[item.id] = {
+        enabled: item.enabled !== false,
+        order: isFinite(order) ? order : configDefaultOrder(item.id)
+      };
+    });
+    var list = CONFIG_MODULES.map(function (meta) {
+      var row = given[meta.id];
+      return {
+        id: meta.id,
+        name: meta.name,
+        enabled: row ? row.enabled : true,
+        order: row ? row.order : meta.order
+      };
+    });
+    list.sort(function (a, b) {
+      return a.order - b.order || configDefaultOrder(a.id) - configDefaultOrder(b.id);
+    });
+    return list;
+  }
+
+  function renderConfigForm() {
+    var conf = state.config;
+    if (!conf) return;
+    var modules = configModuleList(conf.modules.value);
+    var ann = conf.announcement.value || {};
+    var level = ann.level === 'warn' ? 'warn' : 'info';
+    var rows = modules.map(function (item) {
+      return '<tr data-module="' + esc(item.id) + '">' +
+        '<td><input type="checkbox" class="cfg-enabled"' + (item.enabled ? ' checked' : '') +
+        ' aria-label="启用' + esc(item.name) + '" /></td>' +
+        '<td><input type="number" class="cfg-order" min="0" max="999" step="10" value="' + item.order +
+        '" aria-label="' + esc(item.name) + '排序" /></td>' +
+        '<td>' + esc(item.name) + '<div class="sub-note">' + esc(item.id) + '</div></td></tr>';
+    }).join('');
+    $('configBody').innerHTML =
+      '<div class="cfg-form">' +
+        '<div class="cfg-block"><h3>底部模块</h3>' +
+          '<p class="sub-note">取消勾选会同时隐藏导航入口；顺序数字越小越靠前，至少保留一个。</p>' +
+          '<div class="table-wrap"><table class="cfg-modules"><thead><tr><th>启用</th><th>顺序</th><th>模块</th></tr></thead><tbody>' +
+          rows + '</tbody></table></div>' +
+        '</div>' +
+        '<div class="cfg-block"><h3>顶部公告</h3>' +
+          '<label class="cfg-check"><input type="checkbox" id="cfgAnnEnabled"' + (ann.enabled ? ' checked' : '') + ' /> 启用公告</label>' +
+          '<label>文案<textarea id="cfgAnnText" maxlength="300" rows="2">' + esc(ann.text || '') + '</textarea></label>' +
+          '<div class="cfg-two">' +
+            '<label>链接（可空）<input type="url" id="cfgAnnLink" maxlength="500" value="' + esc(ann.link || '') + '" placeholder="https://..." /></label>' +
+            '<label>级别<select id="cfgAnnLevel">' +
+              '<option value="info"' + (level === 'info' ? ' selected' : '') + '>信息</option>' +
+              '<option value="warn"' + (level === 'warn' ? ' selected' : '') + '>提醒</option>' +
+            '</select></label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="tools cfg-actions">' +
+          '<button type="button" id="cfgSave">保存配置</button>' +
+          '<button type="button" class="ghost" id="cfgReload">放弃修改并重读</button>' +
+        '</div>' +
+        '<p class="msg" id="configMsg" role="status"></p>' +
+      '</div>';
+    $('configTag').textContent = '已载入';
+  }
+
+  function loadConfig() {
+    var body = $('configBody');
+    if (!isAdmin()) {
+      body.innerHTML = '<p class="empty blocked">当前账号没有管理权限（403）。</p>';
+      return;
+    }
+    $('configTag').textContent = '读取中…';
+    body.innerHTML = '<p class="empty">读取配置…</p>';
+    api('/rest/v1/site_config?select=key,value,updated_at&key=in.(modules,announcement)').then(function (rows) {
+      var map = {};
+      (rows || []).forEach(function (row) { if (row && row.key) map[row.key] = row; });
+      if (!map.modules || !map.announcement) {
+        $('configTag').textContent = '缺少配置行';
+        body.innerHTML = '<p class="empty blocked">site_config 缺少 modules / announcement 默认行，请先执行迁移。</p>';
+        return;
+      }
+      state.config = { modules: map.modules, announcement: map.announcement };
+      renderConfigForm();
+    }).catch(function (err) {
+      $('configTag').textContent = '读取失败';
+      panelError('configBody', err);
+    });
+  }
+
+  function collectConfigModules() {
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#configBody tr[data-module]'));
+    var items = [];
+    var enabledCount = 0;
+    rows.forEach(function (row) {
+      var check = row.querySelector('.cfg-enabled');
+      var orderEl = row.querySelector('.cfg-order');
+      var enabled = !!(check && check.checked);
+      var order = Number(orderEl && orderEl.value);
+      if (!isFinite(order)) order = 0;
+      if (enabled) enabledCount += 1;
+      items.push({ id: row.getAttribute('data-module'), enabled: enabled, order: order });
+    });
+    if (!enabledCount) throw new Error('至少要保留一个模块。');
+    items.sort(function (a, b) {
+      return a.order - b.order || configDefaultOrder(a.id) - configDefaultOrder(b.id);
+    });
+    return { items: items };
+  }
+
+  function collectAnnouncement() {
+    var enabled = !!($('cfgAnnEnabled') && $('cfgAnnEnabled').checked);
+    var text = String(($('cfgAnnText') || {}).value || '').trim();
+    var link = String(($('cfgAnnLink') || {}).value || '').trim();
+    var level = ($('cfgAnnLevel') || {}).value === 'warn' ? 'warn' : 'info';
+    if (enabled && !text) throw new Error('启用公告时文案不能为空。');
+    if (link) {
+      var ok = false;
+      try {
+        var url = new URL(link, location.href);
+        ok = url.protocol === 'http:' || url.protocol === 'https:';
+      } catch (e) {}
+      if (!ok) throw new Error('公告链接只支持 http/https 地址。');
+    }
+    return { enabled: enabled, text: text, link: link, level: level };
+  }
+
+  function saveConfigKey(key, value, expected) {
+    var label = key === 'modules' ? '模块配置' : '公告配置';
+    if (!expected) {
+      var stale = new Error('conflict');
+      stale.conflict = true;
+      stale.label = label;
+      return Promise.reject(stale);
+    }
+    var now = new Date().toISOString();
+    var path = '/rest/v1/site_config?key=eq.' + encodeURIComponent(key) +
+      '&updated_at=eq.' + encodeURIComponent(expected) +
+      '&select=key,value,updated_at';
+    return api(path, {
+      method: 'PATCH',
+      body: { value: value, updated_at: now },
+      prefer: 'return=representation'
+    }).then(function (rows) {
+      if (Array.isArray(rows) && rows.length) return rows[0];
+      return api('/rest/v1/site_config?key=eq.' + encodeURIComponent(key) + '&select=key').then(function (existing) {
+        if (Array.isArray(existing) && existing.length) {
+          var conflict = new Error('conflict');
+          conflict.conflict = true;
+          conflict.label = label;
+          throw conflict;
+        }
+        return api('/rest/v1/site_config', {
+          method: 'POST',
+          body: { key: key, value: value },
+          prefer: 'return=representation'
+        }).then(function (inserted) {
+          if (Array.isArray(inserted) && inserted.length) return inserted[0];
+          var failed = new Error('conflict');
+          failed.conflict = true;
+          failed.label = label;
+          throw failed;
+        });
+      });
+    });
+  }
+
+  function saveConfig() {
+    if (!isAdmin() || !state.config) return;
+    var modulesValue;
+    var announcementValue;
+    try {
+      modulesValue = collectConfigModules();
+      announcementValue = collectAnnouncement();
+    } catch (err) {
+      setMsg('configMsg', 'err', err.message);
+      return;
+    }
+    var button = $('cfgSave');
+    var modulesSaved = false;
+    if (button) { button.disabled = true; button.textContent = '保存中…'; }
+    setMsg('configMsg', '', '');
+    saveConfigKey('modules', modulesValue, state.config.modules.updated_at).then(function (row) {
+      state.config.modules = { key: 'modules', value: modulesValue, updated_at: row.updated_at };
+      modulesSaved = true;
+      return saveConfigKey('announcement', announcementValue, state.config.announcement.updated_at);
+    }).then(function (row) {
+      state.config.announcement = { key: 'announcement', value: announcementValue, updated_at: row.updated_at };
+      $('configTag').textContent = '已保存';
+      setMsg('configMsg', 'ok', '已保存，前台刷新后生效。');
+    }).catch(function (err) {
+      var prefix = modulesSaved ? '模块已保存；' : '';
+      if (err && err.conflict) {
+        setMsg('configMsg', 'err', prefix + (err.label || '配置') + '已被别处修改，请刷新后重试。');
+      } else {
+        setMsg('configMsg', 'err', prefix + errorText(err));
+      }
+    }).then(function () {
+      if (button) { button.disabled = false; button.textContent = '保存配置'; }
+    });
+  }
+
   function loadAll(force) {
     if (state.loaded && !force) return;
     state.loaded = true;
@@ -747,6 +994,7 @@
     loadVisits();
     loadModules();
     loadSources();
+    loadConfig();
   }
 
   function boot() {
