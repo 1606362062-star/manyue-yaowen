@@ -93,7 +93,10 @@ grant execute on function public.site_visit_stats(integer) to authenticated;
 -- 3) 管理员登录后调用应返回数据（带用户 JWT）：
 --    POST /rest/v1/rpc/site_visit_stats  {"p_days":14}  → 期望 [{stat_day,pv,uv}, ...]
 -- 4) 上限生效验证（不要在生产库刷）：
---    select count(*) from public.site_visits
+--    select visitor_hash, count(*) as cnt
+--    from public.site_visits
 --    where day = (now() at time zone 'Asia/Shanghai')::date
---    group by visitor_hash order by 2 desc limit 5;
+--    group by visitor_hash
+--    order by cnt desc
+--    limit 5;
 --    单个 visitor_hash 的当日行数不应超过 100。
