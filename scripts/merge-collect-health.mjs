@@ -21,6 +21,8 @@ const STATUS_DIR = path.resolve(ROOT, '.collect-status');
 const args = process.argv.slice(2);
 const groupsArg = (args.find((a) => a.startsWith('--groups=')) || '').slice('--groups='.length);
 const EXPECTED_GROUPS = groupsArg ? groupsArg.split(',').map((s) => s.trim()).filter(Boolean) : [];
+const skippedArg = (args.find((a) => a.startsWith('--skipped=')) || '').slice('--skipped='.length);
+const SKIPPED_GROUPS = new Set(skippedArg ? skippedArg.split(',').map((s) => s.trim()).filter(Boolean) : []);
 
 function readJson(file, fallback) {
   try {
@@ -75,6 +77,9 @@ if (fs.existsSync(STATUS_DIR)) {
 
 for (const group of EXPECTED_GROUPS) {
   if (seenGroups.has(group)) continue;
+  // 超过等待上限未就绪的组：本轮不写数据、保留上一版文件，下一轮自然补齐。
+  // 这不计入连续失败，真实失败由 workflow 运行结果和 watchdog 负责。
+  if (SKIPPED_GROUPS.has(group)) continue;
   mergeSource({
     source: 'group:' + group,
     ok: false,
@@ -82,6 +87,8 @@ for (const group of EXPECTED_GROUPS) {
     error: '未收到该组状态文件（作业可能在上传前失败）'
   });
 }
+
+health.skipped_groups = [...SKIPPED_GROUPS].filter((group) => EXPECTED_GROUPS.includes(group)).sort();
 
 health.sources = Object.fromEntries(
   Object.entries(health.sources).sort(([a], [b]) => a.localeCompare(b))
@@ -91,4 +98,5 @@ fs.writeFileSync(HEALTH, JSON.stringify(health, null, 2) + '\n');
 
 const total = Object.keys(health.sources).length;
 const failed = Object.values(health.sources).filter((s) => (Number(s.consecutive_failures) || 0) > 0).length;
-console.log('[health] updated_at=' + health.updated_at + ' sources=' + total + ' failing=' + failed);
+console.log('[health] updated_at=' + health.updated_at + ' sources=' + total + ' failing=' + failed +
+  ' skipped=' + (health.skipped_groups.join(',') || 'none'));

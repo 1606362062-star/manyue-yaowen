@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   sync:
@@ -116,14 +117,17 @@ jobs:
         run: exit 1
 
   commit:
-    needs: sync
+    # 不依赖 sync 全部完成：最多等 4 分钟（小于 5 分钟派发节拍），到点提交已就绪的组。
+    # 未就绪的组不阻塞提交，其数据文件保持上一版，下一轮自然补齐。
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     # 不同轮次的 commit 作业串行，避免同时改 collect-health.json。
     concurrency:
       group: sync-collect-commit
       cancel-in-progress: false
+    env:
+      WAIT_SECONDS: '240'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -134,6 +138,55 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: Wait for group artifacts
+        id: wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          start=$(date +%s)
+          deadline=$((start + WAIT_SECONDS))
+          groups="iqiyi hot mango weibo misc"
+          ready=""
+          missing="$groups"
+          while :; do
+            names=$(gh api "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '[.artifacts[].name]|join(" ")' 2>/dev/null || true)
+            ready=""
+            missing=""
+            for g in $groups; do
+              case " $names " in
+                *" sync-data-$g "*) ready="${ready:+$ready }$g" ;;
+                *) missing="${missing:+$missing }$g" ;;
+              esac
+            done
+            if [ -z "$missing" ]; then
+              echo "all groups ready after $(( $(date +%s) - start ))s"
+              break
+            fi
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "WAIT_TIMEOUT after ${WAIT_SECONDS}s"
+              break
+            fi
+            sleep 10
+          done
+          echo "READY_GROUPS=$ready" >> "$GITHUB_ENV"
+          echo "SKIPPED_GROUPS=$missing" >> "$GITHUB_ENV"
+          {
+            echo "### sync-collect 本轮分组"
+            echo ""
+            echo "- 已就绪：${ready:-无}"
+            echo "- 超时跳过（未在 ${WAIT_SECONDS}s 内就绪）：${missing:-无}"
+            if [ -n "$missing" ]; then
+              echo ""
+              echo "跳过组的数据文件保持上一版内容，下一轮补齐。"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$missing" ]; then
+            echo "SKIPPED_TIMEOUT_GROUPS: $missing"
+          else
+            echo "SKIPPED_TIMEOUT_GROUPS: none"
+          fi
 
       - name: Align to latest main
         run: |
@@ -155,6 +208,7 @@ jobs:
           if [ -d artifacts/.collect-status ]; then
             cp -a artifacts/.collect-status/. .collect-status/
           fi
+          applied=0
           if [ -d artifacts ]; then
             while IFS= read -r f; do
               [ -z "$f" ] && continue
@@ -166,16 +220,31 @@ jobs:
                 exit 1
               fi
               cp -a "artifacts/$f" "$f"
+              applied=$((applied + 1))
             done < <(cat .collect-status/*.changed 2>/dev/null | sort -u)
           fi
           rm -rf artifacts
+          echo "APPLIED_FILES=$applied"
+          echo "APPLIED_FILES=$applied" >> "$GITHUB_ENV"
 
       - name: Merge collect health
-        run: node scripts/merge-collect-health.mjs --groups=iqiyi,hot,mango,weibo,misc
+        run: |
+          skipped=$(printf '%s' "${SKIPPED_GROUPS:-}" | tr ' ' ',')
+          node scripts/merge-collect-health.mjs --groups=iqiyi,hot,mango,weibo,misc --skipped="$skipped"
 
       - name: Commit and push once
         run: |
           rm -rf .collect-status
           bash scripts/commit-data.sh . collect-health.json
-          echo "COMMIT_SHA=$(git rev-parse HEAD)"
+          sha=$(git rev-parse HEAD)
+          echo "COMMIT_SHA=$sha"
+          {
+            echo ""
+            echo "### 提交结果"
+            echo ""
+            echo "- commit：\`$sha\`"
+            echo "- 更新文件数：${APPLIED_FILES:-0}"
+            echo "- 超时跳过组：${SKIPPED_GROUPS:-无}"
+            echo "- collect-health.json 已随本轮更新"
+          } >> "$GITHUB_STEP_SUMMARY"
           git show --stat --oneline HEAD
