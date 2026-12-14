@@ -238,6 +238,41 @@
   .mi-history-row b { display: block; font-size: 12px; font-weight: 600; }
   .mi-history-row span { color: var(--muted); font-size: 10.5px; }
   .mi-history-row button { margin: 0; }
+
+  /* 站点配置：二级分段 + 按页面分组 */
+  .cfg-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  .cfg-tab { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 12.5px; }
+  .cfg-tab.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .cfg-tab-note { font-size: 10.5px; opacity: .75; }
+  .cfg-dot { width: 7px; height: 7px; border-radius: 50%; background: #d69a2e; flex: none; }
+  .cfg-pane[hidden] { display: none; }
+  .cfg-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
+  .cfg-stamp { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+  .cfg-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; padding: 9px 11px; border: 1px dashed var(--line); border-radius: 10px; background: var(--soft); font-size: 11.5px; color: var(--muted); }
+  .cfg-preview b { color: var(--ink); font-weight: 600; }
+  .cfg-sep { color: #c9ccd2; }
+  .cfg-ann-i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #c9ccd2; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; flex: none; font-style: normal; }
+  .cfg-ann-link { color: var(--ink); text-decoration: underline; }
+  .cfg-savebar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 0; background: var(--bg, #f7f8fa); border-top: 1px solid var(--line); }
+  .cfg-savebar .cfg-savestate { flex: 1 1 160px; font-size: 12px; color: var(--muted); }
+  .cfg-savebar .cfg-savestate b { color: var(--ink); }
+  .cfg-link { border: 0; background: none; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; font-size: inherit; }
+  .cfg-task-note { margin: 12px 0 0; }
+  .cfg-history { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cfg-history summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+  .cfg-history[open] summary { margin-bottom: 4px; }
+  .mi-page { border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; overflow: hidden; background: #fff; }
+  .mi-page-head { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: var(--soft); }
+  .mi-page-toggle { display: inline-flex; align-items: center; gap: 7px; flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; font-size: 12.5px; cursor: pointer; }
+  .mi-page-toggle .mi-caret { color: var(--muted); font-size: 10px; width: 10px; }
+  .mi-page-name { font-weight: 600; }
+  .mi-page-count { color: var(--muted); font-size: 11px; }
+  .mi-page-badge { font-size: 10.5px; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); color: var(--muted); background: #fff; white-space: nowrap; }
+  .mi-page-badge.is-dirty { color: var(--warn); border-color: #eeddba; background: var(--warn-bg); }
+  .mi-page-body { padding: 2px 12px 10px; }
+  .mi-page-body[hidden] { display: none; }
+  .mi-page-body .mi-list { margin: 0; }
+  .mi-page-body .pc-config { margin-top: 8px; }
   @media (max-width: 420px) {
     .mi-row { grid-template-columns: 22px minmax(0, 1fr); }
     .mi-row .check { grid-column: 2; justify-self: start; }
@@ -599,6 +634,8 @@
     antiPromise: null,
     config: null,
     configLoaded: false,
+    publishedModuleItems: null,
+    cfgPane: 'appearance',
     mi: {
       loaded: false,
       sections: [],
@@ -608,7 +645,8 @@
       updatedAt: '',
       history: [],
       dirty: false,
-      busy: false
+      busy: false,
+      collapsed: {}
     },
     editingTask: '',
     editingAnti: '',
@@ -1347,14 +1385,28 @@
   function episodeList(def) {
     if (!def || !state.goalMetrics || !state.goalMetrics.items) return [];
     var metric = state.goalMetrics.items[def.source];
+    var danmakuMode = adminDanmakuMode(def.goalId);
     return metricEpisodes(metric).map(function (ep, index) {
+      var danmaku = danmakuMode === 'sum'
+        ? (typeof ep.danmakuSum === 'number' && isFinite(ep.danmakuSum) ? ep.danmakuSum : null)
+        : ep.danmaku;
       return {
         key: String(ep.tvId || ep.key || ('ep-' + index)),
         label: String(ep.label || ep.title || ('第 ' + (index + 1) + ' 条')),
         comments: ep.comments,
-        danmaku: ep.danmaku
+        danmaku: danmaku
       };
     });
+  }
+
+  /* 后台显示当前值时要跟前台一致：只有爱奇艺节目（ys2）区分有效/累计弹幕口径，
+     取的是已发布的 module_items['program-cards'].yushan.danmakuMode。 */
+  function adminDanmakuMode(goalId) {
+    if (String(goalId || '') !== 'ys2') return 'valid';
+    var items = state.publishedModuleItems ||
+      (state.config && state.config.module_items && state.config.module_items.value);
+    var card = items && items['program-cards'] && items['program-cards'].yushan;
+    return card && card.danmakuMode === 'sum' ? 'sum' : 'valid';
   }
 
   function episodeTargetValue(def, epKey, metric) {
@@ -1426,8 +1478,13 @@
   function ensureEpisodeData(force) {
     if (state.episodeLoaded && !force) return Promise.resolve();
     if (state.episodePromise && !force) return state.episodePromise;
-    var p = Promise.all([readLocalJson('./iqiyi-metrics.json'), readLocalJson('./mango-metrics.json')])
+    var p = Promise.all([
+      readLocalJson('./iqiyi-metrics.json'),
+      readLocalJson('./mango-metrics.json'),
+      api('/rest/v1/site_config?select=value&key=eq.module_items').catch(function () { return null; })
+    ])
       .then(function (res) {
+        state.publishedModuleItems = Array.isArray(res[2]) && res[2][0] ? res[2][0].value : null;
         var iqiyi = (res[0] && res[0].items) || {};
         var mango = (res[1] && res[1].items) || {};
         var merged = {};
@@ -2213,8 +2270,48 @@
     return 999;
   }
 
-  function renderConfig() {
+  function modulesValueNorm(value) {
+    return {
+      items: configModuleList(value).map(function (item) {
+        return { id: item.id, enabled: item.enabled, order: item.order, label: item.label };
+      })
+    };
+  }
+
+  function announcementValueNorm(value) {
+    var v = value && typeof value === 'object' ? value : {};
+    return {
+      enabled: !!v.enabled,
+      closeable: v.closeable !== false,
+      text: typeof v.text === 'string' ? v.text.trim() : '',
+      link: typeof v.link === 'string' ? v.link.trim() : '',
+      level: v.level === 'warn' ? 'warn' : 'info'
+    };
+  }
+
+  function pageValueNorm(value) {
+    var v = value && typeof value === 'object' ? value : {};
+    return {
+      eyebrow: (typeof v.eyebrow === 'string' ? v.eyebrow.trim().slice(0, 30) : '') || PAGE_DEFAULT.eyebrow,
+      titleTop: (typeof v.titleTop === 'string' ? v.titleTop.trim().slice(0, 20) : '') || PAGE_DEFAULT.titleTop,
+      titleBottom: (typeof v.titleBottom === 'string' ? v.titleBottom.trim().slice(0, 20) : '') || PAGE_DEFAULT.titleBottom,
+      footerNote: (typeof v.footerNote === 'string' ? v.footerNote.trim().slice(0, 80) : '') || PAGE_DEFAULT.footerNote
+    };
+  }
+
+  function appearanceStamp(row) {
+    return row && row.updated_at ? '最后保存 ' + fmtTime(row.updated_at) : '最后保存 —（暂无记录）';
+  }
+
+  function refreshAppearanceStamps() {
     if (!state.config) return;
+    if ($('cfgModulesStamp')) $('cfgModulesStamp').textContent = appearanceStamp(state.config.modules);
+    if ($('cfgAnnStamp')) $('cfgAnnStamp').textContent = appearanceStamp(state.config.announcement);
+    if ($('cfgPageStamp')) $('cfgPageStamp').textContent = appearanceStamp(state.config.page);
+  }
+
+  function appearanceFieldsHtml() {
+    if (!state.config) return '';
     var modules = configModuleList(state.config.modules && state.config.modules.value);
     var ann = (state.config.announcement && state.config.announcement.value) || {};
     var page = (state.config.page && state.config.page.value) || {};
@@ -2231,65 +2328,152 @@
         '<div class="cfg-meta">' + esc(item.name) + ' · ' + esc(item.id) + '</div>' +
       '</div>';
     }).join('');
+    return '' +
+      '<div class="cfg-block"><div class="cfg-block-head"><h3>底部导航</h3><span class="cfg-stamp" id="cfgModulesStamp">' + esc(appearanceStamp(state.config.modules)) + '</span></div>' +
+        '<p class="sub-note">取消勾选会同时隐藏该入口；顺序数字越小越靠前；名称最多 6 个字，留空用默认。</p>' +
+        '<div class="cfg-module-head" aria-hidden="true"><span>显示</span><span>顺序</span><span>导航名称</span></div>' +
+        '<div class="cfg-modules">' + rows + '</div>' +
+        '<div class="cfg-preview" id="cfgNavPreview"></div>' +
+      '</div>' +
+      '<div class="cfg-block"><div class="cfg-block-head"><h3>顶部公告</h3><span class="cfg-stamp" id="cfgAnnStamp">' + esc(appearanceStamp(state.config.announcement)) + '</span></div>' +
+        '<label class="check"><input type="checkbox" id="cfgAnnEnabled"' + (ann.enabled ? ' checked' : '') + ' /> 启用公告</label>' +
+        '<label class="check"><input type="checkbox" id="cfgAnnCloseable"' + (ann.closeable === false ? '' : ' checked') + ' /> 允许访客关闭（关闭后按内容记住）</label>' +
+        '<label>文案<textarea id="cfgAnnText" maxlength="300" rows="2">' + esc(ann.text || '') + '</textarea></label>' +
+        '<div class="cfg-two">' +
+          '<label>链接（可空）<input type="url" id="cfgAnnLink" maxlength="500" value="' + esc(ann.link || '') + '" placeholder="https://..." /></label>' +
+          '<label>级别<select id="cfgAnnLevel">' +
+            '<option value="info"' + (level === 'info' ? ' selected' : '') + '>信息</option>' +
+            '<option value="warn"' + (level === 'warn' ? ' selected' : '') + '>提醒</option>' +
+          '</select></label>' +
+        '</div>' +
+        '<div class="cfg-preview" id="cfgAnnPreview"></div>' +
+      '</div>' +
+      '<div class="cfg-block"><div class="cfg-block-head"><h3>首页文案</h3><span class="cfg-stamp" id="cfgPageStamp">' + esc(appearanceStamp(state.config.page)) + '</span></div>' +
+        '<p class="sub-note">留空使用默认文案；标题两部分会分两行显示。</p>' +
+        '<label>小标题<input type="text" id="cfgPageEyebrow" maxlength="30" value="' + esc(page.eyebrow || PAGE_DEFAULT.eyebrow) + '" /></label>' +
+        '<div class="cfg-two">' +
+          '<label>标题第一行<input type="text" id="cfgPageTitleTop" maxlength="20" value="' + esc(page.titleTop || PAGE_DEFAULT.titleTop) + '" /></label>' +
+          '<label>标题第二行<input type="text" id="cfgPageTitleBottom" maxlength="20" value="' + esc(page.titleBottom || PAGE_DEFAULT.titleBottom) + '" /></label>' +
+        '</div>' +
+        '<label>页脚文案<input type="text" id="cfgPageFooter" maxlength="80" value="' + esc(page.footerNote || PAGE_DEFAULT.footerNote) + '" /></label>' +
+      '</div>' +
+      '<div class="cfg-savebar"><span class="cfg-savestate" id="cfgAppearanceState">已保存</span>' +
+        '<button type="button" class="ghost" id="cfgReload" disabled>放弃修改</button>' +
+        '<button type="button" id="cfgSave" disabled>保存并生效</button>' +
+      '</div>' +
+      '<p class="msg" id="configMsg" role="status"></p>';
+  }
+
+  function appearanceChanged() {
+    if (!state.config) return [];
+    var changed = [];
+    try {
+      if (!miSame(collectModules(), modulesValueNorm(state.config.modules && state.config.modules.value))) changed.push('导航');
+    } catch (e) { changed.push('导航'); }
+    try {
+      if (!miSame(collectAnnouncement(), announcementValueNorm(state.config.announcement && state.config.announcement.value))) changed.push('公告');
+    } catch (e) { changed.push('公告'); }
+    if (!miSame(collectPage(), pageValueNorm(state.config.page && state.config.page.value))) changed.push('文案');
+    return changed;
+  }
+
+  function renderAppearancePreview() {
+    var nav = $('cfgNavPreview');
+    if (nav) {
+      try {
+        var items = collectModules().items.filter(function (item) { return item.enabled; });
+        nav.innerHTML = items.length
+          ? '<span>访客看到的导航：</span>' + items.map(function (item) { return '<b>' + esc(item.label) + '</b>'; }).join('<span class="cfg-sep">·</span>')
+          : '<span>至少保留一个导航项。</span>';
+      } catch (e) {
+        nav.textContent = e.message;
+      }
+    }
+    var ann = $('cfgAnnPreview');
+    if (ann) {
+      try {
+        var a = collectAnnouncement();
+        ann.innerHTML = a.enabled
+          ? '<span class="cfg-ann-i">' + (a.level === 'warn' ? '!' : 'i') + '</span><span>' + esc(a.text) + '</span>' +
+            (a.link ? '<span class="cfg-sep">·</span><span class="cfg-ann-link">带链接</span>' : '') +
+            '<span class="cfg-sep">·</span><span>允许关闭：' + (a.closeable ? '是' : '否') + '</span>'
+          : '<span class="cfg-ann-i">i</span><span>公告未启用，访客看不到这段内容。</span>';
+      } catch (e) {
+        ann.textContent = e.message;
+      }
+    }
+  }
+
+  function updateAppearanceState() {
+    if (!state.config) return;
+    var changed = appearanceChanged();
+    var stateEl = $('cfgAppearanceState');
+    if (stateEl) {
+      stateEl.innerHTML = changed.length
+        ? '<b>' + changed.length + ' 项未保存</b> · ' + esc(changed.join('、'))
+        : '已保存，访客刷新后生效';
+    }
+    var dot = document.querySelector('[data-cfg-dot="appearance"]');
+    if (dot) dot.hidden = !changed.length;
+    var save = $('cfgSave');
+    if (save) save.disabled = !changed.length;
+    var reload = $('cfgReload');
+    if (reload) reload.disabled = !changed.length;
+    renderAppearancePreview();
+  }
+
+  function resetAppearancePane() {
+    var box = $('cfgAppearance');
+    if (!box || !state.config) return;
+    box.innerHTML = appearanceFieldsHtml();
+    updateAppearanceState();
+    setMsg('configMsg', '', '已放弃未保存的修改。');
+  }
+
+  function setConfigPane(name) {
+    state.cfgPane = name === 'content' ? 'content' : 'appearance';
+    var body = $('configBody');
+    if (!body) return;
+    Array.prototype.forEach.call(body.querySelectorAll('[data-cfg-tab]'), function (btn) {
+      var on = btn.getAttribute('data-cfg-tab') === state.cfgPane;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-cfg-pane-body]'), function (pane) {
+      pane.hidden = pane.getAttribute('data-cfg-pane-body') !== state.cfgPane;
+    });
+  }
+
+  function renderConfig() {
+    if (!state.config) return;
+    state.cfgPane = state.cfgPane === 'content' ? 'content' : 'appearance';
     $('configBody').innerHTML =
       '<div class="cfg-form">' +
-        '<div class="cfg-block"><h3>底部模块</h3>' +
-          '<p class="sub-note">取消勾选会同时隐藏导航入口；顺序越小越靠前；名称最多 6 个字，留空使用默认。</p>' +
-          '<div class="cfg-module-head" aria-hidden="true"><span>显示</span><span>顺序</span><span>导航名称</span></div>' +
-          '<div class="cfg-modules">' + rows + '</div>' +
+        '<div class="cfg-tabs" role="tablist" aria-label="站点配置分组">' +
+          '<button type="button" class="cfg-tab" role="tab" data-cfg-tab="appearance">站点外观 <span class="cfg-tab-note">导航 · 公告 · 文案</span><span class="cfg-dot" data-cfg-dot="appearance" hidden></span></button>' +
+          '<button type="button" class="cfg-tab" role="tab" data-cfg-tab="content">内容编排 <span class="cfg-tab-note">数据页</span><span class="cfg-dot" data-cfg-dot="content" hidden></span></button>' +
         '</div>' +
-        '<div class="cfg-block"><h3>顶部公告</h3>' +
-          '<label class="check"><input type="checkbox" id="cfgAnnEnabled"' + (ann.enabled ? ' checked' : '') + ' /> 启用公告</label>' +
-          '<label class="check"><input type="checkbox" id="cfgAnnCloseable"' + (ann.closeable === false ? '' : ' checked') + ' /> 允许访客关闭（关闭后按内容记住）</label>' +
-          '<label>文案<textarea id="cfgAnnText" maxlength="300" rows="2">' + esc(ann.text || '') + '</textarea></label>' +
-          '<div class="cfg-two">' +
-            '<label>链接（可空）<input type="url" id="cfgAnnLink" maxlength="500" value="' + esc(ann.link || '') + '" placeholder="https://..." /></label>' +
-            '<label>级别<select id="cfgAnnLevel">' +
-              '<option value="info"' + (level === 'info' ? ' selected' : '') + '>信息</option>' +
-              '<option value="warn"' + (level === 'warn' ? ' selected' : '') + '>提醒</option>' +
-            '</select></label>' +
-          '</div>' +
-        '</div>' +
-        '<div class="cfg-block"><h3>内容配置 · 榜单分区</h3>' +
-          '<p class="sub-note">拖拽排序；取消勾选「显示」即隐藏。只影响前台展示，不改数据文件。</p>' +
-          '<div id="miSections" class="mi-list"><p class="empty">读取页面结构…</p></div>' +
-        '</div>' +
-        '<div class="cfg-block"><h3>内容配置 · 任务卡</h3>' +
-          '<p class="sub-note">顺序写回 goal_tasks.sort_order；任务卡不再提供显示/隐藏开关。旧配置里的隐藏项会保留，不会删除任务或影响打卡数据。</p>' +
-          '<div id="miTasks" class="mi-list"><p class="empty">读取任务…</p></div>' +
+        '<div class="cfg-pane" data-cfg-pane-body="appearance" role="tabpanel" aria-label="站点外观"><div id="cfgAppearance">' + appearanceFieldsHtml() + '</div></div>' +
+        '<div class="cfg-pane" data-cfg-pane-body="content" role="tabpanel" aria-label="内容编排" hidden>' +
+          '<p class="panel-note">按页面归属分组；改动先存草稿，预览确认后统一发布。只影响前台展示，不影响任务和打卡数据。</p>' +
+          '<div id="miSections"><p class="empty">读取页面结构…</p></div>' +
+          '<p class="sub-note cfg-task-note">任务卡不再在这里排序/隐藏，顺序由「任务」页的「排序」字段统一控制。<button type="button" class="cfg-link" data-cfg-goto="tasks">去任务页</button></p>' +
           '<div id="miSummary" class="mi-summary"></div>' +
-        '</div>' +
-        '<div class="cfg-block"><h3>内容配置 · 节目卡展示</h3>' +
-          '<p class="sub-note">tab 配色、卡片背景图、期数排序、弹幕/评论增量周期和统计口径。未配置或读取失败时按现有外观兜底；背景图复用公开图床，上传即公开。</p>' +
-          '<div id="miProgramCards" class="pc-config"><p class="empty">读取中…</p></div>' +
-        '</div>' +
-        '<div class="mi-bar" id="miBar">' +
-          '<span class="mi-draft" id="miDraftState">已发布</span>' +
-          '<span class="msg" id="miBarMsg" role="status"></span>' +
-          '<button type="button" class="ghost" id="miDiscard">放弃草稿</button>' +
-          '<button type="button" class="ghost" id="miPreview">预览</button>' +
-          '<button type="button" id="miPublish">发布</button>' +
-        '</div>' +
-        '<div class="cfg-block"><h3>发布历史</h3>' +
-          '<p class="sub-note">最近 10 个版本；回滚会先记录当前值，再写回旧值。</p>' +
-          '<div id="miHistory"><p class="empty">读取中…</p></div>' +
-        '</div>' +
-        '<div class="cfg-block"><h3>首页文案</h3>' +
-          '<p class="sub-note">留空使用默认文案；标题两部分会分两行显示。</p>' +
-          '<label>小标题<input type="text" id="cfgPageEyebrow" maxlength="30" value="' + esc(page.eyebrow || PAGE_DEFAULT.eyebrow) + '" /></label>' +
-          '<div class="cfg-two">' +
-            '<label>标题第一行<input type="text" id="cfgPageTitleTop" maxlength="20" value="' + esc(page.titleTop || PAGE_DEFAULT.titleTop) + '" /></label>' +
-            '<label>标题第二行<input type="text" id="cfgPageTitleBottom" maxlength="20" value="' + esc(page.titleBottom || PAGE_DEFAULT.titleBottom) + '" /></label>' +
+          '<details class="cfg-history"><summary>发布历史 · 最近 10 版（回滚会写回旧内容配置）</summary>' +
+            '<div id="miHistory"><p class="empty">读取中…</p></div>' +
+          '</details>' +
+          '<div class="mi-bar" id="miBar">' +
+            '<span class="mi-draft" id="miDraftState">已发布</span>' +
+            '<span class="msg" id="miBarMsg" role="status"></span>' +
+            '<button type="button" class="ghost" id="miDiscard">放弃草稿</button>' +
+            '<button type="button" class="ghost" id="miPreview">预览</button>' +
+            '<button type="button" id="miPublish">发布</button>' +
           '</div>' +
-          '<label>页脚文案<input type="text" id="cfgPageFooter" maxlength="80" value="' + esc(page.footerNote || PAGE_DEFAULT.footerNote) + '" /></label>' +
         '</div>' +
-        '<div class="tools cfg-actions">' +
-          '<button type="button" id="cfgSave">保存配置</button>' +
-          '<button type="button" class="ghost" id="cfgReload">放弃修改并重读</button>' +
-        '</div>' +
-        '<p class="msg" id="configMsg" role="status"></p>' +
       '</div>';
     $('configTag').textContent = '已载入';
+    setConfigPane(state.cfgPane);
+    updateAppearanceState();
     bootContentConfig();
   }
 
@@ -2480,15 +2664,17 @@
         setMsg('configMsg', 'err', prefix + errorText(err));
       }
     }).then(function () {
-      if (button) { button.disabled = false; button.textContent = '保存配置'; }
+      refreshAppearanceStamps();
+      updateAppearanceState();
+      if (button) button.textContent = '保存并生效';
     });
   }
 
-  /* ---------- 内容配置：榜单分区 / 任务卡 ---------- */
+  /* ---------- 内容配置：榜单分区 / 节目卡展示 ---------- */
 
   var MI_FALLBACK_SECTIONS = [
-    { key: 'lyw-today', label: '今日关注', group: '外务页' },
-    { key: 'hotrise', label: '微博热搜榜', group: '外务页' },
+    { key: 'lyw-today', label: '今日关注', group: '数据' },
+    { key: 'hotrise', label: '微博热搜榜', group: '数据' },
     { key: 'ys-board', label: '爱奇艺风云榜', group: '宇宙闪烁请注意2' },
     { key: 'ys-focus', label: '节目焦点', group: '宇宙闪烁请注意2' },
     { key: 'ys-social', label: '社媒话题', group: '宇宙闪烁请注意2' },
@@ -2496,13 +2682,13 @@
     { key: 'ss-focus', label: '节目热点', group: '声生不息' },
     { key: 'ss-third', label: '第三方指数', group: '声生不息' },
     { key: 'ss-record', label: '每日记录', group: '声生不息' },
-    { key: 'selected-hot', label: '精选热搜', group: '通用' }
+    { key: 'selected-hot', label: '精选热搜', group: '跨节目' }
   ];
 
   /* 节目卡展示配置：与榜单/任务同一条 module_items 发布、预览、回滚链路。 */
   var PC_PROGRAM_LIST = [
-    { key: 'yushan', label: '宇宙闪烁请注意2', platform: '爱奇艺' },
-    { key: 'shengsheng', label: '声生不息 · 天涯共此时', platform: '芒果TV · 湖南卫视' }
+    { key: 'yushan', label: '宇宙闪烁请注意2', platform: '爱奇艺', danmakuMode: true },
+    { key: 'shengsheng', label: '声生不息', platform: '芒果TV · 湖南卫视' }
   ];
   var PC_COLOR_OPTIONS = [
     ['default', '默认'], ['rose', '玫瑰'], ['amber', '琥珀'],
@@ -2513,6 +2699,7 @@
   ];
   var PC_DELTA_OPTIONS = [['5m', '5 分钟'], ['15m', '15 分钟'], ['1h', '1 小时'], ['24h', '24 小时']];
   var PC_SCOPE_OPTIONS = [['current', '仅本期'], ['both', '本期 + 往期累计（前台可切换）']];
+  var PC_DANMAKU_OPTIONS = [['valid', '有效（valid）'], ['sum', '累计（sum）']];
   var PC_BG_PRESETS = [
     ['', '不使用预设'],
     ['./assets/heat/1.jpg', '热度图 1'],
@@ -2526,7 +2713,7 @@
   ];
 
   function pcDefaults() {
-    return { tabColor: 'default', background: '', episodeOrder: 'default', deltaPeriod: '1h', statScope: 'both' };
+    return { tabColor: 'default', background: '', episodeOrder: 'default', deltaPeriod: '1h', statScope: 'both', danmakuMode: 'valid' };
   }
   function pcPickAdmin(value, allowed, fallback) {
     return allowed.indexOf(value) >= 0 ? value : fallback;
@@ -2540,7 +2727,8 @@
       background: background,
       episodeOrder: pcPickAdmin(value.episodeOrder, ['default', 'asc', 'desc'], 'default'),
       deltaPeriod: pcPickAdmin(value.deltaPeriod, ['5m', '15m', '1h', '24h'], '1h'),
-      statScope: pcPickAdmin(value.statScope, ['current', 'both'], 'both')
+      statScope: pcPickAdmin(value.statScope, ['current', 'both'], 'both'),
+      danmakuMode: pcPickAdmin(value.danmakuMode, ['valid', 'sum'], 'valid')
     };
   }
   function pcOptions(list, current) {
@@ -2580,7 +2768,7 @@
         list.push({
           key: key,
           label: node.getAttribute('data-mi-label') || key,
-          group: node.getAttribute('data-mi-group') || '通用'
+          group: node.getAttribute('data-mi-group') || '跨节目'
         });
       });
       if (!list.length) throw new Error('index.html 里没有 data-mi-section');
@@ -2591,20 +2779,12 @@
     return miSectionsPromise;
   }
 
-  function miTaskIds() {
-    return (state.mi.tasks || []).map(function (row) { return String(row.id); });
-  }
-
   function miBaseValue() {
     var programCards = {};
     PC_PROGRAM_LIST.forEach(function (program) { programCards[program.key] = pcDefaults(); });
     return {
       'data-sections': {
         order: (state.mi.sections || []).map(function (item) { return item.key; }),
-        hidden: []
-      },
-      'goal-tasks': {
-        order: miTaskIds(),
         hidden: []
       },
       'program-cards': programCards
@@ -2636,8 +2816,8 @@
   function miMerge(base, stored) {
     /* 保留 module_items 里其它未识别的键，避免发布时误删未来配置。 */
     var out = stored && typeof stored === 'object' ? miClone(stored) : {};
+    delete out['goal-tasks'];
     out['data-sections'] = miPart(stored && stored['data-sections'], base['data-sections'].order);
-    out['goal-tasks'] = miPart(stored && stored['goal-tasks'], base['goal-tasks'].order);
     var storedCards = stored && stored['program-cards'] && typeof stored['program-cards'] === 'object'
       ? stored['program-cards']
       : {};
@@ -2648,6 +2828,44 @@
     });
     out['program-cards'] = cards;
     return out;
+  }
+
+  var MI_GROUP_PROGRAMS = { '宇宙闪烁请注意2': 'yushan', '声生不息': 'shengsheng' };
+
+  function miSectionGroups() {
+    var groups = [];
+    (state.mi.sections || []).forEach(function (item) {
+      var group = item.group || '跨节目';
+      if (groups.indexOf(group) < 0) groups.push(group);
+    });
+    return groups;
+  }
+
+  function miGroupKeys(group) {
+    return (state.mi.sections || []).filter(function (item) {
+      return (item.group || '跨节目') === group;
+    }).map(function (item) { return item.key; });
+  }
+
+  function miGroupDirty(group) {
+    var draft = state.mi.draft;
+    var base = state.mi.baseline;
+    if (!draft || !base) return false;
+    var keys = miGroupKeys(group);
+    function partOf(part) {
+      var p = part || {};
+      var order = (Array.isArray(p.order) ? p.order : []).filter(function (key) { return keys.indexOf(key) >= 0; });
+      var hidden = (Array.isArray(p.hidden) ? p.hidden : []).filter(function (key) { return keys.indexOf(key) >= 0; }).slice().sort();
+      return order.join('|') + '||' + hidden.join('|');
+    }
+    if (partOf(draft['data-sections']) !== partOf(base['data-sections'])) return true;
+    var program = MI_GROUP_PROGRAMS[group];
+    if (program) {
+      var d = draft['program-cards'] && draft['program-cards'][program];
+      var b = base['program-cards'] && base['program-cards'][program];
+      if (!miSame(pcNormAdmin(d), pcNormAdmin(b))) return true;
+    }
+    return false;
   }
 
   function miAfterChange() {
@@ -2670,6 +2888,16 @@
     if (preview) preview.disabled = state.mi.busy;
     if (discard) discard.disabled = state.mi.busy || !state.mi.dirty;
     if (!hasRow && $('miBarMsg')) setMsg('miBarMsg', 'err', '缺少 module_items 配置，请先执行 20261214160000_module_items.sql。');
+    var dot = document.querySelector('[data-cfg-dot="content"]');
+    if (dot) dot.hidden = !state.mi.dirty;
+    var tabNote = document.querySelector('[data-cfg-tab="content"] .cfg-tab-note');
+    if (tabNote) tabNote.textContent = state.mi.dirty ? '有草稿未发布' : '数据页';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mi-group-badge]'), function (el) {
+      var group = el.getAttribute('data-mi-group-badge');
+      var dirty = !!(state.mi.loaded && state.mi.dirty && miGroupDirty(group));
+      el.textContent = dirty ? '草稿未发布' : '已发布';
+      el.classList.toggle('is-dirty', dirty);
+    });
   }
 
   function miOrderChanges(a, b) {
@@ -2685,8 +2913,7 @@
     if (!draft || !base) return '';
     var parts = [];
     [
-      ['榜单', 'data-sections'],
-      ['任务', 'goal-tasks']
+      ['榜单', 'data-sections']
     ].forEach(function (pair) {
       var label = pair[0];
       var key = pair[1];
@@ -2733,21 +2960,27 @@
   }
 
   function renderProgramCards() {
-    var box = $('miProgramCards');
+    var box = $('miSections');
     if (!box || !state.mi.draft) return;
-    box.innerHTML = PC_PROGRAM_LIST.map(function (program) {
+    var programMap = {};
+    PC_PROGRAM_LIST.forEach(function (program) { programMap[program.key] = program; });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-pc-host]'), function (host) {
+      var program = programMap[host.getAttribute('data-pc-host')];
+      if (!program) { host.innerHTML = ''; return; }
       var cfg = pcDraftCard(program.key);
       var preset = PC_BG_PRESETS.some(function (item) { return item[0] === cfg.background; })
         ? cfg.background
         : '';
-      return '<div class="pc-card" data-pc-program="' + esc(program.key) + '">' +
+      host.innerHTML = '<div class="pc-card" data-pc-program="' + esc(program.key) + '">' +
         '<div class="pc-head"><b>' + esc(program.label) + '</b><span>' + esc(program.platform) + '</span></div>' +
         '<div class="pc-grid">' +
           '<label>tab 配色<select data-pc-field="tabColor">' + pcOptions(PC_COLOR_OPTIONS, cfg.tabColor) + '</select></label>' +
           '<label>期数排序<select data-pc-field="episodeOrder">' + pcOptions(PC_ORDER_OPTIONS, cfg.episodeOrder) + '</select></label>' +
           '<label>增量周期<select data-pc-field="deltaPeriod">' + pcOptions(PC_DELTA_OPTIONS, cfg.deltaPeriod) + '</select></label>' +
           '<label>统计口径<select data-pc-field="statScope">' + pcOptions(PC_SCOPE_OPTIONS, cfg.statScope) + '</select></label>' +
+          (program.danmakuMode ? '<label>弹幕口径<select data-pc-field="danmakuMode">' + pcOptions(PC_DANMAKU_OPTIONS, cfg.danmakuMode) + '</select></label>' : '') +
         '</div>' +
+        (program.danmakuMode ? '<p class="sub-note" style="margin:6px 0 0">弹幕口径同步影响首页进度条、今日涨幅、周期增量、各期合计与任务进度；切换后增量按新口径从头累计。评论不受影响。</p>' : '') +
         '<label class="pc-bg-url">卡片背景 URL' +
           '<input type="text" data-pc-field="background" value="' + esc(cfg.background) + '" placeholder="https://... 或 ./assets/heat/1.jpg" />' +
         '</label>' +
@@ -2760,7 +2993,7 @@
         '</div>' +
         (cfg.background ? '<div class="pc-preview"><img src="' + esc(cfg.background) + '" alt="背景预览" loading="lazy" /></div>' : '') +
       '</div>';
-    }).join('');
+    });
     bindProgramCards(box);
   }
 
@@ -2815,77 +3048,68 @@
     });
   }
 
-  function renderMiList(container, items, keys, hiddenSet, metaFn, showHide) {
-    if (!container) return;
-    if (!items.length) {
-      container.innerHTML = '<p class="empty">没有可配置的条目。</p>';
-      return;
-    }
-    var byKey = {};
-    items.forEach(function (item) { byKey[item.key] = item; });
-    var withHide = showHide !== false;
-    var rows = keys.map(function (key) {
-      var item = byKey[key];
-      if (!item) return '';
-      return '<div class="mi-row' + (withHide ? '' : ' mi-row--no-hide') + '" data-mi-row data-key="' + esc(key) + '">' +
-        '<span class="mi-grip" data-mi-handle role="button" tabindex="0" aria-label="拖拽调整 ' + esc(item.label) + ' 的顺序" title="拖拽排序">⋮⋮</span>' +
-        '<span class="mi-name">' + esc(item.label) + '<i>' + esc(metaFn(item)) + '</i></span>' +
-        (withHide ? '<label class="check"><input type="checkbox" data-mi-hide' + (hiddenSet[key] ? '' : ' checked') + ' /> 显示</label>' : '') +
-      '</div>';
-    }).join('');
-    container.innerHTML = rows;
-  }
-
   function renderMi() {
     if (!state.mi.loaded || !state.mi.draft) return;
+    var box = $('miSections');
+    if (!box) return;
     var sections = state.mi.sections || [];
     var sectionMap = {};
-    var sectionOrder = state.mi.draft['data-sections'].order;
-    var hiddenSections = {};
-    state.mi.draft['data-sections'].hidden.forEach(function (key) { hiddenSections[key] = true; });
     sections.forEach(function (item) { sectionMap[item.key] = item; });
-    var sectionItems = sectionOrder.map(function (key) { return sectionMap[key]; }).filter(function (item) { return !!item; });
-    renderMiList($('miSections'), sectionItems, sectionOrder, hiddenSections, function (item) {
-      return item.group;
+    var order = state.mi.draft['data-sections'].order.slice();
+    sections.forEach(function (item) { if (order.indexOf(item.key) < 0) order.push(item.key); });
+    var hidden = {};
+    state.mi.draft['data-sections'].hidden.forEach(function (key) { hidden[key] = true; });
+    var groups = miSectionGroups();
+    box.innerHTML = groups.map(function (group) {
+      var keys = order.filter(function (key) {
+        var item = sectionMap[key];
+        return item && (item.group || '跨节目') === group;
+      });
+      var rows = keys.map(function (key) {
+        var item = sectionMap[key];
+        return '<div class="mi-row" data-mi-row data-key="' + esc(key) + '">' +
+          '<span class="mi-grip" data-mi-handle role="button" tabindex="0" aria-label="拖拽调整 ' + esc(item.label) + ' 的顺序" title="拖拽排序">⋮⋮</span>' +
+          '<span class="mi-name">' + esc(item.label) + '<i>' + esc(key) + '</i></span>' +
+          '<label class="check"><input type="checkbox" data-mi-hide' + (hidden[key] ? '' : ' checked') + ' /> 显示</label>' +
+          '</div>';
+      }).join('');
+      var program = MI_GROUP_PROGRAMS[group];
+      var collapsed = !!(state.mi.collapsed && state.mi.collapsed[group]);
+      return '<div class="mi-page" data-mi-page>' +
+        '<div class="mi-page-head">' +
+          '<button type="button" class="mi-page-toggle" data-mi-group-toggle="' + esc(group) + '" aria-expanded="' + (collapsed ? 'false' : 'true') + '">' +
+            '<span class="mi-caret">' + (collapsed ? '▸' : '▾') + '</span>' +
+            '<span class="mi-page-name">' + esc(group) + '</span>' +
+            '<span class="mi-page-count">' + keys.length + ' 个分区' + (program ? ' · 节目卡' : '') + '</span>' +
+          '</button>' +
+          '<span class="mi-page-badge" data-mi-group-badge="' + esc(group) + '">已发布</span>' +
+        '</div>' +
+        '<div class="mi-page-body" data-mi-group-body="' + esc(group) + '"' + (collapsed ? ' hidden' : '') + '>' +
+          '<div class="mi-list" data-mi-list>' + (rows || '<p class="empty">没有可配置的区块。</p>') + '</div>' +
+          (program ? '<div class="pc-config" data-pc-host="' + program + '"></div>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('[data-mi-list]'), function (list) {
+      makeMiSortable(list);
     });
-
-    var tasks = state.mi.tasks || [];
-    var taskMap = {};
-    var taskOrder = state.mi.draft['goal-tasks'].order;
-    var hiddenTasks = {};
-    state.mi.draft['goal-tasks'].hidden.forEach(function (id) { hiddenTasks[String(id)] = true; });
-    tasks.forEach(function (row) {
-      taskMap[String(row.id)] = {
-        key: String(row.id),
-        label: String(row.title || '（无标题）'),
-        row: row
-      };
-    });
-    var taskItems = taskOrder.map(function (id) { return taskMap[String(id)]; }).filter(function (item) { return !!item; });
-    renderMiList($('miTasks'), taskItems, taskOrder, hiddenTasks, function (item) {
-      var row = item.row;
-      var group = TASK_GROUPS[row.goal_id] || row.goal_id || '未分组';
-      var status = taskStatus(row).label;
-      var order = Number(row.sort_order);
-      return group + ' · ' + status + ' · 排序 ' + (isFinite(order) ? order : 0);
-    }, false);
     renderProgramCards();
-
     renderMiSummary();
     updateMiBar();
   }
 
-  function readMiOrder(container) {
-    if (!container) return [];
-    return Array.prototype.map.call(container.querySelectorAll('[data-mi-row]'), function (row) {
-      return row.getAttribute('data-key');
-    });
-  }
-
   function syncMiOrder() {
     if (!state.mi.draft) return;
-    state.mi.draft['data-sections'].order = readMiOrder($('miSections'));
-    state.mi.draft['goal-tasks'].order = readMiOrder($('miTasks'));
+    var box = $('miSections');
+    var order = [];
+    if (box) {
+      Array.prototype.forEach.call(box.querySelectorAll('[data-mi-page]'), function (page) {
+        Array.prototype.forEach.call(page.querySelectorAll('[data-mi-row]'), function (row) {
+          order.push(row.getAttribute('data-key'));
+        });
+      });
+    }
+    state.mi.draft['data-sections'].order = order;
     miAfterChange();
   }
 
@@ -2894,9 +3118,7 @@
     var row = box.closest('[data-mi-row]');
     if (!row) return;
     var key = row.getAttribute('data-key');
-    var part = container.id === 'miSections'
-      ? state.mi.draft['data-sections']
-      : state.mi.draft['goal-tasks'];
+    var part = state.mi.draft['data-sections'];
     var index = part.hidden.indexOf(key);
     if (!box.checked && index < 0) part.hidden.push(key);
     if (box.checked && index >= 0) part.hidden.splice(index, 1);
@@ -2941,20 +3163,37 @@
     });
   }
 
+  function bindMiSections() {
+    var sectionBox = $('miSections');
+    if (!sectionBox || sectionBox.getAttribute('data-group-bound') === '1') return;
+    sectionBox.setAttribute('data-group-bound', '1');
+    sectionBox.addEventListener('click', function (event) {
+      var toggle = event.target.closest ? event.target.closest('[data-mi-group-toggle]') : null;
+      if (!toggle) return;
+      var page = toggle.closest('[data-mi-page]');
+      if (!page) return;
+      var body = page.querySelector('[data-mi-group-body]');
+      if (!body) return;
+      var collapsed = !body.hidden;
+      var group = toggle.getAttribute('data-mi-group-toggle');
+      if (!state.mi.collapsed) state.mi.collapsed = {};
+      state.mi.collapsed[group] = collapsed;
+      body.hidden = collapsed;
+      toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      var caret = toggle.querySelector('.mi-caret');
+      if (caret) caret.textContent = collapsed ? '▸' : '▾';
+    });
+  }
+
   function bootContentConfig() {
     var sectionBox = $('miSections');
-    var taskBox = $('miTasks');
-    if (!sectionBox || !taskBox) return;
+    if (!sectionBox) return;
     sectionBox.innerHTML = '<p class="empty">读取页面结构…</p>';
-    taskBox.innerHTML = '<p class="empty">读取任务…</p>';
     var historyBox = $('miHistory');
     if (historyBox) historyBox.innerHTML = '<p class="empty">读取中…</p>';
-    Promise.all([
-      loadMiSections(),
-      ensureTasks().catch(function () { return []; })
-    ]).then(function (result) {
-      state.mi.sections = result[0] || [];
-      state.mi.tasks = result[1] || [];
+    bindMiSections();
+    loadMiSections().then(function (list) {
+      state.mi.sections = list || [];
       var row = state.config && state.config.module_items;
       var base = miBaseValue();
       state.mi.baseline = miMerge(base, row && row.value);
@@ -2963,8 +3202,6 @@
       state.mi.loaded = true;
       state.mi.dirty = false;
       setMsg('miBarMsg', '', '');
-      makeMiSortable(sectionBox);
-      makeMiSortable(taskBox);
       var discard = $('miDiscard');
       if (discard && discard.getAttribute('data-bound') !== '1') {
         discard.setAttribute('data-bound', '1');
@@ -3011,12 +3248,6 @@
     window.open(miPreviewUrl(), '_blank', 'noopener');
   }
 
-  function miPublishOrders() {
-    return state.mi.draft['goal-tasks'].order.map(function (id, index) {
-      return { id: id, sort_order: (index + 1) * 10 };
-    });
-  }
-
   function miErrorText(err) {
     var data = err && err.data || {};
     var code = String(data.code || '');
@@ -3051,8 +3282,7 @@
       method: 'POST',
       body: {
         p_value: payload,
-        p_expected_updated_at: row.updated_at,
-        p_task_orders: miPublishOrders()
+        p_expected_updated_at: row.updated_at
       }
     }).then(function (rows) {
       var result = Array.isArray(rows) ? rows[0] : rows;
@@ -3064,9 +3294,6 @@
       setMsg('miBarMsg', 'ok', '已发布；前台刷新后生效。');
       renderMiSummary();
       loadMiHistory();
-      return ensureTasks(true).then(function (rows) {
-        if (Array.isArray(rows)) { state.mi.tasks = rows; renderMi(); }
-      }).catch(function () {});
     }).catch(function (err) {
       if (!guard(err)) setMsg('miBarMsg', 'err', miErrorText(err));
     }).then(function () {
@@ -3095,19 +3322,15 @@
 
   function miValueSummary(value) {
     var data = value && value['data-sections'] || {};
-    var tasks = value && value['goal-tasks'] || {};
     var cards = value && value['program-cards'] || {};
     var dataOrder = Array.isArray(data.order) ? data.order.length : 0;
     var dataHidden = Array.isArray(data.hidden) ? data.hidden.length : 0;
-    var taskOrder = Array.isArray(tasks.order) ? tasks.order.length : 0;
-    var taskHidden = Array.isArray(tasks.hidden) ? tasks.hidden.length : 0;
     var cardCount = 0;
     PC_PROGRAM_LIST.forEach(function (program) {
       var cfg = pcNormAdmin(cards[program.key]);
       if (!miSame(cfg, pcDefaults())) cardCount += 1;
     });
-    return '榜单 ' + dataOrder + ' 项 / 隐藏 ' + dataHidden + '；任务 ' + taskOrder + ' 项 / 隐藏 ' + taskHidden +
-      '；节目卡 ' + cardCount + ' 个已配置';
+    return '榜单 ' + dataOrder + ' 项 / 隐藏 ' + dataHidden + '；节目卡 ' + cardCount + ' 个已配置';
   }
 
   function renderMiHistory() {
@@ -3146,9 +3369,6 @@
       setMsg('miBarMsg', 'ok', '已回滚；前台刷新后恢复旧顺序。');
       renderMi();
       loadMiHistory();
-      return ensureTasks(true).then(function (rows) {
-        if (Array.isArray(rows)) { state.mi.tasks = rows; renderMi(); }
-      }).catch(function () {});
     }).catch(function (err) {
       if (!guard(err)) setMsg('miBarMsg', 'err', miErrorText(err));
     }).then(function () {
@@ -3597,14 +3817,27 @@
       else if (act === 'anti-del') deleteAnti(id);
     });
 
+    var configBody = $('configBody');
+    if (configBody) {
+      configBody.addEventListener('click', function (event) {
+        var tab = event.target.closest ? event.target.closest('[data-cfg-tab]') : null;
+        if (tab) { setConfigPane(tab.getAttribute('data-cfg-tab')); return; }
+        var go = event.target.closest ? event.target.closest('[data-cfg-goto]') : null;
+        if (go) goTab(go.getAttribute('data-cfg-goto'));
+      });
+      configBody.addEventListener('input', function (event) {
+        if (event.target.closest && event.target.closest('[data-cfg-pane-body="appearance"]')) updateAppearanceState();
+      });
+      configBody.addEventListener('change', function (event) {
+        if (event.target.closest && event.target.closest('[data-cfg-pane-body="appearance"]')) updateAppearanceState();
+      });
+    }
+
     document.addEventListener('click', function (event) {
       var target = event.target;
       if (!target || !target.id) return;
       if (target.id === 'cfgSave') saveConfig();
-      else if (target.id === 'cfgReload') {
-        state.configLoaded = false;
-        loadConfig(true);
-      }
+      else if (target.id === 'cfgReload') resetAppearancePane();
     });
 
     $('checkinReload').addEventListener('click', function () { loadCheckin(true); });

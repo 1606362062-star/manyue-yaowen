@@ -210,6 +210,26 @@ function findIqiyiEpisode(tvId) {
   return null;
 }
 
+/* 弹幕口径跟管理页发布的内容配置保持一致（program-cards.yushan.danmakuMode）。
+   valid = 旧字段 danmaku；sum = 爱奇艺累计值。读取失败时按有效处理。 */
+let iqiyiDanmakuModeCache = null;
+async function iqiyiDanmakuMode() {
+  if (iqiyiDanmakuModeCache) return iqiyiDanmakuModeCache;
+  try {
+    const { url, key } = readConfig();
+    const rows = await request(url + '/rest/v1/site_config?select=value&key=eq.module_items', {
+      headers: { apikey: key, Authorization: 'Bearer ' + key, accept: 'application/json' }
+    });
+    const value = Array.isArray(rows) && rows[0] ? rows[0].value : null;
+    const card = value && value['program-cards'] && value['program-cards'].yushan;
+    iqiyiDanmakuModeCache = card && card.danmakuMode === 'sum' ? 'sum' : 'valid';
+  } catch (e) {
+    log('读取弹幕口径失败，按有效（valid）处理：' + e.message);
+    return 'valid';
+  }
+  return iqiyiDanmakuModeCache;
+}
+
 async function fetchDouyinPlays(topicId) {
   const api = 'https://www.douyin.com/aweme/v1/web/challenge/detail/?ch_id=' + encodeURIComponent(topicId) + '&aid=6383&device_platform=webapp';
   const data = await request(api, {
@@ -247,8 +267,9 @@ async function collectValues(kind, info, wanted) {
       values['iqiyi.video.comments'] = n;
     }
     if (wanted.has('iqiyi.video.danmaku')) {
-      const n = toNumber(ep.danmaku);
-      if (n === null) throw new Error('这期弹幕数还没采到');
+      const mode = await iqiyiDanmakuMode();
+      const n = toNumber(mode === 'sum' ? ep.danmakuSum : ep.danmaku);
+      if (n === null) throw new Error(mode === 'sum' ? '这期累计弹幕数还没采到' : '这期弹幕数还没采到');
       values['iqiyi.video.danmaku'] = n;
     }
   } else if (kind === 'iqiyi.album') {

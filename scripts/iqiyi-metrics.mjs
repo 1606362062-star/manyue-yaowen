@@ -621,6 +621,8 @@ function mergeSamples(prevSamples, item) {
     : [];
   const t = item.capturedAt;
   const d = typeof item.danmaku === 'number' ? item.danmaku : null;
+  const dv = typeof item.danmakuValid === 'number' ? item.danmakuValid : null;
+  const ds = typeof item.danmakuSum === 'number' ? item.danmakuSum : null;
   const c = typeof item.comments === 'number' ? item.comments : null;
   if (t && (d !== null || c !== null)) {
     const at = Date.parse(t);
@@ -629,7 +631,10 @@ function mergeSamples(prevSamples, item) {
       d,
       c,
       td: item.danmakuCapturedAt || null,
-      tc: item.commentCapturedAt || null
+      tc: item.commentCapturedAt || null,
+      /* 弹幕双口径：dv = valid（有效），ds = sum（累计）。d 保留为旧口径兼容。 */
+      dv,
+      ds
     };
     const index = list.findIndex((old) => Date.parse(old.t) === at);
     if (index >= 0) list[index] = sample;
@@ -656,15 +661,23 @@ async function collectCandidate(candidate, prevItem) {
   const prevBase = prev && prev.dailyBase && prev.dailyBase.day === dayKey ? prev.dailyBase : null;
   /* 今日涨幅基线：当天沿用当天首次记录；跨天以昨天最后一次采集值作为零点近似。 */
   let baseDanmaku;
+  let baseDanmakuValid;
+  let baseDanmakuSum;
   let baseComments;
   if (prevBase) {
     baseDanmaku = asNumber(prevBase.danmaku);
+    baseDanmakuValid = prevBase.danmakuValid != null ? asNumber(prevBase.danmakuValid) : baseDanmaku;
+    baseDanmakuSum = prevBase.danmakuSum != null ? asNumber(prevBase.danmakuSum) : null;
     baseComments = asNumber(prevBase.comments);
   } else if (prev) {
     baseDanmaku = asNumber(prev.danmaku);
+    baseDanmakuValid = prev.danmakuValid != null ? asNumber(prev.danmakuValid) : baseDanmaku;
+    baseDanmakuSum = prev.danmakuSum != null ? asNumber(prev.danmakuSum) : null;
     baseComments = asNumber(prev.comments);
   } else {
     baseDanmaku = 0;
+    baseDanmakuValid = 0;
+    baseDanmakuSum = 0;
     baseComments = 0;
   }
   const item = {
@@ -678,6 +691,8 @@ async function collectCandidate(candidate, prevItem) {
     pageUrl: candidate.pageUrl,
     durationSec: Number(candidate.durationSec) || 0,
     danmaku: prev ? asNumber(prev.danmaku) : null,
+    danmakuValid: prev ? asNumber(prev.danmakuValid) : null,
+    danmakuSum: prev ? asNumber(prev.danmakuSum) : null,
     comments: prev ? asNumber(prev.comments) : null,
     capturedAt: prev ? prev.capturedAt || null : null,
     danmakuCapturedAt: prev ? prev.danmakuCapturedAt || null : null,
@@ -685,6 +700,8 @@ async function collectCandidate(candidate, prevItem) {
     commentCheckedAt: prev ? prev.commentCheckedAt || null : null,
     commentBlockedUntil: prev ? prev.commentBlockedUntil || null : null,
     prevDanmaku: prev ? asNumber(prev.prevDanmaku) : null,
+    prevDanmakuValid: prev ? asNumber(prev.prevDanmakuValid) : null,
+    prevDanmakuSum: prev ? asNumber(prev.prevDanmakuSum) : null,
     prevDanmakuCapturedAt: prev ? prev.prevDanmakuCapturedAt || null : null,
     prevComments: prev ? asNumber(prev.prevComments) : null,
     prevCommentsCapturedAt: prev ? prev.prevCommentsCapturedAt || null : null,
@@ -701,8 +718,12 @@ async function collectCandidate(candidate, prevItem) {
       const result = await fetchDanmaku(key, candidate.durationSec);
       if (result !== null) {
         item.prevDanmaku = asNumber(item.danmaku);
+        item.prevDanmakuValid = asNumber(item.danmakuValid);
+        item.prevDanmakuSum = asNumber(item.danmakuSum);
         item.prevDanmakuCapturedAt = item.danmakuCapturedAt;
         item.danmaku = result.total;
+        item.danmakuValid = Number.isFinite(result.valid) ? result.valid : null;
+        item.danmakuSum = Number.isFinite(result.sum) ? result.sum : null;
         item.danmakuCapturedAt = nowIso();
         item.danmakuPages = result.pages;
         if (result.truncated) notes.push('弹幕分片较多，已统计前 ' + result.pages + ' 个分片');
@@ -744,8 +765,10 @@ async function collectCandidate(candidate, prevItem) {
   item.capturedAt = maxIso(item.danmakuCapturedAt, item.commentCapturedAt);
   /* 基线缺失时，用当天第一次成功采集值兜底，避免凭空放大涨幅。 */
   if (baseDanmaku === null && item.danmaku !== null) baseDanmaku = item.danmaku;
+  if (baseDanmakuValid === null && item.danmakuValid !== null) baseDanmakuValid = item.danmakuValid;
+  if (baseDanmakuSum === null && item.danmakuSum !== null) baseDanmakuSum = item.danmakuSum;
   if (baseComments === null && item.comments !== null) baseComments = item.comments;
-  item.dailyBase = { day: dayKey, danmaku: baseDanmaku, comments: baseComments };
+  item.dailyBase = { day: dayKey, danmaku: baseDanmaku, danmakuValid: baseDanmakuValid, danmakuSum: baseDanmakuSum, comments: baseComments };
   item.samples = mergeSamples(prev && prev.samples, item);
   return item;
 }
@@ -837,10 +860,16 @@ async function main() {
   }
 
   const danmakuAgg = sumBy(ys2.episodes, 'danmaku');
+  const danmakuValidAgg = sumBy(ys2.episodes, 'danmakuValid');
+  const danmakuSumAgg = sumBy(ys2.episodes, 'danmakuSum');
   const commentsAgg = sumBy(ys2.episodes, 'comments');
   ys2.danmakuTotal = danmakuAgg.total;
+  ys2.danmakuValidTotal = danmakuValidAgg.total;
+  ys2.danmakuSumTotal = danmakuSumAgg.total;
   ys2.commentsTotal = commentsAgg.total;
   ys2.danmakuCovered = danmakuAgg.covered;
+  ys2.danmakuValidCovered = danmakuValidAgg.covered;
+  ys2.danmakuSumCovered = danmakuSumAgg.covered;
   ys2.commentsCovered = commentsAgg.covered;
 
   const prevHeat = trimHeat(Array.isArray(prevYs2 && prevYs2.heatHistory) ? prevYs2.heatHistory : []);
