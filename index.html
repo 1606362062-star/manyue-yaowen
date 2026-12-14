@@ -4937,7 +4937,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               <p class="wb-tool-sub">按关键词提取一条微博下的评论，每条给出直达链接；最多 20 条，通常 30~60 秒出结果。</p>
               <p class="wb-tool-sub">未登录微博时最多只能抓取热门第一页和最新前几页，结果里会标明抓取范围。</p>
             </div>
-            <span class="tag" id="wbToolAuth">需要管理员登录</span>
+            <span class="tag" id="wbToolAuth">无需登录</span>
           </div>
           <form id="wbToolForm">
             <label class="wb-field">微博链接
@@ -4953,7 +4953,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               <button type="submit" class="btn btn-primary" id="wbToolSubmit">提取评论</button>
             </div>
           </form>
-          <p class="wb-status" id="wbToolStatus">请在「反黑」页登录管理员账号后使用，登录状态会共用。</p>
+          <p class="wb-status" id="wbToolStatus">粘贴微博链接和关键词，点击「提取评论」。</p>
           <div class="wb-tool-actions" id="wbToolActions" hidden>
             <button type="button" class="btn btn-ghost" id="wbToolCopy">复制手机直达</button>
             <button type="button" class="btn btn-ghost" id="wbToolCopyWeb">复制网页链接</button>
@@ -14228,8 +14228,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   function setAuthTag() {
     var tag = $('wbToolAuth');
     if (!tag) return;
-    var session = readSession();
-    tag.textContent = session ? '已登录' : '需要管理员登录';
+    tag.textContent = '无需登录';
   }
   function setStatus(message, kind) {
     var el = $('wbToolStatus');
@@ -14329,6 +14328,17 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         if (err && err.conflict && attempt < 2) return writeQueue(request, attempt + 1);
         throw err;
       });
+  }
+  function submitRequest(request) {
+    return api('/rest/v1/rpc/submit_weibo_comment_request', {
+      method: 'POST',
+      body: {
+        p_id: request.id,
+        p_url: request.inputs.url,
+        p_keywords: request.inputs.keywords,
+        p_max: Number(request.inputs.max) || 20
+      }
+    });
   }
   function readLast() {
     try {
@@ -14519,11 +14529,6 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   }
   function onSubmit(event) {
     event.preventDefault();
-    var session = readSession();
-    if (!session) {
-      setStatus('请先在「反黑」页登录管理员账号（登录状态共用）。', 'err');
-      return;
-    }
     var url = String(($('wbToolUrl') || {}).value || '').trim();
     var keywordsRaw = String(($('wbToolKeywords') || {}).value || '').trim();
     var max = Math.max(1, Math.min(20, Number(($('wbToolMax') || {}).value) || 20));
@@ -14549,7 +14554,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var button = $('wbToolSubmit');
     if (button) { button.disabled = true; button.textContent = '提交中…'; }
     setStatus('正在提交提取请求…');
-    writeQueue(request, 0).then(function () {
+    submitRequest(request).then(function () {
       saveLast({ id: id, url: url, keywords: keywordsRaw, max: max, at: request.at });
       currentRequest = request;
       var wrap = $('wbToolResults');
@@ -14559,8 +14564,9 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       setStatus('已提交给专用提取任务，通常 30~60 秒内出结果。', 'ok');
       poll(request);
     }).catch(function (err) {
-      if (err && err.notAdmin) setStatus('请先在「反黑」页登录管理员账号。', 'err');
-      else if (err && (err.status === 401 || err.status === 403)) setStatus('管理员登录已失效或权限不足，请重新登录。', 'err');
+      if (err && (err.status === 404 || (err.data && String(err.data.code) === 'PGRST202'))) {
+        setStatus('免登录提交尚未启用：请先在 Supabase SQL Editor 执行 20261214170000_weibo_comment_public_queue.sql，再重试。', 'err');
+      }
       else setStatus('提交失败：' + (err && err.message ? err.message : '未知错误'), 'err');
     }).then(function () {
       if (button) { button.disabled = false; button.textContent = '提取评论'; }
@@ -14583,8 +14589,6 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       currentRequest = { id: last.id };
       setStatus('正在查看上次提交的提取结果…');
       poll(last);
-    } else if (!readSession()) {
-      setStatus('请在「反黑」页登录管理员账号后使用，登录状态会共用。');
     } else {
       setStatus('粘贴微博链接和关键词，点击「提取评论」。');
     }
