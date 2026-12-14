@@ -539,9 +539,9 @@
             <button type="button" class="ghost" id="sourcesReload">刷新</button>
             <button type="button" class="ghost" id="sourcesTriggerAll">全部立即采集</button>
           </div>
-          <div id="sourcesBody"><p class="empty">登录后加载。</p></div>
           <p class="msg" id="triggerMsg" role="status"></p>
           <p class="sub-note" id="triggerState"></p>
+          <div id="sourcesBody"><p class="empty">登录后加载。</p></div>
         </article>
       </div>
 
@@ -668,6 +668,7 @@
     dataPane: 'sources',
     manual: null,
     manualRow: null,
+    recentTriggers: {},
     mi: {
       loaded: false,
       sections: [],
@@ -750,6 +751,12 @@
     'daily-record.json': { workflow: 'daily-record.yml', label: '每日记录' },
     'selected-hotsearch.json': { workflow: 'collect-now.yml', inputs: { group: 'hot' }, label: '精选热搜' },
     'xhs-rank.json': { workflow: 'xhs-rank.yml', inputs: {}, label: '小红书' }
+  };
+  /* 这些来源的“文件时间”不等于任务健康度：任务在跑，但文件只在特定条件重写。 */
+  var SOURCE_NOTES = {
+    'ys2-broadcast-heat.json': '仅节目播出时段采样；非播出时段任务正常，但文件不会更新。',
+    'antiblack.json': 'Supabase 兜底副本；条目没变化时不会重写文件，同步任务仍按 30 分钟运行。',
+    'xhs-rank.json': '每天两次从公开表格导出；表格没更新时文件保持不变。'
   };
 
   var MODULES = [
@@ -3622,65 +3629,136 @@
     var fails = 0;
     var lastError = '';
     var lastAttempt = '';
+    var lastSuccess = '';
     entries.forEach(function (h) {
       fails = Math.max(fails, Number(h.consecutive_failures) || 0);
       if (h.last_error) lastError = String(h.last_error);
       if (h.last_attempt_at && (!lastAttempt || String(h.last_attempt_at) > lastAttempt)) lastAttempt = String(h.last_attempt_at);
+      if (h.last_success_at && (!lastSuccess || String(h.last_success_at) > lastSuccess)) lastSuccess = String(h.last_success_at);
     });
-    return { fails: fails, lastError: lastError, lastAttempt: lastAttempt };
+    return { fails: fails, lastError: lastError, lastAttempt: lastAttempt, lastSuccess: lastSuccess, hasHealth: entries.length > 0 };
   }
 
   function loadTriggerState() {
     return fetch('./data-trigger-state.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (res) { return res.ok ? res.json() : null; })
-      .catch(function () { return null; })
-      .then(function (data) {
-        var el = $('triggerState');
-        if (el) {
-          el.textContent = data && data.handled_at
-            ? '最近一次手动触发：' + (data.label || data.workflow || '') + ' · ' + fmtTime(data.handled_at)
-            : '还没有手动触发记录。';
-        }
-        return data;
-      });
+      .catch(function () { return null; });
   }
 
-  function requestCollection(trigger) {
+  function normalizeTriggerQueue(value) {
+    if (!value || typeof value !== 'object') return [];
+    if (Array.isArray(value.requests)) {
+      return value.requests.filter(function (item) { return item && item.id && item.workflow; });
+    }
+    if (value.id && value.workflow) return [value];
+    return [];
+  }
+
+  function loadRecentTriggers() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem('manyue.trigger.recent.v1') || '{}');
+      state.recentTriggers = parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) {
+      state.recentTriggers = {};
+    }
+  }
+
+  function saveRecentTriggers() {
+    try { localStorage.setItem('manyue.trigger.recent.v1', JSON.stringify(state.recentTriggers || {})); } catch (e) {}
+  }
+
+  function renderTriggerState(pending, triggerState) {
+    var el = $('triggerState');
+    if (!el) return;
+    var parts = [];
+    parts.push(pending && pending.length ? '队列中 ' + pending.length + ' 个请求待派发' : '队列空闲');
+    if (triggerState && triggerState.handled_at) {
+      parts.push('最近派发：' + (triggerState.label || triggerState.workflow || '') + ' · ' + fmtTime(triggerState.handled_at));
+    }
+    el.textContent = parts.join(' · ');
+  }
+
+  function requestCollection(trigger, button) {
     if (!isAdmin() || !trigger || !trigger.workflow) return;
     var request = {
       id: String(Date.now()) + '-' + Math.floor(Math.random() * 1e6).toString(36),
       workflow: String(trigger.workflow),
       inputs: trigger.inputs && typeof trigger.inputs === 'object' ? trigger.inputs : {},
       label: String(trigger.label || ''),
+      source: String(trigger.source || ''),
       at: new Date().toISOString(),
       by: (state.session && state.session.email) || ''
     };
-    setMsg('triggerMsg', '', '正在提交手动触发请求…');
-    api('/rest/v1/site_config?select=key,value,updated_at&key=eq.data_trigger').then(function (rows) {
-      var row = rows && rows[0];
-      return saveConfigKey('data_trigger', request, row ? row.updated_at : '', '采集触发', !row);
-    }).then(function () {
-      setMsg('triggerMsg', 'ok', '已排队：' + (request.label || request.workflow) + '。后台同步每 5 分钟处理一次，通常 5~10 分钟内执行。');
-      pollTrigger(request.id);
+    var originalText = button ? button.textContent : '';
+    if (button) {
+      button.disabled = true;
+      button.textContent = '已排队…';
+    }
+    setMsg('triggerMsg', '', '正在提交：' + (request.label || request.workflow) + '…');
+    function write(attempt) {
+      return api('/rest/v1/site_config?select=key,value,updated_at&key=eq.data_trigger').then(function (rows) {
+        var row = rows && rows[0];
+        var queue = normalizeTriggerQueue(row && row.value);
+        if (!queue.some(function (item) { return String(item.id) === request.id; })) queue.push(request);
+        queue = queue.slice(-20);
+        return saveConfigKey('data_trigger', { requests: queue }, row ? row.updated_at : '', '采集触发', !row);
+      }).catch(function (err) {
+        if (err && err.conflict && attempt < 2) return write(attempt + 1);
+        throw err;
+      });
+    }
+    write(0).then(function () {
+      if (request.source) {
+        state.recentTriggers[request.source] = { id: request.id, at: request.at, label: request.label };
+        saveRecentTriggers();
+      }
+      if (button) button.textContent = '执行中…';
+      setMsg('triggerMsg', 'ok', '已排队：' + (request.label || request.workflow) + '。后台每 5 分钟派发一次，通常 5~10 分钟执行；数据更新后按钮会恢复。');
+      pollTrigger(request.id, button);
+      if (button && !request.source) {
+        setTimeout(function () {
+          button.disabled = false;
+          button.textContent = originalText || '全部立即采集';
+        }, 10000);
+      }
     }).catch(function (err) {
+      if (button) {
+        button.disabled = false;
+        button.textContent = originalText || '立即执行';
+      }
       if (err && err.conflict) setMsg('triggerMsg', 'err', '触发队列刚被别处修改，请稍后重试。');
       else if (!guard(err)) setMsg('triggerMsg', 'err', errorText(err));
     });
   }
 
-  function pollTrigger(id) {
+  function pollTrigger(id, button) {
     var tries = 0;
     function tick() {
       tries += 1;
       loadTriggerState().then(function (data) {
-        if (data && data.last_id === id) {
-          setMsg('triggerMsg', 'ok', '已派发：' + (data.label || data.workflow || '') + ' · ' + fmtTime(data.handled_at));
+        var handled = data && Array.isArray(data.handled_ids) ? data.handled_ids.map(String) : [];
+        if (handled.indexOf(String(id)) >= 0 || (data && String(data.last_id) === String(id))) {
+          if (button) button.textContent = '执行中…';
+          setMsg('triggerMsg', 'ok', '已派发：' + (data.label || data.workflow || '') + '，正在采集；数据更新后按钮会恢复。');
+          var refreshes = 0;
+          function refresh() {
+            refreshes += 1;
+            loadSources();
+            if (refreshes < 5) setTimeout(refresh, 60000);
+          }
+          setTimeout(refresh, 45000);
           return;
         }
-        if (tries < 30) setTimeout(tick, 10000);
+        if (tries < 40) {
+          setTimeout(tick, 10000);
+        } else if (button) {
+          button.disabled = false;
+          button.textContent = '等待超时，可重试';
+          setMsg('triggerMsg', 'err', '请求已提交，但 6 分钟内没有看到派发记录；后台同步可能延迟，请稍后刷新。');
+        }
       });
     }
-    setTimeout(tick, 8000);
+    setTimeout(tick, 5000);
   }
 
   function loadSources() {
@@ -3691,6 +3769,10 @@
     var healthPromise = fetch('./collect-health.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (res) { return res.ok ? res.json() : null; })
       .catch(function () { return null; });
+    var queuePromise = api('/rest/v1/site_config?select=key,value,updated_at&key=eq.data_trigger')
+      .then(function (rows) { return normalizeTriggerQueue(rows && rows[0] && rows[0].value); })
+      .catch(function () { return []; });
+    var triggerStatePromise = loadTriggerState();
     var tasks = SOURCES.map(function (source) {
       return fetch('./' + source.file + '?t=' + Date.now(), { cache: 'no-store' })
         .then(function (res) {
@@ -3710,18 +3792,38 @@
           return { source: source, stamp: '', ok: false, error: err };
         });
     });
-    Promise.all([Promise.all(tasks), healthPromise]).then(function (all) {
+    Promise.all([Promise.all(tasks), healthPromise, queuePromise, triggerStatePromise]).then(function (all) {
       var results = all[0];
       var health = (all[1] && all[1].sources) || {};
+      var queue = all[2] || [];
+      var triggerState = all[3] || null;
+      var handled = {};
+      (Array.isArray(triggerState && triggerState.handled_ids) ? triggerState.handled_ids : []).forEach(function (id) {
+        handled[String(id)] = true;
+      });
+      if (triggerState && triggerState.last_id) handled[String(triggerState.last_id)] = true;
+      var pending = queue.filter(function (item) { return item && item.id && !handled[String(item.id)]; });
       var okCount = 0;
       var failCount = 0;
       var rows = results.map(function (item) {
         var source = item.source;
+        var info = sourceHealthInfo(source, health);
+        var dataStamp = item.stamp;
+        var taskStamp = info.hasHealth ? (info.lastSuccess || dataStamp) : dataStamp;
         var status = '读取失败';
         var kind = 'err';
         var ageText = '—';
-        if (item.ok && item.stamp) {
-          var time = new Date(item.stamp);
+        var dataAgeText = '';
+        if (dataStamp) {
+          var dataTime = new Date(dataStamp);
+          if (!isNaN(dataTime.getTime())) {
+            var dataAgeMin = Math.max(0, Math.round((Date.now() - dataTime.getTime()) / 60000));
+            dataAgeText = dataAgeMin < 60 ? dataAgeMin + ' 分钟前'
+              : (dataAgeMin < 1440 ? (dataAgeMin / 60).toFixed(1) + ' 小时前' : (dataAgeMin / 1440).toFixed(1) + ' 天前');
+          }
+        }
+        if (taskStamp) {
+          var time = new Date(taskStamp);
           if (isNaN(time.getTime())) {
             status = '时间格式无法解析';
             kind = 'warn';
@@ -3736,33 +3838,58 @@
           status = '无时间字段';
           kind = 'warn';
         }
-        var info = sourceHealthInfo(source, health);
         if (info.fails > 0) {
           status = '失败 ×' + info.fails;
           kind = 'err';
         }
         if (kind === 'ok') okCount += 1;
         if (kind === 'err') failCount += 1;
+        var recent = state.recentTriggers[source.file];
+        var recentBusy = false;
+        if (recent) {
+          var at = Date.parse(recent.at || '');
+          var stampMs = dataStamp ? Date.parse(dataStamp) : NaN;
+          if (isFinite(at) && isFinite(stampMs) && stampMs >= at) {
+            delete state.recentTriggers[source.file];
+            saveRecentTriggers();
+          } else if (!isFinite(at) || Date.now() - at > 20 * 60 * 1000) {
+            delete state.recentTriggers[source.file];
+            saveRecentTriggers();
+          } else {
+            recentBusy = true;
+          }
+        }
+        var pendingReq = pending.filter(function (req) {
+          return (req.source && req.source === source.file) || (!req.source && req.label === source.name);
+        })[0];
+        var busy = !!(pendingReq || recentBusy);
         var trigger = SOURCE_TRIGGERS[source.file];
         var action = trigger
           ? '<button type="button" class="ghost" data-trigger-source data-trigger-workflow="' + esc(trigger.workflow) +
-            '" data-trigger-label="' + esc(source.name) + '" data-trigger-inputs="' + esc(JSON.stringify(trigger.inputs || {})) + '">立即执行</button>'
+            '" data-trigger-file="' + esc(source.file) +
+            '" data-trigger-label="' + esc(source.name) + '" data-trigger-inputs="' + esc(JSON.stringify(trigger.inputs || {})) +
+            '"' + (busy ? ' disabled' : '') + '>' + (busy ? '执行中…' : '立即执行') + '</button>'
           : '';
         var extra = '';
+        if (!item.ok) extra += '<div class="sub-note src-fail">文件读取失败</div>';
         if (info.lastError) extra += '<div class="sub-note src-fail">' + esc(String(info.lastError).slice(0, 120)) + '</div>';
         if (info.fails > 0 && info.lastAttempt) extra += '<div class="sub-note">最近尝试：' + esc(fmtTime(info.lastAttempt)) + '</div>';
-        return '<tr><td>' + esc(source.name) + '<div class="sub-note">' + esc(source.file) + '</div>' + extra + '</td>' +
-          '<td>' + esc(item.stamp ? fmtTime(item.stamp) : '—') + '</td>' +
+        if (SOURCE_NOTES[source.file]) extra += '<div class="sub-note">' + esc(SOURCE_NOTES[source.file]) + '</div>';
+        if (pendingReq) extra += '<div class="sub-note">已入队，等待后台派发（每 5 分钟）</div>';
+        else if (recentBusy) extra += '<div class="sub-note">已请求，等待数据更新</div>';
+        var dataLine = dataStamp ? '<div class="sub-note">数据：' + esc(fmtTime(dataStamp)) + (dataAgeText ? '（' + esc(dataAgeText) + '）' : '') + '</div>' : '';
+        return '<tr><td>' + esc(source.name) + '<div class="sub-note">' + esc(source.file) + '</div>' + dataLine + extra + '</td>' +
+          '<td>' + esc(taskStamp ? fmtTime(taskStamp) : '—') + '</td>' +
           '<td class="num">' + esc(ageText) + '</td>' +
           '<td class="num">' + (source.expectMin >= 60 ? (source.expectMin / 60) + ' 小时' : source.expectMin + ' 分钟') + '</td>' +
           '<td class="state-' + (kind === 'ok' ? 'ok' : kind === 'err' ? 'err' : 'warn') + '">' + esc(status) + '</td>' +
           '<td>' + action + '</td></tr>';
       }).join('');
       $('sourcesTag').textContent = okCount + ' 正常' + (failCount ? ' / ' + failCount + ' 异常' : '') + ' / ' + results.length + ' 项';
-      body.innerHTML = '<div class="table-wrap"><table class="src-table"><thead><tr><th>来源</th><th>最后成功（北京）</th><th class="num">距今</th><th class="num">期望</th><th>状态</th><th>操作</th></tr></thead><tbody>' +
+      body.innerHTML = '<div class="table-wrap"><table class="src-table"><thead><tr><th>来源</th><th>最后成功（任务）</th><th class="num">任务距今</th><th class="num">期望</th><th>状态</th><th>操作</th></tr></thead><tbody>' +
         rows + '</tbody></table></div>' +
-        '<p class="sub-note">状态同时参考文件时间与 collect-health.json（连续失败次数 / 最近错误）；「立即执行」会写入 Supabase 触发队列，由后台同步任务在下次轮询时派发 GitHub Actions，通常 5~10 分钟内执行。</p>';
-      loadTriggerState();
+        '<p class="sub-note">「最后成功」和状态取采集任务本身（collect-health.json），「数据」行才是文件里最后一条数据。任务正常但数据旧，通常是因为该来源只在特定时段/有新条目时才写文件；「立即执行」会写入 Supabase 队列，由后台同步任务在下次轮询时派发，通常 5~10 分钟。</p>';
+      renderTriggerState(pending, triggerState);
     }).catch(function (err) {
       $('sourcesTag').textContent = '读取失败';
       body.innerHTML = '<p class="empty blocked">' + esc(errorText(err)) + '</p>';
@@ -4329,7 +4456,7 @@
     $('modulesReload').addEventListener('click', loadModules);
     $('sourcesReload').addEventListener('click', loadSources);
     $('sourcesTriggerAll').addEventListener('click', function () {
-      requestCollection({ workflow: 'sync-collect.yml', inputs: { force: 'true' }, label: '全部数据' });
+      requestCollection({ workflow: 'sync-collect.yml', inputs: { force: 'true' }, label: '全部数据' }, $('sourcesTriggerAll'));
     });
 
     var dataRoot = $('tab-data');
@@ -4345,8 +4472,9 @@
           requestCollection({
             workflow: trigger.getAttribute('data-trigger-workflow'),
             inputs: inputs,
-            label: trigger.getAttribute('data-trigger-label')
-          });
+            label: trigger.getAttribute('data-trigger-label'),
+            source: trigger.getAttribute('data-trigger-file')
+          }, trigger);
           return;
         }
         if (!target || !target.id) return;
@@ -4373,6 +4501,7 @@
       setNotice('err', '缺少 Supabase 配置（supabase-config.js），管理页无法读取数据。');
       return;
     }
+    loadRecentTriggers();
     $('checkinDay').value = todayCN();
     readTaskFilters();
     bind();
