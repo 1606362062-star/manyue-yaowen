@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex,nofollow" />
 <link rel="icon" href="data:," />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'" />
 <title>管理 · 满月陪耀文记录站</title>
 <style>
   :root {
@@ -34,7 +34,7 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
-  button, input { font: inherit; }
+  button, input, select, textarea { font: inherit; }
   .wrap { width: min(100%, 1120px); margin: 0 auto; padding: 0 16px 40px; }
   header.top {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -53,18 +53,21 @@
   .notice[data-kind="ok"] { color: var(--ok); background: var(--ok-bg); border-color: #cfe4d7; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 16px; box-shadow: 0 1px 2px rgba(40, 42, 46, .04);
+    padding: 16px; box-shadow: 0 1px 2px rgba(40, 42, 46, .04); min-width: 0;
   }
   .login { max-width: 420px; margin: 8vh auto 0; }
   .login h1 { margin: 0 0 4px; font-size: 18px; }
   .login .hint { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
   .login .hint.small { margin: 12px 0 0; font-size: 11px; }
-  label { display: block; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
-  input[type="email"], input[type="password"], input[type="date"] {
-    display: block; width: 100%; margin-top: 4px; padding: 9px 10px;
+  label { display: block; margin-bottom: 10px; font-size: 12px; color: var(--muted); min-width: 0; }
+  input[type="email"], input[type="password"], input[type="date"], input[type="text"], input[type="url"],
+  input[type="number"], input[type="datetime-local"], input[type="file"], textarea, select {
+    display: block; width: 100%; margin-top: 4px; padding: 8px 10px;
     border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink);
+    font-size: 12.5px; min-width: 0;
   }
-  input:focus { outline: 2px solid rgba(42, 44, 48, .18); outline-offset: 1px; }
+  textarea { resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid rgba(42, 44, 48, .18); outline-offset: 1px; }
   button {
     border: 1px solid var(--ink); border-radius: 9px; padding: 8px 14px;
     background: var(--ink); color: #fff; cursor: pointer; font-size: 12.5px;
@@ -72,6 +75,7 @@
   button:hover { opacity: .88; }
   button:disabled { opacity: .55; cursor: default; }
   button.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  button.danger { background: #fff; color: var(--err); border-color: #efcaca; }
   .msg { margin: 10px 0 0; font-size: 12px; color: var(--muted); min-height: 1em; }
   .msg[data-kind="err"] { color: var(--err); }
   .msg[data-kind="ok"] { color: var(--ok); }
@@ -89,6 +93,7 @@
   .tools label { margin: 0; display: flex; align-items: center; gap: 6px; }
   .tools input[type="date"] { width: auto; margin: 0; padding: 5px 8px; font-size: 12px; }
   .tools button { padding: 5px 10px; font-size: 11.5px; }
+  .tools select { width: auto; margin: 0; padding: 5px 8px; font-size: 12px; }
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
   th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -101,23 +106,90 @@
   .state-err { color: var(--err); }
   .sub-note { color: var(--muted); font-size: 11px; }
   footer.page-foot { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; }
-  .panel-wide { grid-column: 1 / -1; }
-  .cfg-block + .cfg-block { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-  .cfg-block h3 { margin: 0 0 6px; font-size: 13px; }
-  .cfg-form label { display: block; margin: 0 0 9px; }
-  .cfg-form input[type="text"], .cfg-form input[type="url"], .cfg-form input[type="number"], .cfg-form textarea, .cfg-form select {
-    display: block; width: 100%; margin-top: 4px; padding: 7px 9px;
-    border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 12.5px;
+
+  .tabs {
+    display: flex; gap: 4px; padding: 4px; margin: 2px 0 14px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    overflow-x: auto; scrollbar-width: none;
   }
-  .cfg-form textarea { resize: vertical; min-height: 54px; }
-  .cfg-form input.cfg-order { width: 74px; margin: 0; }
-  .cfg-check { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--ink); font-size: 12.5px; }
-  .cfg-check input { width: auto; margin: 0; }
-  .cfg-modules td { vertical-align: middle; }
-  .cfg-actions { margin-top: 12px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button {
+    flex: none; background: transparent; color: var(--muted); border: 0; border-radius: 8px;
+    padding: 7px 12px; font-size: 12.5px; white-space: nowrap;
+  }
+  .tabs button.is-active { background: var(--ink); color: #fff; }
+  .tabs button:hover { opacity: 1; color: var(--ink); }
+  .tabs button.is-active:hover { color: #fff; }
+  .tab-panel { min-width: 0; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 10px; }
+  .stat-card { padding: 12px 14px; }
+  .stat-card span { display: block; color: var(--muted); font-size: 11px; }
+  .stat-card strong { display: block; margin-top: 2px; font-size: 22px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .stat-card small { display: block; margin-top: 2px; color: var(--muted); font-size: 10.5px; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
+  .form-grid .span2 { grid-column: 1 / -1; }
+  .form-grid .check { display: flex; align-items: center; gap: 8px; margin: 4px 0 10px; color: var(--ink); font-size: 12.5px; }
+  .form-grid .check input { width: auto; margin: 0; }
+  .form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .form-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .form-head h2 { margin: 0; font-size: 15px; }
+
+  .item { border-top: 1px solid var(--line); padding: 12px 0; }
+  .item:first-child { border-top: 0; }
+  .item-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 10px; }
+  .item-head strong { font-size: 13.5px; overflow-wrap: anywhere; }
+  .item-meta { margin: 3px 0 0; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+  .item-link { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+  .item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .item-actions button { padding: 4px 9px; font-size: 11.5px; }
+  .pill { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+  .pill.live { color: var(--ok); border-color: #cfe4d7; background: var(--ok-bg); }
+  .pill.expired { color: var(--err); border-color: #efcaca; background: var(--err-bg); }
+  .pill.wait { color: var(--warn); border-color: #eeddba; background: var(--warn-bg); }
+  .pill.off { color: var(--muted); background: var(--soft); }
+
+  .retrigger { margin-top: 10px; padding: 10px; border: 1px solid #eeddba; border-radius: 10px; background: var(--warn-bg); }
+  .retrigger-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+  .retrigger-row label { margin: 0; }
+  .retrigger-row input[type="number"] { width: 84px; }
+  .retrigger-row .check { display: flex; align-items: center; gap: 6px; margin: 0; padding-bottom: 8px; color: var(--ink); font-size: 12px; }
+  .retrigger-row .check input { width: auto; margin: 0; }
+  .retrigger p { margin: 8px 0 0; color: var(--warn); font-size: 11px; }
+
+  .anti-thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); background: var(--soft); }
+  .anti-item { display: flex; gap: 10px; align-items: flex-start; }
+  .anti-item .grow { flex: 1 1 auto; min-width: 0; }
+  .preview-wrap { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; }
+  .preview-wrap img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+
+  .cfg-block + .cfg-block { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .cfg-block h3 { margin: 0 0 4px; font-size: 13px; }
+  .cfg-form { max-width: 720px; }
+  .cfg-module-head {
+    display: grid; grid-template-columns: 58px 86px minmax(0, 240px);
+    gap: 0 10px; padding: 2px 0 6px; color: var(--muted); font-size: 10.5px;
+  }
+  .cfg-module {
+    display: grid; grid-template-columns: 58px 86px minmax(0, 240px);
+    gap: 4px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line);
+  }
+  .cfg-module:last-child { border-bottom: 0; }
+  .cfg-module label { margin: 0; }
+  .cfg-module .check { display: flex; align-items: center; gap: 7px; color: var(--ink); font-size: 12px; }
+  .cfg-module .check input { width: auto; margin: 0; }
+  .cfg-module input[type="number"], .cfg-module input[type="text"] { margin-top: 0; padding: 5px 8px; }
+  .cfg-module .cfg-label { max-width: 240px; }
+  .cfg-meta { grid-column: 1 / -1; color: var(--muted); font-size: 10.5px; margin-top: 0; }
+  .cfg-actions { margin-top: 14px; }
+  .cfg-two { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
+
   @media (min-width: 900px) {
     .grid { grid-template-columns: 1fr 1fr; }
-    .cfg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    .grid .span-all { grid-column: 1 / -1; }
+    .form-grid { grid-template-columns: 1fr 1fr; }
+    .cfg-two { grid-template-columns: 1fr 1fr; }
     .login { margin-top: 12vh; }
   }
   @media (max-width: 640px) {
@@ -125,6 +197,7 @@
     .card { padding: 13px; }
     .top-title { font-size: 16px; }
     th, td { padding: 5px 6px; }
+    .cfg-module-head, .cfg-module { grid-template-columns: 50px 70px minmax(0, 1fr); gap: 4px 8px; }
   }
 </style>
 </head>
@@ -162,53 +235,206 @@
     <button type="button" class="ghost" id="logoutBtn">退出登录</button>
   </section>
 
-  <section class="grid" id="panels" hidden>
-    <article class="card panel" id="panel-checkin">
-      <div class="panel-head"><h2>任务打卡人数</h2><span class="tag" id="checkinTag">—</span></div>
-      <p class="panel-note">按浏览器去重；只统计上报过的设备，不代表真实人数。</p>
-      <div class="tools">
-        <label>统计日（北京时间）<input type="date" id="checkinDay" /></label>
-        <button type="button" class="ghost" id="checkinReload">刷新</button>
-      </div>
-      <div id="checkinBody"><p class="empty">登录后加载。</p></div>
-    </article>
+  <section id="adminShell" hidden>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="管理板块">
+      <button type="button" role="tab" data-tab="overview" class="is-active" aria-selected="true" aria-controls="tab-overview">概览</button>
+      <button type="button" role="tab" data-tab="tasks" aria-selected="false" aria-controls="tab-tasks">任务</button>
+      <button type="button" role="tab" data-tab="anti" aria-selected="false" aria-controls="tab-anti">反黑</button>
+      <button type="button" role="tab" data-tab="config" aria-selected="false" aria-controls="tab-config">站点配置</button>
+      <button type="button" role="tab" data-tab="data" aria-selected="false" aria-controls="tab-data">数据</button>
+    </nav>
 
-    <article class="card panel" id="panel-visits">
-      <div class="panel-head"><h2>页面访问量</h2><span class="tag" id="visitsTag">自建口径</span></div>
-      <p class="panel-note">PV = 每次加载一行；UV ≈ 按浏览器匿名哈希去重；不采集 IP / UA。</p>
-      <div class="tools">
-        <button type="button" class="ghost" id="visitsReload">刷新最近 14 天</button>
+    <section class="tab-panel" id="tab-overview" role="tabpanel" aria-label="概览">
+      <div class="stat-grid">
+        <article class="card stat-card"><span>任务总数</span><strong id="ovTasks">—</strong><small id="ovTasksSub">上架中 0</small></article>
+        <article class="card stat-card"><span>已过期任务</span><strong id="ovExpired">—</strong><small>可在任务页重新触发</small></article>
+        <article class="card stat-card"><span>反黑条目</span><strong id="ovAnti">—</strong><small>公开可见</small></article>
+        <article class="card stat-card"><span>今日打卡</span><strong id="ovCheckin">—</strong><small>按浏览器去重</small></article>
+        <article class="card stat-card"><span>近 14 天 PV</span><strong id="ovPv">—</strong><small>自建口径</small></article>
       </div>
-      <div id="visitsBody"><p class="empty">登录后加载。</p></div>
-    </article>
+      <p class="msg" id="ovMsg" role="status"></p>
 
-    <article class="card panel" id="panel-modules">
-      <div class="panel-head"><h2>模块当前显隐状态</h2><span class="tag" id="modulesTag">静态检查</span></div>
-      <p class="panel-note">静态检查线上 index.html 结构；实际显隐以「内容配置」为准，运行时仍可能因无数据隐藏。</p>
-      <div class="tools">
-        <button type="button" class="ghost" id="modulesReload">重新检查</button>
+      <div class="grid" style="margin-top:14px">
+        <article class="card">
+          <div class="panel-head"><h2>快捷入口</h2><span class="tag">常用</span></div>
+          <p class="panel-note">任务与反黑都可以在管理页直接增删改，不必再回首页。</p>
+          <div class="tools">
+            <button type="button" data-go-to="tasks">管理任务</button>
+            <button type="button" class="ghost" data-go-to="anti">管理反黑</button>
+            <button type="button" class="ghost" data-go-to="config">站点配置</button>
+            <button type="button" class="ghost" data-go-to="data">数据与新鲜度</button>
+            <button type="button" class="ghost" id="ovRefresh">刷新概览</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="panel-head"><h2>运维提示</h2><span class="tag">迁移</span></div>
+          <p class="panel-note">管理页写入依赖以下 SQL 已执行（按文件名顺序）：</p>
+          <ul class="sub-note" style="margin:0;padding-left:18px">
+            <li><code>20261210130000_goal_tasks.sql</code> 及后续任务字段迁移</li>
+            <li><code>20261209120000_antiblack_tasks.sql</code> / <code>20261209160000_antiblack_images.sql</code></li>
+            <li><code>20261214130000_site_config.sql</code> 站点配置</li>
+          </ul>
+          <p class="sub-note" style="margin-top:8px">未执行时，对应板块会提示缺表；其余板块不受影响。</p>
+        </article>
       </div>
-      <div id="modulesBody"><p class="empty">登录后加载。</p></div>
-    </article>
+    </section>
 
-    <article class="card panel" id="panel-sources">
-      <div class="panel-head"><h2>抓取时间与新鲜度</h2><span class="tag" id="sourcesTag">—</span></div>
-      <p class="panel-note">时间为“最后成功写入”；状态按期望间隔 ×1.5 / ×3 判定。</p>
-      <div class="tools">
-        <button type="button" class="ghost" id="sourcesReload">刷新</button>
+    <section class="tab-panel" id="tab-tasks" role="tabpanel" aria-label="任务" hidden>
+      <article class="card">
+        <div class="panel-head"><h2>任务管理</h2><span class="tag" id="taskTag">—</span></div>
+        <p class="panel-note">按上下架和时间窗控制前台显示；过期任务可以重新触发，顺延结束时间并重新上架。</p>
+        <div class="tools">
+          <button type="button" id="taskNew">新建任务</button>
+          <label>筛选
+            <select id="taskFilter">
+              <option value="all">全部</option>
+              <option value="live">上架中</option>
+              <option value="expired">已过期</option>
+              <option value="wait">未开始</option>
+              <option value="off">已下架</option>
+            </select>
+          </label>
+          <button type="button" class="ghost" id="taskRefresh">刷新</button>
+        </div>
+
+        <form class="form-grid" id="taskForm" hidden>
+          <div class="form-head span2"><h2 id="taskFormTitle">新建任务</h2><span class="sub-note">留空的字段不会覆盖已有值</span></div>
+          <label class="span2">标题<input type="text" id="taskTitle" maxlength="120" required /></label>
+          <label>分组
+            <select id="taskGoal">
+              <option value="ssbx">声生不息</option>
+              <option value="ys2">宇宙闪烁请注意2</option>
+              <option value="routine">常规任务</option>
+            </select>
+          </label>
+          <label>类别
+            <select id="taskType">
+              <option value="">普通任务</option>
+              <option value="ssbx_ep">声生不息·评论和弹幕量</option>
+              <option value="ys2_ep">宇宙闪烁请注意2·弹幕和评论量</option>
+            </select>
+          </label>
+          <label>期数标识（选填）<input type="text" id="taskEpisode" maxlength="80" placeholder="平台 tvId" /></label>
+          <label>排序（小在前）<input type="number" id="taskSort" value="100" step="1" /></label>
+          <label class="span2">链接<input type="url" id="taskUrl" placeholder="https://（可留空）" /></label>
+          <label>按钮文字<input type="text" id="taskAction" maxlength="16" /></label>
+          <label>开始时间<input type="datetime-local" id="taskStart" /></label>
+          <label>结束时间<input type="datetime-local" id="taskEnd" /></label>
+          <label>重置方式
+            <select id="taskResetMode">
+              <option value="daily">每天重置</option>
+              <option value="range">指定日期内每天重置</option>
+              <option value="none">不重置</option>
+            </select>
+          </label>
+          <div class="span2 cfg-two" id="taskResetRange" hidden>
+            <label>重置开始日期<input type="date" id="taskResetStart" /></label>
+            <label>重置结束日期<input type="date" id="taskResetEnd" /></label>
+          </div>
+          <label class="span2">怎么做（一行一步）<textarea id="taskSteps" rows="3" maxlength="800"></textarea></label>
+          <label class="span2">任务说明<textarea id="taskNote" rows="2" maxlength="300"></textarea></label>
+          <label class="span2">教程图片链接（一行一个）<textarea id="taskImages" rows="2" placeholder="https://..."></textarea></label>
+          <label class="check"><input type="checkbox" id="taskBold" /> 标题加粗</label>
+          <label class="check"><input type="checkbox" id="taskRed" /> 标题标红</label>
+          <label class="check"><input type="checkbox" id="taskCheckin" checked /> 可打卡</label>
+          <label class="check"><input type="checkbox" id="taskActive" checked /> 立即上架</label>
+          <div class="form-actions span2">
+            <button type="submit" id="taskSave">保存任务</button>
+            <button type="button" class="ghost" id="taskCancel" hidden>取消编辑</button>
+          </div>
+        </form>
+
+        <p class="msg" id="taskMsg" role="status"></p>
+        <div id="taskList"><p class="empty">登录后加载。</p></div>
+      </article>
+    </section>
+
+    <section class="tab-panel" id="tab-anti" role="tabpanel" aria-label="反黑" hidden>
+      <article class="card">
+        <div class="panel-head"><h2>反黑管理</h2><span class="tag" id="antiTag">—</span></div>
+        <p class="panel-note">发布、修改、删除反黑条目；支持贴图片地址或上传到 Supabase 存储桶。</p>
+        <div class="tools">
+          <button type="button" id="antiNew">新建条目</button>
+          <button type="button" class="ghost" id="antiRefresh">刷新</button>
+        </div>
+
+        <form class="form-grid" id="antiForm" hidden>
+          <div class="form-head span2"><h2 id="antiFormTitle">新建条目</h2><span class="sub-note">标题必填，其余可留空</span></div>
+          <label class="span2">标题<input type="text" id="antiTitle" maxlength="120" required /></label>
+          <label>平台<input type="text" id="antiPlatform" maxlength="40" placeholder="微博 / 抖音 / 小红书" /></label>
+          <label>链接<input type="url" id="antiUrl" placeholder="https://" /></label>
+          <label class="span2">说明<textarea id="antiNote" rows="3" maxlength="500"></textarea></label>
+          <label>时间<input type="datetime-local" id="antiTime" /></label>
+          <label>配图文件（≤5MB）<input type="file" id="antiImage" accept="image/jpeg,image/png,image/webp,image/gif" /></label>
+          <label class="span2">图片链接<input type="url" id="antiImageUrl" placeholder="https://…（没有上传空间时可直接贴图片地址）" /></label>
+          <div class="span2 preview-wrap" id="antiPreviewWrap" hidden>
+            <img id="antiPreview" alt="配图预览" referrerpolicy="no-referrer" />
+            <button type="button" class="ghost" id="antiClearImage">移除配图</button>
+          </div>
+          <div class="form-actions span2">
+            <button type="submit" id="antiSave">发布条目</button>
+            <button type="button" class="ghost" id="antiCancel" hidden>取消编辑</button>
+          </div>
+        </form>
+
+        <p class="msg" id="antiMsg" role="status"></p>
+        <div id="antiList"><p class="empty">登录后加载。</p></div>
+      </article>
+    </section>
+
+    <section class="tab-panel" id="tab-config" role="tabpanel" aria-label="站点配置" hidden>
+      <article class="card">
+        <div class="panel-head"><h2>站点配置</h2><span class="tag" id="configTag">—</span></div>
+        <p class="panel-note">控制底部模块的显隐、顺序与导航名称，顶部公告，以及首页标题和页脚文案；保存后访客刷新即生效。</p>
+        <div id="configBody"><p class="empty">登录后加载。</p></div>
+      </article>
+    </section>
+
+    <section class="tab-panel" id="tab-data" role="tabpanel" aria-label="数据" hidden>
+      <div class="grid">
+        <article class="card panel" id="panel-checkin">
+          <div class="panel-head"><h2>任务打卡人数</h2><span class="tag" id="checkinTag">—</span></div>
+          <p class="panel-note">按浏览器去重；只统计上报过的设备，不代表真实人数。</p>
+          <div class="tools">
+            <label>统计日（北京时间）<input type="date" id="checkinDay" /></label>
+            <button type="button" class="ghost" id="checkinReload">刷新</button>
+          </div>
+          <div id="checkinBody"><p class="empty">登录后加载。</p></div>
+        </article>
+
+        <article class="card panel" id="panel-visits">
+          <div class="panel-head"><h2>页面访问量</h2><span class="tag" id="visitsTag">自建口径</span></div>
+          <p class="panel-note">PV = 每次加载一行；UV ≈ 按浏览器匿名哈希去重；不采集 IP / UA。</p>
+          <div class="tools">
+            <button type="button" class="ghost" id="visitsReload">刷新最近 14 天</button>
+          </div>
+          <div id="visitsBody"><p class="empty">登录后加载。</p></div>
+        </article>
+
+        <article class="card panel" id="panel-modules">
+          <div class="panel-head"><h2>模块静态检查</h2><span class="tag" id="modulesTag">静态检查</span></div>
+          <p class="panel-note">检查线上 index.html 结构；实际显隐以「站点配置」为准。</p>
+          <div class="tools">
+            <button type="button" class="ghost" id="modulesReload">重新检查</button>
+          </div>
+          <div id="modulesBody"><p class="empty">登录后加载。</p></div>
+        </article>
+
+        <article class="card panel" id="panel-sources">
+          <div class="panel-head"><h2>抓取时间与新鲜度</h2><span class="tag" id="sourcesTag">—</span></div>
+          <p class="panel-note">时间为“最后成功写入”；状态按期望间隔 ×1.5 / ×3 判定。</p>
+          <div class="tools">
+            <button type="button" class="ghost" id="sourcesReload">刷新</button>
+          </div>
+          <div id="sourcesBody"><p class="empty">登录后加载。</p></div>
+        </article>
       </div>
-      <div id="sourcesBody"><p class="empty">登录后加载。</p></div>
-    </article>
-
-    <article class="card panel panel-wide" id="panel-config">
-      <div class="panel-head"><h2>内容配置</h2><span class="tag" id="configTag">—</span></div>
-      <p class="panel-note">控制首页底部模块的显隐与顺序、顶部公告；保存后访客刷新页面即生效，至少保留一个模块。</p>
-      <div id="configBody"><p class="empty">登录后加载。</p></div>
-    </article>
+    </section>
   </section>
 
   <footer class="page-foot">
-    <span>管理页 · P1</span>
+    <span>管理页 · P1.2</span>
     <span><a href="./index.html">返回首页</a></span>
   </footer>
 </div>
@@ -223,7 +449,42 @@
     key: String(window.SUPABASE_ANON_KEY || '').trim()
   };
   var SESSION_KEY = 'manyue.anti.session.v1';
-  var state = { session: null, role: '', loaded: false, config: null };
+  var TAB_KEYS = ['overview', 'tasks', 'anti', 'config', 'data'];
+  var TASK_GROUPS = { ssbx: '声生不息', ys2: '宇宙闪烁请注意2', routine: '常规任务' };
+  var TASK_TYPES = { '': '普通任务', ssbx_ep: '声生不息·评论和弹幕量', ys2_ep: '宇宙闪烁请注意2·弹幕和评论量' };
+  var PAGE_DEFAULT = {
+    eyebrow: '满月 · 记录站',
+    titleTop: '满月陪耀文',
+    titleBottom: '做你想做的',
+    footerNote: '满月陪耀文 · 个人记录站，与官方无关。'
+  };
+  var CONFIG_MODULES = [
+    { id: 'calendar', name: '行程', order: 10, label: '行程' },
+    { id: 'outbound', name: '数据页', order: 20, label: '数据' },
+    { id: 'tasks', name: '任务打卡', order: 30, label: '任务' },
+    { id: 'variety', name: '反黑公示', order: 40, label: '反黑' },
+    { id: 'records', name: '我的', order: 50, label: '我的' }
+  ];
+  var state = {
+    session: null,
+    role: '',
+    tab: 'overview',
+    tasks: null,
+    tasksLoaded: false,
+    tasksError: '',
+    tasksPromise: null,
+    anti: null,
+    antiLoaded: false,
+    antiError: '',
+    antiPromise: null,
+    config: null,
+    configLoaded: false,
+    editingTask: '',
+    editingAnti: '',
+    taskFilter: 'all',
+    antiFile: null,
+    antiPreviewBlob: ''
+  };
   var $ = function (id) { return document.getElementById(id); };
 
   var SOURCES = [
@@ -253,17 +514,8 @@
     { name: '我的', sel: '#view-records', mode: '底部 tab 切换' },
     { name: '站内热度看板', sel: '#xhBoard', mode: '数据驱动（默认 hidden）' },
     { name: '上星收视', sel: '#ssRatingTable', mode: '静态隐藏' },
-    { name: '任务管理入口', sel: '#goalAdminBtn', mode: '静态可见（P0 保留）' },
-    { name: '反黑管理员通道', sel: '#antiAdminBtn', mode: '静态可见（P0 保留）' },
-    { name: '宇闪每日记录', text: '宇宙闪烁请注意2 · 每日记录', mode: '已删除' }
-  ];
-
-  var CONFIG_MODULES = [
-    { id: 'calendar', name: '行程', order: 10 },
-    { id: 'outbound', name: '数据页', order: 20 },
-    { id: 'tasks', name: '任务打卡', order: 30 },
-    { id: 'variety', name: '反黑公示', order: 40 },
-    { id: 'records', name: '我的', order: 50 }
+    { name: '任务管理入口', sel: '#goalAdminBtn', mode: '首页保留入口' },
+    { name: '反黑管理员通道', sel: '#antiAdminBtn', mode: '首页保留入口' }
   ];
 
   function esc(value) {
@@ -289,6 +541,37 @@
     } catch (e) {
       return d.toISOString();
     }
+  }
+
+  function fmtShort(value) {
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return '';
+    try {
+      return new Intl.DateTimeFormat('zh-CN', {
+        timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(d);
+    } catch (e) {
+      return fmtTime(value);
+    }
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function toLocalInput(value) {
+    if (!value) return '';
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+      'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function fromLocalInput(value) {
+    var text = String(value || '');
+    if (!text) return null;
+    var d = new Date(text);
+    if (isNaN(d.getTime())) return '';
+    return d.toISOString();
   }
 
   function setNotice(kind, text) {
@@ -333,6 +616,7 @@
 
   function errorText(err) {
     if (!err) return '读取失败。';
+    if (err.friendly) return err.message;
     if (err.status === 401) return '登录已过期，请重新登录。';
     if (err.status === 403 || (err.data && err.data.code === '42501')) {
       return '当前账号没有管理权限（403），请让站长把账号加入 admin_users。';
@@ -341,6 +625,8 @@
       return '数据表或函数还没创建，请先按运维手册执行迁移 SQL。';
     }
     if (err.status === 429) return '请求太频繁，请稍后再试。';
+    var detail = err.data && (err.data.message || err.data.details || err.data.hint);
+    if (detail) return String(detail).slice(0, 300);
     return '读取失败：' + (err.message || '网络错误');
   }
 
@@ -442,139 +728,1021 @@
     var session = state.session;
     var loginCard = $('loginCard');
     var identity = $('identityCard');
-    var panels = $('panels');
+    var shell = $('adminShell');
     if (!session) {
       loginCard.hidden = false;
       identity.hidden = true;
-      panels.hidden = true;
+      shell.hidden = true;
       $('who').textContent = '未登录';
       return;
     }
     loginCard.hidden = true;
     identity.hidden = false;
-    panels.hidden = false;
     $('whoEmail').textContent = session.email || '（未知邮箱）';
     $('who').textContent = session.email || '已登录';
     if (state.role === 'admin') {
       $('whoRole').textContent = '角色：admin · 令牌到期 ' + fmtTime(new Date(Number(session.expires_at) + 60000).toISOString());
+      shell.hidden = false;
     } else if (state.role) {
       $('whoRole').textContent = '角色：' + state.role + '（只有 admin 能读管理数据）';
+      shell.hidden = true;
     } else {
       $('whoRole').textContent = '角色：未授权（账号未加入 admin_users）';
+      shell.hidden = true;
     }
-  }
-
-  function blockedPanels(text) {
-    ['checkinBody', 'visitsBody', 'modulesBody', 'sourcesBody', 'configBody'].forEach(function (id) {
-      var el = $(id);
-      if (el) el.innerHTML = '<p class="empty blocked">' + esc(text) + '</p>';
-    });
-  }
-
-  function bind() {
-    $('loginForm').addEventListener('submit', function (event) {
-      event.preventDefault();
-      var email = String($('email').value || '').trim();
-      var password = String($('password').value || '');
-      if (!email || !password) { setMsg('loginMsg', 'err', '邮箱和密码都要填。'); return; }
-      var btn = $('loginBtn');
-      btn.disabled = true;
-      btn.textContent = '登录中…';
-      setMsg('loginMsg', '', '');
-      fetch(CFG.url + '/auth/v1/token?grant_type=password', {
-        method: 'POST',
-        headers: { apikey: CFG.key, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, password: password })
-      }).then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          if (!res.ok || !data.access_token) {
-            setMsg('loginMsg', 'err', '邮箱或密码不正确，或账号未开通。');
-            return null;
-          }
-          saveSession({
-            access_token: data.access_token,
-            refresh_token: data.refresh_token || '',
-            expires_at: Date.now() + ((Number(data.expires_in) || 3600) - 60) * 1000,
-            email: (data.user && data.user.email) || email,
-            uid: (data.user && data.user.id) || ''
-          });
-          $('password').value = '';
-          return verifyRole().then(function () {
-            renderAuth();
-            if (isAdmin()) {
-              setNotice('ok', '登录成功。');
-              loadAll(true);
-            } else {
-              setNotice('warn', '登录成功，但该账号不在 admin_users 里，无法读取管理数据（403）。');
-              blockedPanels('当前账号没有管理权限（403）。');
-            }
-          });
-        });
-      }).catch(function (err) {
-        setMsg('loginMsg', 'err', err && err.status ? errorText(err) : '网络连接失败，请稍后再试。');
-      }).then(function () {
-        btn.disabled = false;
-        btn.textContent = '登录';
-      });
-    });
-
-    $('logoutBtn').addEventListener('click', function () {
-      saveSession(null);
-      state.role = '';
-      state.loaded = false;
-      state.config = null;
-      renderAuth();
-      setNotice('', '');
-      blockedPanels('已退出登录。');
-    });
-
-    $('checkinReload').addEventListener('click', function () { loadCheckin(); });
-    $('checkinDay').addEventListener('change', function () { loadCheckin(); });
-    $('visitsReload').addEventListener('click', function () { loadVisits(); });
-    $('modulesReload').addEventListener('click', function () { loadModules(); });
-    $('sourcesReload').addEventListener('click', function () { loadSources(); });
-    $('configBody').addEventListener('click', function (event) {
-      var id = event.target && event.target.id;
-      if (id === 'cfgSave') saveConfig();
-      else if (id === 'cfgReload') loadConfig();
-    });
-
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden || !state.session) return;
-      if (Number(state.session.expires_at) - Date.now() < 120000) {
-        refreshSession().then(renderAuth).catch(function () {
-          handleAuthFailure();
-        });
-      }
-    });
   }
 
   function handleAuthFailure() {
     saveSession(null);
     state.role = '';
-    state.loaded = false;
+    state.tasks = null; state.tasksLoaded = false; state.tasksError = '';
+    state.anti = null; state.antiLoaded = false; state.antiError = '';
+    state.config = null; state.configLoaded = false;
     renderAuth();
     setNotice('warn', '登录已过期，请重新登录。');
-    blockedPanels('登录已过期，请重新登录。');
   }
 
-  function panelError(target, err) {
+  function guard(err) {
     if (err && err.status === 401) {
       handleAuthFailure();
-      return;
+      return true;
     }
-    var el = $(target);
-    if (el) el.innerHTML = '<p class="empty blocked">' + esc(errorText(err)) + '</p>';
+    return false;
   }
 
-  function loadCheckin() {
+  /* ---------- 通用数据 ---------- */
+
+  function ensureTasks(force) {
+    if (state.tasksLoaded && !force) {
+      if (state.tasksError) {
+        var cachedErr = new Error(state.tasksError);
+        cachedErr.friendly = true;
+        return Promise.reject(cachedErr);
+      }
+      return Promise.resolve(state.tasks || []);
+    }
+    if (state.tasksPromise && !force) return state.tasksPromise;
+    var p = api('/rest/v1/goal_tasks?select=*&order=sort_order.asc,created_at.desc').then(function (rows) {
+      state.tasks = rows || [];
+      state.tasksLoaded = true;
+      state.tasksError = '';
+      return state.tasks;
+    }, function (err) {
+      state.tasksLoaded = true;
+      state.tasksError = errorText(err);
+      guard(err);
+      throw err;
+    });
+    state.tasksPromise = p;
+    p.then(function () { state.tasksPromise = null; }, function () { state.tasksPromise = null; });
+    return p;
+  }
+
+  function ensureAnti(force) {
+    if (state.antiLoaded && !force) {
+      if (state.antiError) {
+        var cachedErr = new Error(state.antiError);
+        cachedErr.friendly = true;
+        return Promise.reject(cachedErr);
+      }
+      return Promise.resolve(state.anti || []);
+    }
+    if (state.antiPromise && !force) return state.antiPromise;
+    var p = api('/rest/v1/antiblack_tasks?select=id,title,platform,url,note,image_url,created_at&order=created_at.desc')
+      .then(function (rows) {
+        state.anti = rows || [];
+        state.antiLoaded = true;
+        state.antiError = '';
+        return state.anti;
+      }, function (err) {
+        state.antiLoaded = true;
+        state.antiError = errorText(err);
+        guard(err);
+        throw err;
+      });
+    state.antiPromise = p;
+    p.then(function () { state.antiPromise = null; }, function () { state.antiPromise = null; });
+    return p;
+  }
+
+  function taskById(id) {
+    var list = state.tasks || [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (String(list[i].id) === String(id)) return list[i];
+    }
+    return null;
+  }
+
+  function taskWindow(row) {
+    var start = row && row.starts_at ? new Date(row.starts_at) : null;
+    var end = row && row.ends_at ? new Date(row.ends_at) : null;
+    if (start && isNaN(start.getTime())) start = null;
+    if (end && isNaN(end.getTime())) end = null;
+    var parts = [];
+    if (start && end) parts.push(fmtShort(start) + ' – ' + fmtShort(end));
+    else if (start) parts.push(fmtShort(start) + ' 起');
+    else if (end) parts.push('到 ' + fmtShort(end));
+    else parts.push('长期');
+    return { start: start, end: end, label: parts.join('') };
+  }
+
+  function taskIsExpired(row) {
+    var win = taskWindow(row);
+    return !!(win.end && Date.now() > win.end.getTime());
+  }
+
+  function taskStatus(row) {
+    if (row.active === false) return { key: 'off', label: '已下架' };
+    var win = taskWindow(row);
+    var now = Date.now();
+    if (win.start && now < win.start.getTime()) return { key: 'wait', label: '未开始' };
+    if (win.end && now > win.end.getTime()) return { key: 'expired', label: '已过期' };
+    return { key: 'live', label: '上架中' };
+  }
+
+  function taskMeta(row) {
+    var bits = [];
+    bits.push(TASK_GROUPS[row.goal_id] || row.goal_id || '未分组');
+    if (row.task_type && TASK_TYPES[row.task_type]) bits.push(TASK_TYPES[row.task_type]);
+    if (row.episode_key) bits.push('期数 ' + row.episode_key);
+    bits.push('排序 ' + (Number(row.sort_order) || 0));
+    bits.push(taskWindow(row).label);
+    if (row.is_bold === true) bits.push('加粗');
+    if (row.is_red === true) bits.push('标红');
+    if (row.is_checkin === false) bits.push('不打卡');
+    var images = Array.isArray(row.images) ? row.images : [];
+    if (images.length) bits.push('教程 ' + images.length + ' 张');
+    return bits.join(' · ');
+  }
+
+  /* ---------- 标签页 ---------- */
+
+  function setTab(name, opts) {
+    if (TAB_KEYS.indexOf(name) < 0) name = 'overview';
+    state.tab = name;
+    var buttons = document.querySelectorAll('#tabs [data-tab]');
+    Array.prototype.forEach.call(buttons, function (button) {
+      var active = button.getAttribute('data-tab') === name;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    TAB_KEYS.forEach(function (key) {
+      var panel = $('tab-' + key);
+      if (panel) panel.hidden = key !== name;
+    });
+    if (name === 'overview') loadOverview(opts && opts.force);
+    else if (name === 'tasks') loadTasks(opts && opts.force);
+    else if (name === 'anti') loadAnti(opts && opts.force);
+    else if (name === 'config') loadConfig(opts && opts.force);
+    else if (name === 'data') loadData(opts && opts.force);
+  }
+
+  function goTab(name) {
+    if (!isAdmin()) return;
+    setTab(name);
+  }
+
+  /* ---------- 概览 ---------- */
+
+  function loadOverview(force) {
+    if (!isAdmin()) return;
+    var msg = $('ovMsg');
+    if (msg) { msg.textContent = ''; msg.removeAttribute('data-kind'); }
+
+    ensureTasks().then(function (rows) {
+      var live = 0, expired = 0;
+      rows.forEach(function (row) {
+        var st = taskStatus(row);
+        if (st.key === 'live') live += 1;
+        if (taskIsExpired(row)) expired += 1;
+      });
+      $('ovTasks').textContent = String(rows.length);
+      $('ovTasksSub').textContent = '上架中 ' + live;
+      $('ovExpired').textContent = String(expired);
+    }).catch(function (err) {
+      $('ovTasks').textContent = '—';
+      $('ovExpired').textContent = '—';
+      setMsg('ovMsg', 'err', errorText(err));
+    });
+
+    ensureAnti().then(function (rows) {
+      $('ovAnti').textContent = String(rows.length);
+    }).catch(function (err) {
+      $('ovAnti').textContent = '—';
+      if (!guard(err)) setMsg('ovMsg', 'err', errorText(err));
+    });
+
+    var day = todayCN();
+    api('/rest/v1/rpc/goal_task_checkin_day_counts', { method: 'POST', body: { p_day: day } })
+      .then(function (rows) {
+        var total = 0;
+        (rows || []).forEach(function (row) { total += Number(row.total) || 0; });
+        $('ovCheckin').textContent = String(total);
+      }).catch(function (err) {
+        $('ovCheckin').textContent = '—';
+        if (!guard(err)) setMsg('ovMsg', 'err', errorText(err));
+      });
+
+    api('/rest/v1/rpc/site_visit_stats', { method: 'POST', body: { p_days: 14 } })
+      .then(function (rows) {
+        var pv = 0;
+        (rows || []).forEach(function (row) { pv += Number(row.pv) || 0; });
+        $('ovPv').textContent = String(pv);
+      }).catch(function (err) {
+        $('ovPv').textContent = '—';
+        if (!guard(err)) setMsg('ovMsg', 'err', errorText(err));
+      });
+  }
+
+  /* ---------- 任务 ---------- */
+
+  function resetTaskForm() {
+    state.editingTask = '';
+    var form = $('taskForm');
+    if (form) form.reset();
+    $('taskGoal').value = 'ssbx';
+    $('taskType').value = '';
+    $('taskSort').value = '100';
+    $('taskCheckin').checked = true;
+    $('taskActive').checked = true;
+    $('taskBold').checked = false;
+    $('taskRed').checked = false;
+    $('taskResetMode').value = 'daily';
+    syncTaskReset();
+    $('taskFormTitle').textContent = '新建任务';
+    $('taskSave').textContent = '保存任务';
+    $('taskCancel').hidden = true;
+    $('taskForm').hidden = true;
+    setMsg('taskMsg', '', '');
+  }
+
+  function syncTaskReset() {
+    var mode = $('taskResetMode').value || 'daily';
+    $('taskResetRange').hidden = mode !== 'range';
+  }
+
+  function openTaskForm() {
+    resetTaskForm();
+    $('taskForm').hidden = false;
+    $('taskFormTitle').textContent = '新建任务';
+    $('taskTitle').focus();
+  }
+
+  function editTask(id) {
+    var row = taskById(id);
+    if (!row) return;
+    resetTaskForm();
+    state.editingTask = String(row.id);
+    $('taskForm').hidden = false;
+    $('taskFormTitle').textContent = '编辑任务';
+    $('taskSave').textContent = '保存修改';
+    $('taskCancel').hidden = false;
+    $('taskGoal').value = row.goal_id || 'ssbx';
+    $('taskType').value = row.task_type || '';
+    $('taskEpisode').value = row.episode_key || '';
+    $('taskSort').value = String(Number(row.sort_order) || 0);
+    $('taskTitle').value = row.title || '';
+    $('taskUrl').value = row.url || '';
+    $('taskAction').value = row.action_label || '';
+    $('taskSteps').value = row.steps || '';
+    $('taskNote').value = row.note || '';
+    $('taskStart').value = toLocalInput(row.starts_at);
+    $('taskEnd').value = toLocalInput(row.ends_at);
+    var rs = row.reset_start ? String(row.reset_start) : '';
+    var re = row.reset_end ? String(row.reset_end) : '';
+    var mode = (rs === '1970-01-01' || re === '1970-01-01') ? 'none' : ((rs || re) ? 'range' : 'daily');
+    $('taskResetMode').value = mode;
+    $('taskResetStart').value = mode === 'range' ? rs : '';
+    $('taskResetEnd').value = mode === 'range' ? re : '';
+    syncTaskReset();
+    $('taskBold').checked = row.is_bold === true;
+    $('taskRed').checked = row.is_red === true;
+    $('taskCheckin').checked = row.is_checkin !== false;
+    $('taskActive').checked = row.active !== false;
+    var images = Array.isArray(row.images) ? row.images : [];
+    $('taskImages').value = images.map(function (item) {
+      return typeof item === 'string' ? item : (item && (item.src || item.url)) || '';
+    }).filter(function (src) { return !!src; }).join('\n');
+    setMsg('taskMsg', '', '');
+    $('taskTitle').focus();
+  }
+
+  function taskPayload() {
+    var title = String($('taskTitle').value || '').trim();
+    if (!title) throw new Error('任务标题不能为空。');
+    var url = String($('taskUrl').value || '').trim();
+    if (url && !/^https?:\/\//i.test(url)) throw new Error('链接要以 http:// 或 https:// 开头。');
+    var startIso = fromLocalInput($('taskStart').value);
+    var endIso = fromLocalInput($('taskEnd').value);
+    if (startIso === '' || endIso === '') throw new Error('时间格式不对。');
+    if (startIso && endIso && new Date(endIso) <= new Date(startIso)) throw new Error('结束时间要晚于开始时间。');
+    var mode = $('taskResetMode').value || 'daily';
+    var resetStart = null, resetEnd = null;
+    if (mode === 'range') {
+      resetStart = String($('taskResetStart').value || '');
+      resetEnd = String($('taskResetEnd').value || '');
+      if (!resetStart || !resetEnd) throw new Error('选「指定日期内每天重置」后，开始和结束日期都要填。');
+      if (resetEnd < resetStart) throw new Error('重置结束日期不能早于开始日期。');
+    } else if (mode === 'none') {
+      resetStart = '1970-01-01';
+      resetEnd = '1970-01-01';
+    }
+    var images = String($('taskImages').value || '').split(/\r?\n/).map(function (line) {
+      return line.trim();
+    }).filter(function (line) { return !!line; });
+    for (var i = 0; i < images.length; i += 1) {
+      if (!/^https?:\/\//i.test(images[i])) throw new Error('教程图片第 ' + (i + 1) + ' 行不是 http/https 地址。');
+    }
+    return {
+      goal_id: $('taskGoal').value || 'ssbx',
+      task_type: $('taskType').value || null,
+      episode_key: String($('taskEpisode').value || '').trim() || null,
+      title: title,
+      url: url || null,
+      action_label: String($('taskAction').value || '').trim() || null,
+      steps: String($('taskSteps').value || '').trim() || null,
+      note: String($('taskNote').value || '').trim() || null,
+      starts_at: startIso,
+      ends_at: endIso,
+      reset_start: resetStart,
+      reset_end: resetEnd,
+      sort_order: Number($('taskSort').value) || 0,
+      active: !!$('taskActive').checked,
+      is_bold: !!$('taskBold').checked,
+      is_red: !!$('taskRed').checked,
+      is_checkin: !!$('taskCheckin').checked,
+      images: images,
+      updated_at: new Date().toISOString()
+    };
+  }
+
+  function saveTask(event) {
+    if (event) event.preventDefault();
+    if (!isAdmin()) return;
+    var payload;
+    try { payload = taskPayload(); }
+    catch (err) { setMsg('taskMsg', 'err', err.message); return; }
+    var id = state.editingTask;
+    var button = $('taskSave');
+    button.disabled = true;
+    button.textContent = id ? '保存中…' : '发布中…';
+    setMsg('taskMsg', '', '');
+    var path = '/rest/v1/goal_tasks' + (id ? '?id=eq.' + encodeURIComponent(id) : '');
+    api(path, {
+      method: id ? 'PATCH' : 'POST',
+      body: payload,
+      prefer: 'return=representation'
+    }).then(function () {
+      resetTaskForm();
+      setMsg('taskMsg', 'ok', id ? '修改已保存，前台刷新后生效。' : '任务已发布，前台刷新后生效。');
+      return reloadTasks();
+    }).catch(function (err) {
+      if (guard(err)) return;
+      var text = errorText(err);
+      if (/column .* does not exist|PGRST204/i.test(text)) {
+        text = '有任务字段还没建好，请先执行 supabase/migrations 里最新的任务相关 SQL。';
+      }
+      setMsg('taskMsg', 'err', text);
+    }).then(function () {
+      button.disabled = false;
+      button.textContent = id ? '保存修改' : '保存任务';
+    });
+  }
+
+  function reloadTasks() {
+    return ensureTasks(true).then(function () {
+      renderTasks();
+      loadOverview(true);
+    }).catch(function (err) {
+      if (!guard(err)) renderTasks();
+    });
+  }
+
+  function toggleTask(id) {
+    var row = taskById(id);
+    if (!row) return;
+    var nextActive = row.active === false;
+    setMsg('taskMsg', '', '上架中…');
+    api('/rest/v1/goal_tasks?id=eq.' + encodeURIComponent(id), {
+      method: 'PATCH',
+      body: { active: nextActive, updated_at: new Date().toISOString() }
+    }).then(function () {
+      setMsg('taskMsg', 'ok', nextActive ? '已上架。' : '已下架，访客刷新后隐藏。');
+      return reloadTasks();
+    }).catch(function (err) {
+      if (!guard(err)) setMsg('taskMsg', 'err', errorText(err));
+    });
+  }
+
+  function deleteTask(id) {
+    var row = taskById(id);
+    if (!row) return;
+    if (!window.confirm('确定删除「' + (row.title || '这条任务') + '」？删除后无法恢复。')) return;
+    setMsg('taskMsg', '', '正在删除…');
+    api('/rest/v1/goal_tasks?id=eq.' + encodeURIComponent(id), { method: 'DELETE' })
+      .then(function () {
+        if (state.editingTask === String(id)) resetTaskForm();
+        setMsg('taskMsg', 'ok', '已删除。');
+        return reloadTasks();
+      }).catch(function (err) {
+        if (!guard(err)) setMsg('taskMsg', 'err', errorText(err));
+      });
+  }
+
+  function retriggerTask(id, panel) {
+    var row = taskById(id);
+    if (!row) return;
+    var longTerm = panel.querySelector('.rt-long').checked;
+    var days = Number(panel.querySelector('.rt-days').value);
+    if (!longTerm && (!isFinite(days) || days < 1 || days > 365)) {
+      setMsg('taskMsg', 'err', '顺延天数要填 1–365；或勾选「长期有效」。');
+      return;
+    }
+    var now = new Date();
+    var end = longTerm ? null : new Date(now.getTime() + Math.round(days) * 86400000);
+    var body = {
+      active: true,
+      starts_at: now.toISOString(),
+      ends_at: end ? end.toISOString() : null,
+      updated_at: now.toISOString()
+    };
+    var buttons = panel.querySelectorAll('button');
+    Array.prototype.forEach.call(buttons, function (b) { b.disabled = true; });
+    setMsg('taskMsg', '', '正在重新触发…');
+    api('/rest/v1/goal_tasks?id=eq.' + encodeURIComponent(id), {
+      method: 'PATCH',
+      body: body,
+      prefer: 'return=representation'
+    }).then(function () {
+      setMsg('taskMsg', 'ok', '已重新触发：' + (end ? '结束时间顺延到 ' + fmtTime(end.toISOString()) : '设为长期有效') + '。');
+      return reloadTasks();
+    }).catch(function (err) {
+      if (!guard(err)) setMsg('taskMsg', 'err', errorText(err));
+      Array.prototype.forEach.call(buttons, function (b) { b.disabled = false; });
+    });
+  }
+
+  function renderTasks() {
+    var list = $('taskList');
+    var tag = $('taskTag');
+    if (tag) tag.textContent = state.tasksLoaded && !state.tasksError ? (state.tasks || []).length + ' 条' : '—';
+    if (!state.tasksLoaded) { list.innerHTML = '<p class="empty">读取任务…</p>'; return; }
+    if (state.tasksError) {
+      list.innerHTML = '<p class="empty blocked">' + esc(state.tasksError) + '</p>';
+      return;
+    }
+    var rows = state.tasks || [];
+    var filter = state.taskFilter || 'all';
+    if (filter !== 'all') {
+      rows = rows.filter(function (row) { return taskStatus(row).key === filter; });
+    }
+    if (!rows.length) {
+      list.innerHTML = '<p class="empty">' + (filter === 'all' ? '还没有任务，点「新建任务」添加。' : '这个筛选下没有任务。') + '</p>';
+      return;
+    }
+    list.innerHTML = rows.map(function (row) {
+      var st = taskStatus(row);
+      var id = String(row.id || '');
+      var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
+      var expired = taskIsExpired(row);
+      return '<article class="item" data-task="' + esc(id) + '">' +
+        '<div class="item-head"><div><strong>' + esc(row.title || '未命名任务') + '</strong>' +
+          '<p class="item-meta">' + esc(taskMeta(row)) + '</p>' +
+          (url ? '<a class="item-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>' : '') +
+        '</div><span class="pill ' + st.key + '">' + st.label + '</span></div>' +
+        '<div class="item-actions">' +
+          '<button type="button" data-act="task-edit">编辑</button>' +
+          '<button type="button" class="ghost" data-act="task-toggle">' + (row.active === false ? '上架' : '下架') + '</button>' +
+          (expired ? '<button type="button" data-act="task-retrigger">重新触发</button>' : '') +
+          '<button type="button" class="danger" data-act="task-del">删除</button>' +
+        '</div>' +
+        '<div class="retrigger" data-retrigger hidden>' +
+          '<div class="retrigger-row">' +
+            '<label>顺延天数<input type="number" class="rt-days" min="1" max="365" step="1" value="7" /></label>' +
+            '<label class="check"><input type="checkbox" class="rt-long" /> 长期有效</label>' +
+            '<button type="button" data-act="retrigger-ok">确认重新触发</button>' +
+            '<button type="button" class="ghost" data-act="retrigger-cancel">取消</button>' +
+          '</div>' +
+          '<p>会从此刻开始重新计时，同时重新上架；勾选「长期有效」会清除结束时间。</p>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function loadTasks(force) {
+    if (!isAdmin()) return;
+    renderTasks();
+    ensureTasks(force).then(function () {
+      renderTasks();
+    }).catch(function (err) {
+      if (!guard(err)) renderTasks();
+    });
+  }
+
+  /* ---------- 反黑 ---------- */
+
+  function resetAntiForm() {
+    state.editingAnti = '';
+    state.antiFile = null;
+    if (state.antiPreviewBlob) {
+      try { URL.revokeObjectURL(state.antiPreviewBlob); } catch (e) {}
+      state.antiPreviewBlob = '';
+    }
+    var form = $('antiForm');
+    if (form) form.reset();
+    $('antiFormTitle').textContent = '新建条目';
+    $('antiSave').textContent = '发布条目';
+    $('antiCancel').hidden = true;
+    $('antiForm').hidden = true;
+    setPreview('');
+    setMsg('antiMsg', '', '');
+  }
+
+  function openAntiForm() {
+    resetAntiForm();
+    $('antiForm').hidden = false;
+    $('antiFormTitle').textContent = '新建条目';
+    $('antiTitle').focus();
+  }
+
+  function setPreview(url) {
+    var wrap = $('antiPreviewWrap');
+    var img = $('antiPreview');
+    if (!wrap || !img) return;
+    if (url) {
+      img.src = url;
+      wrap.hidden = false;
+    } else {
+      img.removeAttribute('src');
+      wrap.hidden = true;
+    }
+  }
+
+  function editAnti(id) {
+    var row = (state.anti || []).filter(function (item) { return String(item.id) === String(id); })[0];
+    if (!row) return;
+    resetAntiForm();
+    state.editingAnti = String(row.id);
+    $('antiForm').hidden = false;
+    $('antiFormTitle').textContent = '编辑条目';
+    $('antiSave').textContent = '保存修改';
+    $('antiCancel').hidden = false;
+    $('antiTitle').value = row.title || '';
+    $('antiPlatform').value = row.platform || '';
+    $('antiUrl').value = row.url || '';
+    $('antiNote').value = row.note || '';
+    $('antiTime').value = toLocalInput(row.created_at);
+    $('antiImageUrl').value = row.image_url || '';
+    setPreview(row.image_url || '');
+    $('antiTitle').focus();
+  }
+
+  function uploadImage(file) {
+    var extMatch = String(file.name || '').match(/\.([a-z0-9]{2,5})$/i);
+    var ext = extMatch ? extMatch[1].toLowerCase() : 'jpg';
+    var objectPath = 'anti-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    return fetch(CFG.url + '/storage/v1/object/antiblack-images/' + objectPath, {
+      method: 'POST',
+      headers: {
+        apikey: CFG.key,
+        Authorization: 'Bearer ' + state.session.access_token,
+        'Content-Type': file.type || 'application/octet-stream',
+        'x-upsert': 'false'
+      },
+      body: file
+    }).then(function (res) {
+      if (res.ok) return CFG.url + '/storage/v1/object/public/antiblack-images/' + objectPath;
+      return res.text().then(function (text) {
+        var message = text;
+        try { message = JSON.parse(text).message || text; } catch (e) {}
+        if (/bucket not found/i.test(message)) {
+          throw new Error('图片存储桶还没建好，请先执行 antiblack_images 迁移，或改用图片链接。');
+        }
+        if (res.status === 413) throw new Error('图片太大，请压缩到 5MB 以内。');
+        if (res.status === 401 || res.status === 403) throw new Error('登录失效或没有上传权限，请重新登录。');
+        throw new Error('上传失败（HTTP ' + res.status + '）。');
+      });
+    });
+  }
+
+  function saveAnti(event) {
+    if (event) event.preventDefault();
+    if (!isAdmin()) return;
+    var title = String($('antiTitle').value || '').trim();
+    if (!title) { setMsg('antiMsg', 'err', '标题不能为空。'); return; }
+    var url = String($('antiUrl').value || '').trim();
+    var imageUrl = String($('antiImageUrl').value || '').trim();
+    if (url && !/^https?:\/\//i.test(url)) { setMsg('antiMsg', 'err', '链接要以 http:// 或 https:// 开头。'); return; }
+    if (imageUrl && !/^https?:\/\//i.test(imageUrl)) { setMsg('antiMsg', 'err', '图片链接要以 http:// 或 https:// 开头。'); return; }
+    var timeIso = fromLocalInput($('antiTime').value);
+    if (timeIso === '') { setMsg('antiMsg', 'err', '时间格式不对。'); return; }
+    var id = state.editingAnti;
+    var button = $('antiSave');
+    button.disabled = true;
+    button.textContent = '保存中…';
+    setMsg('antiMsg', '', '');
+    var job = (state.antiFile && !imageUrl) ? uploadImage(state.antiFile) : Promise.resolve(imageUrl || null);
+    job.then(function (finalImage) {
+      var body = {
+        title: title,
+        platform: String($('antiPlatform').value || '').trim() || null,
+        url: url || null,
+        note: String($('antiNote').value || '').trim() || null,
+        image_url: finalImage || null
+      };
+      if (timeIso) body.created_at = timeIso;
+      var path = '/rest/v1/antiblack_tasks' + (id ? '?id=eq.' + encodeURIComponent(id) : '');
+      return api(path, {
+        method: id ? 'PATCH' : 'POST',
+        body: body,
+        prefer: 'return=representation'
+      });
+    }).then(function () {
+      resetAntiForm();
+      setMsg('antiMsg', 'ok', id ? '修改已保存。' : '条目已发布。');
+      return reloadAnti();
+    }).catch(function (err) {
+      if (guard(err)) return;
+      setMsg('antiMsg', 'err', errorText(err));
+    }).then(function () {
+      button.disabled = false;
+      button.textContent = id ? '保存修改' : '发布条目';
+    });
+  }
+
+  function reloadAnti() {
+    return ensureAnti(true).then(function () {
+      renderAnti();
+      loadOverview(true);
+    }).catch(function (err) {
+      if (!guard(err)) renderAnti();
+    });
+  }
+
+  function deleteAnti(id) {
+    var row = (state.anti || []).filter(function (item) { return String(item.id) === String(id); })[0];
+    if (!row) return;
+    if (!window.confirm('确定删除「' + (row.title || '这条内容') + '」？删除后无法恢复。')) return;
+    setMsg('antiMsg', '', '正在删除…');
+    api('/rest/v1/antiblack_tasks?id=eq.' + encodeURIComponent(id), { method: 'DELETE' })
+      .then(function () {
+        if (state.editingAnti === String(id)) resetAntiForm();
+        setMsg('antiMsg', 'ok', '已删除。');
+        return reloadAnti();
+      }).catch(function (err) {
+        if (!guard(err)) setMsg('antiMsg', 'err', errorText(err));
+      });
+  }
+
+  function renderAnti() {
+    var list = $('antiList');
+    var tag = $('antiTag');
+    if (tag) tag.textContent = state.antiLoaded && !state.antiError ? (state.anti || []).length + ' 条' : '—';
+    if (!state.antiLoaded) { list.innerHTML = '<p class="empty">读取条目…</p>'; return; }
+    if (state.antiError) {
+      list.innerHTML = '<p class="empty blocked">' + esc(state.antiError) + '</p>';
+      return;
+    }
+    var rows = state.anti || [];
+    if (!rows.length) {
+      list.innerHTML = '<p class="empty">还没有反黑条目，点「新建条目」发布。</p>';
+      return;
+    }
+    list.innerHTML = rows.map(function (row) {
+      var id = String(row.id || '');
+      var url = /^https?:\/\//i.test(String(row.url || '')) ? String(row.url) : '';
+      var image = /^https?:\/\//i.test(String(row.image_url || '')) ? String(row.image_url) : '';
+      return '<article class="item" data-anti="' + esc(id) + '">' +
+        '<div class="anti-item">' +
+          (image ? '<img class="anti-thumb" src="' + esc(image) + '" alt="" referrerpolicy="no-referrer" />' : '') +
+          '<div class="grow"><div class="item-head"><strong>' + esc(row.title || '（无标题）') + '</strong>' +
+            '<span class="pill">' + esc(row.platform || '未标平台') + '</span></div>' +
+            '<p class="item-meta">' + esc(fmtTime(row.created_at)) + (row.note ? ' · ' + esc(String(row.note).slice(0, 60)) : '') + '</p>' +
+            (url ? '<a class="item-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="item-actions">' +
+          '<button type="button" data-act="anti-edit">编辑</button>' +
+          '<button type="button" class="danger" data-act="anti-del">删除</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function loadAnti(force) {
+    if (!isAdmin()) return;
+    renderAnti();
+    ensureAnti(force).then(function () {
+      renderAnti();
+    }).catch(function (err) {
+      if (!guard(err)) renderAnti();
+    });
+  }
+
+  /* ---------- 站点配置 ---------- */
+
+  function configModuleList(value) {
+    var items = value && Array.isArray(value.items) ? value.items : [];
+    var given = {};
+    items.forEach(function (item) {
+      if (!item || typeof item.id !== 'string') return;
+      var meta = null;
+      for (var i = 0; i < CONFIG_MODULES.length; i += 1) {
+        if (CONFIG_MODULES[i].id === item.id) meta = CONFIG_MODULES[i];
+      }
+      if (!meta) return;
+      var order = Number(item.order);
+      given[item.id] = {
+        enabled: item.enabled !== false,
+        order: isFinite(order) ? order : meta.order,
+        label: typeof item.label === 'string' ? item.label.trim().slice(0, 6) : ''
+      };
+    });
+    var list = CONFIG_MODULES.map(function (meta) {
+      var row = given[meta.id];
+      return {
+        id: meta.id,
+        name: meta.name,
+        enabled: row ? row.enabled : true,
+        order: row ? row.order : meta.order,
+        label: row && row.label ? row.label : meta.label
+      };
+    });
+    list.sort(function (a, b) {
+      return a.order - b.order || defaultOrder(a.id) - defaultOrder(b.id);
+    });
+    return list;
+  }
+
+  function defaultOrder(id) {
+    for (var i = 0; i < CONFIG_MODULES.length; i += 1) {
+      if (CONFIG_MODULES[i].id === id) return CONFIG_MODULES[i].order;
+    }
+    return 999;
+  }
+
+  function renderConfig() {
+    if (!state.config) return;
+    var modules = configModuleList(state.config.modules && state.config.modules.value);
+    var ann = (state.config.announcement && state.config.announcement.value) || {};
+    var page = (state.config.page && state.config.page.value) || {};
+    var level = ann.level === 'warn' ? 'warn' : 'info';
+    var rows = modules.map(function (item) {
+      var label = esc(item.name) + ' ' + esc(item.id);
+      return '<div class="cfg-module" data-module="' + esc(item.id) + '">' +
+        '<label class="check"><input type="checkbox" class="cfg-enabled"' + (item.enabled ? ' checked' : '') +
+          ' aria-label="显示 ' + label + '" /></label>' +
+        '<input type="number" class="cfg-order" min="0" max="999" step="10" value="' + item.order +
+          '" aria-label="' + label + ' 顺序" />' +
+        '<input type="text" class="cfg-label" maxlength="6" value="' + esc(item.label) +
+          '" aria-label="' + label + ' 导航名称" />' +
+        '<div class="cfg-meta">' + esc(item.name) + ' · ' + esc(item.id) + '</div>' +
+      '</div>';
+    }).join('');
+    $('configBody').innerHTML =
+      '<div class="cfg-form">' +
+        '<div class="cfg-block"><h3>底部模块</h3>' +
+          '<p class="sub-note">取消勾选会同时隐藏导航入口；顺序越小越靠前；名称最多 6 个字，留空使用默认。</p>' +
+          '<div class="cfg-module-head" aria-hidden="true"><span>显示</span><span>顺序</span><span>导航名称</span></div>' +
+          '<div class="cfg-modules">' + rows + '</div>' +
+        '</div>' +
+        '<div class="cfg-block"><h3>顶部公告</h3>' +
+          '<label class="check"><input type="checkbox" id="cfgAnnEnabled"' + (ann.enabled ? ' checked' : '') + ' /> 启用公告</label>' +
+          '<label class="check"><input type="checkbox" id="cfgAnnCloseable"' + (ann.closeable === false ? '' : ' checked') + ' /> 允许访客关闭（关闭后按内容记住）</label>' +
+          '<label>文案<textarea id="cfgAnnText" maxlength="300" rows="2">' + esc(ann.text || '') + '</textarea></label>' +
+          '<div class="cfg-two">' +
+            '<label>链接（可空）<input type="url" id="cfgAnnLink" maxlength="500" value="' + esc(ann.link || '') + '" placeholder="https://..." /></label>' +
+            '<label>级别<select id="cfgAnnLevel">' +
+              '<option value="info"' + (level === 'info' ? ' selected' : '') + '>信息</option>' +
+              '<option value="warn"' + (level === 'warn' ? ' selected' : '') + '>提醒</option>' +
+            '</select></label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cfg-block"><h3>首页文案</h3>' +
+          '<p class="sub-note">留空使用默认文案；标题两部分会分两行显示。</p>' +
+          '<label>小标题<input type="text" id="cfgPageEyebrow" maxlength="30" value="' + esc(page.eyebrow || PAGE_DEFAULT.eyebrow) + '" /></label>' +
+          '<div class="cfg-two">' +
+            '<label>标题第一行<input type="text" id="cfgPageTitleTop" maxlength="20" value="' + esc(page.titleTop || PAGE_DEFAULT.titleTop) + '" /></label>' +
+            '<label>标题第二行<input type="text" id="cfgPageTitleBottom" maxlength="20" value="' + esc(page.titleBottom || PAGE_DEFAULT.titleBottom) + '" /></label>' +
+          '</div>' +
+          '<label>页脚文案<input type="text" id="cfgPageFooter" maxlength="80" value="' + esc(page.footerNote || PAGE_DEFAULT.footerNote) + '" /></label>' +
+        '</div>' +
+        '<div class="tools cfg-actions">' +
+          '<button type="button" id="cfgSave">保存配置</button>' +
+          '<button type="button" class="ghost" id="cfgReload">放弃修改并重读</button>' +
+        '</div>' +
+        '<p class="msg" id="configMsg" role="status"></p>' +
+      '</div>';
+    $('configTag').textContent = '已载入';
+  }
+
+  function loadConfig(force) {
+    if (!isAdmin()) return;
+    var body = $('configBody');
+    if (state.configLoaded && !force && state.config) {
+      renderConfig();
+      return;
+    }
+    $('configTag').textContent = '读取中…';
+    body.innerHTML = '<p class="empty">读取配置…</p>';
+    api('/rest/v1/site_config?select=key,value,updated_at&key=in.(modules,announcement,page)').then(function (rows) {
+      var map = {};
+      (rows || []).forEach(function (row) { if (row && row.key) map[row.key] = row; });
+      if (!map.modules || !map.announcement) {
+        state.configLoaded = true;
+        $('configTag').textContent = '缺少配置行';
+        body.innerHTML = '<p class="empty blocked">site_config 缺少 modules / announcement 默认行，请先执行 20261214130000_site_config.sql。</p>';
+        return;
+      }
+      state.config = {
+        modules: map.modules,
+        announcement: map.announcement,
+        page: map.page || null
+      };
+      state.configLoaded = true;
+      renderConfig();
+    }).catch(function (err) {
+      if (guard(err)) return;
+      $('configTag').textContent = '读取失败';
+      body.innerHTML = '<p class="empty blocked">' + esc(errorText(err)) + '</p>';
+    });
+  }
+
+  function collectModules() {
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#configBody .cfg-module'));
+    var items = [];
+    var enabledCount = 0;
+    rows.forEach(function (row) {
+      var id = row.getAttribute('data-module');
+      var check = row.querySelector('.cfg-enabled');
+      var orderEl = row.querySelector('.cfg-order');
+      var labelEl = row.querySelector('.cfg-label');
+      var enabled = !!(check && check.checked);
+      var order = Number(orderEl && orderEl.value);
+      if (!isFinite(order)) order = 0;
+      var label = String((labelEl && labelEl.value) || '').trim().slice(0, 6);
+      if (!label) {
+        for (var i = 0; i < CONFIG_MODULES.length; i += 1) {
+          if (CONFIG_MODULES[i].id === id) label = CONFIG_MODULES[i].label;
+        }
+      }
+      if (enabled) enabledCount += 1;
+      items.push({ id: id, enabled: enabled, order: order, label: label });
+    });
+    if (!enabledCount) throw new Error('至少要保留一个模块。');
+    items.sort(function (a, b) {
+      return a.order - b.order || defaultOrder(a.id) - defaultOrder(b.id);
+    });
+    return { items: items };
+  }
+
+  function collectAnnouncement() {
+    var enabled = !!($('cfgAnnEnabled') && $('cfgAnnEnabled').checked);
+    var closeable = !!($('cfgAnnCloseable') && $('cfgAnnCloseable').checked);
+    var text = String(($('cfgAnnText') || {}).value || '').trim();
+    var link = String(($('cfgAnnLink') || {}).value || '').trim();
+    var level = ($('cfgAnnLevel') || {}).value === 'warn' ? 'warn' : 'info';
+    if (enabled && !text) throw new Error('启用公告时文案不能为空。');
+    if (link) {
+      var ok = false;
+      try {
+        var url = new URL(link, location.href);
+        ok = url.protocol === 'http:' || url.protocol === 'https:';
+      } catch (e) {}
+      if (!ok) throw new Error('公告链接只支持 http/https 地址。');
+    }
+    return { enabled: enabled, text: text, link: link, level: level, closeable: closeable };
+  }
+
+  function collectPage() {
+    var eyebrow = String(($('cfgPageEyebrow') || {}).value || '').trim().slice(0, 30);
+    var top = String(($('cfgPageTitleTop') || {}).value || '').trim().slice(0, 20);
+    var bottom = String(($('cfgPageTitleBottom') || {}).value || '').trim().slice(0, 20);
+    var footer = String(($('cfgPageFooter') || {}).value || '').trim().slice(0, 80);
+    return {
+      eyebrow: eyebrow || PAGE_DEFAULT.eyebrow,
+      titleTop: top || PAGE_DEFAULT.titleTop,
+      titleBottom: bottom || PAGE_DEFAULT.titleBottom,
+      footerNote: footer || PAGE_DEFAULT.footerNote
+    };
+  }
+
+  function saveConfigKey(key, value, expected, label, allowInsert) {
+    var now = new Date().toISOString();
+    if (!expected) {
+      if (!allowInsert) {
+        var stale = new Error('conflict');
+        stale.conflict = true;
+        stale.label = label;
+        return Promise.reject(stale);
+      }
+      return api('/rest/v1/site_config', {
+        method: 'POST',
+        body: { key: key, value: value },
+        prefer: 'return=representation'
+      }).then(function (rows) {
+        if (Array.isArray(rows) && rows.length) return rows[0];
+        var failed = new Error('conflict');
+        failed.conflict = true;
+        failed.label = label;
+        throw failed;
+      });
+    }
+    var path = '/rest/v1/site_config?key=eq.' + encodeURIComponent(key) +
+      '&updated_at=eq.' + encodeURIComponent(expected) +
+      '&select=key,value,updated_at';
+    return api(path, {
+      method: 'PATCH',
+      body: { value: value, updated_at: now },
+      prefer: 'return=representation'
+    }).then(function (rows) {
+      if (Array.isArray(rows) && rows.length) return rows[0];
+      return api('/rest/v1/site_config?key=eq.' + encodeURIComponent(key) + '&select=key,updated_at').then(function (existing) {
+        if (Array.isArray(existing) && existing.length) {
+          var conflict = new Error('conflict');
+          conflict.conflict = true;
+          conflict.label = label;
+          throw conflict;
+        }
+        if (!allowInsert) {
+          var missing = new Error('conflict');
+          missing.conflict = true;
+          missing.label = label;
+          throw missing;
+        }
+        return api('/rest/v1/site_config', {
+          method: 'POST',
+          body: { key: key, value: value },
+          prefer: 'return=representation'
+        }).then(function (inserted) {
+          if (Array.isArray(inserted) && inserted.length) return inserted[0];
+          var failed = new Error('conflict');
+          failed.conflict = true;
+          failed.label = label;
+          throw failed;
+        });
+      });
+    });
+  }
+
+  function saveConfig() {
+    if (!isAdmin() || !state.config) return;
+    var modulesValue, announcementValue, pageValue;
+    try {
+      modulesValue = collectModules();
+      announcementValue = collectAnnouncement();
+      pageValue = collectPage();
+    } catch (err) {
+      setMsg('configMsg', 'err', err.message);
+      return;
+    }
+    var button = $('cfgSave');
+    var saved = [];
+    if (button) { button.disabled = true; button.textContent = '保存中…'; }
+    setMsg('configMsg', '', '');
+    var pageRow = state.config.page;
+    saveConfigKey('modules', modulesValue, state.config.modules.updated_at, '模块配置', false).then(function (row) {
+      state.config.modules = { key: 'modules', value: modulesValue, updated_at: row.updated_at };
+      saved.push('模块');
+      return saveConfigKey('announcement', announcementValue, state.config.announcement.updated_at, '公告配置', false);
+    }).then(function (row) {
+      state.config.announcement = { key: 'announcement', value: announcementValue, updated_at: row.updated_at };
+      saved.push('公告');
+      return saveConfigKey('page', pageValue, pageRow ? pageRow.updated_at : '', '首页文案', !pageRow);
+    }).then(function (row) {
+      state.config.page = { key: 'page', value: pageValue, updated_at: row.updated_at };
+      saved.push('首页文案');
+      $('configTag').textContent = '已保存';
+      setMsg('configMsg', 'ok', '已保存，前台刷新后生效。');
+    }).catch(function (err) {
+      var prefix = saved.length ? saved.join('、') + '已保存；' : '';
+      if (err && err.conflict) {
+        setMsg('configMsg', 'err', prefix + (err.label || '配置') + '已被别处修改，请刷新后重试。');
+      } else if (!guard(err)) {
+        setMsg('configMsg', 'err', prefix + errorText(err));
+      }
+    }).then(function () {
+      if (button) { button.disabled = false; button.textContent = '保存配置'; }
+    });
+  }
+
+  /* ---------- 数据 ---------- */
+
+  function loadData(force) {
+    if (!isAdmin()) return;
+    loadCheckin(force);
+    loadVisits(force);
+    loadModules();
+    loadSources();
+  }
+
+  function loadCheckin(force) {
     var body = $('checkinBody');
     if (!isAdmin()) { body.innerHTML = '<p class="empty blocked">当前账号没有管理权限（403）。</p>'; return; }
     var day = $('checkinDay').value || todayCN();
     $('checkinTag').textContent = '读取中…';
     body.innerHTML = '<p class="empty">读取中…</p>';
-    var tasksPromise = api('/rest/v1/goal_tasks?select=id,title,active,sort_order&order=sort_order.asc')
-      .catch(function () { return []; });
+    var tasksPromise = ensureTasks(force).catch(function () { return []; });
     var countsPromise = api('/rest/v1/rpc/goal_task_checkin_day_counts', {
       method: 'POST',
       body: { p_day: day }
@@ -602,11 +1770,11 @@
         '<p class="sub-note">统计日：' + esc(day) + '（北京时间）</p>';
     }).catch(function (err) {
       $('checkinTag').textContent = '读取失败';
-      panelError('checkinBody', err);
+      if (!guard(err)) body.innerHTML = '<p class="empty blocked">' + esc(errorText(err)) + '</p>';
     });
   }
 
-  function loadVisits() {
+  function loadVisits(force) {
     var body = $('visitsBody');
     if (!isAdmin()) { body.innerHTML = '<p class="empty blocked">当前账号没有管理权限（403）。</p>'; return; }
     $('visitsTag').textContent = '读取中…';
@@ -634,7 +1802,7 @@
         ' · 百度统计 ' + (analyticsFilled('baidu') ? '已配置' : '未配置') + '；数值与自建必然有差异。</p>';
     }).catch(function (err) {
       $('visitsTag').textContent = '读取失败';
-      panelError('visitsBody', err);
+      if (!guard(err)) body.innerHTML = '<p class="empty blocked">' + esc(errorText(err)) + '</p>';
     });
   }
 
@@ -679,16 +1847,13 @@
         var kind = '';
         if (item.sel) {
           var el = doc.querySelector(item.sel);
-          if (!el) { status = '未找到（可能已删除）'; kind = 'err'; }
+          if (!el) { status = '未找到'; kind = 'err'; }
           else {
             var hiddenInfo = hiddenState(el);
             if (!hiddenInfo) { status = '存在，默认可见'; kind = 'ok'; }
             else if (hiddenInfo.kind === 'view') { status = '存在，随底部 tab 显示'; kind = 'ok'; }
             else { status = '默认隐藏（' + hiddenInfo.label + '）'; kind = 'warn'; }
           }
-        } else if (item.text) {
-          if (html.indexOf(item.text) >= 0) { status = '仍在代码中'; kind = 'warn'; }
-          else { status = '已从代码中移除'; kind = 'ok'; }
         }
         return '<tr><td>' + esc(item.name) + '<div class="sub-note">' + esc(item.mode) + '</div></td>' +
           '<td class="state-' + (kind === 'ok' ? 'ok' : kind === 'err' ? 'err' : 'warn') + '">' + esc(status) + '</td></tr>';
@@ -699,7 +1864,7 @@
         '<p class="sub-note">只读检查：tab 视图默认只有一个显示，其余隐藏属正常；运行时还会按数据为空隐藏。</p>';
     }).catch(function (err) {
       $('modulesTag').textContent = '检查失败';
-      panelError('modulesBody', err);
+      if (!guard(err)) body.innerHTML = '<p class="empty blocked">' + esc(errorText(err)) + '</p>';
     });
   }
 
@@ -772,229 +1937,188 @@
         '<p class="sub-note">“最后成功”取自文件内时间字段；抓取失败时文件可能仍是旧值，显示为过期而非刚刚更新。</p>';
     }).catch(function (err) {
       $('sourcesTag').textContent = '读取失败';
-      panelError('sourcesBody', err);
+      body.innerHTML = '<p class="empty blocked">' + esc(errorText(err)) + '</p>';
     });
   }
 
-  function configDefaultOrder(id) {
-    for (var i = 0; i < CONFIG_MODULES.length; i += 1) {
-      if (CONFIG_MODULES[i].id === id) return CONFIG_MODULES[i].order;
-    }
-    return 999;
-  }
+  /* ---------- 事件 ---------- */
 
-  function configModuleList(value) {
-    var items = value && Array.isArray(value.items) ? value.items : [];
-    var given = {};
-    items.forEach(function (item) {
-      if (!item || typeof item.id !== 'string') return;
-      if (configDefaultOrder(item.id) === 999) return;
-      var order = Number(item.order);
-      given[item.id] = {
-        enabled: item.enabled !== false,
-        order: isFinite(order) ? order : configDefaultOrder(item.id)
-      };
-    });
-    var list = CONFIG_MODULES.map(function (meta) {
-      var row = given[meta.id];
-      return {
-        id: meta.id,
-        name: meta.name,
-        enabled: row ? row.enabled : true,
-        order: row ? row.order : meta.order
-      };
-    });
-    list.sort(function (a, b) {
-      return a.order - b.order || configDefaultOrder(a.id) - configDefaultOrder(b.id);
-    });
-    return list;
-  }
-
-  function renderConfigForm() {
-    var conf = state.config;
-    if (!conf) return;
-    var modules = configModuleList(conf.modules.value);
-    var ann = conf.announcement.value || {};
-    var level = ann.level === 'warn' ? 'warn' : 'info';
-    var rows = modules.map(function (item) {
-      return '<tr data-module="' + esc(item.id) + '">' +
-        '<td><input type="checkbox" class="cfg-enabled"' + (item.enabled ? ' checked' : '') +
-        ' aria-label="启用' + esc(item.name) + '" /></td>' +
-        '<td><input type="number" class="cfg-order" min="0" max="999" step="10" value="' + item.order +
-        '" aria-label="' + esc(item.name) + '排序" /></td>' +
-        '<td>' + esc(item.name) + '<div class="sub-note">' + esc(item.id) + '</div></td></tr>';
-    }).join('');
-    $('configBody').innerHTML =
-      '<div class="cfg-form">' +
-        '<div class="cfg-block"><h3>底部模块</h3>' +
-          '<p class="sub-note">取消勾选会同时隐藏导航入口；顺序数字越小越靠前，至少保留一个。</p>' +
-          '<div class="table-wrap"><table class="cfg-modules"><thead><tr><th>启用</th><th>顺序</th><th>模块</th></tr></thead><tbody>' +
-          rows + '</tbody></table></div>' +
-        '</div>' +
-        '<div class="cfg-block"><h3>顶部公告</h3>' +
-          '<label class="cfg-check"><input type="checkbox" id="cfgAnnEnabled"' + (ann.enabled ? ' checked' : '') + ' /> 启用公告</label>' +
-          '<label>文案<textarea id="cfgAnnText" maxlength="300" rows="2">' + esc(ann.text || '') + '</textarea></label>' +
-          '<div class="cfg-two">' +
-            '<label>链接（可空）<input type="url" id="cfgAnnLink" maxlength="500" value="' + esc(ann.link || '') + '" placeholder="https://..." /></label>' +
-            '<label>级别<select id="cfgAnnLevel">' +
-              '<option value="info"' + (level === 'info' ? ' selected' : '') + '>信息</option>' +
-              '<option value="warn"' + (level === 'warn' ? ' selected' : '') + '>提醒</option>' +
-            '</select></label>' +
-          '</div>' +
-        '</div>' +
-        '<div class="tools cfg-actions">' +
-          '<button type="button" id="cfgSave">保存配置</button>' +
-          '<button type="button" class="ghost" id="cfgReload">放弃修改并重读</button>' +
-        '</div>' +
-        '<p class="msg" id="configMsg" role="status"></p>' +
-      '</div>';
-    $('configTag').textContent = '已载入';
-  }
-
-  function loadConfig() {
-    var body = $('configBody');
-    if (!isAdmin()) {
-      body.innerHTML = '<p class="empty blocked">当前账号没有管理权限（403）。</p>';
-      return;
-    }
-    $('configTag').textContent = '读取中…';
-    body.innerHTML = '<p class="empty">读取配置…</p>';
-    api('/rest/v1/site_config?select=key,value,updated_at&key=in.(modules,announcement)').then(function (rows) {
-      var map = {};
-      (rows || []).forEach(function (row) { if (row && row.key) map[row.key] = row; });
-      if (!map.modules || !map.announcement) {
-        $('configTag').textContent = '缺少配置行';
-        body.innerHTML = '<p class="empty blocked">site_config 缺少 modules / announcement 默认行，请先执行迁移。</p>';
-        return;
-      }
-      state.config = { modules: map.modules, announcement: map.announcement };
-      renderConfigForm();
-    }).catch(function (err) {
-      $('configTag').textContent = '读取失败';
-      panelError('configBody', err);
-    });
-  }
-
-  function collectConfigModules() {
-    var rows = Array.prototype.slice.call(document.querySelectorAll('#configBody tr[data-module]'));
-    var items = [];
-    var enabledCount = 0;
-    rows.forEach(function (row) {
-      var check = row.querySelector('.cfg-enabled');
-      var orderEl = row.querySelector('.cfg-order');
-      var enabled = !!(check && check.checked);
-      var order = Number(orderEl && orderEl.value);
-      if (!isFinite(order)) order = 0;
-      if (enabled) enabledCount += 1;
-      items.push({ id: row.getAttribute('data-module'), enabled: enabled, order: order });
-    });
-    if (!enabledCount) throw new Error('至少要保留一个模块。');
-    items.sort(function (a, b) {
-      return a.order - b.order || configDefaultOrder(a.id) - configDefaultOrder(b.id);
-    });
-    return { items: items };
-  }
-
-  function collectAnnouncement() {
-    var enabled = !!($('cfgAnnEnabled') && $('cfgAnnEnabled').checked);
-    var text = String(($('cfgAnnText') || {}).value || '').trim();
-    var link = String(($('cfgAnnLink') || {}).value || '').trim();
-    var level = ($('cfgAnnLevel') || {}).value === 'warn' ? 'warn' : 'info';
-    if (enabled && !text) throw new Error('启用公告时文案不能为空。');
-    if (link) {
-      var ok = false;
-      try {
-        var url = new URL(link, location.href);
-        ok = url.protocol === 'http:' || url.protocol === 'https:';
-      } catch (e) {}
-      if (!ok) throw new Error('公告链接只支持 http/https 地址。');
-    }
-    return { enabled: enabled, text: text, link: link, level: level };
-  }
-
-  function saveConfigKey(key, value, expected) {
-    var label = key === 'modules' ? '模块配置' : '公告配置';
-    if (!expected) {
-      var stale = new Error('conflict');
-      stale.conflict = true;
-      stale.label = label;
-      return Promise.reject(stale);
-    }
-    var now = new Date().toISOString();
-    var path = '/rest/v1/site_config?key=eq.' + encodeURIComponent(key) +
-      '&updated_at=eq.' + encodeURIComponent(expected) +
-      '&select=key,value,updated_at';
-    return api(path, {
-      method: 'PATCH',
-      body: { value: value, updated_at: now },
-      prefer: 'return=representation'
-    }).then(function (rows) {
-      if (Array.isArray(rows) && rows.length) return rows[0];
-      return api('/rest/v1/site_config?key=eq.' + encodeURIComponent(key) + '&select=key').then(function (existing) {
-        if (Array.isArray(existing) && existing.length) {
-          var conflict = new Error('conflict');
-          conflict.conflict = true;
-          conflict.label = label;
-          throw conflict;
-        }
-        return api('/rest/v1/site_config', {
-          method: 'POST',
-          body: { key: key, value: value },
-          prefer: 'return=representation'
-        }).then(function (inserted) {
-          if (Array.isArray(inserted) && inserted.length) return inserted[0];
-          var failed = new Error('conflict');
-          failed.conflict = true;
-          failed.label = label;
-          throw failed;
+  function bind() {
+    $('loginForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var email = String($('email').value || '').trim();
+      var password = String($('password').value || '');
+      if (!email || !password) { setMsg('loginMsg', 'err', '邮箱和密码都要填。'); return; }
+      var btn = $('loginBtn');
+      btn.disabled = true;
+      btn.textContent = '登录中…';
+      setMsg('loginMsg', '', '');
+      fetch(CFG.url + '/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        headers: { apikey: CFG.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, password: password })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || !data.access_token) {
+            setMsg('loginMsg', 'err', '邮箱或密码不正确，或账号未开通。');
+            return null;
+          }
+          saveSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || '',
+            expires_at: Date.now() + ((Number(data.expires_in) || 3600) - 60) * 1000,
+            email: (data.user && data.user.email) || email,
+            uid: (data.user && data.user.id) || ''
+          });
+          $('password').value = '';
+          return verifyRole().then(function () {
+            renderAuth();
+            if (isAdmin()) {
+              setNotice('ok', '登录成功。');
+              setTab('overview');
+            } else {
+              setNotice('warn', '登录成功，但该账号不在 admin_users 里，无法读取管理数据（403）。');
+            }
+          });
         });
+      }).catch(function (err) {
+        setMsg('loginMsg', 'err', err && err.status ? errorText(err) : '网络连接失败，请稍后再试。');
+      }).then(function () {
+        btn.disabled = false;
+        btn.textContent = '登录';
       });
     });
-  }
 
-  function saveConfig() {
-    if (!isAdmin() || !state.config) return;
-    var modulesValue;
-    var announcementValue;
-    try {
-      modulesValue = collectConfigModules();
-      announcementValue = collectAnnouncement();
-    } catch (err) {
-      setMsg('configMsg', 'err', err.message);
-      return;
-    }
-    var button = $('cfgSave');
-    var modulesSaved = false;
-    if (button) { button.disabled = true; button.textContent = '保存中…'; }
-    setMsg('configMsg', '', '');
-    saveConfigKey('modules', modulesValue, state.config.modules.updated_at).then(function (row) {
-      state.config.modules = { key: 'modules', value: modulesValue, updated_at: row.updated_at };
-      modulesSaved = true;
-      return saveConfigKey('announcement', announcementValue, state.config.announcement.updated_at);
-    }).then(function (row) {
-      state.config.announcement = { key: 'announcement', value: announcementValue, updated_at: row.updated_at };
-      $('configTag').textContent = '已保存';
-      setMsg('configMsg', 'ok', '已保存，前台刷新后生效。');
-    }).catch(function (err) {
-      var prefix = modulesSaved ? '模块已保存；' : '';
-      if (err && err.conflict) {
-        setMsg('configMsg', 'err', prefix + (err.label || '配置') + '已被别处修改，请刷新后重试。');
-      } else {
-        setMsg('configMsg', 'err', prefix + errorText(err));
-      }
-    }).then(function () {
-      if (button) { button.disabled = false; button.textContent = '保存配置'; }
+    $('logoutBtn').addEventListener('click', function () {
+      saveSession(null);
+      state.role = '';
+      state.tasks = null; state.tasksLoaded = false; state.tasksError = '';
+      state.anti = null; state.antiLoaded = false; state.antiError = '';
+      state.config = null; state.configLoaded = false;
+      resetTaskForm();
+      resetAntiForm();
+      setTab('overview');
+      renderAuth();
+      setNotice('', '');
     });
-  }
 
-  function loadAll(force) {
-    if (state.loaded && !force) return;
-    state.loaded = true;
-    loadCheckin();
-    loadVisits();
-    loadModules();
-    loadSources();
-    loadConfig();
+    $('tabs').addEventListener('click', function (event) {
+      var button = event.target.closest ? event.target.closest('[data-tab]') : null;
+      if (!button) return;
+      goTab(button.getAttribute('data-tab'));
+    });
+
+    document.addEventListener('click', function (event) {
+      var go = event.target.closest ? event.target.closest('[data-go-to]') : null;
+      if (go) goTab(go.getAttribute('data-go-to'));
+    });
+
+    $('ovRefresh').addEventListener('click', function () { loadOverview(true); });
+    $('taskNew').addEventListener('click', openTaskForm);
+    $('taskCancel').addEventListener('click', resetTaskForm);
+    $('taskRefresh').addEventListener('click', function () { loadTasks(true); });
+    $('taskFilter').addEventListener('change', function () {
+      state.taskFilter = $('taskFilter').value || 'all';
+      renderTasks();
+    });
+    $('taskForm').addEventListener('submit', saveTask);
+    $('taskResetMode').addEventListener('change', syncTaskReset);
+
+    $('taskList').addEventListener('click', function (event) {
+      var button = event.target.closest ? event.target.closest('[data-act]') : null;
+      if (!button) return;
+      var card = button.closest('[data-task]');
+      if (!card) return;
+      var act = button.getAttribute('data-act');
+      var id = card.getAttribute('data-task');
+      var panel = card.querySelector('[data-retrigger]');
+      if (act === 'task-edit') editTask(id);
+      else if (act === 'task-toggle') toggleTask(id);
+      else if (act === 'task-del') deleteTask(id);
+      else if (act === 'task-retrigger' && panel) {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) {
+          var days = panel.querySelector('.rt-days');
+          if (days) { days.focus(); days.select(); }
+        }
+      } else if (act === 'retrigger-cancel' && panel) {
+        panel.hidden = true;
+      } else if (act === 'retrigger-ok' && panel) {
+        retriggerTask(id, panel);
+      }
+    });
+
+    $('antiNew').addEventListener('click', openAntiForm);
+    $('antiCancel').addEventListener('click', resetAntiForm);
+    $('antiRefresh').addEventListener('click', function () { loadAnti(true); });
+    $('antiForm').addEventListener('submit', saveAnti);
+    $('antiImage').addEventListener('change', function () {
+      var file = ($('antiImage').files || [])[0];
+      state.antiFile = file || null;
+      if (state.antiPreviewBlob) {
+        try { URL.revokeObjectURL(state.antiPreviewBlob); } catch (e) {}
+        state.antiPreviewBlob = '';
+      }
+      if (file) {
+        state.antiPreviewBlob = URL.createObjectURL(file);
+        $('antiImageUrl').value = '';
+        setPreview(state.antiPreviewBlob);
+      }
+    });
+    $('antiImageUrl').addEventListener('input', function () {
+      var value = String($('antiImageUrl').value || '').trim();
+      if (/^https?:\/\//i.test(value)) {
+        state.antiFile = null;
+        $('antiImage').value = '';
+        setPreview(value);
+      }
+    });
+    $('antiClearImage').addEventListener('click', function () {
+      state.antiFile = null;
+      $('antiImage').value = '';
+      $('antiImageUrl').value = '';
+      if (state.antiPreviewBlob) {
+        try { URL.revokeObjectURL(state.antiPreviewBlob); } catch (e) {}
+        state.antiPreviewBlob = '';
+      }
+      setPreview('');
+    });
+
+    $('antiList').addEventListener('click', function (event) {
+      var button = event.target.closest ? event.target.closest('[data-act]') : null;
+      if (!button) return;
+      var card = button.closest('[data-anti]');
+      if (!card) return;
+      var id = card.getAttribute('data-anti');
+      var act = button.getAttribute('data-act');
+      if (act === 'anti-edit') editAnti(id);
+      else if (act === 'anti-del') deleteAnti(id);
+    });
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.id) return;
+      if (target.id === 'cfgSave') saveConfig();
+      else if (target.id === 'cfgReload') {
+        state.configLoaded = false;
+        loadConfig(true);
+      }
+    });
+
+    $('checkinReload').addEventListener('click', function () { loadCheckin(true); });
+    $('checkinDay').addEventListener('change', function () { loadCheckin(true); });
+    $('visitsReload').addEventListener('click', function () { loadVisits(true); });
+    $('modulesReload').addEventListener('click', loadModules);
+    $('sourcesReload').addEventListener('click', loadSources);
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden || !state.session) return;
+      if (Number(state.session.expires_at) - Date.now() < 120000) {
+        refreshSession().then(renderAuth).catch(function () {
+          handleAuthFailure();
+        });
+      }
+    });
   }
 
   function boot() {
@@ -1015,16 +2139,15 @@
       renderAuth();
       if (isAdmin()) {
         setNotice('', '');
-        loadAll(true);
+        setTab('overview');
       } else {
         setNotice('warn', '该账号不在 admin_users 里，无法读取管理数据（403）。');
-        blockedPanels('当前账号没有管理权限（403）。');
       }
     }).catch(function (err) {
       if (err && err.status === 401) handleAuthFailure();
       else {
         setNotice('warn', errorText(err));
-        blockedPanels(errorText(err));
+        renderAuth();
       }
     });
   }

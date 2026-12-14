@@ -4290,8 +4290,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   <header class="hero">
     <div class="hero-top">
       <div class="hero-copy">
-        <span class="eyebrow">满月 · 记录站</span>
-        <h1><span>满月陪耀文</span><span>做你想做的</span></h1>
+        <span class="eyebrow" id="heroEyebrow">满月 · 记录站</span>
+        <h1><span id="heroTitleTop">满月陪耀文</span><span id="heroTitleBottom">做你想做的</span></h1>
       </div>
       <div class="moon-wrap has-photo" aria-hidden="true">
         <svg class="moon-svg" viewBox="0 0 120 120" aria-hidden="true">
@@ -4907,7 +4907,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   </main>
 
   <footer>
-    <p>满月陪耀文 · 个人记录站，与官方无关。</p>
+    <p id="footerNote">满月陪耀文 · 个人记录站，与官方无关。</p>
     <p class="site-address">本站地址：<a href="https://1606362062-star.github.io/manyue-yaowen/" target="_blank" rel="noopener">1606362062-star.github.io/manyue-yaowen/</a></p>
     <p class="site-admin"><a href="admin.html" style="color:inherit">管理</a></p>
     <p class="site-copyright">© 2026 满月陪耀文 · 内容与代码未经许可请勿转载、镜像或商用。</p>
@@ -12722,10 +12722,17 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   initGoalAdmin();
   loadGoalFlowerCounts();
 
-  /* ---------- 站点配置：模块显隐 + 顶部公告 ---------- */
+  /* ---------- 站点配置：模块显隐 + 顶部公告 + 首页文案 ---------- */
   var CFG_CACHE_KEY = 'manyue.site.config.v1';
   var ANN_CLOSED_KEY = 'manyue.announce.closed.v1';
   var CFG_DEFAULT_ORDER = { calendar: 10, outbound: 20, tasks: 30, variety: 40, records: 50 };
+  var CFG_DEFAULT_LABEL = { calendar: '行程', outbound: '数据', tasks: '任务', variety: '反黑', records: '我的' };
+  var CFG_PAGE_DEFAULT = {
+    eyebrow: '满月 · 记录站',
+    titleTop: '满月陪耀文',
+    titleBottom: '做你想做的',
+    footerNote: '满月陪耀文 · 个人记录站，与官方无关。'
+  };
   var cfgAnnSig = '';
 
   function readCfgCache() {
@@ -12736,14 +12743,24 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     } catch (e) { return null; }
   }
 
-  function writeCfgCache(modules, announcement) {
+  function writeCfgCache(modules, announcement, page) {
     try {
-      localStorage.setItem(CFG_CACHE_KEY, JSON.stringify({ modules: modules, announcement: announcement }));
+      localStorage.setItem(CFG_CACHE_KEY, JSON.stringify({
+        modules: modules,
+        announcement: announcement,
+        page: page
+      }));
     } catch (e) {}
   }
 
   function cfgFinish() {
     document.documentElement.classList.remove('cfg-pending');
+  }
+
+  function cfgText(value, fallback, max) {
+    var text = typeof value === 'string' ? value.trim() : '';
+    if (!text) return fallback;
+    return max && text.length > max ? text.slice(0, max) : text;
   }
 
   function normalizeModules(value) {
@@ -12752,9 +12769,11 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     items.forEach(function (item) {
       if (!item || !CFG_DEFAULT_ORDER.hasOwnProperty(item.id)) return;
       var order = Number(item.order);
+      var label = cfgText(item.label, '', 6);
       given[item.id] = {
         enabled: item.enabled !== false,
-        order: isFinite(order) ? order : CFG_DEFAULT_ORDER[item.id]
+        order: isFinite(order) ? order : CFG_DEFAULT_ORDER[item.id],
+        label: label || CFG_DEFAULT_LABEL[item.id]
       };
     });
     var list = Object.keys(CFG_DEFAULT_ORDER).map(function (id) {
@@ -12762,7 +12781,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       return {
         id: id,
         enabled: row ? row.enabled : true,
-        order: row ? row.order : CFG_DEFAULT_ORDER[id]
+        order: row ? row.order : CFG_DEFAULT_ORDER[id],
+        label: row ? row.label : CFG_DEFAULT_LABEL[id]
       };
     });
     list.sort(function (a, b) {
@@ -12791,6 +12811,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       var view = document.getElementById('view-' + item.id);
       if (button) {
         button.classList.toggle('cfg-off', !item.enabled);
+        var labelEl = button.querySelector('span');
+        if (labelEl) labelEl.textContent = item.label || CFG_DEFAULT_LABEL[item.id];
         if (inner) inner.appendChild(button);
       }
       if (view) view.classList.toggle('cfg-off', !item.enabled);
@@ -12822,6 +12844,9 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   function applyAnnouncement(value) {
     var box = document.getElementById('siteAnnounce');
     if (!box) return;
+    var closeBtn = document.getElementById('siteAnnounceClose');
+    var closeable = !(value && value.closeable === false);
+    if (closeBtn) closeBtn.hidden = !closeable;
     var text = value && typeof value.text === 'string' ? value.text.trim() : '';
     var enabled = !!(value && value.enabled) && !!text;
     if (!enabled) {
@@ -12831,7 +12856,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     }
     var level = value.level === 'warn' ? 'warn' : 'info';
     var href = announceHref(value.link);
-    cfgAnnSig = [text, level, href].join('\n');
+    cfgAnnSig = [text, level, href, closeable ? '1' : '0'].join('\n');
     try {
       if (localStorage.getItem(ANN_CLOSED_KEY) === cfgAnnSig) {
         box.hidden = true;
@@ -12858,6 +12883,20 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     box.hidden = false;
   }
 
+  function applyPage(value) {
+    var page = value && typeof value === 'object' ? value : {};
+    var pairs = [
+      ['heroEyebrow', cfgText(page.eyebrow, CFG_PAGE_DEFAULT.eyebrow, 30)],
+      ['heroTitleTop', cfgText(page.titleTop, CFG_PAGE_DEFAULT.titleTop, 20)],
+      ['heroTitleBottom', cfgText(page.titleBottom, CFG_PAGE_DEFAULT.titleBottom, 20)],
+      ['footerNote', cfgText(page.footerNote, CFG_PAGE_DEFAULT.footerNote, 80)]
+    ];
+    pairs.forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (el) el.textContent = pair[1];
+    });
+  }
+
   var siteAnnounceClose = document.getElementById('siteAnnounceClose');
   if (siteAnnounceClose) {
     siteAnnounceClose.addEventListener('click', function () {
@@ -12874,6 +12913,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (cached) {
       applyModules(cached.modules);
       applyAnnouncement(cached.announcement);
+      applyPage(cached.page);
       cfgFinish();
     }
 
@@ -12884,9 +12924,13 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       });
       var modules = map.modules !== undefined ? map.modules : (cached ? cached.modules : null);
       var announcement = map.announcement !== undefined ? map.announcement : (cached ? cached.announcement : null);
+      var page = map.page !== undefined ? map.page : (cached ? cached.page : null);
       applyModules(modules);
       applyAnnouncement(announcement);
-      if (map.modules !== undefined || map.announcement !== undefined) writeCfgCache(modules, announcement);
+      applyPage(page);
+      if (map.modules !== undefined || map.announcement !== undefined || map.page !== undefined) {
+        writeCfgCache(modules, announcement, page);
+      }
       cfgFinish();
     }
 
@@ -12912,7 +12956,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     }
 
     var url = String(window.SUPABASE_URL).replace(/\/+$/, '') +
-      '/rest/v1/site_config?select=key,value&key=in.(modules,announcement)';
+      '/rest/v1/site_config?select=key,value&key=in.(modules,announcement,page)';
     fetch(url, {
       headers: { apikey: String(window.SUPABASE_ANON_KEY) },
       signal: controller ? controller.signal : undefined,
