@@ -4293,9 +4293,9 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   .site-announce[data-level="warn"] .site-announce-tag { background: rgba(138, 90, 31, .12); color: #8a5a1f; }
 
   /* 我的 · 微博评论提取 */
-  .wb-tool { margin-top: 16px; }
-  .wb-tool-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-  .wb-tool-head h3 { margin: 0; }
+  .wb-tool { margin: 4px 0 18px; padding: 16px; }
+  .wb-tool-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
+  .wb-tool-head h3 { margin: 0; font-size: 14.5px; font-weight: 600; }
   .wb-tool-sub { margin: 4px 0 0; color: var(--site-muted); font-size: 12px; line-height: 1.55; }
   .wb-tool form { margin-top: 12px; }
   .wb-tool .wb-field { display: block; margin-top: 10px; color: var(--site-muted); font-size: 12px; }
@@ -14215,7 +14215,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var tag = $('wbToolAuth');
     if (!tag) return;
     var session = readSession();
-    tag.textContent = session ? ('管理员 · ' + (session.email || '已登录')) : '需要管理员登录';
+    tag.textContent = session ? '已登录' : '需要管理员登录';
   }
   function setStatus(message, kind) {
     var el = $('wbToolStatus');
@@ -14265,6 +14265,16 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (value.id && value.workflow) return [value];
     return [];
   }
+  function sanitizeQueueItems(queue) {
+    return (Array.isArray(queue) ? queue : []).map(function (item) {
+      if (!item || typeof item !== 'object') return item;
+      if (!('by' in item) && !('email' in item)) return item;
+      var copy = Object.assign({}, item);
+      delete copy.by;
+      delete copy.email;
+      return copy;
+    });
+  }
   function writeQueue(request, attempt) {
     var session = readSession();
     if (!session) {
@@ -14276,7 +14286,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     return api('/rest/v1/site_config?select=key,value,updated_at&key=eq.data_trigger', { token: session.access_token })
       .then(function (rows) {
         var row = rows && rows[0];
-        var queue = normalizeTriggerQueue(row && row.value);
+        var queue = sanitizeQueueItems(normalizeTriggerQueue(row && row.value));
         if (!queue.some(function (item) { return String(item.id) === request.id; })) queue.push(request);
         queue = queue.slice(-20);
         if (row) {
@@ -14313,6 +14323,25 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       if (last.at && Date.now() - Date.parse(last.at) > 24 * 60 * 60 * 1000) return null;
       return last;
     } catch (e) { return null; }
+  }
+  function sanitizeExistingQueue() {
+    var session = readSession();
+    if (!session || !CFG.url || !CFG.key) return;
+    api('/rest/v1/site_config?select=key,value,updated_at&key=eq.data_trigger', { token: session.access_token })
+      .then(function (rows) {
+        var row = rows && rows[0];
+        if (!row) return null;
+        var original = normalizeTriggerQueue(row.value);
+        var queue = sanitizeQueueItems(original);
+        if (JSON.stringify(queue) === JSON.stringify(original)) return null;
+        return api('/rest/v1/site_config?key=eq.data_trigger&updated_at=eq.' + encodeURIComponent(row.updated_at), {
+          method: 'PATCH',
+          token: session.access_token,
+          body: { value: { requests: queue }, updated_at: new Date().toISOString() },
+          prefer: 'return=representation'
+        }).catch(function () {});
+      })
+      .catch(function () {});
   }
   function saveLast(request) {
     try { localStorage.setItem(LAST_KEY, JSON.stringify(request)); } catch (e) {}
@@ -14471,8 +14500,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       },
       label: '微博评论提取',
       source: '',
-      at: new Date().toISOString(),
-      by: session.email || ''
+      at: new Date().toISOString()
     };
     var button = $('wbToolSubmit');
     if (button) { button.disabled = true; button.textContent = '提交中…'; }
@@ -14500,6 +14528,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     $('wbToolCopy').addEventListener('click', copyLinks);
     $('wbToolClear').addEventListener('click', clearAll);
     setAuthTag();
+    sanitizeExistingQueue();
     setInterval(setAuthTag, 3000);
     var last = readLast();
     if (last) {

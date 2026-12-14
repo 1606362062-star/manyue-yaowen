@@ -3329,6 +3329,9 @@
     var data = err && err.data || {};
     var code = String(data.code || '');
     var detail = String(data.message || data.details || '');
+    if (/column reference .*key.* is ambiguous/i.test(detail)) {
+      return '发布/回滚函数还是旧版本：请在 Supabase SQL Editor 重新执行 supabase/migrations/20261214160000_module_items.sql 后再试。';
+    }
     if (code === '40001' || /已被其他标签页修改|conflict/i.test(detail)) {
       return '内容配置已被其他标签页更新，请刷新后重试；本次没有覆盖对方改动。';
     }
@@ -3686,8 +3689,7 @@
       inputs: trigger.inputs && typeof trigger.inputs === 'object' ? trigger.inputs : {},
       label: String(trigger.label || ''),
       source: String(trigger.source || ''),
-      at: new Date().toISOString(),
-      by: (state.session && state.session.email) || ''
+      at: new Date().toISOString()
     };
     var originalText = button ? button.textContent : '';
     if (button) {
@@ -3698,7 +3700,14 @@
     function write(attempt) {
       return api('/rest/v1/site_config?select=key,value,updated_at&key=eq.data_trigger').then(function (rows) {
         var row = rows && rows[0];
-        var queue = normalizeTriggerQueue(row && row.value);
+        var queue = normalizeTriggerQueue(row && row.value).map(function (item) {
+          if (!item || typeof item !== 'object') return item;
+          if (!('by' in item) && !('email' in item)) return item;
+          var copy = Object.assign({}, item);
+          delete copy.by;
+          delete copy.email;
+          return copy;
+        });
         if (!queue.some(function (item) { return String(item.id) === request.id; })) queue.push(request);
         queue = queue.slice(-20);
         return saveConfigKey('data_trigger', { requests: queue }, row ? row.updated_at : '', '采集触发', !row);

@@ -1,5 +1,9 @@
 -- 满月陪耀文 · 内容配置（榜单分区 / 任务卡排序与隐藏）+ 发布历史
 -- 在 Supabase SQL Editor 中执行；本文件幂等，可重复执行。
+-- 2026-12-14 修复：publish_module_items / rollback_module_items 的返回列 key
+-- 与函数内未限定的 WHERE key 冲突（column reference "key" is ambiguous）。
+-- 已给 site_config 加表别名，并加上 #variable_conflict use_column；
+-- 如果之前执行过本文件，请重新执行一次以更新这两个函数。
 --
 -- 前置：先执行 20261214120000_admin_users.sql（本文件用到 public.is_admin()）
 --       和 20261214130000_site_config.sql（本文件写入 public.site_config）。
@@ -65,6 +69,7 @@ language plpgsql
 security definer
 set search_path = public, pg_temp
 as $$
+#variable_conflict use_column
 declare
   v_old jsonb;
   v_cur timestamptz;
@@ -109,10 +114,10 @@ begin
   insert into public.site_config_history (key, value, created_by)
   values ('module_items', v_old, auth.uid());
 
-  update public.site_config
+  update public.site_config sc
      set value = p_value,
          updated_at = v_now
-   where key = 'module_items';
+   where sc.key = 'module_items';
 
   -- 任务卡：order 里的 id 直接写回 goal_tasks.sort_order
   if p_task_orders is not null and jsonb_typeof(p_task_orders) = 'array' then
@@ -129,9 +134,9 @@ begin
   delete from public.site_config_history h
    where h.key = 'module_items'
      and h.id not in (
-       select id from public.site_config_history
-        where key = 'module_items'
-        order by id desc
+       select h2.id from public.site_config_history h2
+        where h2.key = 'module_items'
+        order by h2.id desc
         limit 20
      );
 
@@ -150,6 +155,7 @@ language plpgsql
 security definer
 set search_path = public, pg_temp
 as $$
+#variable_conflict use_column
 declare
   v_snap jsonb;
   v_old jsonb;
@@ -183,10 +189,10 @@ begin
   insert into public.site_config_history (key, value, created_by)
   values ('module_items', v_old, auth.uid());
 
-  update public.site_config
+  update public.site_config sc
      set value = v_snap,
          updated_at = v_now
-   where key = 'module_items';
+   where sc.key = 'module_items';
 
   -- 按旧版本的 goal-tasks.order 恢复 sort_order（10, 20, 30 …）
   v_order := v_snap->'goal-tasks'->'order';
@@ -203,9 +209,9 @@ begin
   delete from public.site_config_history h
    where h.key = 'module_items'
      and h.id not in (
-       select id from public.site_config_history
-        where key = 'module_items'
-        order by id desc
+       select h2.id from public.site_config_history h2
+        where h2.key = 'module_items'
+        order by h2.id desc
         limit 20
      );
 
