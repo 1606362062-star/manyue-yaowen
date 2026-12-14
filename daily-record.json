@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T09:29:33.207Z",
-  "date": "2026-12-14",
+  "updatedAt": "2026-12-14T16:00:24.412Z",
+  "date": "2026-12-15",
   "programs": {
     "ys2": {
       "name": "宇宙闪烁请注意2",
@@ -39,7 +39,7 @@
             "rank_mustsee": 10,
             "rank_hot": 10,
             "rank_score": 17,
-            "maoyan_heat": null,
+            "maoyan_heat": 1924.86,
             "maoyan_rank": null,
             "douyin": "",
             "weibo": null
@@ -59,7 +59,7 @@
             "rank_mustsee": 10,
             "rank_hot": 10,
             "rank_score": 17,
-            "maoyan_heat": null,
+            "maoyan_heat": 2065.16,
             "maoyan_rank": null,
             "douyin": "",
             "weibo": null
@@ -70,7 +70,8 @@
           "date": "2026-12-12",
           "recorded_at": "2026-12-13T07:38:49.117Z",
           "values": {
-            "heat_max": 6747
+            "heat_max": 6747,
+            "maoyan_heat": 9738.96
           },
           "episode": "第1期"
         },
@@ -87,10 +88,12 @@
             "rank_mustsee": 10,
             "rank_hot": 1,
             "rank_score": 17,
-            "maoyan_heat": null,
+            "maoyan_heat": 9777.78,
             "maoyan_rank": null,
             "douyin": "",
-            "weibo": null
+            "weibo": null,
+            "yunhe_rank": 5,
+            "dengta_rank": 5
           },
           "episode": "第1期"
         },
@@ -103,6 +106,26 @@
             "danmaku": 219033,
             "comments": 285152,
             "rank_rising": 2,
+            "rank_reality": 2,
+            "rank_mustsee": 10,
+            "rank_hot": 2,
+            "rank_score": 17,
+            "maoyan_heat": 8807.69,
+            "maoyan_rank": null,
+            "douyin": "",
+            "weibo": null
+          },
+          "episode": "第1期"
+        },
+        {
+          "date": "2026-12-15",
+          "recorded_at": "2026-12-14T16:00:24.412Z",
+          "values": {
+            "heat": 5715,
+            "heat_max": null,
+            "danmaku": 225147,
+            "comments": 289263,
+            "rank_rising": null,
             "rank_reality": 2,
             "rank_mustsee": 10,
             "rank_hot": 2,
@@ -334,7 +357,8 @@
             "maoyan_heat": 7200.89,
             "maoyan_rank": 10,
             "douyin": "",
-            "weibo": null
+            "weibo": null,
+            "dengta_rank": 10
           },
           "episode": "第3期"
         },
@@ -347,7 +371,8 @@
             "maoyan_heat": 8792.29,
             "maoyan_rank": null,
             "douyin": "",
-            "weibo": null
+            "weibo": null,
+            "dengta_rank": 5
           },
           "episode": "第4期"
         },
@@ -355,7 +380,8 @@
           "date": "2026-12-12",
           "recorded_at": "2026-12-12T16:00:21.660Z",
           "values": {
-            "maoyan_heat": 9453.24
+            "maoyan_heat": 9453.24,
+            "dengta_rank": 11
           },
           "episode": "第4期"
         },
@@ -368,7 +394,9 @@
             "maoyan_heat": 9107.94,
             "maoyan_rank": null,
             "douyin": "",
-            "weibo": null
+            "weibo": null,
+            "yunhe_rank": 10,
+            "dengta_rank": 10
           },
           "episode": "第4期"
         },
@@ -378,6 +406,19 @@
           "values": {
             "danmaku": 110005,
             "comments": 9714,
+            "maoyan_heat": 8507.12,
+            "maoyan_rank": null,
+            "douyin": "",
+            "weibo": null
+          },
+          "episode": "第4期"
+        },
+        {
+          "date": "2026-12-15",
+          "recorded_at": "2026-12-14T16:00:24.412Z",
+          "values": {
+            "danmaku": 110055,
+            "comments": 9723,
             "maoyan_heat": null,
             "maoyan_rank": null,
             "douyin": "",
