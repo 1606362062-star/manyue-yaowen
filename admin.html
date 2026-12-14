@@ -365,7 +365,7 @@
         <p class="panel-note">按上下架和时间窗控制前台显示；过期任务可以重新触发，顺延结束时间并重新上架。</p>
         <div class="tools">
           <button type="button" id="taskNew">新建任务</button>
-          <label>筛选
+          <label>状态
             <select id="taskFilter">
               <option value="all">全部</option>
               <option value="live">上架中</option>
@@ -374,6 +374,12 @@
               <option value="off">已下架</option>
             </select>
           </label>
+          <label>类型
+            <select id="taskTypeFilter">
+              <option value="all">全部类型</option>
+            </select>
+          </label>
+          <button type="button" class="ghost" id="taskFilterReset" hidden>重置筛选</button>
           <button type="button" class="ghost" id="taskRefresh">刷新</button>
         </div>
 
@@ -618,6 +624,8 @@
     editingTask: '',
     editingAnti: '',
     taskFilter: 'all',
+    taskTypeFilter: 'all',
+    taskTypeSignature: null,
     taskFiles: [],
     goalMetrics: null,
     goalTargets: {},
@@ -1031,6 +1039,100 @@
       if (!meta) return;
       option.textContent = meta.label + '（' + (counts && counts[key] ? counts[key] : 0) + '）';
     });
+  }
+
+  function taskTypeKey(row) {
+    return String((row && row.task_type) || '');
+  }
+
+  function taskTypeLabel(type) {
+    return TASK_TYPES[type] || (type ? type : '普通任务');
+  }
+
+  function taskMatchesType(row, type) {
+    return type === 'all' || taskTypeKey(row) === type;
+  }
+
+  function taskMatchesStatus(row, status) {
+    return status === 'all' || taskStatus(row).key === status;
+  }
+
+  function taskTypeList(rows) {
+    var list = [];
+    (rows || []).forEach(function (row) {
+      var key = taskTypeKey(row);
+      if (list.indexOf(key) < 0) list.push(key);
+    });
+    list.sort(function (a, b) {
+      if (a === b) return 0;
+      if (!a) return -1;
+      if (!b) return 1;
+      return taskTypeLabel(a).localeCompare(taskTypeLabel(b), 'zh-Hans-CN');
+    });
+    return list;
+  }
+
+  function readTaskFilters() {
+    var params = null;
+    try { params = new URLSearchParams(location.search || ''); } catch (e) { params = null; }
+    var status = params ? (params.get('status') || 'all') : 'all';
+    var validStatus = false;
+    TASK_FILTERS.forEach(function (item) { if (item.key === status) validStatus = true; });
+    state.taskFilter = validStatus ? status : 'all';
+    state.taskTypeFilter = params && params.has('type') ? params.get('type') : 'all';
+    state.taskTypeSignature = null;
+  }
+
+  function syncTaskFilterUrl() {
+    if (!history || !history.replaceState) return;
+    var params = null;
+    try { params = new URLSearchParams(location.search || ''); } catch (e) { return; }
+    if (state.taskFilter && state.taskFilter !== 'all') params.set('status', state.taskFilter);
+    else params.delete('status');
+    if (state.taskTypeFilter !== 'all') params.set('type', state.taskTypeFilter);
+    else params.delete('type');
+    var qs = params.toString();
+    var url = location.pathname + (qs ? '?' + qs : '') + (location.hash || '');
+    try { history.replaceState(null, '', url); } catch (e) {}
+  }
+
+  function syncTaskTypeFilter(rows) {
+    var sel = $('taskTypeFilter');
+    if (!sel) return;
+    var types = taskTypeList(rows);
+    var typeFilter = typeof state.taskTypeFilter === 'string' ? state.taskTypeFilter : 'all';
+    if (typeFilter !== 'all' && types.indexOf(typeFilter) < 0) {
+      typeFilter = 'all';
+      state.taskTypeFilter = 'all';
+      syncTaskFilterUrl();
+    }
+    var statusFilter = state.taskFilter || 'all';
+    var statusRows = (rows || []).filter(function (row) {
+      return taskMatchesStatus(row, statusFilter);
+    });
+    var counts = {};
+    statusRows.forEach(function (row) {
+      var key = taskTypeKey(row);
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    var signature = types.length + ':' + types.join('\u0001');
+    if (state.taskTypeSignature !== signature) {
+      state.taskTypeSignature = signature;
+      var options = ['<option value="all">全部类型</option>'];
+      types.forEach(function (type) {
+        options.push('<option value="' + esc(type) + '">' + esc(taskTypeLabel(type)) + '</option>');
+      });
+      sel.innerHTML = options.join('');
+    }
+    Array.prototype.forEach.call(sel.options, function (option) {
+      var value = option.value;
+      var label = value === 'all' ? '全部类型' : taskTypeLabel(value);
+      var count = value === 'all' ? statusRows.length : (counts[value] || 0);
+      option.textContent = label + '（' + count + '）';
+    });
+    sel.value = typeFilter;
+    var reset = $('taskFilterReset');
+    if (reset) reset.hidden = state.taskFilter === 'all' && typeFilter === 'all';
   }
 
   function taskMeta(row) {
@@ -1808,19 +1910,27 @@
   function renderTasks() {
     var list = $('taskList');
     var tag = $('taskTag');
-    var counts = taskStatusCounts(state.tasks);
-    if (tag) tag.textContent = state.tasksLoaded && !state.tasksError ? counts.all + ' 条' : '—';
+    var allRows = state.tasks || [];
+    var typeFilter = typeof state.taskTypeFilter === 'string' ? state.taskTypeFilter : 'all';
+    if (state.tasksLoaded && !state.tasksError && typeFilter !== 'all' && taskTypeList(allRows).indexOf(typeFilter) < 0) {
+      typeFilter = 'all';
+      state.taskTypeFilter = 'all';
+      state.taskTypeSignature = null;
+      syncTaskFilterUrl();
+    }
+    var typeRows = allRows.filter(function (row) { return taskMatchesType(row, typeFilter); });
+    var counts = taskStatusCounts(typeRows);
+    if (tag && (!state.tasksLoaded || state.tasksError)) tag.textContent = '—';
     if (!state.tasksLoaded) { list.innerHTML = '<p class="empty">读取任务…</p>'; return; }
     if (state.tasksError) {
       list.innerHTML = '<p class="empty blocked">' + esc(state.tasksError) + '</p>';
       return;
     }
     syncTaskFilter(counts);
-    var rows = state.tasks || [];
+    syncTaskTypeFilter(allRows);
     var filter = state.taskFilter || 'all';
-    if (filter !== 'all') {
-      rows = rows.filter(function (row) { return taskStatus(row).key === filter; });
-    }
+    var rows = typeRows.filter(function (row) { return taskMatchesStatus(row, filter); });
+    if (tag) tag.textContent = rows.length + ' 条';
     if (!rows.length) {
       list.innerHTML = '<p class="empty">' + (filter === 'all' ? '还没有任务，点「新建任务」添加。' : '这个筛选下没有任务。') + '</p>';
       return;
@@ -3353,6 +3463,19 @@
     $('taskRefresh').addEventListener('click', function () { loadTasks(true); });
     $('taskFilter').addEventListener('change', function () {
       state.taskFilter = $('taskFilter').value || 'all';
+      syncTaskFilterUrl();
+      renderTasks();
+    });
+    $('taskTypeFilter').addEventListener('change', function () {
+      state.taskTypeFilter = $('taskTypeFilter').value;
+      syncTaskFilterUrl();
+      renderTasks();
+    });
+    $('taskFilterReset').addEventListener('click', function () {
+      state.taskFilter = 'all';
+      state.taskTypeFilter = 'all';
+      if ($('taskFilter')) $('taskFilter').value = 'all';
+      syncTaskFilterUrl();
       renderTasks();
     });
     $('taskForm').addEventListener('submit', saveTask);
@@ -3511,6 +3634,7 @@
       return;
     }
     $('checkinDay').value = todayCN();
+    readTaskFilters();
     bind();
     var session = readSession();
     if (!session) {
