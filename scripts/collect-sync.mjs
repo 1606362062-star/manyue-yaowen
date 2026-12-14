@@ -17,6 +17,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import path from 'node:path';
 
 const FORCE = process.argv.includes('--force');
 const GROUP = (process.argv.find((a) => a.startsWith('--group=')) || '--group=all').slice('--group='.length);
@@ -25,6 +26,8 @@ const now = new Date();
 const min = now.getUTCMinutes();
 const hour = now.getUTCHours();
 const failures = [];
+const sourceResults = [];
+const STATUS_DIR = path.resolve(process.cwd(), '.collect-status');
 
 function readJson(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return null; }
@@ -50,17 +53,57 @@ function bjDay(date = new Date()) {
   return new Date(date.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
+function summarize(value) {
+  const text = String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+  return text.slice(0, 300);
+}
+
+function recordSource(name, ok, error, attemptAt) {
+  sourceResults.push({
+    source: name,
+    ok,
+    attempt_at: attemptAt,
+    error: ok ? null : (summarize(error) || 'failed')
+  });
+}
+
+function writeStatus() {
+  try {
+    fs.mkdirSync(STATUS_DIR, { recursive: true });
+    const payload = {
+      group: GROUP,
+      attempted_at: new Date().toISOString(),
+      fatal: false,
+      sources: sourceResults
+    };
+    fs.writeFileSync(path.join(STATUS_DIR, GROUP + '.json'), JSON.stringify(payload, null, 2) + '\n');
+    console.log('[status] wrote ' + GROUP + '.json sources=' + sourceResults.length);
+  } catch (e) {
+    console.log('[status] write failed: ' + e.message);
+  }
+}
+
 function run(name, script, args = [], timeoutSec = 180) {
+  let lastError = '';
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const res = spawnSync('timeout', [String(timeoutSec), process.execPath, script, ...args], { stdio: 'inherit' });
+    const attemptAt = new Date().toISOString();
+    const res = spawnSync('timeout', [String(timeoutSec), process.execPath, script, ...args], {
+      stdio: ['ignore', 'inherit', 'pipe'],
+      encoding: 'utf8',
+      maxBuffer: 8 * 1024 * 1024
+    });
     if (res.status === 0) {
       console.log('[ok] ' + name);
+      recordSource(name, true, null, attemptAt);
       return true;
     }
+    lastError = summarize(res.stderr) || ('exit ' + res.status);
     console.log('[fail] ' + name + ' attempt ' + attempt + ' status=' + res.status);
+    if (lastError) console.log('[error] ' + name + ': ' + lastError);
     if (attempt < 2) spawnSync('sleep', ['12']);
   }
   failures.push(name);
+  recordSource(name, false, lastError, new Date().toISOString());
   return false;
 }
 
@@ -122,6 +165,7 @@ if (inGroup('misc')) {
   if (dailyDue) run('daily', 'scripts/daily-record.mjs', [], 240);
 }
 
+writeStatus();
 if (failures.length) {
   console.log('[done] failures: ' + failures.join(', '));
   process.exit(1);

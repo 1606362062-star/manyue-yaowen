@@ -1,16 +1,14 @@
+# 数据已由 sync-collect 接管，仅保留手动触发。
 name: Daily record
 
 on:
   workflow_dispatch:
-  schedule:
-    # 每天北京时间 00:00（UTC 16:00）
-    - cron: '0 16 * * *'
 
 permissions:
   contents: write
 
 concurrency:
-  group: site-data
+  group: legacy-daily-record
   cancel-in-progress: false
 
 jobs:

@@ -1,15 +1,14 @@
+# 数据已由 sync-collect 接管，仅保留手动触发。
 name: Weibo snapshot
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '*/30 * * * *'
 
 permissions:
   contents: write
 
 concurrency:
-  group: site-data
+  group: legacy-weibo-snapshot
   cancel-in-progress: false
 
 jobs:

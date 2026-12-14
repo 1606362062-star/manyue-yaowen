@@ -1,16 +1,14 @@
+# 数据已由 sync-collect 接管，仅保留手动触发。
 name: Broadcast heat
 
 on:
   workflow_dispatch:
-  schedule:
-    # 北京时间 11:00–17:50，每 10 分钟一次；脚本内部只认正片播出窗口
-    - cron: '*/10 3-9 * * *'
 
 permissions:
   contents: write
 
 concurrency:
-  group: site-data
+  group: legacy-broadcast
   cancel-in-progress: false
 
 jobs:

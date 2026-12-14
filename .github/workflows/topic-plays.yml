@@ -1,16 +1,14 @@
+# 数据已由 sync-collect 接管，仅保留手动触发。
 name: Topic plays snapshot
 
 on:
   workflow_dispatch:
-  schedule:
-    # 每小时第 7 分钟采集一次（UTC）；北京时间整点后约 7 分钟
-    - cron: '7 * * * *'
 
 permissions:
   contents: write
 
 concurrency:
-  group: site-data
+  group: legacy-topic-plays
   cancel-in-progress: false
 
 jobs:

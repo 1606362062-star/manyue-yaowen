@@ -1,16 +1,14 @@
+# 数据已由 sync-collect 接管，仅保留手动触发。
 name: iQiyi heat
 
 on:
   workflow_dispatch:
-  schedule:
-    # 全天每 10 分钟一次；脚本内部再保证 8 分钟内不重复写点
-    - cron: '*/10 * * * *'
 
 permissions:
   contents: write
 
 concurrency:
-  group: site-data
+  group: legacy-iqiyi-heat
   cancel-in-progress: false
 
 jobs:

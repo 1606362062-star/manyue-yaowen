@@ -1,15 +1,14 @@
+# 数据已由 sync-collect 接管，仅保留手动触发。
 name: Music platforms snapshot
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '10 20 * * *'
 
 permissions:
   contents: write
 
 concurrency:
-  group: site-data
+  group: legacy-music-platforms
   cancel-in-progress: false
 
 jobs:

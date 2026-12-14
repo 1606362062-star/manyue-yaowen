@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: site-data
+  group: solo-maoyan-events
   cancel-in-progress: false
 
 jobs:
