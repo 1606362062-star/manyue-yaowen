@@ -4955,7 +4955,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
           </form>
           <p class="wb-status" id="wbToolStatus">请在「反黑」页登录管理员账号后使用，登录状态会共用。</p>
           <div class="wb-tool-actions" id="wbToolActions" hidden>
-            <button type="button" class="btn btn-ghost" id="wbToolCopy">复制全部链接</button>
+            <button type="button" class="btn btn-ghost" id="wbToolCopy">复制手机直达</button>
+            <button type="button" class="btn btn-ghost" id="wbToolCopyWeb">复制网页链接</button>
             <button type="button" class="btn btn-ghost" id="wbToolClear">清空结果</button>
           </div>
           <div id="wbToolResults"></div>
@@ -14387,6 +14388,28 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     }
     tick();
   }
+  function commentWebUrl(post, item) {
+    var postMid = post && post.mid;
+    if (!postMid) return (item && item.link) || '';
+    var cid = item.isReply ? (item.rootId || item.id) : item.id;
+    var url = 'https://m.weibo.cn/detail/' + encodeURIComponent(postMid) + '?cid=' + encodeURIComponent(cid);
+    if (item.isReply) url += '&rid=' + encodeURIComponent(item.id);
+    return url;
+  }
+  function commentAppUrl(item) {
+    var scheme;
+    if (item.isReply) {
+      scheme = 'sinaweibo://detailbulletincomment?is_show_bulletin=2&comment_id=' +
+        encodeURIComponent(item.id) + '&anchor_id=' + encodeURIComponent(item.rootId || item.id);
+    } else {
+      scheme = 'sinaweibo://detailbulletincomment?is_show_bulletin=3&comment_id=' +
+        encodeURIComponent(item.id);
+    }
+    return 'https://weibo.cn/sinaurl?goto=' + encodeURIComponent(scheme);
+  }
+  function preferAppLink() {
+    return /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent || '');
+  }
   function renderResult(result) {
     var wrap = $('wbToolResults');
     var actions = $('wbToolActions');
@@ -14424,11 +14447,18 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         if (item.createdAt) meta.push(fmtWhen(item.createdAt));
         if (item.picCount) meta.push('含图 ' + Number(item.picCount));
         if (item.isReply) meta.push('回复');
+        var webUrl = commentWebUrl(post, item);
+        var appUrl = commentAppUrl(item);
+        var webLink = '<a class="wb-comment-link" href="' + esc(safeUrl(webUrl)) +
+          '" target="_blank" rel="noopener">网页查看</a>';
+        var appLink = '<a class="wb-comment-link" href="' + esc(safeUrl(appUrl)) +
+          '" target="_blank" rel="noopener" title="需安装微博 App">手机 App 直达</a>';
         return '<article class="wb-comment">' +
           '<div class="wb-comment-head"><b>' + esc(item.author || '未知用户') + '</b><span>' + esc(meta.join(' · ')) + '</span></div>' +
           '<p class="wb-comment-text">' + esc(item.text) + '</p>' +
-          '<div class="wb-comment-actions"><a class="wb-comment-link" href="' + esc(safeUrl(item.link)) +
-          '" target="_blank" rel="noopener">打开评论</a>' + (item.isReply ? '<span class="wb-comment-tag">回复</span>' : '') +
+          '<div class="wb-comment-actions">' +
+          (preferAppLink() ? appLink + webLink : webLink + appLink) +
+          (item.isReply ? '<span class="wb-comment-tag">回复</span>' : '') +
           '</div></article>';
       }).join('') + '</div>';
     }
@@ -14453,14 +14483,22 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     document.body.removeChild(area);
     done(ok);
   }
-  function copyLinks() {
+  function copyLinks(kind) {
     if (!currentResult || !currentResult.comments || !currentResult.comments.length) {
       setStatus('还没有可复制的评论链接。', 'err');
       return;
     }
-    var links = currentResult.comments.map(function (item) { return item.link; }).filter(Boolean).join('\n');
+    var post = currentResult.post || {};
+    var web = kind === 'web';
+    var links = currentResult.comments.map(function (item) {
+      return web ? commentWebUrl(post, item) : commentAppUrl(item);
+    }).filter(Boolean).join('\n');
+    if (!links) {
+      setStatus('还没有可复制的评论链接。', 'err');
+      return;
+    }
     function done(ok) {
-      setStatus(ok ? '已复制 ' + currentResult.comments.length + ' 条评论链接。' : '复制失败，请手动复制。', ok ? 'ok' : 'err');
+      setStatus(ok ? '已复制 ' + currentResult.comments.length + ' 条' + (web ? '网页' : '手机直达') + '链接。' : '复制失败，请手动复制。', ok ? 'ok' : 'err');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(links).then(function () { done(true); }, function () { copyFallback(links, done); });
@@ -14531,7 +14569,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   function init() {
     if (!$('wbToolForm')) return;
     $('wbToolForm').addEventListener('submit', onSubmit);
-    $('wbToolCopy').addEventListener('click', copyLinks);
+    $('wbToolCopy').addEventListener('click', function () { copyLinks('app'); });
+    if ($('wbToolCopyWeb')) $('wbToolCopyWeb').addEventListener('click', function () { copyLinks('web'); });
     $('wbToolClear').addEventListener('click', clearAll);
     setAuthTag();
     sanitizeExistingQueue();

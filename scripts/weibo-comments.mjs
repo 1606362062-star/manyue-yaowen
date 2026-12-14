@@ -188,9 +188,22 @@ function postKeyFromInput(input) {
 }
 
 function commentLink(postMid, comment, isReply) {
-  let url = 'https://m.weibo.cn/detail/' + encodeURIComponent(postMid) + '?comment_id=' + encodeURIComponent(comment.id);
-  if (isReply) url += '&anchor_id=' + encodeURIComponent(comment.rootId || comment.id);
+  const cid = isReply ? (comment.rootId || comment.id) : comment.id;
+  let url = 'https://m.weibo.cn/detail/' + encodeURIComponent(postMid) + '?cid=' + encodeURIComponent(cid);
+  if (isReply) url += '&rid=' + encodeURIComponent(comment.id);
   return url;
+}
+
+function appCommentLink(comment, isReply) {
+  let scheme;
+  if (isReply) {
+    scheme = 'sinaweibo://detailbulletincomment?is_show_bulletin=2&comment_id=' +
+      encodeURIComponent(comment.id) + '&anchor_id=' + encodeURIComponent(comment.rootId || comment.id);
+  } else {
+    scheme = 'sinaweibo://detailbulletincomment?is_show_bulletin=3&comment_id=' +
+      encodeURIComponent(comment.id);
+  }
+  return 'https://weibo.cn/sinaurl?goto=' + encodeURIComponent(scheme);
 }
 
 async function collect(session, postKey) {
@@ -246,6 +259,7 @@ async function collect(session, postKey) {
       rootId
     };
     record.link = commentLink(mid, record, !!isReply);
+    record.appLink = appCommentLink(record, !!isReply);
     collected.push(record);
   };
 
