@@ -1418,9 +1418,31 @@
 
   /* ---------- 标签页 ---------- */
 
+  function tabFromHash() {
+    var raw = '';
+    try {
+      raw = decodeURIComponent(String(location.hash || '').replace(/^#/, '')).split('?')[0].toLowerCase();
+    } catch (e) {
+      raw = String(location.hash || '').replace(/^#/, '').toLowerCase();
+    }
+    return TAB_KEYS.indexOf(raw) >= 0 ? raw : '';
+  }
+
+  function syncTabHash(name) {
+    if (!history || !history.replaceState) return;
+    var next = '#' + name;
+    if (location.hash === next) return;
+    try {
+      history.replaceState(null, '', location.pathname + location.search + next);
+    } catch (e) {
+      location.hash = name;
+    }
+  }
+
   function setTab(name, opts) {
     if (TAB_KEYS.indexOf(name) < 0) name = 'overview';
     state.tab = name;
+    syncTabHash(name);
     var buttons = document.querySelectorAll('#tabs [data-tab]');
     Array.prototype.forEach.call(buttons, function (button) {
       var active = button.getAttribute('data-tab') === name;
@@ -2170,10 +2192,7 @@
   function loadConfig(force) {
     if (!isAdmin()) return;
     var body = $('configBody');
-    if (state.configLoaded && !force && state.config) {
-      renderConfig();
-      return;
-    }
+    if (state.configLoaded && !force && state.config) return;
     $('configTag').textContent = '读取中…';
     body.innerHTML = '<p class="empty">读取配置…</p>';
     api('/rest/v1/site_config?select=key,value,updated_at&key=in.(modules,announcement,page,module_items)').then(function (rows) {
@@ -3283,7 +3302,7 @@
             renderAuth();
             if (isAdmin()) {
               setNotice('ok', '登录成功。');
-              setTab('overview');
+              setTab(tabFromHash() || 'overview');
             } else {
               setNotice('warn', '登录成功，但该账号不在 admin_users 里，无法读取管理数据（403）。');
             }
@@ -3309,6 +3328,12 @@
       setTab('overview');
       renderAuth();
       setNotice('', '');
+    });
+
+    window.addEventListener('hashchange', function () {
+      if (!isAdmin()) return;
+      var name = tabFromHash() || 'overview';
+      if (name !== state.tab) setTab(name);
     });
 
     $('tabs').addEventListener('click', function (event) {
@@ -3498,7 +3523,7 @@
       renderAuth();
       if (isAdmin()) {
         setNotice('', '');
-        setTab('overview');
+        setTab(tabFromHash() || 'overview');
       } else {
         setNotice('warn', '该账号不在 admin_users 里，无法读取管理数据（403）。');
       }
