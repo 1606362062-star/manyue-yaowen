@@ -127,6 +127,8 @@
   .stat-card span { display: block; color: var(--muted); font-size: 11px; }
   .stat-card strong { display: block; margin-top: 2px; font-size: 22px; line-height: 1.25; font-variant-numeric: tabular-nums; }
   .stat-card small { display: block; margin-top: 2px; color: var(--muted); font-size: 10.5px; }
+  .stat-card .stat-hint { color: var(--warn); }
+  .stat-card .stat-hint[hidden] { display: none; }
 
   .form-grid { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
   .form-grid .span2 { grid-column: 1 / -1; }
@@ -246,10 +248,11 @@
 
     <section class="tab-panel" id="tab-overview" role="tabpanel" aria-label="概览">
       <div class="stat-grid">
+        <article class="card stat-card"><span>今日打卡人数</span><strong id="ovCheckinPeople">—</strong><small>按浏览器去重，同一浏览器只算 1 人</small><small class="stat-hint" id="ovCheckinHint" hidden>需先执行最新 SQL</small></article>
+        <article class="card stat-card"><span>今日打卡人次</span><strong id="ovCheckinTimes">—</strong><small>同一浏览器每个任务各计 1 次</small></article>
         <article class="card stat-card"><span>任务总数</span><strong id="ovTasks">—</strong><small id="ovTasksSub">上架中 0</small></article>
         <article class="card stat-card"><span>已过期任务</span><strong id="ovExpired">—</strong><small>可在任务页重新触发</small></article>
         <article class="card stat-card"><span>反黑条目</span><strong id="ovAnti">—</strong><small>公开可见</small></article>
-        <article class="card stat-card"><span>今日打卡</span><strong id="ovCheckin">—</strong><small>按浏览器去重</small></article>
         <article class="card stat-card"><span>近 14 天 PV</span><strong id="ovPv">—</strong><small>自建口径</small></article>
       </div>
       <p class="msg" id="ovMsg" role="status"></p>
@@ -394,7 +397,7 @@
     <section class="tab-panel" id="tab-data" role="tabpanel" aria-label="数据" hidden>
       <div class="grid">
         <article class="card panel" id="panel-checkin">
-          <div class="panel-head"><h2>任务打卡人数</h2><span class="tag" id="checkinTag">—</span></div>
+          <div class="panel-head"><h2>任务打卡人次</h2><span class="tag" id="checkinTag">—</span></div>
           <p class="panel-note">按浏览器去重；只统计上报过的设备，不代表真实人数。</p>
           <div class="tools">
             <label>统计日（北京时间）<input type="date" id="checkinDay" /></label>
@@ -933,14 +936,46 @@
     });
 
     var day = todayCN();
-    api('/rest/v1/rpc/goal_task_checkin_day_counts', { method: 'POST', body: { p_day: day } })
+    var peopleEl = $('ovCheckinPeople');
+    var timesEl = $('ovCheckinTimes');
+    var hintEl = $('ovCheckinHint');
+    function setPeople(value) { if (peopleEl) peopleEl.textContent = value; }
+    function setTimes(value) { if (timesEl) timesEl.textContent = value; }
+    function showHint(on) {
+      if (!hintEl) return;
+      if (on) hintEl.removeAttribute('hidden');
+      else hintEl.setAttribute('hidden', '');
+    }
+    function missingOverviewFn(err) {
+      var code = err && err.data && String(err.data.code || '');
+      return !!err && (err.status === 404 || err.status === 403 ||
+        code === '42501' || code.indexOf('PGRST202') === 0 || code.indexOf('PGRST205') === 0);
+    }
+    showHint(false);
+    // 单次请求同时取人数与人次，避免两次查询落在不同的时间点。
+    api('/rest/v1/rpc/goal_task_checkin_day_overview', { method: 'POST', body: { p_day: day } })
       .then(function (rows) {
-        var total = 0;
-        (rows || []).forEach(function (row) { total += Number(row.total) || 0; });
-        $('ovCheckin').textContent = String(total);
+        var row = (Array.isArray(rows) ? rows[0] : rows) || {};
+        var clients = Number(row.distinct_clients);
+        var checkins = Number(row.checkin_rows);
+        setPeople(isFinite(clients) ? String(clients) : '—');
+        setTimes(isFinite(checkins) ? String(checkins) : '—');
       }).catch(function (err) {
-        $('ovCheckin').textContent = '—';
-        if (!guard(err)) setMsg('ovMsg', 'err', errorText(err));
+        if (guard(err)) return;
+        var missing = missingOverviewFn(err);
+        setPeople('—');
+        showHint(missing);
+        if (!missing) setMsg('ovMsg', 'err', errorText(err));
+        // 新函数未执行时，人次回退到旧 RPC 求和，人数保持“—”。
+        return api('/rest/v1/rpc/goal_task_checkin_day_counts', { method: 'POST', body: { p_day: day } })
+          .then(function (rows) {
+            var total = 0;
+            (rows || []).forEach(function (row) { total += Number(row.total) || 0; });
+            setTimes(String(total));
+          }).catch(function (fallbackErr) {
+            setTimes('—');
+            if (!guard(fallbackErr)) setMsg('ovMsg', 'err', errorText(fallbackErr));
+          });
       });
 
     api('/rest/v1/rpc/site_visit_stats', { method: 'POST', body: { p_days: 14 } })
@@ -1755,7 +1790,7 @@
       var active = tasks.filter(function (row) { return row.active !== false; });
       var total = 0;
       active.forEach(function (row) { total += countMap[row.id] || 0; });
-      $('checkinTag').textContent = total + ' 人';
+      $('checkinTag').textContent = total + ' 人次';
       if (!active.length) {
         body.innerHTML = '<p class="empty">这一天没有上架任务，或任务表为空。</p>';
         return;
@@ -1764,10 +1799,10 @@
         return '<tr><td>' + esc(row.title || '（无标题）') + '</td>' +
           '<td class="num">' + (countMap[row.id] || 0) + '</td></tr>';
       }).join('');
-      body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>任务</th><th class="num">打卡人数</th></tr></thead>' +
+      body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>任务</th><th class="num">打卡人次</th></tr></thead>' +
         '<tbody>' + rows + '</tbody>' +
         '<tfoot><tr><th>合计</th><th class="num">' + total + '</th></tr></tfoot></table></div>' +
-        '<p class="sub-note">统计日：' + esc(day) + '（北京时间）</p>';
+        '<p class="sub-note">统计日：' + esc(day) + '（北京时间）；每行是该任务当天的去重浏览器数，合计为各任务相加。</p>';
     }).catch(function (err) {
       $('checkinTag').textContent = '读取失败';
       if (!guard(err)) body.innerHTML = '<p class="empty blocked">' + esc(errorText(err)) + '</p>';
