@@ -1,0 +1,56 @@
+name: Weibo comments extract
+
+# 主页「我的 → 微博评论提取」的后台任务入口。
+# 由 sync-collect 的 commit 作业读取 Supabase 触发队列后派发，结果写入 weibo-comments.json。
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: '请求 id'
+        required: true
+        type: string
+      url:
+        description: '微博链接'
+        required: true
+        type: string
+      keywords:
+        description: '关键词（空格或逗号分隔，命中任意一个）'
+        required: false
+        default: ''
+        type: string
+      max:
+        description: '最多返回条数'
+        required: false
+        default: '100'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weibo-comments
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Extract comments
+        env:
+          WB_REQUEST_ID: ${{ inputs.request_id }}
+          WB_URL: ${{ inputs.url }}
+          WB_KEYWORDS: ${{ inputs.keywords }}
+          WB_MAX: ${{ inputs.max }}
+        run: node scripts/weibo-comments.mjs
+
+      - name: Commit result
+        run: bash scripts/commit-data.sh weibo-comments.json

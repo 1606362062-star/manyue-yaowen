@@ -4291,6 +4291,43 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   .site-announce-close:hover { background: rgba(34, 36, 39, .07); color: var(--site-fg); }
   .site-announce[data-level="warn"] { background: #fdf5e7; border-color: #eeddba; color: #6b4715; }
   .site-announce[data-level="warn"] .site-announce-tag { background: rgba(138, 90, 31, .12); color: #8a5a1f; }
+
+  /* 我的 · 微博评论提取 */
+  .wb-tool { margin-top: 16px; }
+  .wb-tool-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .wb-tool-head h3 { margin: 0; }
+  .wb-tool-sub { margin: 4px 0 0; color: var(--site-muted); font-size: 12px; line-height: 1.55; }
+  .wb-tool form { margin-top: 12px; }
+  .wb-tool .wb-field { display: block; margin-top: 10px; color: var(--site-muted); font-size: 12px; }
+  .wb-tool .wb-field input { width: 100%; margin-top: 5px; padding: 9px 11px; border: 1px solid var(--site-border); border-radius: 11px; background: #fff; color: var(--site-fg); font: inherit; font-size: 13px; }
+  .wb-tool .wb-field input:focus { outline: 2px solid rgba(141, 150, 162, .32); outline-offset: 1px; }
+  .wb-tool-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+  .wb-tool-grid .btn { min-height: 38px; }
+  .wb-tool .wb-status { min-height: 1.4em; margin: 10px 0 0; color: var(--site-muted); font-size: 12px; line-height: 1.6; }
+  .wb-tool .wb-status.is-ok { color: #1f7a4c; }
+  .wb-tool .wb-status.is-err { color: #b42318; }
+  .wb-tool .wb-status.is-warn { color: #8a5a1f; }
+  .wb-tool-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .wb-tool-actions .btn { min-height: 32px; padding: 6px 12px; font-size: 12px; }
+  .wb-post { margin-top: 14px; padding: 12px 13px; border: 1px solid var(--site-border); border-radius: 13px; background: rgba(255, 255, 255, .62); }
+  .wb-post-title { font-size: 12px; color: var(--site-muted); }
+  .wb-post-title a { color: var(--site-fg); }
+  .wb-post-text { margin: 6px 0 0; max-height: 76px; overflow: hidden; color: var(--site-fg); font-size: 12px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wb-coverage { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: #fdf5e7; color: #6b4715; font-size: 11px; line-height: 1.6; }
+  .wb-result-count { margin: 10px 0 0; color: var(--site-muted); font-size: 11px; }
+  .wb-results { margin-top: 4px; max-height: 460px; overflow: auto; overscroll-behavior: contain; }
+  .wb-comment { padding: 11px 0; border-bottom: 1px solid var(--site-border); }
+  .wb-comment:last-child { border-bottom: 0; }
+  .wb-comment-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; color: var(--site-muted); font-size: 11px; }
+  .wb-comment-head b { color: var(--site-fg); font-size: 12px; font-weight: 600; }
+  .wb-comment-text { margin: 6px 0; color: var(--site-fg); font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wb-comment-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .wb-comment-link { color: var(--pink-ink); font-size: 11px; text-decoration: none; border-bottom: 1px dashed rgba(178, 93, 114, .45); }
+  .wb-comment-tag { padding: 1px 6px; border-radius: 999px; background: rgba(141, 150, 162, .14); color: var(--site-muted); font-size: 10px; }
+  .wb-empty { margin: 10px 0 0; color: var(--site-muted); font-size: 12px; line-height: 1.6; }
+  @media (max-width: 640px) {
+    .wb-tool-grid { grid-template-columns: minmax(0, 1fr) auto; }
+  }
 </style>
 <script>
   (function () {
@@ -4890,6 +4927,36 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
           <ul class="record-history" id="recordHistory">
             <li><span class="rh-label">暂无记录</span><span class="rh-value">勾选或打卡后会出现在这里</span></li>
           </ul>
+        </article>
+
+        <article class="card wb-tool" id="wbToolCard">
+          <div class="wb-tool-head">
+            <div>
+              <h3>微博评论提取</h3>
+              <p class="wb-tool-sub">按关键词提取一条微博下的评论，每条给出直达链接。</p>
+            </div>
+            <span class="tag" id="wbToolAuth">需要管理员登录</span>
+          </div>
+          <form id="wbToolForm">
+            <label class="wb-field">微博链接
+              <input type="text" id="wbToolUrl" placeholder="https://weibo.com/... 或 m.weibo.cn/status/..." autocomplete="off" required>
+            </label>
+            <label class="wb-field">关键词（空格或逗号分隔，命中任意一个）
+              <input type="text" id="wbToolKeywords" placeholder="例如：开播 预约" autocomplete="off">
+            </label>
+            <div class="wb-tool-grid">
+              <label class="wb-field">最多提取
+                <input type="number" id="wbToolMax" min="1" max="200" value="100">
+              </label>
+              <button type="submit" class="btn btn-primary" id="wbToolSubmit">提取评论</button>
+            </div>
+          </form>
+          <p class="wb-status" id="wbToolStatus">请在「反黑」页登录管理员账号后使用，登录状态会共用。</p>
+          <div class="wb-tool-actions" id="wbToolActions" hidden>
+            <button type="button" class="btn btn-ghost" id="wbToolCopy">复制全部链接</button>
+            <button type="button" class="btn btn-ghost" id="wbToolClear">清空结果</button>
+          </div>
+          <div id="wbToolResults"></div>
         </article>
 
         <section class="games-section" id="games" aria-labelledby="gamesTitle">
@@ -14113,5 +14180,343 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     <button type="button" class="goal-tut-lb-nav" id="goalTutLbNext" aria-label="下一张">›</button>
   </div>
 </div>
+
+<script>
+(function () {
+  var SESSION_KEY = 'manyue.anti.session.v1';
+  var LAST_KEY = 'manyue.wbTool.last.v1';
+  var CFG = {
+    url: String(window.SUPABASE_URL || '').trim().replace(/\/+$/, ''),
+    key: String(window.SUPABASE_ANON_KEY || '').trim()
+  };
+  var pollTimer = null;
+  var currentRequest = null;
+  var currentResult = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+  }
+  function safeUrl(value) {
+    var text = String(value || '');
+    return /^https?:\/\//i.test(text) ? text : '#';
+  }
+  function readSession() {
+    try {
+      var session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if (!session || !session.access_token || Number(session.expires_at) < Date.now() + 30000) return null;
+      return session;
+    } catch (e) { return null; }
+  }
+  function setAuthTag() {
+    var tag = $('wbToolAuth');
+    if (!tag) return;
+    var session = readSession();
+    tag.textContent = session ? ('管理员 · ' + (session.email || '已登录')) : '需要管理员登录';
+  }
+  function setStatus(message, kind) {
+    var el = $('wbToolStatus');
+    if (!el) return;
+    el.textContent = message || '';
+    el.className = 'wb-status' + (kind ? ' is-' + kind : '');
+  }
+  function fmtWhen(value) {
+    var text = String(value || '');
+    if (!text) return '';
+    var t = Date.parse(text);
+    if (!isFinite(t)) return text;
+    var d = new Date(t);
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return (d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function api(path, options) {
+    options = options || {};
+    var headers = { apikey: CFG.key };
+    if (options.token) headers.Authorization = 'Bearer ' + options.token;
+    if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+    if (options.prefer) headers.Prefer = options.prefer;
+    return fetch(CFG.url + path, {
+      method: options.method || 'GET',
+      headers: headers,
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) {}
+        if (!res.ok) {
+          var err = new Error('HTTP ' + res.status);
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+  function normalizeTriggerQueue(value) {
+    if (!value || typeof value !== 'object') return [];
+    if (Array.isArray(value.requests)) {
+      return value.requests.filter(function (item) { return item && item.id && item.workflow; });
+    }
+    if (value.id && value.workflow) return [value];
+    return [];
+  }
+  function writeQueue(request, attempt) {
+    var session = readSession();
+    if (!session) {
+      var noSession = new Error('请先登录管理员');
+      noSession.notAdmin = true;
+      return Promise.reject(noSession);
+    }
+    if (!CFG.url || !CFG.key) return Promise.reject(new Error('缺少 Supabase 配置'));
+    return api('/rest/v1/site_config?select=key,value,updated_at&key=eq.data_trigger', { token: session.access_token })
+      .then(function (rows) {
+        var row = rows && rows[0];
+        var queue = normalizeTriggerQueue(row && row.value);
+        if (!queue.some(function (item) { return String(item.id) === request.id; })) queue.push(request);
+        queue = queue.slice(-20);
+        if (row) {
+          return api('/rest/v1/site_config?key=eq.data_trigger&updated_at=eq.' + encodeURIComponent(row.updated_at), {
+            method: 'PATCH',
+            token: session.access_token,
+            body: { value: { requests: queue }, updated_at: new Date().toISOString() },
+            prefer: 'return=representation'
+          }).then(function (updatedRows) {
+            if (!Array.isArray(updatedRows) || !updatedRows.length) {
+              var conflict = new Error('队列更新冲突');
+              conflict.conflict = true;
+              throw conflict;
+            }
+            return updatedRows;
+          });
+        }
+        return api('/rest/v1/site_config', {
+          method: 'POST',
+          token: session.access_token,
+          body: { key: 'data_trigger', value: { requests: queue } },
+          prefer: 'return=representation'
+        });
+      })
+      .catch(function (err) {
+        if (err && err.conflict && attempt < 2) return writeQueue(request, attempt + 1);
+        throw err;
+      });
+  }
+  function readLast() {
+    try {
+      var last = JSON.parse(localStorage.getItem(LAST_KEY) || 'null');
+      if (!last || !last.id) return null;
+      if (last.at && Date.now() - Date.parse(last.at) > 24 * 60 * 60 * 1000) return null;
+      return last;
+    } catch (e) { return null; }
+  }
+  function saveLast(request) {
+    try { localStorage.setItem(LAST_KEY, JSON.stringify(request)); } catch (e) {}
+  }
+  function clearLast() {
+    try { localStorage.removeItem(LAST_KEY); } catch (e) {}
+  }
+  function fetchJson(url) {
+    return fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .catch(function () { return null; });
+  }
+  function poll(request) {
+    clearTimeout(pollTimer);
+    var startedAt = Date.now();
+    function tick() {
+      Promise.all([fetchJson('./weibo-comments.json'), fetchJson('./data-trigger-state.json')]).then(function (pair) {
+        var file = pair[0];
+        var triggerState = pair[1];
+        var result = file && file.results && file.results[request.id];
+        if (result) {
+          renderResult(result);
+          return;
+        }
+        var handled = [];
+        if (triggerState && Array.isArray(triggerState.handled_ids)) handled = triggerState.handled_ids.map(String);
+        var dispatched = handled.indexOf(String(request.id)) >= 0 ||
+          (triggerState && String(triggerState.last_id) === String(request.id));
+        if (Date.now() - startedAt > 30 * 60 * 1000) {
+          setStatus('等待超时，请稍后刷新页面查看，或清空后重新提交。', 'err');
+          return;
+        }
+        if (dispatched) setStatus('后台已开始抓取评论，等待结果写入…', 'ok');
+        else setStatus('已排队，等待后台派发（每 5 分钟检查一次）…', 'ok');
+        pollTimer = setTimeout(tick, dispatched ? 5000 : 10000);
+      });
+    }
+    tick();
+  }
+  function renderResult(result) {
+    var wrap = $('wbToolResults');
+    var actions = $('wbToolActions');
+    if (!wrap) return;
+    if (!result || result.status !== 'ok') {
+      wrap.innerHTML = '<p class="wb-empty">提取失败：' + esc(result && result.error ? result.error : '未知错误') + '</p>';
+      if (actions) actions.hidden = true;
+      setStatus('提取失败：' + (result && result.error ? result.error : '未知错误'), 'err');
+      return;
+    }
+    var comments = Array.isArray(result.comments) ? result.comments : [];
+    var post = result.post || {};
+    var fetched = result.fetched != null ? Number(result.fetched) : 0;
+    var total = result.totalReported != null ? Number(result.totalReported) : null;
+    var coverage = '';
+    if (result.note || result.truncated || result.loginRequired) {
+      coverage = '<p class="wb-coverage">' +
+        esc(result.note || '游客访问只能获取部分评论，更多评论需要登录微博后翻页。') +
+        (total != null ? '（已抓取 ' + fetched + ' / 共 ' + total + ' 条）' : '') +
+        '</p>';
+    }
+    var postHtml = '<div class="wb-post">' +
+      '<div class="wb-post-title">' + (post.author ? esc(post.author) + ' · ' : '') +
+      '<a href="' + esc(safeUrl(post.url)) + '" target="_blank" rel="noopener">打开原微博</a></div>' +
+      (post.text ? '<p class="wb-post-text">' + esc(post.text) + '</p>' : '') +
+      '</div>';
+    var listHtml = '';
+    if (!comments.length) {
+      listHtml = '<p class="wb-empty">没有命中关键词的评论。' +
+        (result.keywords && result.keywords.length ? '（关键词：' + esc(result.keywords.join('、')) + '）' : '') + '</p>';
+    } else {
+      listHtml = '<div class="wb-results">' + comments.map(function (item) {
+        var meta = [];
+        if (item.likes != null) meta.push('赞 ' + Number(item.likes));
+        if (item.createdAt) meta.push(fmtWhen(item.createdAt));
+        if (item.picCount) meta.push('含图 ' + Number(item.picCount));
+        if (item.isReply) meta.push('回复');
+        return '<article class="wb-comment">' +
+          '<div class="wb-comment-head"><b>' + esc(item.author || '未知用户') + '</b><span>' + esc(meta.join(' · ')) + '</span></div>' +
+          '<p class="wb-comment-text">' + esc(item.text) + '</p>' +
+          '<div class="wb-comment-actions"><a class="wb-comment-link" href="' + esc(safeUrl(item.link)) +
+          '" target="_blank" rel="noopener">打开评论</a>' + (item.isReply ? '<span class="wb-comment-tag">回复</span>' : '') +
+          '</div></article>';
+      }).join('') + '</div>';
+    }
+    wrap.innerHTML = postHtml + coverage +
+      '<p class="wb-result-count">命中 ' + comments.length + ' 条 / 已抓取 ' + fetched + ' 条' +
+      (result.matched != null && Number(result.matched) !== comments.length ? ' / 匹配 ' + Number(result.matched) + ' 条' : '') +
+      (result.keywords && result.keywords.length ? ' · 关键词：' + esc(result.keywords.join('、')) : '') + '</p>' +
+      listHtml;
+    if (actions) actions.hidden = comments.length === 0;
+    currentResult = result;
+    setStatus('提取完成：找到 ' + comments.length + ' 条命中关键词的评论。' + (result.truncated ? '（游客可见范围有限）' : ''), 'ok');
+  }
+  function copyFallback(text, done) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(area);
+    done(ok);
+  }
+  function copyLinks() {
+    if (!currentResult || !currentResult.comments || !currentResult.comments.length) {
+      setStatus('还没有可复制的评论链接。', 'err');
+      return;
+    }
+    var links = currentResult.comments.map(function (item) { return item.link; }).filter(Boolean).join('\n');
+    function done(ok) {
+      setStatus(ok ? '已复制 ' + currentResult.comments.length + ' 条评论链接。' : '复制失败，请手动复制。', ok ? 'ok' : 'err');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(links).then(function () { done(true); }, function () { copyFallback(links, done); });
+    } else {
+      copyFallback(links, done);
+    }
+  }
+  function clearAll() {
+    clearTimeout(pollTimer);
+    currentRequest = null;
+    currentResult = null;
+    clearLast();
+    var wrap = $('wbToolResults');
+    var actions = $('wbToolActions');
+    if (wrap) wrap.innerHTML = '';
+    if (actions) actions.hidden = true;
+    setStatus('已清空。');
+  }
+  function onSubmit(event) {
+    event.preventDefault();
+    var session = readSession();
+    if (!session) {
+      setStatus('请先在「反黑」页登录管理员账号（登录状态共用）。', 'err');
+      return;
+    }
+    var url = String(($('wbToolUrl') || {}).value || '').trim();
+    var keywordsRaw = String(($('wbToolKeywords') || {}).value || '').trim();
+    var max = Math.max(1, Math.min(200, Number(($('wbToolMax') || {}).value) || 100));
+    if (!url) {
+      setStatus('请粘贴一条微博链接。', 'err');
+      return;
+    }
+    var keywords = keywordsRaw.split(/[\s,，、;；|]+/).filter(Boolean).slice(0, 20);
+    var id = String(Date.now()) + '-' + Math.random().toString(36).slice(2, 8);
+    var request = {
+      id: id,
+      workflow: 'weibo-comments.yml',
+      inputs: {
+        request_id: id,
+        url: url,
+        keywords: keywords.join(' '),
+        max: String(max)
+      },
+      label: '微博评论提取',
+      source: '',
+      at: new Date().toISOString(),
+      by: session.email || ''
+    };
+    var button = $('wbToolSubmit');
+    if (button) { button.disabled = true; button.textContent = '提交中…'; }
+    setStatus('正在提交提取请求…');
+    writeQueue(request, 0).then(function () {
+      saveLast({ id: id, url: url, keywords: keywordsRaw, max: max, at: request.at });
+      currentRequest = request;
+      var wrap = $('wbToolResults');
+      var actions = $('wbToolActions');
+      if (wrap) wrap.innerHTML = '';
+      if (actions) actions.hidden = true;
+      setStatus('已排队：后台每 5 分钟派发一次，通常 5~10 分钟出结果。', 'ok');
+      poll(request);
+    }).catch(function (err) {
+      if (err && err.notAdmin) setStatus('请先在「反黑」页登录管理员账号。', 'err');
+      else if (err && (err.status === 401 || err.status === 403)) setStatus('管理员登录已失效或权限不足，请重新登录。', 'err');
+      else setStatus('提交失败：' + (err && err.message ? err.message : '未知错误'), 'err');
+    }).then(function () {
+      if (button) { button.disabled = false; button.textContent = '提取评论'; }
+    });
+  }
+  function init() {
+    if (!$('wbToolForm')) return;
+    $('wbToolForm').addEventListener('submit', onSubmit);
+    $('wbToolCopy').addEventListener('click', copyLinks);
+    $('wbToolClear').addEventListener('click', clearAll);
+    setAuthTag();
+    setInterval(setAuthTag, 3000);
+    var last = readLast();
+    if (last) {
+      if (last.url) $('wbToolUrl').value = last.url;
+      if (last.keywords) $('wbToolKeywords').value = last.keywords;
+      if (last.max) $('wbToolMax').value = last.max;
+      currentRequest = { id: last.id };
+      setStatus('正在查看上次提交的提取结果…');
+      poll(last);
+    } else if (!readSession()) {
+      setStatus('请在「反黑」页登录管理员账号后使用，登录状态会共用。');
+    } else {
+      setStatus('粘贴微博链接和关键词，点击「提取评论」。');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>
