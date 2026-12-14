@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex,nofollow" />
 <link rel="icon" href="data:," />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'" />
 <title>管理 · 满月陪耀文记录站</title>
 <style>
   :root {
@@ -187,6 +187,24 @@
   .cfg-actions { margin-top: 14px; }
   .cfg-two { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
 
+  .progress-box { margin: 0 0 12px; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; background: var(--soft); }
+  .progress-box[hidden] { display: none; }
+  .progress-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 3px; font-size: 12px; color: var(--ink); }
+  .progress-head .detect { color: var(--warn); font-size: 10.5px; }
+  .progress-list { display: grid; gap: 6px; margin-top: 7px; }
+  .progress-list[hidden] { display: none; }
+  .progress-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink); }
+  .progress-row input[type="checkbox"] { width: 15px; height: 15px; margin: 0; flex: none; }
+  .progress-row .grow { flex: 1; min-width: 0; }
+  .progress-row input[type="number"] { width: 96px; margin: 0; padding: 4px 6px; }
+  .thumbs { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 2px 0 10px; }
+  .thumbs figure { position: relative; width: 62px; margin: 0; }
+  .thumbs img { display: block; width: 62px; height: 62px; object-fit: cover; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .thumbs button { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; padding: 0; border: 1px solid #fff; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; line-height: 1; }
+  .thumbs .empty { margin: 0; align-self: center; }
+  .episode-box { margin-top: 16px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+  .episode-box[hidden] { display: none; }
+
   @media (min-width: 900px) {
     .grid { grid-template-columns: 1fr 1fr; }
     .grid .span-all { grid-column: 1 / -1; }
@@ -321,6 +339,11 @@
           <label>期数标识（选填）<input type="text" id="taskEpisode" maxlength="80" placeholder="平台 tvId" /></label>
           <label>排序（小在前）<input type="number" id="taskSort" value="100" step="1" /></label>
           <label class="span2">链接<input type="url" id="taskUrl" placeholder="https://（可留空）" /></label>
+          <div class="span2 progress-box" id="taskProgressBox" hidden>
+            <div class="progress-head"><span>数据进度（选填）</span><span class="detect" id="taskProgressDetect"></span></div>
+            <p class="panel-note" id="taskProgressHint" style="margin:0"></p>
+            <div class="progress-list" id="taskProgressFields" hidden></div>
+          </div>
           <label>按钮文字<input type="text" id="taskAction" maxlength="16" /></label>
           <label>开始时间<input type="datetime-local" id="taskStart" /></label>
           <label>结束时间<input type="datetime-local" id="taskEnd" /></label>
@@ -337,7 +360,9 @@
           </div>
           <label class="span2">怎么做（一行一步）<textarea id="taskSteps" rows="3" maxlength="800"></textarea></label>
           <label class="span2">任务说明<textarea id="taskNote" rows="2" maxlength="300"></textarea></label>
-          <label class="span2">教程图片链接（一行一个）<textarea id="taskImages" rows="2" placeholder="https://..."></textarea></label>
+          <label class="span2">教程图片（可多选，单张 ≤5MB）<input type="file" id="taskImageFiles" accept="image/jpeg,image/png,image/webp,image/gif" multiple /></label>
+          <div class="span2 thumbs" id="taskThumbs"></div>
+          <label class="span2">已有图片链接（一行一个，可选）<textarea id="taskImages" rows="2" placeholder="https://..."></textarea></label>
           <label class="check"><input type="checkbox" id="taskBold" /> 标题加粗</label>
           <label class="check"><input type="checkbox" id="taskRed" /> 标题标红</label>
           <label class="check"><input type="checkbox" id="taskCheckin" checked /> 可打卡</label>
@@ -347,6 +372,17 @@
             <button type="button" class="ghost" id="taskCancel" hidden>取消编辑</button>
           </div>
         </form>
+
+        <article class="episode-box" id="episodeBox" hidden>
+          <div class="form-head"><h2 id="episodeTitle">按期目标</h2><span class="sub-note">切换期数就能改这一期的目标，保存后前台生效</span></div>
+          <div class="form-grid">
+            <label class="span2">期数<select id="episodePick"></select></label>
+            <label>评论目标<input type="number" id="episodeComments" min="1" step="1" inputmode="numeric" placeholder="例如 1000" /></label>
+            <label>弹幕目标<input type="number" id="episodeDanmaku" min="1" step="1" inputmode="numeric" placeholder="例如 5000" /></label>
+          </div>
+          <div class="form-actions"><button type="button" id="episodeSave">保存这一期目标</button></div>
+          <p class="msg" id="episodeMsg" role="status"></p>
+        </article>
 
         <p class="msg" id="taskMsg" role="status"></p>
         <div id="taskList"><p class="empty">登录后加载。</p></div>
@@ -455,6 +491,34 @@
   var TAB_KEYS = ['overview', 'tasks', 'anti', 'config', 'data'];
   var TASK_GROUPS = { ssbx: '声生不息', ys2: '宇宙闪烁请注意2', routine: '常规任务' };
   var TASK_TYPES = { '': '普通任务', ssbx_ep: '声生不息·评论和弹幕量', ys2_ep: '宇宙闪烁请注意2·弹幕和评论量' };
+  /* 按期目标：与首页共用 goal_targets 表；source 对应下面指标里的期数来源 */
+  var TASK_EPISODE_TYPES = {
+    ssbx_ep: { label: '声生不息·评论和弹幕量', goalId: 'ssbx', source: 'ssbx' },
+    ys2_ep: { label: '宇宙闪烁请注意2·弹幕和评论量', goalId: 'ys2', source: 'ys2' }
+  };
+  var TASK_PROGRESS_METRICS = {
+    'mango.dynamic.comments': { label: '评论', unit: '条' },
+    'mango.dynamic.likes': { label: '点赞', unit: '个' },
+    'mango.dynamic.shares': { label: '转发', unit: '次' },
+    'mango.video.comments': { label: '评论', unit: '条' },
+    'mango.video.danmaku': { label: '弹幕', unit: '条' },
+    'iqiyi.video.comments': { label: '评论', unit: '条' },
+    'iqiyi.video.danmaku': { label: '弹幕', unit: '条' },
+    'iqiyi.album.heat': { label: '热度', unit: '' },
+    'douyin.topic.plays': { label: '播放', unit: '次' }
+  };
+  var TASK_PROGRESS_LINKS = [
+    { kind: 'mango.dynamic', label: '芒果TV动态', metrics: ['mango.dynamic.comments', 'mango.dynamic.likes', 'mango.dynamic.shares'],
+      detect: function (url) { var m = url.match(/[?&]dynamicId=(\d+)/); return /mgtv\.com\//.test(url) && m ? { id: m[1] } : null; } },
+    { kind: 'mango.video', label: '芒果TV视频', metrics: ['mango.video.comments', 'mango.video.danmaku'],
+      detect: function (url) { var m = url.match(/mgtv\.com\/b\/(\d+)\/(\d+)\.html/i); return m ? { cid: m[1], id: m[2] } : null; } },
+    { kind: 'iqiyi.album', label: '爱奇艺节目', metrics: ['iqiyi.album.heat'],
+      detect: function (url) { return /iqiyi\.com\/a_[a-z0-9]+\.html/i.test(url) ? {} : null; } },
+    { kind: 'douyin.topic', label: '抖音话题', metrics: ['douyin.topic.plays'],
+      detect: function (url) { var m = url.match(/douyin\.com\/hashtag\/(\d+)/i); return m ? { id: m[1] } : null; } }
+  ];
+  var METRIC_GROUPS = ['main', 'pure', 'unreleased', 'extra', 'press', 'promo', 'special', 'companion', 'tidbits', 'material'];
+  var EPISODE_IMG_BUCKET = 'goal-task-images';
   var PAGE_DEFAULT = {
     eyebrow: '满月 · 记录站',
     titleTop: '满月陪耀文',
@@ -485,6 +549,11 @@
     editingTask: '',
     editingAnti: '',
     taskFilter: 'all',
+    taskFiles: [],
+    goalMetrics: null,
+    goalTargets: {},
+    episodeLoaded: false,
+    episodePromise: null,
     antiFile: null,
     antiPreviewBlob: ''
   };
@@ -761,6 +830,7 @@
     state.tasks = null; state.tasksLoaded = false; state.tasksError = '';
     state.anti = null; state.antiLoaded = false; state.antiError = '';
     state.config = null; state.configLoaded = false;
+    state.goalMetrics = null; state.goalTargets = {}; state.episodeLoaded = false;
     renderAuth();
     setNotice('warn', '登录已过期，请重新登录。');
   }
@@ -875,7 +945,375 @@
     if (row.is_checkin === false) bits.push('不打卡');
     var images = Array.isArray(row.images) ? row.images : [];
     if (images.length) bits.push('教程 ' + images.length + ' 张');
+    var progress = taskProgressParse(row.progress_metrics);
+    if (progress.length) bits.push('进度 ' + progress.length + ' 项');
     return bits.join(' · ');
+  }
+
+  /* ---------- 任务进度 ---------- */
+
+  function taskProgressDetect(url) {
+    var text = String(url || '').trim();
+    if (!text) return null;
+    for (var i = 0; i < TASK_PROGRESS_LINKS.length; i += 1) {
+      var def = TASK_PROGRESS_LINKS[i];
+      var info = def.detect(text);
+      if (!info) continue;
+      return {
+        kind: def.kind,
+        label: def.label,
+        metrics: def.metrics.map(function (key) {
+          return { key: key, label: TASK_PROGRESS_METRICS[key].label, unit: TASK_PROGRESS_METRICS[key].unit };
+        })
+      };
+    }
+    return null;
+  }
+
+  function taskProgressParse(value) {
+    var list = value;
+    if (typeof list === 'string') {
+      try { list = JSON.parse(list); } catch (e) { list = []; }
+    }
+    if (!Array.isArray(list)) return [];
+    return list.map(function (item) {
+      var metric = String((item && item.metric) || '');
+      var target = Number(item && item.target);
+      if (!TASK_PROGRESS_METRICS[metric] || !isFinite(target) || target <= 0) return null;
+      return { metric: metric, target: Math.floor(target) };
+    }).filter(function (item) { return !!item; });
+  }
+
+  function taskProgressSelected() {
+    var out = [];
+    var boxes = document.querySelectorAll('#taskProgressFields [data-metric]');
+    Array.prototype.forEach.call(boxes, function (box) {
+      if (!box.checked) return;
+      var metric = box.getAttribute('data-metric');
+      var input = document.querySelector('#taskProgressFields [data-target="' + metric + '"]');
+      out.push({ metric: metric, target: Number((input || {}).value) || 0 });
+    });
+    return out;
+  }
+
+  function renderTaskProgress(selected, url) {
+    var box = $('taskProgressBox');
+    var list = $('taskProgressFields');
+    var hint = $('taskProgressHint');
+    var detectEl = $('taskProgressDetect');
+    if (!box || !list) return;
+    var text = typeof url === 'string' ? url : String(($('taskUrl') || {}).value || '');
+    var detected = taskProgressDetect(text);
+    if (detectEl) detectEl.textContent = detected ? '已识别：' + detected.label : '';
+    if (!detected) {
+      box.hidden = true;
+      list.hidden = true;
+      list.innerHTML = '';
+      return;
+    }
+    var picked = {};
+    (selected || []).forEach(function (item) {
+      if (item && item.metric) picked[item.metric] = item;
+    });
+    list.innerHTML = detected.metrics.map(function (metric) {
+      var sel = picked[metric.key];
+      var on = !!sel;
+      return '<label class="progress-row">' +
+        '<input type="checkbox" data-metric="' + esc(metric.key) + '"' + (on ? ' checked' : '') + ' />' +
+        '<span class="grow">' + esc(metric.label) + '</span>' +
+        '<input type="number" min="1" step="1" inputmode="numeric" data-target="' + esc(metric.key) + '"' +
+          ' value="' + (on ? esc(String(sel.target)) : '') + '" placeholder="目标"' +
+          ' aria-label="' + esc(metric.label) + '目标"' + (on ? '' : ' disabled') + ' />' +
+      '</label>';
+    }).join('');
+    box.hidden = false;
+    list.hidden = false;
+    if (hint) hint.textContent = '勾选后填写目标值；保存后前台每 15 分钟自动更新，数字来自平台公开数据。';
+  }
+
+  /* ---------- 教程图片 ---------- */
+
+  function taskUrlImages() {
+    return String(($('taskImages') || {}).value || '').split(/\r?\n/).map(function (line) {
+      return line.trim();
+    }).filter(function (line) { return !!line; });
+  }
+
+  function clearTaskFiles() {
+    state.taskFiles.forEach(function (item) {
+      if (item && item.src) { try { URL.revokeObjectURL(item.src); } catch (e) {} }
+    });
+    state.taskFiles = [];
+  }
+
+  function renderTaskThumbs() {
+    var box = $('taskThumbs');
+    if (!box) return;
+    var html = taskUrlImages().map(function (src, index) {
+      return '<figure><img src="' + esc(src) + '" alt="教程图 ' + (index + 1) + '" />' +
+        '<button type="button" data-img-kind="url" data-img-index="' + index + '" aria-label="移除这张教程图">×</button></figure>';
+    }).join('');
+    html += state.taskFiles.map(function (item, index) {
+      return '<figure><img src="' + esc(item.src) + '" alt="新教程图 ' + (index + 1) + '" />' +
+        '<button type="button" data-img-kind="file" data-img-index="' + index + '" aria-label="移除这张教程图">×</button></figure>';
+    }).join('');
+    box.innerHTML = html || '<p class="empty">还没有教程图片。</p>';
+  }
+
+  function removeTaskImage(kind, index) {
+    if (kind === 'file') {
+      var item = state.taskFiles[index];
+      if (item && item.src) { try { URL.revokeObjectURL(item.src); } catch (e) {} }
+      state.taskFiles.splice(index, 1);
+    } else {
+      var lines = taskUrlImages();
+      lines.splice(index, 1);
+      $('taskImages').value = lines.join('\n');
+    }
+    renderTaskThumbs();
+  }
+
+  function resolveTaskImages() {
+    var urls = taskUrlImages();
+    for (var i = 0; i < urls.length; i += 1) {
+      if (!/^https?:\/\//i.test(urls[i])) {
+        throw new Error('教程图片第 ' + (i + 1) + ' 行不是 http/https 地址。');
+      }
+    }
+    if (!state.taskFiles.length) return Promise.resolve(urls);
+    return Promise.all(state.taskFiles.map(function (item) {
+      return uploadImage(item.file, EPISODE_IMG_BUCKET, 'task');
+    })).then(function (uploaded) {
+      return urls.concat(uploaded);
+    });
+  }
+
+  /* ---------- 按期目标 ---------- */
+
+  function metricGroup(ep) {
+    if (!ep) return 'material';
+    var group = String(ep.group || '').trim();
+    var aliases = {
+      episode: 'main', main: 'main',
+      pure: 'pure',
+      trailer: 'unreleased', preview: 'unreleased', unreleased: 'unreleased',
+      recap: 'extra', extra: 'extra',
+      press: 'press', promo: 'promo', special: 'special', companion: 'companion', tidbits: 'tidbits', material: 'material'
+    };
+    if (aliases[group]) return aliases[group];
+    if (ep.kind === 'episode') return 'main';
+    var label = String(ep.label || '').trim();
+    var text = label + ' ' + String(ep.title || '');
+    if (/^第\s*\d+\s*期预告/.test(label) || /第\s*\d+\s*期预告/.test(text)) return 'unreleased';
+    if (/^抢先看/.test(label) || /抢先看/.test(text)) return 'unreleased';
+    if (/^(高能回顾|高光回顾)/.test(label) || /(高能回顾|高光回顾)/.test(text)) return 'extra';
+    if (/^发布会/.test(label) || /发布会/.test(text)) return 'press';
+    if (/^宣传片/.test(label) || /宣传片/.test(text)) return 'promo';
+    return 'material';
+  }
+
+  function metricEpisodes(metric) {
+    if (!metric) return [];
+    var eps = [];
+    if (Array.isArray(metric.episodes) && metric.episodes.length) {
+      eps = metric.episodes.filter(function (ep) {
+        return ep && (ep.tvId || typeof ep.danmaku === 'number' || typeof ep.comments === 'number');
+      });
+    } else if (metric.tvId || typeof metric.danmaku === 'number' || typeof metric.comments === 'number') {
+      eps = [metric];
+    }
+    eps = eps.filter(function (ep) {
+      if (metricGroup(ep) !== 'pure') return true;
+      return /刘耀文/.test([ep.title, ep.label, ep.note, ep.performers].join(' '));
+    });
+    var focus = String(metric.focus || '').trim();
+    if (focus) {
+      eps = eps.filter(function (ep) {
+        if (metricGroup(ep) !== 'material') return true;
+        return [ep.title, ep.label, ep.note].join(' ').indexOf(focus) !== -1;
+      });
+    }
+    return eps.map(function (ep, index) {
+      return { ep: ep, index: index };
+    }).sort(function (a, b) {
+      var ga = METRIC_GROUPS.indexOf(metricGroup(a.ep));
+      var gb = METRIC_GROUPS.indexOf(metricGroup(b.ep));
+      return ga === gb ? a.index - b.index : ga - gb;
+    }).map(function (item) {
+      return item.ep;
+    });
+  }
+
+  function episodeTypeDef() {
+    return TASK_EPISODE_TYPES[String(($('taskType') || {}).value || '')] || null;
+  }
+
+  function episodeList(def) {
+    if (!def || !state.goalMetrics || !state.goalMetrics.items) return [];
+    var metric = state.goalMetrics.items[def.source];
+    return metricEpisodes(metric).map(function (ep, index) {
+      return {
+        key: String(ep.tvId || ep.key || ('ep-' + index)),
+        label: String(ep.label || ep.title || ('第 ' + (index + 1) + ' 条')),
+        comments: ep.comments,
+        danmaku: ep.danmaku
+      };
+    });
+  }
+
+  function episodeTargetValue(def, epKey, metric) {
+    var map = state.goalTargets[def.goalId] && state.goalTargets[def.goalId][String(epKey || '')];
+    var n = map ? Number(map[metric]) : 0;
+    return isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+
+  function fillEpisodeTargets() {
+    var def = episodeTypeDef();
+    if (!def) return;
+    var epKey = String(($('episodePick') || {}).value || '');
+    var c = episodeTargetValue(def, epKey, 'comments');
+    var d = episodeTargetValue(def, epKey, 'danmaku');
+    $('episodeComments').value = c ? String(c) : '';
+    $('episodeDanmaku').value = d ? String(d) : '';
+  }
+
+  function renderEpisodeBox() {
+    var box = $('episodeBox');
+    var def = episodeTypeDef();
+    if (!box) return;
+    if (!def) { box.hidden = true; return; }
+    box.hidden = false;
+    $('episodeTitle').textContent = def.label;
+    var pick = $('episodePick');
+    var list = episodeList(def);
+    var current = String(pick.value || '');
+    if (!current) {
+      var configured = Object.keys(state.goalTargets[def.goalId] || {});
+      if (configured.length) current = configured[0];
+    }
+    pick.innerHTML = list.length
+      ? '<option value="">请选择期数</option>' + list.map(function (item) {
+          var stat = (typeof item.comments === 'number' || typeof item.danmaku === 'number')
+            ? '（评论 ' + fmtNum(item.comments) + ' / 弹幕 ' + fmtNum(item.danmaku) + '）' : '';
+          return '<option value="' + esc(item.key) + '">' + esc(item.label + stat) + '</option>';
+        }).join('')
+      : '<option value="">' + (state.goalMetrics ? '期数还没加载出来' : '正在读取期数…') + '</option>';
+    if (current && list.some(function (item) { return item.key === current; })) pick.value = current;
+    fillEpisodeTargets();
+  }
+
+  function fmtNum(value) {
+    return typeof value === 'number' && isFinite(value) ? String(Math.floor(value)) : '-';
+  }
+
+  function buildGoalTargets(rows) {
+    var map = {};
+    (rows || []).forEach(function (row) {
+      var goalId = String((row && row.goal_id) || '');
+      var epKey = String((row && row.episode_key) || '');
+      var metric = String((row && row.metric) || '');
+      var target = Number(row && row.target);
+      if (!goalId || !epKey || !metric || !isFinite(target) || target <= 0) return;
+      map[goalId] = map[goalId] || {};
+      map[goalId][epKey] = map[goalId][epKey] || {};
+      map[goalId][epKey][metric] = Math.floor(target);
+    });
+    return map;
+  }
+
+  function readLocalJson(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      return res.ok ? res.json() : null;
+    }).catch(function () { return null; });
+  }
+
+  function ensureEpisodeData(force) {
+    if (state.episodeLoaded && !force) return Promise.resolve();
+    if (state.episodePromise && !force) return state.episodePromise;
+    var p = Promise.all([readLocalJson('./iqiyi-metrics.json'), readLocalJson('./mango-metrics.json')])
+      .then(function (res) {
+        var iqiyi = (res[0] && res[0].items) || {};
+        var mango = (res[1] && res[1].items) || {};
+        var merged = {};
+        Object.keys(iqiyi).forEach(function (key) { merged[key] = Object.assign({}, iqiyi[key]); });
+        Object.keys(mango).forEach(function (key) { merged[key] = Object.assign({}, merged[key] || {}, mango[key]); });
+        state.goalMetrics = { items: merged };
+        return api('/rest/v1/goal_targets?select=goal_id,episode_key,metric,target').then(function (rows) {
+          state.goalTargets = buildGoalTargets(rows);
+        }, function (err) {
+          state.goalTargets = {};
+          if (!guard(err) && err.status !== 404) {
+            var code = err.data && String(err.data.code || '');
+            if (code.indexOf('PGRST205') !== 0) setMsg('episodeMsg', 'err', errorText(err));
+          }
+        });
+      })
+      .then(function () {
+        state.episodeLoaded = true;
+        renderEpisodeBox();
+      });
+    state.episodePromise = p;
+    p.then(function () { state.episodePromise = null; }, function () { state.episodePromise = null; });
+    return p;
+  }
+
+  function saveEpisodeTargets() {
+    if (!isAdmin()) return;
+    var def = episodeTypeDef();
+    if (!def) { setMsg('episodeMsg', 'err', '先在上面的「类别」里选一个带目标的类型。'); return; }
+    var epKey = String(($('episodePick') || {}).value || '');
+    if (!epKey) { setMsg('episodeMsg', 'err', '先选期数。'); return; }
+    var values = {
+      comments: Number(($('episodeComments') || {}).value),
+      danmaku: Number(($('episodeDanmaku') || {}).value)
+    };
+    var bad = false;
+    ['comments', 'danmaku'].forEach(function (metric) {
+      var n = values[metric];
+      if (!n) return;
+      if (!isFinite(n) || n < 0 || Math.floor(n) !== n) bad = true;
+    });
+    if (bad) { setMsg('episodeMsg', 'err', '目标要填正整数。'); return; }
+    if (!(values.comments > 0) && !(values.danmaku > 0)) {
+      setMsg('episodeMsg', 'err', '评论和弹幕目标至少要填一个。');
+      return;
+    }
+    var button = $('episodeSave');
+    if (button) { button.disabled = true; button.textContent = '保存中…'; }
+    setMsg('episodeMsg', '', '正在保存这一期的目标…');
+    var jobs = ['comments', 'danmaku'].map(function (metric) {
+      var n = values[metric];
+      if (n > 0) {
+        return api('/rest/v1/goal_targets?on_conflict=goal_id,episode_key,metric', {
+          method: 'POST',
+          body: {
+            goal_id: def.goalId,
+            episode_key: epKey,
+            metric: metric,
+            target: Math.floor(n),
+            updated_at: new Date().toISOString()
+          },
+          prefer: 'resolution=merge-duplicates,return=minimal'
+        });
+      }
+      return api('/rest/v1/goal_targets?goal_id=eq.' + encodeURIComponent(def.goalId) +
+        '&episode_key=eq.' + encodeURIComponent(epKey) + '&metric=eq.' + encodeURIComponent(metric), {
+        method: 'DELETE'
+      });
+    });
+    Promise.all(jobs).then(function () {
+      setMsg('episodeMsg', 'ok', '已保存这一期的目标，前台刷新后生效。');
+      return ensureEpisodeData(true);
+    }).catch(function (err) {
+      if (guard(err)) return;
+      var text = errorText(err);
+      if (/PGRST205|Could not find the table/i.test(text)) {
+        text = '目标表还没建好，请先在 Supabase 执行 20261211130000_goal_targets.sql。';
+      }
+      setMsg('episodeMsg', 'err', text);
+    }).then(function () {
+      if (button) { button.disabled = false; button.textContent = '保存这一期目标'; }
+    });
   }
 
   /* ---------- 标签页 ---------- */
@@ -1004,6 +1442,11 @@
     $('taskRed').checked = false;
     $('taskResetMode').value = 'daily';
     syncTaskReset();
+    clearTaskFiles();
+    renderTaskThumbs();
+    renderTaskProgress([]);
+    renderEpisodeBox();
+    setMsg('episodeMsg', '', '');
     $('taskFormTitle').textContent = '新建任务';
     $('taskSave').textContent = '保存任务';
     $('taskCancel').hidden = true;
@@ -1058,6 +1501,19 @@
     $('taskImages').value = images.map(function (item) {
       return typeof item === 'string' ? item : (item && (item.src || item.url)) || '';
     }).filter(function (src) { return !!src; }).join('\n');
+    clearTaskFiles();
+    renderTaskThumbs();
+    renderTaskProgress(taskProgressParse(row.progress_metrics), row.url || '');
+    renderEpisodeBox();
+    ensureEpisodeData().catch(function () {}).then(function () {
+      renderEpisodeBox();
+      if (!row.episode_key || !episodeTypeDef()) return;
+      var pick = $('episodePick');
+      var hasKey = Array.prototype.some.call(pick.options, function (option) {
+        return option.value === String(row.episode_key);
+      });
+      if (hasKey) { pick.value = String(row.episode_key); fillEpisodeTargets(); }
+    });
     setMsg('taskMsg', '', '');
     $('taskTitle').focus();
   }
@@ -1082,12 +1538,21 @@
       resetStart = '1970-01-01';
       resetEnd = '1970-01-01';
     }
-    var images = String($('taskImages').value || '').split(/\r?\n/).map(function (line) {
-      return line.trim();
-    }).filter(function (line) { return !!line; });
-    for (var i = 0; i < images.length; i += 1) {
-      if (!/^https?:\/\//i.test(images[i])) throw new Error('教程图片第 ' + (i + 1) + ' 行不是 http/https 地址。');
-    }
+    var progressMetrics = [];
+    var progressError = '';
+    var boxes = document.querySelectorAll('#taskProgressFields [data-metric]');
+    Array.prototype.forEach.call(boxes, function (box) {
+      if (!box.checked) return;
+      var metric = box.getAttribute('data-metric');
+      var input = document.querySelector('#taskProgressFields [data-target="' + metric + '"]');
+      var target = Number((input || {}).value);
+      if (!metric || !isFinite(target) || target <= 0 || Math.floor(target) !== target) {
+        progressError = '任务进度目标要填正整数。';
+        return;
+      }
+      progressMetrics.push({ metric: metric, target: target });
+    });
+    if (progressError) throw new Error(progressError);
     return {
       goal_id: $('taskGoal').value || 'ssbx',
       task_type: $('taskType').value || null,
@@ -1106,7 +1571,8 @@
       is_bold: !!$('taskBold').checked,
       is_red: !!$('taskRed').checked,
       is_checkin: !!$('taskCheckin').checked,
-      images: images,
+      progress_metrics: progressMetrics,
+      images: [],
       updated_at: new Date().toISOString()
     };
   }
@@ -1122,18 +1588,22 @@
     button.disabled = true;
     button.textContent = id ? '保存中…' : '发布中…';
     setMsg('taskMsg', '', '');
+    if (state.taskFiles.length) setMsg('taskMsg', '', '正在上传教程图片…');
     var path = '/rest/v1/goal_tasks' + (id ? '?id=eq.' + encodeURIComponent(id) : '');
-    api(path, {
-      method: id ? 'PATCH' : 'POST',
-      body: payload,
-      prefer: 'return=representation'
+    Promise.resolve().then(resolveTaskImages).then(function (images) {
+      payload.images = images;
+      return api(path, {
+        method: id ? 'PATCH' : 'POST',
+        body: payload,
+        prefer: 'return=representation'
+      });
     }).then(function () {
       resetTaskForm();
       setMsg('taskMsg', 'ok', id ? '修改已保存，前台刷新后生效。' : '任务已发布，前台刷新后生效。');
       return reloadTasks();
     }).catch(function (err) {
       if (guard(err)) return;
-      var text = errorText(err);
+      var text = err && !err.status && err.message ? err.message : errorText(err);
       if (/column .* does not exist|PGRST204/i.test(text)) {
         text = '有任务字段还没建好，请先执行 supabase/migrations 里最新的任务相关 SQL。';
       }
@@ -1267,6 +1737,7 @@
   function loadTasks(force) {
     if (!isAdmin()) return;
     renderTasks();
+    ensureEpisodeData().catch(function () {});
     ensureTasks(force).then(function () {
       renderTasks();
     }).catch(function (err) {
@@ -1332,11 +1803,13 @@
     $('antiTitle').focus();
   }
 
-  function uploadImage(file) {
+  function uploadImage(file, bucket, prefix) {
+    bucket = bucket || 'antiblack-images';
+    prefix = prefix || 'anti';
     var extMatch = String(file.name || '').match(/\.([a-z0-9]{2,5})$/i);
     var ext = extMatch ? extMatch[1].toLowerCase() : 'jpg';
-    var objectPath = 'anti-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-    return fetch(CFG.url + '/storage/v1/object/antiblack-images/' + objectPath, {
+    var objectPath = prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    return fetch(CFG.url + '/storage/v1/object/' + bucket + '/' + objectPath, {
       method: 'POST',
       headers: {
         apikey: CFG.key,
@@ -1346,12 +1819,12 @@
       },
       body: file
     }).then(function (res) {
-      if (res.ok) return CFG.url + '/storage/v1/object/public/antiblack-images/' + objectPath;
+      if (res.ok) return CFG.url + '/storage/v1/object/public/' + bucket + '/' + objectPath;
       return res.text().then(function (text) {
         var message = text;
         try { message = JSON.parse(text).message || text; } catch (e) {}
         if (/bucket not found/i.test(message)) {
-          throw new Error('图片存储桶还没建好，请先执行 antiblack_images 迁移，或改用图片链接。');
+          throw new Error('图片存储桶还没建好，请先执行对应迁移，或改用图片链接。');
         }
         if (res.status === 413) throw new Error('图片太大，请压缩到 5MB 以内。');
         if (res.status === 401 || res.status === 403) throw new Error('登录失效或没有上传权限，请重新登录。');
@@ -2030,6 +2503,7 @@
       state.tasks = null; state.tasksLoaded = false; state.tasksError = '';
       state.anti = null; state.antiLoaded = false; state.antiError = '';
       state.config = null; state.configLoaded = false;
+      state.goalMetrics = null; state.goalTargets = {}; state.episodeLoaded = false;
       resetTaskForm();
       resetAntiForm();
       setTab('overview');
@@ -2058,6 +2532,44 @@
     });
     $('taskForm').addEventListener('submit', saveTask);
     $('taskResetMode').addEventListener('change', syncTaskReset);
+    $('taskType').addEventListener('change', function () {
+      ensureEpisodeData().catch(function () {});
+      renderEpisodeBox();
+    });
+    $('taskUrl').addEventListener('input', function () {
+      renderTaskProgress(taskProgressSelected());
+    });
+    $('taskProgressFields').addEventListener('change', function (event) {
+      var box = event.target;
+      if (!box || box.type !== 'checkbox') return;
+      var input = document.querySelector('#taskProgressFields [data-target="' + box.getAttribute('data-metric') + '"]');
+      if (!input) return;
+      input.disabled = !box.checked;
+      if (box.checked) { input.focus(); input.select(); }
+    });
+    $('taskImageFiles').addEventListener('change', function () {
+      Array.prototype.forEach.call($('taskImageFiles').files || [], function (file) {
+        if (!/^image\/(jpeg|png|webp|gif)$/i.test(file.type)) {
+          setMsg('taskMsg', 'err', '只支持 JPG / PNG / WebP / GIF 图片。');
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          setMsg('taskMsg', 'err', '「' + file.name + '」超过 5MB，压缩后再传。');
+          return;
+        }
+        state.taskFiles.push({ file: file, src: URL.createObjectURL(file) });
+      });
+      $('taskImageFiles').value = '';
+      renderTaskThumbs();
+    });
+    $('taskThumbs').addEventListener('click', function (event) {
+      var button = event.target.closest ? event.target.closest('[data-img-kind]') : null;
+      if (!button) return;
+      removeTaskImage(button.getAttribute('data-img-kind'), Number(button.getAttribute('data-img-index')));
+    });
+    $('taskImages').addEventListener('input', renderTaskThumbs);
+    $('episodePick').addEventListener('change', fillEpisodeTargets);
+    $('episodeSave').addEventListener('click', saveEpisodeTargets);
 
     $('taskList').addEventListener('click', function (event) {
       var button = event.target.closest ? event.target.closest('[data-act]') : null;
@@ -2089,6 +2601,18 @@
     $('antiForm').addEventListener('submit', saveAnti);
     $('antiImage').addEventListener('change', function () {
       var file = ($('antiImage').files || [])[0];
+      if (file && !/^image\/(jpeg|png|webp|gif)$/i.test(file.type)) {
+        setMsg('antiMsg', 'err', '只支持 JPG / PNG / WebP / GIF 图片。');
+        $('antiImage').value = '';
+        state.antiFile = null;
+        return;
+      }
+      if (file && file.size > 5 * 1024 * 1024) {
+        setMsg('antiMsg', 'err', '图片超过 5MB，请压缩后再传。');
+        $('antiImage').value = '';
+        state.antiFile = null;
+        return;
+      }
       state.antiFile = file || null;
       if (state.antiPreviewBlob) {
         try { URL.revokeObjectURL(state.antiPreviewBlob); } catch (e) {}
