@@ -57,7 +57,12 @@ function findChrome() {
   return '';
 }
 
-const norm = (s) => String(s || '').replace(/[\s·・.。:：()（）\-—]/g, '').toLowerCase();
+/* 榜单里写「宇宙闪烁请注意 第2季」，配置里写「宇宙闪烁请注意2」；
+   先把「第N季 / 第N期」归一成 N 再比较。 */
+const norm = (s) => String(s || '')
+  .replace(/[\s·・.。:：()（）\-—]/g, '')
+  .replace(/第([0-9]+)(季|期)/g, '$1')
+  .toLowerCase();
 function matchProgram(list, name) {
   const target = norm(name);
   for (const item of list) {
@@ -266,8 +271,13 @@ async function capture() {
             detailHit = null;
             const clicked = await evalx(`(() => {
               const name = ${JSON.stringify(p.name)};
+              const norm = (s) => String(s || '')
+                .replace(/[\\s·・.。:：()（）\\-—]/g, '')
+                .replace(/第([0-9]+)(季|期)/g, '$1')
+                .toLowerCase();
+              const target = norm(name);
               const els = Array.from(document.querySelectorAll('*')).filter((e) =>
-                e.children.length === 0 && e.textContent.trim().indexOf(name) >= 0);
+                e.children.length === 0 && norm(e.textContent.trim()).indexOf(target) >= 0);
               if (!els.length) return false;
               els[0].click();
               return true;
