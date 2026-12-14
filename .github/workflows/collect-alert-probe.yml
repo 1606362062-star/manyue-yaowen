@@ -1,0 +1,28 @@
+name: Collect alert probe
+
+# 临时验证用：制造一次可控的采集失败，确认 watchdog 能开/关 collect-alert Issue。
+# 验证完成后删除本文件。
+
+on:
+  workflow_dispatch:
+    inputs:
+      fail:
+        description: Force this probe run to fail
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Probe
+        run: |
+          if [ "${{ inputs.fail }}" = "true" ]; then
+            echo "intentional failure for collect-watchdog verification"
+            exit 1
+          fi
+          echo "probe ok"
