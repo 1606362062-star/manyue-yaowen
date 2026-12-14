@@ -23,6 +23,7 @@ function copy(name) {
 
 copy('index.html');
 copy('run-sql.html');
+copy('admin.html');
 copy('assets');
 
 for (const name of fs.readdirSync(ROOT)) {

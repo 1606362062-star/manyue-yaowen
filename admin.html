@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow" />
+<link rel="icon" href="data:," />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'" />
+<title>管理 · 满月陪耀文记录站</title>
+<style>
+  :root {
+    --ink: #2a2c30;
+    --muted: #7c7f84;
+    --line: #e2e4e8;
+    --soft: #f4f5f7;
+    --card: #fff;
+    --warn: #8a5a1f;
+    --warn-bg: #fdf5e7;
+    --err: #8c2f2f;
+    --err-bg: #fbeeee;
+    --ok: #2f6b45;
+    --ok-bg: #eef7f1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #f7f8fa;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button, input { font: inherit; }
+  .wrap { width: min(100%, 1120px); margin: 0 auto; padding: 0 16px 40px; }
+  header.top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 16px;
+  }
+  .back { text-decoration: none; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .back:hover { color: var(--ink); }
+  .top-title { font-size: 18px; font-weight: 650; letter-spacing: .06em; }
+  .who { font-size: 11.5px; color: var(--muted); text-align: right; overflow-wrap: anywhere; }
+  .notice {
+    margin: 0 0 14px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--soft); font-size: 12.5px;
+  }
+  .notice[data-kind="warn"] { color: var(--warn); background: var(--warn-bg); border-color: #eeddba; }
+  .notice[data-kind="err"] { color: var(--err); background: var(--err-bg); border-color: #efcaca; }
+  .notice[data-kind="ok"] { color: var(--ok); background: var(--ok-bg); border-color: #cfe4d7; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; box-shadow: 0 1px 2px rgba(40, 42, 46, .04);
+  }
+  .login { max-width: 420px; margin: 8vh auto 0; }
+  .login h1 { margin: 0 0 4px; font-size: 18px; }
+  .login .hint { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+  .login .hint.small { margin: 12px 0 0; font-size: 11px; }
+  label { display: block; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
+  input[type="email"], input[type="password"], input[type="date"] {
+    display: block; width: 100%; margin-top: 4px; padding: 9px 10px;
+    border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink);
+  }
+  input:focus { outline: 2px solid rgba(42, 44, 48, .18); outline-offset: 1px; }
+  button {
+    border: 1px solid var(--ink); border-radius: 9px; padding: 8px 14px;
+    background: var(--ink); color: #fff; cursor: pointer; font-size: 12.5px;
+  }
+  button:hover { opacity: .88; }
+  button:disabled { opacity: .55; cursor: default; }
+  button.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .msg { margin: 10px 0 0; font-size: 12px; color: var(--muted); min-height: 1em; }
+  .msg[data-kind="err"] { color: var(--err); }
+  .msg[data-kind="ok"] { color: var(--ok); }
+  .identity { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+  .identity .grow { flex: 1 1 220px; min-width: 0; }
+  .identity .email { font-weight: 600; overflow-wrap: anywhere; }
+  .identity .sub { color: var(--muted); font-size: 11.5px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .panel { min-width: 0; }
+  .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .panel-head h2 { margin: 0; font-size: 15px; letter-spacing: .03em; }
+  .tag { font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+  .panel-note { margin: 0 0 10px; color: var(--muted); font-size: 11px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .tools label { margin: 0; display: flex; align-items: center; gap: 6px; }
+  .tools input[type="date"] { width: auto; margin: 0; padding: 5px 8px; font-size: 12px; }
+  .tools button { padding: 5px 10px; font-size: 11.5px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 11px; white-space: nowrap; background: #fafbfc; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .empty { margin: 8px 0; color: var(--muted); font-size: 12px; }
+  .empty.blocked { color: var(--warn); }
+  .state-ok { color: var(--ok); }
+  .state-warn { color: var(--warn); }
+  .state-err { color: var(--err); }
+  .sub-note { color: var(--muted); font-size: 11px; }
+  footer.page-foot { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .login { margin-top: 12vh; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 12px 32px; }
+    .card { padding: 13px; }
+    .top-title { font-size: 16px; }
+    th, td { padding: 5px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="./index.html">← 返回首页</a>
+    <div class="top-title">管理</div>
+    <div class="who" id="who">未登录</div>
+  </header>
+
+  <div class="notice" id="notice" hidden></div>
+
+  <section class="card login" id="loginCard">
+    <h1>管理员登录</h1>
+    <p class="hint">账号由站长在 Supabase Auth 中创建；本页只保存登录令牌，不保存密码。</p>
+    <form id="loginForm" novalidate>
+      <label>邮箱
+        <input type="email" id="email" autocomplete="username" required />
+      </label>
+      <label>密码
+        <input type="password" id="password" autocomplete="current-password" required />
+      </label>
+      <button type="submit" id="loginBtn">登录</button>
+    </form>
+    <p class="msg" id="loginMsg" role="status"></p>
+    <p class="hint small">忘记密码：在 Supabase Dashboard → Authentication → Users 里重置，或按运维手册处理。</p>
+  </section>
+
+  <section class="card identity" id="identityCard" hidden>
+    <div class="grow">
+      <div class="email" id="whoEmail">—</div>
+      <div class="sub" id="whoRole">正在校验权限…</div>
+    </div>
+    <button type="button" class="ghost" id="logoutBtn">退出登录</button>
+  </section>
+
+  <section class="grid" id="panels" hidden>
+    <article class="card panel" id="panel-checkin">
+      <div class="panel-head"><h2>任务打卡人数</h2><span class="tag" id="checkinTag">—</span></div>
+      <p class="panel-note">按浏览器去重；只统计上报过的设备，不代表真实人数。</p>
+      <div class="tools">
+        <label>统计日（北京时间）<input type="date" id="checkinDay" /></label>
+        <button type="button" class="ghost" id="checkinReload">刷新</button>
+      </div>
+      <div id="checkinBody"><p class="empty">登录后加载。</p></div>
+    </article>
+
+    <article class="card panel" id="panel-visits">
+      <div class="panel-head"><h2>页面访问量</h2><span class="tag" id="visitsTag">自建口径</span></div>
+      <p class="panel-note">PV = 每次加载一行；UV ≈ 按浏览器匿名哈希去重；不采集 IP / UA。</p>
+      <div class="tools">
+        <button type="button" class="ghost" id="visitsReload">刷新最近 14 天</button>
+      </div>
+      <div id="visitsBody"><p class="empty">登录后加载。</p></div>
+    </article>
+
+    <article class="card panel" id="panel-modules">
+      <div class="panel-head"><h2>模块当前显隐状态</h2><span class="tag" id="modulesTag">静态检查</span></div>
+      <p class="panel-note">读取线上 index.html 结构判断；运行时仍可能因无数据隐藏。P1 会改为远程开关。</p>
+      <div class="tools">
+        <button type="button" class="ghost" id="modulesReload">重新检查</button>
+      </div>
+      <div id="modulesBody"><p class="empty">登录后加载。</p></div>
+    </article>
+
+    <article class="card panel" id="panel-sources">
+      <div class="panel-head"><h2>抓取时间与新鲜度</h2><span class="tag" id="sourcesTag">—</span></div>
+      <p class="panel-note">时间为“最后成功写入”；状态按期望间隔 ×1.5 / ×3 判定。</p>
+      <div class="tools">
+        <button type="button" class="ghost" id="sourcesReload">刷新</button>
+      </div>
+      <div id="sourcesBody"><p class="empty">登录后加载。</p></div>
+    </article>
+  </section>
+
+  <footer class="page-foot">
+    <span>只读管理页 · P0</span>
+    <span><a href="./index.html">返回首页</a></span>
+  </footer>
+</div>
+
+<script src="./supabase-config.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var CFG = {
+    url: String(window.SUPABASE_URL || '').trim().replace(/\/+$/, ''),
+    key: String(window.SUPABASE_ANON_KEY || '').trim()
+  };
+  var SESSION_KEY = 'manyue.anti.session.v1';
+  var state = { session: null, role: '', loaded: false };
+  var $ = function (id) { return document.getElementById(id); };
+
+  var SOURCES = [
+    { name: '爱奇艺热度', file: 'iqiyi-metrics.json', fields: ['updatedAt'], expectMin: 10 },
+    { name: '热搜', file: 'hotsearch.json', fields: ['meta.checked_at'], expectMin: 15 },
+    { name: '上升热搜', file: 'rising-hot.json', fields: ['meta.checked_at'], expectMin: 15 },
+    { name: '微博', file: 'weibo.json', fields: ['meta.checked_at'], expectMin: 30 },
+    { name: '抖音热榜', file: 'douyin-hot.json', fields: ['meta.checked_at'], expectMin: 30 },
+    { name: '第三方指数', file: 'third-party.json', fields: ['updatedAt'], expectMin: 60 },
+    { name: '猫眼热度', file: 'maoyan-heat.json', fields: ['meta.checked_at'], expectMin: 30 },
+    { name: '猫眼综艺', file: 'maoyan-variety.json', fields: ['meta.checked_at'], expectMin: 360 },
+    { name: '芒果指标', file: 'mango-metrics.json', fields: ['updatedAt'], expectMin: 60 },
+    { name: '主题播放', file: 'topic-plays.json', fields: ['meta.updated_at', 'meta.last_ok_at'], expectMin: 60 },
+    { name: '宇闪播出热度', file: 'ys2-broadcast-heat.json', fields: ['updatedAt'], expectMin: 30 },
+    { name: '反黑快照', file: 'antiblack.json', fields: ['meta.updated_at'], expectMin: 30 },
+    { name: '音乐平台', file: 'music-platforms.json', fields: ['meta.updated_at'], expectMin: 1440 },
+    { name: '每日记录', file: 'daily-record.json', fields: ['updatedAt'], expectMin: 1440 },
+    { name: '精选热搜', file: 'selected-hotsearch.json', fields: ['meta.generated_at'], expectMin: 1440 },
+    { name: '小红书', file: 'xhs-rank.json', fields: ['meta.checked_at'], expectMin: 1440 }
+  ];
+
+  var MODULES = [
+    { name: '行程', sel: '#view-calendar', mode: '底部 tab 切换' },
+    { name: '任务打卡', sel: '#view-tasks', mode: '底部 tab 切换' },
+    { name: '数据页', sel: '#view-outbound', mode: '底部 tab 切换' },
+    { name: '反黑公示', sel: '#view-variety', mode: '底部 tab 切换' },
+    { name: '我的', sel: '#view-records', mode: '底部 tab 切换' },
+    { name: '站内热度看板', sel: '#xhBoard', mode: '数据驱动（默认 hidden）' },
+    { name: '上星收视', sel: '#ssRatingTable', mode: '静态隐藏' },
+    { name: '任务管理入口', sel: '#goalAdminBtn', mode: '静态可见（P0 保留）' },
+    { name: '反黑管理员通道', sel: '#antiAdminBtn', mode: '静态可见（P0 保留）' },
+    { name: '宇闪每日记录', text: '宇宙闪烁请注意2 · 每日记录', mode: '已删除' }
+  ];
+
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function todayCN() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function fmtTime(value) {
+    if (!value) return '—';
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return String(value);
+    try {
+      return d.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
+    } catch (e) {
+      return d.toISOString();
+    }
+  }
+
+  function setNotice(kind, text) {
+    var el = $('notice');
+    if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.setAttribute('data-kind', kind || '');
+    el.textContent = text;
+  }
+
+  function setMsg(id, kind, text) {
+    var el = $(id);
+    if (!el) return;
+    el.setAttribute('data-kind', kind || '');
+    el.textContent = text || '';
+  }
+
+  function readSession() {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.access_token || !s.expires_at) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
+  function saveSession(session) {
+    state.session = session;
+    try {
+      if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      else localStorage.removeItem(SESSION_KEY);
+    } catch (e) {}
+  }
+
+  function authError(message, status) {
+    var err = new Error(message);
+    err.status = status || 401;
+    return err;
+  }
+
+  function errorText(err) {
+    if (!err) return '读取失败。';
+    if (err.status === 401) return '登录已过期，请重新登录。';
+    if (err.status === 403 || (err.data && err.data.code === '42501')) {
+      return '当前账号没有管理权限（403），请让站长把账号加入 admin_users。';
+    }
+    if (err.status === 404 || (err.data && String(err.data.code || '').indexOf('PGRST205') === 0)) {
+      return '数据表或函数还没创建，请先执行运维手册里的两个 SQL 文件。';
+    }
+    if (err.status === 429) return '请求太频繁，请稍后再试。';
+    return '读取失败：' + (err.message || '网络错误');
+  }
+
+  function ensureFresh() {
+    var session = state.session;
+    if (!session) return Promise.reject(authError('未登录', 401));
+    if (Number(session.expires_at) - Date.now() > 60000) return Promise.resolve(session);
+    return refreshSession();
+  }
+
+  function refreshSession() {
+    var session = state.session;
+    if (!session || !session.refresh_token) {
+      return Promise.reject(authError('登录已过期，请重新登录。', 401));
+    }
+    return fetch(CFG.url + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { apikey: CFG.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: session.refresh_token })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok || !data.access_token) throw authError('登录已过期，请重新登录。', 401);
+        saveSession({
+          access_token: data.access_token,
+          refresh_token: data.refresh_token || session.refresh_token,
+          expires_at: Date.now() + ((Number(data.expires_in) || 3600) - 60) * 1000,
+          email: (data.user && data.user.email) || session.email || '',
+          uid: (data.user && data.user.id) || session.uid || ''
+        });
+        return state.session;
+      });
+    });
+  }
+
+  function api(path, options) {
+    var opts = options || {};
+    return ensureFresh().then(function (session) {
+      var headers = { apikey: CFG.key };
+      if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+      if (session && session.access_token) headers.Authorization = 'Bearer ' + session.access_token;
+      return fetch(CFG.url + path, {
+        method: opts.method || 'GET',
+        headers: headers,
+        body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+        cache: 'no-store'
+      }).then(function (res) {
+        if (res.status === 401 && session && session.refresh_token && !opts.retried) {
+          return refreshSession().then(function () {
+            var next = {};
+            for (var k in opts) if (Object.prototype.hasOwnProperty.call(opts, k)) next[k] = opts[k];
+            next.retried = true;
+            return api(path, next);
+          });
+        }
+        return res.text().then(function (text) {
+          var data = null;
+          try { data = text ? JSON.parse(text) : null; } catch (e) {}
+          if (!res.ok) {
+            var err = new Error('HTTP ' + res.status);
+            err.status = res.status;
+            err.data = data;
+            throw err;
+          }
+          return data;
+        });
+      });
+    });
+  }
+
+  function fetchSelf() {
+    return api('/auth/v1/user').then(function (user) {
+      if (!user || !user.id) throw authError('无法读取账号信息，请重新登录。', 401);
+      var session = state.session;
+      saveSession({
+        access_token: session.access_token,
+        refresh_token: session.refresh_token || '',
+        expires_at: session.expires_at,
+        email: user.email || session.email || '',
+        uid: user.id
+      });
+      return user;
+    });
+  }
+
+  function verifyRole() {
+    if (!state.session.uid) {
+      return fetchSelf().then(verifyRole);
+    }
+    return api('/rest/v1/admin_users?select=role&user_id=eq.' + encodeURIComponent(state.session.uid))
+      .then(function (rows) {
+        state.role = (rows && rows[0] && rows[0].role) || '';
+      });
+  }
+
+  function isAdmin() { return state.role === 'admin'; }
+
+  function renderAuth() {
+    var session = state.session;
+    var loginCard = $('loginCard');
+    var identity = $('identityCard');
+    var panels = $('panels');
+    if (!session) {
+      loginCard.hidden = false;
+      identity.hidden = true;
+      panels.hidden = true;
+      $('who').textContent = '未登录';
+      return;
+    }
+    loginCard.hidden = true;
+    identity.hidden = false;
+    panels.hidden = false;
+    $('whoEmail').textContent = session.email || '（未知邮箱）';
+    $('who').textContent = session.email || '已登录';
+    if (state.role === 'admin') {
+      $('whoRole').textContent = '角色：admin · 令牌到期 ' + fmtTime(new Date(Number(session.expires_at) + 60000).toISOString());
+    } else if (state.role) {
+      $('whoRole').textContent = '角色：' + state.role + '（只有 admin 能读管理数据）';
+    } else {
+      $('whoRole').textContent = '角色：未授权（账号未加入 admin_users）';
+    }
+  }
+
+  function blockedPanels(text) {
+    ['checkinBody', 'visitsBody', 'modulesBody', 'sourcesBody'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.innerHTML = '<p class="empty blocked">' + esc(text) + '</p>';
+    });
+  }
+
+  function bind() {
+    $('loginForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var email = String($('email').value || '').trim();
+      var password = String($('password').value || '');
+      if (!email || !password) { setMsg('loginMsg', 'err', '邮箱和密码都要填。'); return; }
+      var btn = $('loginBtn');
+      btn.disabled = true;
+      btn.textContent = '登录中…';
+      setMsg('loginMsg', '', '');
+      fetch(CFG.url + '/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        headers: { apikey: CFG.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, password: password })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || !data.access_token) {
+            setMsg('loginMsg', 'err', '邮箱或密码不正确，或账号未开通。');
+            return null;
+          }
+          saveSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || '',
+            expires_at: Date.now() + ((Number(data.expires_in) || 3600) - 60) * 1000,
+            email: (data.user && data.user.email) || email,
+            uid: (data.user && data.user.id) || ''
+          });
+          $('password').value = '';
+          return verifyRole().then(function () {
+            renderAuth();
+            if (isAdmin()) {
+              setNotice('ok', '登录成功。');
+              loadAll(true);
+            } else {
+              setNotice('warn', '登录成功，但该账号不在 admin_users 里，无法读取管理数据（403）。');
+              blockedPanels('当前账号没有管理权限（403）。');
+            }
+          });
+        });
+      }).catch(function (err) {
+        setMsg('loginMsg', 'err', err && err.status ? errorText(err) : '网络连接失败，请稍后再试。');
+      }).then(function () {
+        btn.disabled = false;
+        btn.textContent = '登录';
+      });
+    });
+
+    $('logoutBtn').addEventListener('click', function () {
+      saveSession(null);
+      state.role = '';
+      state.loaded = false;
+      renderAuth();
+      setNotice('', '');
+      blockedPanels('已退出登录。');
+    });
+
+    $('checkinReload').addEventListener('click', function () { loadCheckin(); });
+    $('checkinDay').addEventListener('change', function () { loadCheckin(); });
+    $('visitsReload').addEventListener('click', function () { loadVisits(); });
+    $('modulesReload').addEventListener('click', function () { loadModules(); });
+    $('sourcesReload').addEventListener('click', function () { loadSources(); });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden || !state.session) return;
+      if (Number(state.session.expires_at) - Date.now() < 120000) {
+        refreshSession().then(renderAuth).catch(function () {
+          handleAuthFailure();
+        });
+      }
+    });
+  }
+
+  function handleAuthFailure() {
+    saveSession(null);
+    state.role = '';
+    state.loaded = false;
+    renderAuth();
+    setNotice('warn', '登录已过期，请重新登录。');
+    blockedPanels('登录已过期，请重新登录。');
+  }
+
+  function panelError(target, err) {
+    if (err && err.status === 401) {
+      handleAuthFailure();
+      return;
+    }
+    var el = $(target);
+    if (el) el.innerHTML = '<p class="empty blocked">' + esc(errorText(err)) + '</p>';
+  }
+
+  function loadCheckin() {
+    var body = $('checkinBody');
+    if (!isAdmin()) { body.innerHTML = '<p class="empty blocked">当前账号没有管理权限（403）。</p>'; return; }
+    var day = $('checkinDay').value || todayCN();
+    $('checkinTag').textContent = '读取中…';
+    body.innerHTML = '<p class="empty">读取中…</p>';
+    var tasksPromise = api('/rest/v1/goal_tasks?select=id,title,active,sort_order&order=sort_order.asc')
+      .catch(function () { return []; });
+    var countsPromise = api('/rest/v1/rpc/goal_task_checkin_day_counts', {
+      method: 'POST',
+      body: { p_day: day }
+    });
+    Promise.all([tasksPromise, countsPromise]).then(function (result) {
+      var tasks = result[0] || [];
+      var counts = result[1] || [];
+      var countMap = {};
+      counts.forEach(function (row) { countMap[row.task_id] = Number(row.total) || 0; });
+      var active = tasks.filter(function (row) { return row.active !== false; });
+      var total = 0;
+      active.forEach(function (row) { total += countMap[row.id] || 0; });
+      $('checkinTag').textContent = total + ' 人';
+      if (!active.length) {
+        body.innerHTML = '<p class="empty">这一天没有上架任务，或任务表为空。</p>';
+        return;
+      }
+      var rows = active.map(function (row) {
+        return '<tr><td>' + esc(row.title || '（无标题）') + '</td>' +
+          '<td class="num">' + (countMap[row.id] || 0) + '</td></tr>';
+      }).join('');
+      body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>任务</th><th class="num">打卡人数</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+        '<tfoot><tr><th>合计</th><th class="num">' + total + '</th></tr></tfoot></table></div>' +
+        '<p class="sub-note">统计日：' + esc(day) + '（北京时间）</p>';
+    }).catch(function (err) {
+      $('checkinTag').textContent = '读取失败';
+      panelError('checkinBody', err);
+    });
+  }
+
+  function loadVisits() {
+    var body = $('visitsBody');
+    if (!isAdmin()) { body.innerHTML = '<p class="empty blocked">当前账号没有管理权限（403）。</p>'; return; }
+    $('visitsTag').textContent = '读取中…';
+    body.innerHTML = '<p class="empty">读取中…</p>';
+    api('/rest/v1/rpc/site_visit_stats', { method: 'POST', body: { p_days: 14 } }).then(function (rows) {
+      rows = rows || [];
+      if (!rows.length) {
+        body.innerHTML = '<p class="empty">最近 14 天还没有访问汇总。迁移刚上线时属正常现象。</p>' +
+          '<p class="sub-note">第三方：Umami ' + (analyticsFilled('umami') ? '已配置' : '未配置') +
+          ' · 百度统计 ' + (analyticsFilled('baidu') ? '已配置' : '未配置') + '</p>';
+        $('visitsTag').textContent = '0 天';
+        return;
+      }
+      var totalPv = 0;
+      var rowsHtml = rows.map(function (row) {
+        totalPv += Number(row.pv) || 0;
+        return '<tr><td>' + esc(row.stat_day) + '</td>' +
+          '<td class="num">' + (Number(row.pv) || 0) + '</td>' +
+          '<td class="num">' + (Number(row.uv) || 0) + '</td></tr>';
+      }).join('');
+      $('visitsTag').textContent = 'PV ' + totalPv;
+      body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>日期</th><th class="num">PV</th><th class="num">UV≈</th></tr></thead>' +
+        '<tbody>' + rowsHtml + '</tbody></table></div>' +
+        '<p class="sub-note">自建口径（Supabase）。第三方：Umami ' + (analyticsFilled('umami') ? '已配置' : '未配置') +
+        ' · 百度统计 ' + (analyticsFilled('baidu') ? '已配置' : '未配置') + '；数值与自建必然有差异。</p>';
+    }).catch(function (err) {
+      $('visitsTag').textContent = '读取失败';
+      panelError('visitsBody', err);
+    });
+  }
+
+  function analyticsFilled(kind) {
+    var cfg = window.MANYUE_ANALYTICS || {};
+    if (kind === 'umami') return !!(cfg.umami && cfg.umami.websiteId);
+    if (kind === 'baidu') return !!(cfg.baidu && cfg.baidu.id);
+    return false;
+  }
+
+  function hiddenState(el) {
+    if (el.hasAttribute('hidden')) return { kind: 'self', label: 'hidden 属性' };
+    if (/display\s*:\s*none/i.test(el.getAttribute('style') || '')) {
+      return { kind: 'self', label: '内联 display:none' };
+    }
+    var node = el.parentElement;
+    while (node && node.nodeType === 1 && node.tagName !== 'BODY') {
+      if (/^view-/.test(node.id || '') && node.hasAttribute('hidden')) {
+        return { kind: 'view' };
+      }
+      if (node.hasAttribute('hidden')) return { kind: 'ancestor', label: 'hidden 属性' };
+      if (/display\s*:\s*none/i.test(node.getAttribute('style') || '')) {
+        return { kind: 'ancestor', label: '内联 display:none' };
+      }
+      node = node.parentElement;
+    }
+    return null;
+  }
+
+  function loadModules() {
+    var body = $('modulesBody');
+    if (!isAdmin()) { body.innerHTML = '<p class="empty blocked">当前账号没有管理权限（403）。</p>'; return; }
+    $('modulesTag').textContent = '检查中…';
+    body.innerHTML = '<p class="empty">读取 index.html…</p>';
+    fetch('./index.html', { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var rows = MODULES.map(function (item) {
+        var status = '';
+        var kind = '';
+        if (item.sel) {
+          var el = doc.querySelector(item.sel);
+          if (!el) { status = '未找到（可能已删除）'; kind = 'err'; }
+          else {
+            var hiddenInfo = hiddenState(el);
+            if (!hiddenInfo) { status = '存在，默认可见'; kind = 'ok'; }
+            else if (hiddenInfo.kind === 'view') { status = '存在，随底部 tab 显示'; kind = 'ok'; }
+            else { status = '默认隐藏（' + hiddenInfo.label + '）'; kind = 'warn'; }
+          }
+        } else if (item.text) {
+          if (html.indexOf(item.text) >= 0) { status = '仍在代码中'; kind = 'warn'; }
+          else { status = '已从代码中移除'; kind = 'ok'; }
+        }
+        return '<tr><td>' + esc(item.name) + '<div class="sub-note">' + esc(item.mode) + '</div></td>' +
+          '<td class="state-' + (kind === 'ok' ? 'ok' : kind === 'err' ? 'err' : 'warn') + '">' + esc(status) + '</td></tr>';
+      }).join('');
+      $('modulesTag').textContent = MODULES.length + ' 项';
+      body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>模块</th><th>静态检查结果</th></tr></thead><tbody>' +
+        rows + '</tbody></table></div>' +
+        '<p class="sub-note">只读检查：tab 视图默认只有一个显示，其余隐藏属正常；运行时还会按数据为空隐藏。</p>';
+    }).catch(function (err) {
+      $('modulesTag').textContent = '检查失败';
+      panelError('modulesBody', err);
+    });
+  }
+
+  function getPath(obj, path) {
+    var parts = String(path).split('.');
+    var cur = obj;
+    for (var i = 0; i < parts.length; i += 1) {
+      if (!cur || typeof cur !== 'object') return '';
+      cur = cur[parts[i]];
+    }
+    return cur || '';
+  }
+
+  function loadSources() {
+    var body = $('sourcesBody');
+    if (!isAdmin()) { body.innerHTML = '<p class="empty blocked">当前账号没有管理权限（403）。</p>'; return; }
+    $('sourcesTag').textContent = '读取中…';
+    body.innerHTML = '<p class="empty">读取 ' + SOURCES.length + ' 个数据文件…</p>';
+    var tasks = SOURCES.map(function (source) {
+      return fetch('./' + source.file + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.text();
+        })
+        .then(function (text) {
+          var data = JSON.parse(text);
+          var stamp = '';
+          for (var i = 0; i < source.fields.length; i += 1) {
+            stamp = getPath(data, source.fields[i]);
+            if (stamp) break;
+          }
+          return { source: source, stamp: stamp, ok: true };
+        })
+        .catch(function (err) {
+          return { source: source, stamp: '', ok: false, error: err };
+        });
+    });
+    Promise.all(tasks).then(function (results) {
+      var okCount = 0;
+      var rows = results.map(function (item) {
+        var source = item.source;
+        var status = '读取失败';
+        var kind = 'err';
+        var ageText = '—';
+        if (item.ok && item.stamp) {
+          var time = new Date(item.stamp);
+          if (isNaN(time.getTime())) {
+            status = '时间格式无法解析';
+            kind = 'warn';
+          } else {
+            var ageMin = Math.max(0, Math.round((Date.now() - time.getTime()) / 60000));
+            ageText = ageMin < 60 ? ageMin + ' 分钟' : (ageMin < 1440 ? (ageMin / 60).toFixed(1) + ' 小时' : (ageMin / 1440).toFixed(1) + ' 天');
+            if (ageMin <= source.expectMin * 1.5) { status = '正常'; kind = 'ok'; okCount += 1; }
+            else if (ageMin <= source.expectMin * 3) { status = '延迟'; kind = 'warn'; }
+            else { status = '过期'; kind = 'err'; }
+          }
+        } else if (item.ok) {
+          status = '无时间字段';
+          kind = 'warn';
+        }
+        return '<tr><td>' + esc(source.name) + '<div class="sub-note">' + esc(source.file) + '</div></td>' +
+          '<td>' + esc(item.stamp ? fmtTime(item.stamp) : '—') + '</td>' +
+          '<td class="num">' + esc(ageText) + '</td>' +
+          '<td class="num">' + (source.expectMin >= 60 ? (source.expectMin / 60) + ' 小时' : source.expectMin + ' 分钟') + '</td>' +
+          '<td class="state-' + (kind === 'ok' ? 'ok' : kind === 'err' ? 'err' : 'warn') + '">' + esc(status) + '</td></tr>';
+      }).join('');
+      $('sourcesTag').textContent = okCount + ' 正常 / ' + results.length + ' 项';
+      body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>来源</th><th>最后成功（北京）</th><th class="num">距今</th><th class="num">期望</th><th>状态</th></tr></thead><tbody>' +
+        rows + '</tbody></table></div>' +
+        '<p class="sub-note">“最后成功”取自文件内时间字段；抓取失败时文件可能仍是旧值，显示为过期而非刚刚更新。</p>';
+    }).catch(function (err) {
+      $('sourcesTag').textContent = '读取失败';
+      panelError('sourcesBody', err);
+    });
+  }
+
+  function loadAll(force) {
+    if (state.loaded && !force) return;
+    state.loaded = true;
+    loadCheckin();
+    loadVisits();
+    loadModules();
+    loadSources();
+  }
+
+  function boot() {
+    if (!CFG.url || !CFG.key) {
+      setNotice('err', '缺少 Supabase 配置（supabase-config.js），管理页无法读取数据。');
+      return;
+    }
+    $('checkinDay').value = todayCN();
+    bind();
+    var session = readSession();
+    if (!session) {
+      renderAuth();
+      return;
+    }
+    state.session = session;
+    renderAuth();
+    ensureFresh().then(verifyRole).then(function () {
+      renderAuth();
+      if (isAdmin()) {
+        setNotice('', '');
+        loadAll(true);
+      } else {
+        setNotice('warn', '该账号不在 admin_users 里，无法读取管理数据（403）。');
+        blockedPanels('当前账号没有管理权限（403）。');
+      }
+    }).catch(function (err) {
+      if (err && err.status === 401) handleAuthFailure();
+      else {
+        setNotice('warn', errorText(err));
+        blockedPanels(errorText(err));
+      }
+    });
+  }
+
+  try { boot(); } catch (e) {
+    setNotice('err', '页面初始化失败：' + (e && e.message ? e.message : '未知错误'));
+  }
+})();
+</script>
+</body>
+</html>
