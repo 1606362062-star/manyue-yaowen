@@ -85,6 +85,12 @@ function asNumber(value) {
   const n = Number(value);
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
+/* null / undefined / 空串保持为 null；不要像 Number(null) 那样变成 0，
+   否则双口径里还没采到的 prevSum 会变成 0，切换后第一小时会算出虚高增量。 */
+function asNullable(value) {
+  if (value === null || typeof value === 'undefined' || value === '') return null;
+  return asNumber(value);
+}
 function maxIso(a, b) {
   if (!a) return b || null;
   if (!b) return a;
@@ -691,8 +697,8 @@ async function collectCandidate(candidate, prevItem) {
     pageUrl: candidate.pageUrl,
     durationSec: Number(candidate.durationSec) || 0,
     danmaku: prev ? asNumber(prev.danmaku) : null,
-    danmakuValid: prev ? asNumber(prev.danmakuValid) : null,
-    danmakuSum: prev ? asNumber(prev.danmakuSum) : null,
+    danmakuValid: prev ? asNullable(prev.danmakuValid) : null,
+    danmakuSum: prev ? asNullable(prev.danmakuSum) : null,
     comments: prev ? asNumber(prev.comments) : null,
     capturedAt: prev ? prev.capturedAt || null : null,
     danmakuCapturedAt: prev ? prev.danmakuCapturedAt || null : null,
@@ -700,8 +706,8 @@ async function collectCandidate(candidate, prevItem) {
     commentCheckedAt: prev ? prev.commentCheckedAt || null : null,
     commentBlockedUntil: prev ? prev.commentBlockedUntil || null : null,
     prevDanmaku: prev ? asNumber(prev.prevDanmaku) : null,
-    prevDanmakuValid: prev ? asNumber(prev.prevDanmakuValid) : null,
-    prevDanmakuSum: prev ? asNumber(prev.prevDanmakuSum) : null,
+    prevDanmakuValid: prev ? asNullable(prev.prevDanmakuValid) : null,
+    prevDanmakuSum: prev ? asNullable(prev.prevDanmakuSum) : null,
     prevDanmakuCapturedAt: prev ? prev.prevDanmakuCapturedAt || null : null,
     prevComments: prev ? asNumber(prev.prevComments) : null,
     prevCommentsCapturedAt: prev ? prev.prevCommentsCapturedAt || null : null,
@@ -718,8 +724,8 @@ async function collectCandidate(candidate, prevItem) {
       const result = await fetchDanmaku(key, candidate.durationSec);
       if (result !== null) {
         item.prevDanmaku = asNumber(item.danmaku);
-        item.prevDanmakuValid = asNumber(item.danmakuValid);
-        item.prevDanmakuSum = asNumber(item.danmakuSum);
+        item.prevDanmakuValid = asNullable(item.danmakuValid);
+        item.prevDanmakuSum = asNullable(item.danmakuSum);
         item.prevDanmakuCapturedAt = item.danmakuCapturedAt;
         item.danmaku = result.total;
         item.danmakuValid = Number.isFinite(result.valid) ? result.valid : null;
