@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T14:06:46.384Z",
+  "updated_at": "2026-12-14T14:10:43.074Z",
   "sources": {
     "antiblack": {
       "source": "antiblack",
@@ -10,8 +10,8 @@
     },
     "broadcast": {
       "source": "broadcast",
-      "last_success_at": "2026-12-14T14:05:19.705Z",
-      "last_attempt_at": "2026-12-14T14:05:19.705Z",
+      "last_success_at": "2026-12-14T14:10:22.201Z",
+      "last_attempt_at": "2026-12-14T14:10:22.201Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -36,24 +36,31 @@
       "consecutive_failures": 0,
       "last_error": null
     },
+    "group:mango": {
+      "source": "group:mango",
+      "last_success_at": null,
+      "last_attempt_at": "2026-12-14T14:10:43.074Z",
+      "consecutive_failures": 1,
+      "last_error": "未收到该组状态文件（作业可能在上传前失败）"
+    },
     "heat": {
       "source": "heat",
-      "last_success_at": "2026-12-14T14:05:19.665Z",
-      "last_attempt_at": "2026-12-14T14:05:19.665Z",
+      "last_success_at": "2026-12-14T14:10:20.366Z",
+      "last_attempt_at": "2026-12-14T14:10:20.366Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "hotsearch": {
       "source": "hotsearch",
-      "last_success_at": "2026-12-14T14:00:23.604Z",
-      "last_attempt_at": "2026-12-14T14:00:23.604Z",
+      "last_success_at": "2026-12-14T14:10:20.549Z",
+      "last_attempt_at": "2026-12-14T14:10:20.549Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "iqiyi-metrics": {
       "source": "iqiyi-metrics",
-      "last_success_at": "2026-12-14T14:05:19.743Z",
-      "last_attempt_at": "2026-12-14T14:05:19.743Z",
+      "last_success_at": "2026-12-14T14:10:22.244Z",
+      "last_attempt_at": "2026-12-14T14:10:22.244Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -94,22 +101,22 @@
     },
     "rising": {
       "source": "rising",
-      "last_success_at": "2026-12-14T14:00:25.012Z",
-      "last_attempt_at": "2026-12-14T14:00:25.012Z",
+      "last_success_at": "2026-12-14T14:10:21.687Z",
+      "last_attempt_at": "2026-12-14T14:10:21.687Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "selected-hot": {
       "source": "selected-hot",
-      "last_success_at": "2026-12-14T14:05:20.836Z",
-      "last_attempt_at": "2026-12-14T14:05:20.836Z",
+      "last_success_at": "2026-12-14T14:10:26.162Z",
+      "last_attempt_at": "2026-12-14T14:10:26.162Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "task-progress": {
       "source": "task-progress",
-      "last_success_at": "2026-12-14T14:00:55.575Z",
-      "last_attempt_at": "2026-12-14T14:00:55.575Z",
+      "last_success_at": "2026-12-14T14:10:24.222Z",
+      "last_attempt_at": "2026-12-14T14:10:24.222Z",
       "consecutive_failures": 0,
       "last_error": null
     },
