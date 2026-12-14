@@ -1,21 +1,21 @@
 {
   "meta": {
-    "checked_at": "2026-12-14T10:20:19.659Z",
+    "checked_at": "2026-12-14T10:30:22.321Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-14T10:10:18.292Z",
+    "previous_checked_at": "2026-12-14T10:20:19.659Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
       "word": "明年起部分应税消费品征收环节后移",
-      "hot": 1091610,
-      "label": "新",
+      "hot": 1073503,
+      "label": "",
       "category": "民生新闻",
       "onboard_time": 1797238520,
       "rank_delta": 0,
@@ -25,7 +25,7 @@
     {
       "rank": 2,
       "word": "会宁5.8级地震已有62人遇难",
-      "hot": 1070320,
+      "hot": 757705,
       "label": "热",
       "category": "突发/灾害",
       "onboard_time": 1797225019,
@@ -36,7 +36,7 @@
     {
       "rank": 3,
       "word": "紧急拨付1.4亿元支持甘肃宁夏救灾",
-      "hot": 1052451,
+      "hot": 608583,
       "label": "",
       "category": "国内时政",
       "onboard_time": 1797235520,
@@ -47,51 +47,40 @@
     {
       "rank": 4,
       "word": "孙颖莎王曼昱位列前二",
-      "hot": 1034587,
+      "hot": 607520,
       "label": "",
       "category": "体育",
       "onboard_time": 1797237920,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E7%8E%8B%E6%9B%BC%E6%98%B1%E4%BD%8D%E5%88%97%E5%89%8D%E4%BA%8C%23"
     },
     {
       "rank": 5,
       "word": "爱奇艺副总裁发文感恩两京十五日",
-      "hot": 1012408,
+      "hot": 607157,
       "label": "新",
       "category": "剧集",
       "onboard_time": 1797241882,
-      "rank_delta": 2,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%88%B1%E5%A5%87%E8%89%BA%E5%89%AF%E6%80%BB%E8%A3%81%E5%8F%91%E6%96%87%E6%84%9F%E6%81%A9%E4%B8%A4%E4%BA%AC%E5%8D%81%E4%BA%94%E6%97%A5%23"
     },
     {
       "rank": 6,
-      "word": "消费税",
-      "hot": 977318,
+      "word": "李维嘉曝王菲不开演唱会原因",
+      "hot": 604599,
       "label": "新",
-      "category": "财经",
-      "onboard_time": 1797240739,
-      "rank_delta": -2,
+      "category": "综艺",
+      "onboard_time": 1797243020,
+      "rank_delta": 3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%B6%88%E8%B4%B9%E7%A8%8E%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%8E%E7%BB%B4%E5%98%89%E6%9B%9D%E7%8E%8B%E8%8F%B2%E4%B8%8D%E5%BC%80%E6%BC%94%E5%94%B1%E4%BC%9A%E5%8E%9F%E5%9B%A0%23"
     },
     {
       "rank": 7,
-      "word": "特朗普没时间与高市早苗正式会谈",
-      "hot": 939225,
-      "label": "新",
-      "category": "国际时政",
-      "onboard_time": 1797238280,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E6%B2%A1%E6%97%B6%E9%97%B4%E4%B8%8E%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E6%AD%A3%E5%BC%8F%E4%BC%9A%E8%B0%88%23"
-    },
-    {
-      "rank": 8,
       "word": "多家跨界车企退出造车",
-      "hot": 928200,
+      "hot": 604424,
       "label": "新",
       "category": "汽车",
       "onboard_time": 1797238822,
@@ -100,75 +89,97 @@
       "url": "https://s.weibo.com/weibo?q=%23%E5%A4%9A%E5%AE%B6%E8%B7%A8%E7%95%8C%E8%BD%A6%E4%BC%81%E9%80%80%E5%87%BA%E9%80%A0%E8%BD%A6%23"
     },
     {
+      "rank": 8,
+      "word": "特朗普没时间与高市早苗正式会谈",
+      "hot": 602847,
+      "label": "",
+      "category": "国际时政",
+      "onboard_time": 1797238280,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E6%B2%A1%E6%97%B6%E9%97%B4%E4%B8%8E%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97%E6%AD%A3%E5%BC%8F%E4%BC%9A%E8%B0%88%23"
+    },
+    {
       "rank": 9,
-      "word": "李维嘉曝王菲不开演唱会原因",
-      "hot": 886921,
+      "word": "男子假死了19年",
+      "hot": 601366,
       "label": "新",
-      "category": "综艺",
-      "onboard_time": 1797243020,
+      "category": "民生新闻",
+      "onboard_time": 1797243681,
       "rank_delta": null,
       "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%8E%E7%BB%B4%E5%98%89%E6%9B%9D%E7%8E%8B%E8%8F%B2%E4%B8%8D%E5%BC%80%E6%BC%94%E5%94%B1%E4%BC%9A%E5%8E%9F%E5%9B%A0%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B7%E5%AD%90%E5%81%87%E6%AD%BB%E4%BA%8619%E5%B9%B4%23"
     },
     {
       "rank": 10,
       "word": "会宁5.8级地震救援进展",
-      "hot": 876754,
+      "hot": 600405,
       "label": "",
       "category": "突发/灾害",
       "onboard_time": 1797235640,
-      "rank_delta": 20,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BC%9A%E5%AE%815.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E6%95%91%E6%8F%B4%E8%BF%9B%E5%B1%95%23"
     },
     {
       "rank": 11,
+      "word": "消费税",
+      "hot": 598688,
+      "label": "新",
+      "category": "财经",
+      "onboard_time": 1797240739,
+      "rank_delta": -5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B6%88%E8%B4%B9%E7%A8%8E%23"
+    },
+    {
+      "rank": 12,
       "word": "范丞丞 你要哥哥死吗",
-      "hot": 854656,
+      "hot": 596763,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1797241220,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%8C%83%E4%B8%9E%E4%B8%9E%20%E4%BD%A0%E8%A6%81%E5%93%A5%E5%93%A5%E6%AD%BB%E5%90%97%23"
     },
     {
-      "rank": 12,
-      "word": "图书馆闹钟备注叫爷爷打胰岛素",
-      "hot": 666531,
-      "label": "",
-      "category": "情感",
-      "onboard_time": 1797234141,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%BE%E4%B9%A6%E9%A6%86%E9%97%B9%E9%92%9F%E5%A4%87%E6%B3%A8%E5%8F%AB%E7%88%B7%E7%88%B7%E6%89%93%E8%83%B0%E5%B2%9B%E7%B4%A0%23"
-    },
-    {
       "rank": 13,
       "word": "黄景瑜现发4发文告别",
-      "hot": 641201,
+      "hot": 595271,
       "label": "新",
       "category": "综艺",
       "onboard_time": 1797239600,
-      "rank_delta": -5,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%BB%84%E6%99%AF%E7%91%9C%E7%8E%B0%E5%8F%914%E5%8F%91%E6%96%87%E5%91%8A%E5%88%AB%23"
     },
     {
       "rank": 14,
       "word": "郭晶晶霍启刚把两个女儿养得好朴素",
-      "hot": 517107,
+      "hot": 595191,
       "label": "",
       "category": "体育",
       "onboard_time": 1797233361,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%83%AD%E6%99%B6%E6%99%B6%E9%9C%8D%E5%90%AF%E5%88%9A%E6%8A%8A%E4%B8%A4%E4%B8%AA%E5%A5%B3%E5%84%BF%E5%85%BB%E5%BE%97%E5%A5%BD%E6%9C%B4%E7%B4%A0%23"
     },
     {
       "rank": 15,
+      "word": "图书馆闹钟备注叫爷爷打胰岛素",
+      "hot": 586133,
+      "label": "",
+      "category": "情感",
+      "onboard_time": 1797234141,
+      "rank_delta": -3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%9B%BE%E4%B9%A6%E9%A6%86%E9%97%B9%E9%92%9F%E5%A4%87%E6%B3%A8%E5%8F%AB%E7%88%B7%E7%88%B7%E6%89%93%E8%83%B0%E5%B2%9B%E7%B4%A0%23"
+    },
+    {
+      "rank": 16,
       "word": "体坛",
-      "hot": 438256,
+      "hot": 401967,
       "label": "",
       "category": "电竞",
       "onboard_time": 1797236839,
@@ -177,21 +188,10 @@
       "url": "https://s.weibo.com/weibo?q=%23%E4%BD%93%E5%9D%9B%23"
     },
     {
-      "rank": 16,
-      "word": "王楚然现发4发文告别",
-      "hot": 338149,
-      "label": "",
-      "category": "综艺",
-      "onboard_time": 1797232520,
-      "rank_delta": -6,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B6%E7%8E%B0%E5%8F%914%E5%8F%91%E6%96%87%E5%91%8A%E5%88%AB%23"
-    },
-    {
       "rank": 17,
       "word": "青稚PEL年度最受欢迎选手第一",
-      "hot": 331257,
-      "label": "新",
+      "hot": 332698,
+      "label": "",
       "category": "电竞",
       "onboard_time": 1797238341,
       "rank_delta": 0,
@@ -200,41 +200,41 @@
     },
     {
       "rank": 18,
+      "word": "王楚然现发4发文告别",
+      "hot": 323092,
+      "label": "",
+      "category": "综艺",
+      "onboard_time": 1797232520,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B6%E7%8E%B0%E5%8F%914%E5%8F%91%E6%96%87%E5%91%8A%E5%88%AB%23"
+    },
+    {
+      "rank": 19,
       "word": "GPT6.3复原圆明园",
-      "hot": 319695,
+      "hot": 296725,
       "label": "",
       "category": "互联网",
       "onboard_time": 1797223041,
-      "rank_delta": -2,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23GPT6.3%E5%A4%8D%E5%8E%9F%E5%9C%86%E6%98%8E%E5%9B%AD%23"
     },
     {
-      "rank": 19,
-      "word": "奥迪A6L价格下探",
-      "hot": 261149,
-      "label": "新",
-      "category": "汽车",
-      "onboard_time": 1797239481,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%A5%E8%BF%AAA6L%E4%BB%B7%E6%A0%BC%E4%B8%8B%E6%8E%A2%23"
-    },
-    {
       "rank": 20,
-      "word": "女子想吃面条大街上被丈夫扇巴掌",
-      "hot": 261019,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797242479,
-      "rank_delta": 2,
+      "word": "哪有什么高精力全是资源托的",
+      "hot": 229132,
+      "label": "",
+      "category": "情感",
+      "onboard_time": 1797230240,
+      "rank_delta": 5,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%AD%90%E6%83%B3%E5%90%83%E9%9D%A2%E6%9D%A1%E5%A4%A7%E8%A1%97%E4%B8%8A%E8%A2%AB%E4%B8%88%E5%A4%AB%E6%89%87%E5%B7%B4%E6%8E%8C%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%93%AA%E6%9C%89%E4%BB%80%E4%B9%88%E9%AB%98%E7%B2%BE%E5%8A%9B%E5%85%A8%E6%98%AF%E8%B5%84%E6%BA%90%E6%89%98%E7%9A%84%23"
     },
     {
       "rank": 21,
       "word": "霍启刚三个孩子刚好应对了祖孙三代",
-      "hot": 257891,
+      "hot": 225967,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797237260,
@@ -245,29 +245,29 @@
     {
       "rank": 22,
       "word": "王嘉尔发长文道歉",
-      "hot": 256043,
+      "hot": 211590,
       "label": "热",
       "category": "演出",
       "onboard_time": 1797211761,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E5%98%89%E5%B0%94%E5%8F%91%E9%95%BF%E6%96%87%E9%81%93%E6%AD%89%23"
     },
     {
       "rank": 23,
       "word": "闲鱼买家砍到500卖家运费450",
-      "hot": 254553,
+      "hot": 207576,
       "label": "新",
       "category": "幽默",
       "onboard_time": 1797241401,
-      "rank_delta": 10,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%97%B2%E9%B1%BC%E4%B9%B0%E5%AE%B6%E7%A0%8D%E5%88%B0500%E5%8D%96%E5%AE%B6%E8%BF%90%E8%B4%B9450%23"
     },
     {
       "rank": 24,
       "word": "甘肃地震亲历者称下了一天一夜雪",
-      "hot": 253936,
+      "hot": 193716,
       "label": "",
       "category": "突发/灾害",
       "onboard_time": 1797237021,
@@ -277,41 +277,63 @@
     },
     {
       "rank": 25,
-      "word": "哪有什么高精力全是资源托的",
-      "hot": 252184,
-      "label": "",
-      "category": "情感",
-      "onboard_time": 1797230240,
+      "word": "奥迪A6L价格下探",
+      "hot": 192224,
+      "label": "新",
+      "category": "汽车",
+      "onboard_time": 1797239481,
       "rank_delta": -6,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%93%AA%E6%9C%89%E4%BB%80%E4%B9%88%E9%AB%98%E7%B2%BE%E5%8A%9B%E5%85%A8%E6%98%AF%E8%B5%84%E6%BA%90%E6%89%98%E7%9A%84%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%A5%E8%BF%AAA6L%E4%BB%B7%E6%A0%BC%E4%B8%8B%E6%8E%A2%23"
     },
     {
       "rank": 26,
-      "word": "抛妻弃子30年获每月2400元赡养费",
-      "hot": 199031,
-      "label": "",
+      "word": "法院回应抛妻弃子30年男子获赡养费",
+      "hot": 190556,
+      "label": "新",
       "category": "民生新闻",
-      "onboard_time": 1797228380,
-      "rank_delta": -6,
+      "onboard_time": 1797242002,
+      "rank_delta": 3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%8A%9B%E5%A6%BB%E5%BC%83%E5%AD%9030%E5%B9%B4%E8%8E%B7%E6%AF%8F%E6%9C%882400%E5%85%83%E8%B5%A1%E5%85%BB%E8%B4%B9%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B3%95%E9%99%A2%E5%9B%9E%E5%BA%94%E6%8A%9B%E5%A6%BB%E5%BC%83%E5%AD%9030%E5%B9%B4%E7%94%B7%E5%AD%90%E8%8E%B7%E8%B5%A1%E5%85%BB%E8%B4%B9%23"
     },
     {
       "rank": 27,
       "word": "王嘉尔你要赔多少",
-      "hot": 197984,
+      "hot": 190548,
       "label": "新",
       "category": "演出",
       "onboard_time": 1797239421,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E5%98%89%E5%B0%94%E4%BD%A0%E8%A6%81%E8%B5%94%E5%A4%9A%E5%B0%91%23"
     },
     {
       "rank": 28,
+      "word": "抛妻弃子30年获每月2400元赡养费",
+      "hot": 190025,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797228380,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%8A%9B%E5%A6%BB%E5%BC%83%E5%AD%9030%E5%B9%B4%E8%8E%B7%E6%AF%8F%E6%9C%882400%E5%85%83%E8%B5%A1%E5%85%BB%E8%B4%B9%23"
+    },
+    {
+      "rank": 29,
+      "word": "男子捡边牧拍视频走红被原主人索赔",
+      "hot": 168218,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797237319,
+      "rank_delta": 4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B7%E5%AD%90%E6%8D%A1%E8%BE%B9%E7%89%A7%E6%8B%8D%E8%A7%86%E9%A2%91%E8%B5%B0%E7%BA%A2%E8%A2%AB%E5%8E%9F%E4%B8%BB%E4%BA%BA%E7%B4%A2%E8%B5%94%23"
+    },
+    {
+      "rank": 30,
       "word": "曝霍启山娜然伴手礼75块",
-      "hot": 189220,
+      "hot": 167243,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797220281,
@@ -320,32 +342,10 @@
       "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E4%BC%B4%E6%89%8B%E7%A4%BC75%E5%9D%97%23"
     },
     {
-      "rank": 29,
-      "word": "法院回应抛妻弃子30年男子获赡养费",
-      "hot": 174820,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797242002,
-      "rank_delta": 9,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%B3%95%E9%99%A2%E5%9B%9E%E5%BA%94%E6%8A%9B%E5%A6%BB%E5%BC%83%E5%AD%9030%E5%B9%B4%E7%94%B7%E5%AD%90%E8%8E%B7%E8%B5%A1%E5%85%BB%E8%B4%B9%23"
-    },
-    {
-      "rank": 30,
-      "word": "孙颖莎说运动员每天都要面临很多输赢",
-      "hot": 171917,
-      "label": "新",
-      "category": "体育",
-      "onboard_time": 1797241641,
-      "rank_delta": -3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E8%AF%B4%E8%BF%90%E5%8A%A8%E5%91%98%E6%AF%8F%E5%A4%A9%E9%83%BD%E8%A6%81%E9%9D%A2%E4%B8%B4%E5%BE%88%E5%A4%9A%E8%BE%93%E8%B5%A2%23"
-    },
-    {
       "rank": 31,
       "word": "王安宇在暗示什么",
-      "hot": 171770,
-      "label": "新",
+      "hot": 166257,
+      "label": "",
       "category": "综艺",
       "onboard_time": 1797238701,
       "rank_delta": 0,
@@ -355,7 +355,7 @@
     {
       "rank": 32,
       "word": "范丞丞王楚然都把合照放C位了",
-      "hot": 171435,
+      "hot": 164939,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797237440,
@@ -365,503 +365,503 @@
     },
     {
       "rank": 33,
-      "word": "男子捡边牧拍视频走红被原主人索赔",
-      "hot": 169934,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797237319,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B7%E5%AD%90%E6%8D%A1%E8%BE%B9%E7%89%A7%E6%8B%8D%E8%A7%86%E9%A2%91%E8%B5%B0%E7%BA%A2%E8%A2%AB%E5%8E%9F%E4%B8%BB%E4%BA%BA%E7%B4%A2%E8%B5%94%23"
-    },
-    {
-      "rank": 34,
       "word": "29元套餐一通电话变129",
-      "hot": 166706,
+      "hot": 163551,
       "label": "",
       "category": "幽默",
       "onboard_time": 1797236540,
-      "rank_delta": -9,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%2329%E5%85%83%E5%A5%97%E9%A4%90%E4%B8%80%E9%80%9A%E7%94%B5%E8%AF%9D%E5%8F%98129%23"
     },
     {
+      "rank": 34,
+      "word": "王安宇发了现发F4合照",
+      "hot": 162872,
+      "label": "新",
+      "category": "综艺",
+      "onboard_time": 1797243920,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E5%AE%89%E5%AE%87%E5%8F%91%E4%BA%86%E7%8E%B0%E5%8F%91F4%E5%90%88%E7%85%A7%23"
+    },
+    {
       "rank": 35,
+      "word": "日本公布2026年度汉字",
+      "hot": 161091,
+      "label": "新",
+      "category": "海外新闻",
+      "onboard_time": 1797241463,
+      "rank_delta": 5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%97%A5%E6%9C%AC%E5%85%AC%E5%B8%832026%E5%B9%B4%E5%BA%A6%E6%B1%89%E5%AD%97%23"
+    },
+    {
+      "rank": 36,
+      "word": "霍启山娜然去年就参加霍启仁婚礼",
+      "hot": 161018,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797240679,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%8E%BB%E5%B9%B4%E5%B0%B1%E5%8F%82%E5%8A%A0%E9%9C%8D%E5%90%AF%E4%BB%81%E5%A9%9A%E7%A4%BC%23"
+    },
+    {
+      "rank": 37,
       "word": "微博之夜",
-      "hot": 152514,
+      "hot": 151852,
       "label": "",
       "category": "作品衍生",
       "onboard_time": 1797232880,
-      "rank_delta": -6,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%BE%AE%E5%8D%9A%E4%B9%8B%E5%A4%9C%23"
     },
     {
-      "rank": 36,
-      "word": "贾跃亭造车12年烧40亿美元不造了",
-      "hot": 152168,
-      "label": "新",
-      "category": "汽车",
-      "onboard_time": 1797240860,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%B4%BE%E8%B7%83%E4%BA%AD%E9%80%A0%E8%BD%A612%E5%B9%B4%E7%83%A740%E4%BA%BF%E7%BE%8E%E5%85%83%E4%B8%8D%E9%80%A0%E4%BA%86%23"
-    },
-    {
-      "rank": 37,
-      "word": "两京十五日庆功宴",
-      "hot": 140096,
-      "label": "",
-      "category": "剧集",
-      "onboard_time": 1797234561,
-      "rank_delta": -3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%B8%A4%E4%BA%AC%E5%8D%81%E4%BA%94%E6%97%A5%E5%BA%86%E5%8A%9F%E5%AE%B4%23"
-    },
-    {
       "rank": 38,
       "word": "曝艺人商务报价砍半",
-      "hot": 138922,
+      "hot": 151214,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1797241160,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E8%89%BA%E4%BA%BA%E5%95%86%E5%8A%A1%E6%8A%A5%E4%BB%B7%E7%A0%8D%E5%8D%8A%23"
     },
     {
       "rank": 39,
-      "word": "GPT6.3 大睡理论",
-      "hot": 138902,
-      "label": "",
-      "category": "互联网",
-      "onboard_time": 1797227360,
-      "rank_delta": 4,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23GPT6.3%20%E5%A4%A7%E7%9D%A1%E7%90%86%E8%AE%BA%23"
-    },
-    {
-      "rank": 40,
-      "word": "日本公布2026年度汉字",
-      "hot": 138888,
-      "label": "新",
-      "category": "海外新闻",
-      "onboard_time": 1797241463,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%97%A5%E6%9C%AC%E5%85%AC%E5%B8%832026%E5%B9%B4%E5%BA%A6%E6%B1%89%E5%AD%97%23"
-    },
-    {
-      "rank": 41,
-      "word": "特朗普海湖庄园设G20晚宴",
-      "hot": 138845,
-      "label": "",
-      "category": "国际时政",
-      "onboard_time": 1797234980,
-      "rank_delta": -26,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E6%B5%B7%E6%B9%96%E5%BA%84%E5%9B%AD%E8%AE%BEG20%E6%99%9A%E5%AE%B4%23"
-    },
-    {
-      "rank": 42,
-      "word": "GPT6.3实测西安宣传片",
-      "hot": 138819,
-      "label": "",
-      "category": "互联网",
-      "onboard_time": 1797233960,
-      "rank_delta": -3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23GPT6.3%E5%AE%9E%E6%B5%8B%E8%A5%BF%E5%AE%89%E5%AE%A3%E4%BC%A0%E7%89%87%23"
-    },
-    {
-      "rank": 43,
-      "word": "朱玲玲离婚净身出户",
-      "hot": 138792,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797226700,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9C%B1%E7%8E%B2%E7%8E%B2%E7%A6%BB%E5%A9%9A%E5%87%80%E8%BA%AB%E5%87%BA%E6%88%B7%23"
-    },
-    {
-      "rank": 44,
       "word": "白鹿做了长指甲行动有些缓慢",
-      "hot": 138750,
+      "hot": 150887,
       "label": "新",
       "category": "剧集",
       "onboard_time": 1797241821,
-      "rank_delta": 0,
+      "rank_delta": 5,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E9%B9%BF%E5%81%9A%E4%BA%86%E9%95%BF%E6%8C%87%E7%94%B2%E8%A1%8C%E5%8A%A8%E6%9C%89%E4%BA%9B%E7%BC%93%E6%85%A2%23"
     },
     {
-      "rank": 45,
-      "word": "原来娜然是告白气球女主",
-      "hot": 138726,
+      "rank": 40,
+      "word": "贾跃亭造车12年烧40亿美元不造了",
+      "hot": 150469,
+      "label": "新",
+      "category": "汽车",
+      "onboard_time": 1797240860,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%B4%BE%E8%B7%83%E4%BA%AD%E9%80%A0%E8%BD%A612%E5%B9%B4%E7%83%A740%E4%BA%BF%E7%BE%8E%E5%85%83%E4%B8%8D%E9%80%A0%E4%BA%86%23"
+    },
+    {
+      "rank": 41,
+      "word": "朱玲玲离婚净身出户",
+      "hot": 149320,
       "label": "",
       "category": "艺人",
-      "onboard_time": 1797221601,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%8E%9F%E6%9D%A5%E5%A8%9C%E7%84%B6%E6%98%AF%E5%91%8A%E7%99%BD%E6%B0%94%E7%90%83%E5%A5%B3%E4%B8%BB%23"
-    },
-    {
-      "rank": 46,
-      "word": "现在就出发片头疑似抄袭田馥甄",
-      "hot": 138691,
-      "label": "",
-      "category": "综艺",
-      "onboard_time": 1797225261,
-      "rank_delta": -1,
+      "onboard_time": 1797226700,
+      "rank_delta": 2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%91%E7%89%87%E5%A4%B4%E7%96%91%E4%BC%BC%E6%8A%84%E8%A2%AD%E7%94%B0%E9%A6%A5%E7%94%84%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9C%B1%E7%8E%B2%E7%8E%B2%E7%A6%BB%E5%A9%9A%E5%87%80%E8%BA%AB%E5%87%BA%E6%88%B7%23"
     },
     {
-      "rank": 47,
-      "word": "曝Creme和Tarzan加入JDG",
-      "hot": 138669,
+      "rank": 42,
+      "word": "两京十五日庆功宴",
+      "hot": 148807,
       "label": "",
-      "category": "电竞",
-      "onboard_time": 1797236299,
-      "rank_delta": 1,
+      "category": "剧集",
+      "onboard_time": 1797234561,
+      "rank_delta": -5,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9DCreme%E5%92%8CTarzan%E5%8A%A0%E5%85%A5JDG%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E4%B8%A4%E4%BA%AC%E5%8D%81%E4%BA%94%E6%97%A5%E5%BA%86%E5%8A%9F%E5%AE%B4%23"
     },
     {
-      "rank": 48,
+      "rank": 43,
+      "word": "GPT6.3 大睡理论",
+      "hot": 148041,
+      "label": "",
+      "category": "互联网",
+      "onboard_time": 1797227360,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23GPT6.3%20%E5%A4%A7%E7%9D%A1%E7%90%86%E8%AE%BA%23"
+    },
+    {
+      "rank": 44,
+      "word": "GPT6.3实测西安宣传片",
+      "hot": 147519,
+      "label": "",
+      "category": "互联网",
+      "onboard_time": 1797233960,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23GPT6.3%E5%AE%9E%E6%B5%8B%E8%A5%BF%E5%AE%89%E5%AE%A3%E4%BC%A0%E7%89%87%23"
+    },
+    {
+      "rank": 45,
       "word": "铁路工作人员地震中拦停在途列车",
-      "hot": 138646,
+      "hot": 146799,
       "label": "新",
       "category": "突发/灾害",
       "onboard_time": 1797243500,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 3,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%93%81%E8%B7%AF%E5%B7%A5%E4%BD%9C%E4%BA%BA%E5%91%98%E5%9C%B0%E9%9C%87%E4%B8%AD%E6%8B%A6%E5%81%9C%E5%9C%A8%E9%80%94%E5%88%97%E8%BD%A6%23"
     },
     {
-      "rank": 49,
-      "word": "胡先煦叫自己胡涂涂",
-      "hot": 138618,
+      "rank": 46,
+      "word": "消费税改革迎来新进展",
+      "hot": 145848,
       "label": "新",
-      "category": "综艺",
-      "onboard_time": 1797243140,
+      "category": "财经",
+      "onboard_time": 1797244161,
       "rank_delta": null,
       "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%83%A1%E5%85%88%E7%85%A6%E5%8F%AB%E8%87%AA%E5%B7%B1%E8%83%A1%E6%B6%82%E6%B6%82%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B6%88%E8%B4%B9%E7%A8%8E%E6%94%B9%E9%9D%A9%E8%BF%8E%E6%9D%A5%E6%96%B0%E8%BF%9B%E5%B1%95%23"
     },
     {
-      "rank": 50,
+      "rank": 47,
       "word": "真龙插混MAX强到拉动一座塔",
-      "hot": 138580,
+      "hot": 145290,
       "label": "新",
       "category": "汽车",
       "onboard_time": 1797240021,
-      "rank_delta": -8,
+      "rank_delta": 3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%9C%9F%E9%BE%99%E6%8F%92%E6%B7%B7MAX%E5%BC%BA%E5%88%B0%E6%8B%89%E5%8A%A8%E4%B8%80%E5%BA%A7%E5%A1%94%23"
+    },
+    {
+      "rank": 48,
+      "word": "特朗普海湖庄园设G20晚宴",
+      "hot": 144730,
+      "label": "",
+      "category": "国际时政",
+      "onboard_time": 1797234980,
+      "rank_delta": -7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E6%B5%B7%E6%B9%96%E5%BA%84%E5%9B%AD%E8%AE%BEG20%E6%99%9A%E5%AE%B4%23"
+    },
+    {
+      "rank": 49,
+      "word": "孙颖莎说运动员每天都要面临很多输赢",
+      "hot": 143980,
+      "label": "新",
+      "category": "体育",
+      "onboard_time": 1797241641,
+      "rank_delta": -19,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E8%AF%B4%E8%BF%90%E5%8A%A8%E5%91%98%E6%AF%8F%E5%A4%A9%E9%83%BD%E8%A6%81%E9%9D%A2%E4%B8%B4%E5%BE%88%E5%A4%9A%E8%BE%93%E8%B5%A2%23"
+    },
+    {
+      "rank": 50,
+      "word": "现在就出发片头疑似抄袭田馥甄",
+      "hot": 143582,
+      "label": "",
+      "category": "综艺",
+      "onboard_time": 1797225261,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%91%E7%89%87%E5%A4%B4%E7%96%91%E4%BC%BC%E6%8A%84%E8%A2%AD%E7%94%B0%E9%A6%A5%E7%94%84%23"
     }
   ],
   "top": [
     {
       "rank": 1,
       "word": "明年起部分应税消费品征收环节后移",
-      "hot": 1091610,
-      "label": "新"
+      "hot": 1073503,
+      "label": ""
     },
     {
       "rank": 2,
       "word": "会宁5.8级地震已有62人遇难",
-      "hot": 1070320,
+      "hot": 757705,
       "label": "热"
     },
     {
       "rank": 3,
       "word": "紧急拨付1.4亿元支持甘肃宁夏救灾",
-      "hot": 1052451,
+      "hot": 608583,
       "label": ""
     },
     {
       "rank": 4,
       "word": "孙颖莎王曼昱位列前二",
-      "hot": 1034587,
+      "hot": 607520,
       "label": ""
     },
     {
       "rank": 5,
       "word": "爱奇艺副总裁发文感恩两京十五日",
-      "hot": 1012408,
+      "hot": 607157,
       "label": "新"
     },
     {
       "rank": 6,
-      "word": "消费税",
-      "hot": 977318,
+      "word": "李维嘉曝王菲不开演唱会原因",
+      "hot": 604599,
       "label": "新"
     },
     {
       "rank": 7,
-      "word": "特朗普没时间与高市早苗正式会谈",
-      "hot": 939225,
+      "word": "多家跨界车企退出造车",
+      "hot": 604424,
       "label": "新"
     },
     {
       "rank": 8,
-      "word": "多家跨界车企退出造车",
-      "hot": 928200,
-      "label": "新"
+      "word": "特朗普没时间与高市早苗正式会谈",
+      "hot": 602847,
+      "label": ""
     },
     {
       "rank": 9,
-      "word": "李维嘉曝王菲不开演唱会原因",
-      "hot": 886921,
+      "word": "男子假死了19年",
+      "hot": 601366,
       "label": "新"
     },
     {
       "rank": 10,
       "word": "会宁5.8级地震救援进展",
-      "hot": 876754,
+      "hot": 600405,
       "label": ""
     },
     {
       "rank": 11,
-      "word": "范丞丞 你要哥哥死吗",
-      "hot": 854656,
+      "word": "消费税",
+      "hot": 598688,
       "label": "新"
     },
     {
       "rank": 12,
-      "word": "图书馆闹钟备注叫爷爷打胰岛素",
-      "hot": 666531,
-      "label": ""
+      "word": "范丞丞 你要哥哥死吗",
+      "hot": 596763,
+      "label": "新"
     },
     {
       "rank": 13,
       "word": "黄景瑜现发4发文告别",
-      "hot": 641201,
+      "hot": 595271,
       "label": "新"
     },
     {
       "rank": 14,
       "word": "郭晶晶霍启刚把两个女儿养得好朴素",
-      "hot": 517107,
+      "hot": 595191,
       "label": ""
     },
     {
       "rank": 15,
-      "word": "体坛",
-      "hot": 438256,
+      "word": "图书馆闹钟备注叫爷爷打胰岛素",
+      "hot": 586133,
       "label": ""
     },
     {
       "rank": 16,
-      "word": "王楚然现发4发文告别",
-      "hot": 338149,
+      "word": "体坛",
+      "hot": 401967,
       "label": ""
     },
     {
       "rank": 17,
       "word": "青稚PEL年度最受欢迎选手第一",
-      "hot": 331257,
-      "label": "新"
+      "hot": 332698,
+      "label": ""
     },
     {
       "rank": 18,
-      "word": "GPT6.3复原圆明园",
-      "hot": 319695,
+      "word": "王楚然现发4发文告别",
+      "hot": 323092,
       "label": ""
     },
     {
       "rank": 19,
-      "word": "奥迪A6L价格下探",
-      "hot": 261149,
-      "label": "新"
+      "word": "GPT6.3复原圆明园",
+      "hot": 296725,
+      "label": ""
     },
     {
       "rank": 20,
-      "word": "女子想吃面条大街上被丈夫扇巴掌",
-      "hot": 261019,
-      "label": "新"
+      "word": "哪有什么高精力全是资源托的",
+      "hot": 229132,
+      "label": ""
     },
     {
       "rank": 21,
       "word": "霍启刚三个孩子刚好应对了祖孙三代",
-      "hot": 257891,
+      "hot": 225967,
       "label": ""
     },
     {
       "rank": 22,
       "word": "王嘉尔发长文道歉",
-      "hot": 256043,
+      "hot": 211590,
       "label": "热"
     },
     {
       "rank": 23,
       "word": "闲鱼买家砍到500卖家运费450",
-      "hot": 254553,
+      "hot": 207576,
       "label": "新"
     },
     {
       "rank": 24,
       "word": "甘肃地震亲历者称下了一天一夜雪",
-      "hot": 253936,
+      "hot": 193716,
       "label": ""
     },
     {
       "rank": 25,
-      "word": "哪有什么高精力全是资源托的",
-      "hot": 252184,
-      "label": ""
+      "word": "奥迪A6L价格下探",
+      "hot": 192224,
+      "label": "新"
     },
     {
       "rank": 26,
-      "word": "抛妻弃子30年获每月2400元赡养费",
-      "hot": 199031,
-      "label": ""
+      "word": "法院回应抛妻弃子30年男子获赡养费",
+      "hot": 190556,
+      "label": "新"
     },
     {
       "rank": 27,
       "word": "王嘉尔你要赔多少",
-      "hot": 197984,
+      "hot": 190548,
       "label": "新"
     },
     {
       "rank": 28,
-      "word": "曝霍启山娜然伴手礼75块",
-      "hot": 189220,
+      "word": "抛妻弃子30年获每月2400元赡养费",
+      "hot": 190025,
       "label": ""
     },
     {
       "rank": 29,
-      "word": "法院回应抛妻弃子30年男子获赡养费",
-      "hot": 174820,
-      "label": "新"
+      "word": "男子捡边牧拍视频走红被原主人索赔",
+      "hot": 168218,
+      "label": ""
     },
     {
       "rank": 30,
-      "word": "孙颖莎说运动员每天都要面临很多输赢",
-      "hot": 171917,
-      "label": "新"
+      "word": "曝霍启山娜然伴手礼75块",
+      "hot": 167243,
+      "label": ""
     },
     {
       "rank": 31,
       "word": "王安宇在暗示什么",
-      "hot": 171770,
-      "label": "新"
+      "hot": 166257,
+      "label": ""
     },
     {
       "rank": 32,
       "word": "范丞丞王楚然都把合照放C位了",
-      "hot": 171435,
+      "hot": 164939,
       "label": ""
     },
     {
       "rank": 33,
-      "word": "男子捡边牧拍视频走红被原主人索赔",
-      "hot": 169934,
+      "word": "29元套餐一通电话变129",
+      "hot": 163551,
       "label": ""
     },
     {
       "rank": 34,
-      "word": "29元套餐一通电话变129",
-      "hot": 166706,
-      "label": ""
+      "word": "王安宇发了现发F4合照",
+      "hot": 162872,
+      "label": "新"
     },
     {
       "rank": 35,
-      "word": "微博之夜",
-      "hot": 152514,
-      "label": ""
+      "word": "日本公布2026年度汉字",
+      "hot": 161091,
+      "label": "新"
     },
     {
       "rank": 36,
-      "word": "贾跃亭造车12年烧40亿美元不造了",
-      "hot": 152168,
+      "word": "霍启山娜然去年就参加霍启仁婚礼",
+      "hot": 161018,
       "label": "新"
     },
     {
       "rank": 37,
-      "word": "两京十五日庆功宴",
-      "hot": 140096,
+      "word": "微博之夜",
+      "hot": 151852,
       "label": ""
     },
     {
       "rank": 38,
       "word": "曝艺人商务报价砍半",
-      "hot": 138922,
+      "hot": 151214,
       "label": "新"
     },
     {
       "rank": 39,
-      "word": "GPT6.3 大睡理论",
-      "hot": 138902,
-      "label": ""
+      "word": "白鹿做了长指甲行动有些缓慢",
+      "hot": 150887,
+      "label": "新"
     },
     {
       "rank": 40,
-      "word": "日本公布2026年度汉字",
-      "hot": 138888,
+      "word": "贾跃亭造车12年烧40亿美元不造了",
+      "hot": 150469,
       "label": "新"
     },
     {
       "rank": 41,
-      "word": "特朗普海湖庄园设G20晚宴",
-      "hot": 138845,
+      "word": "朱玲玲离婚净身出户",
+      "hot": 149320,
       "label": ""
     },
     {
       "rank": 42,
-      "word": "GPT6.3实测西安宣传片",
-      "hot": 138819,
+      "word": "两京十五日庆功宴",
+      "hot": 148807,
       "label": ""
     },
     {
       "rank": 43,
-      "word": "朱玲玲离婚净身出户",
-      "hot": 138792,
+      "word": "GPT6.3 大睡理论",
+      "hot": 148041,
       "label": ""
     },
     {
       "rank": 44,
-      "word": "白鹿做了长指甲行动有些缓慢",
-      "hot": 138750,
-      "label": "新"
+      "word": "GPT6.3实测西安宣传片",
+      "hot": 147519,
+      "label": ""
     },
     {
       "rank": 45,
-      "word": "原来娜然是告白气球女主",
-      "hot": 138726,
-      "label": ""
-    },
-    {
-      "rank": 46,
-      "word": "现在就出发片头疑似抄袭田馥甄",
-      "hot": 138691,
-      "label": ""
-    },
-    {
-      "rank": 47,
-      "word": "曝Creme和Tarzan加入JDG",
-      "hot": 138669,
-      "label": ""
-    },
-    {
-      "rank": 48,
       "word": "铁路工作人员地震中拦停在途列车",
-      "hot": 138646,
+      "hot": 146799,
       "label": "新"
     },
     {
+      "rank": 46,
+      "word": "消费税改革迎来新进展",
+      "hot": 145848,
+      "label": "新"
+    },
+    {
+      "rank": 47,
+      "word": "真龙插混MAX强到拉动一座塔",
+      "hot": 145290,
+      "label": "新"
+    },
+    {
+      "rank": 48,
+      "word": "特朗普海湖庄园设G20晚宴",
+      "hot": 144730,
+      "label": ""
+    },
+    {
       "rank": 49,
-      "word": "胡先煦叫自己胡涂涂",
-      "hot": 138618,
+      "word": "孙颖莎说运动员每天都要面临很多输赢",
+      "hot": 143980,
       "label": "新"
     },
     {
       "rank": 50,
-      "word": "真龙插混MAX强到拉动一座塔",
-      "hot": 138580,
-      "label": "新"
+      "word": "现在就出发片头疑似抄袭田馥甄",
+      "hot": 143582,
+      "label": ""
     }
   ]
 }
