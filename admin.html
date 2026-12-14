@@ -933,6 +933,37 @@
     return { key: 'live', label: '上架中' };
   }
 
+  var TASK_FILTERS = [
+    { key: 'all', label: '全部' },
+    { key: 'live', label: '上架中' },
+    { key: 'expired', label: '已过期' },
+    { key: 'wait', label: '未开始' },
+    { key: 'off', label: '已下架' }
+  ];
+
+  // 计数与筛选列表共用 taskStatus，保证「全部」= 总数，其余 = 切到该筛选后可见条数。
+  function taskStatusCounts(rows) {
+    var counts = { all: 0, live: 0, expired: 0, wait: 0, off: 0 };
+    (rows || []).forEach(function (row) {
+      counts.all += 1;
+      var key = taskStatus(row).key;
+      if (Object.prototype.hasOwnProperty.call(counts, key)) counts[key] += 1;
+    });
+    return counts;
+  }
+
+  function syncTaskFilter(counts) {
+    var sel = $('taskFilter');
+    if (!sel) return;
+    Array.prototype.forEach.call(sel.options, function (option) {
+      var key = option.value;
+      var meta = null;
+      TASK_FILTERS.forEach(function (item) { if (item.key === key) meta = item; });
+      if (!meta) return;
+      option.textContent = meta.label + '（' + (counts && counts[key] ? counts[key] : 0) + '）';
+    });
+  }
+
   function taskMeta(row) {
     var bits = [];
     bits.push(TASK_GROUPS[row.goal_id] || row.goal_id || '未分组');
@@ -1351,15 +1382,11 @@
     if (msg) { msg.textContent = ''; msg.removeAttribute('data-kind'); }
 
     ensureTasks().then(function (rows) {
-      var live = 0, expired = 0;
-      rows.forEach(function (row) {
-        var st = taskStatus(row);
-        if (st.key === 'live') live += 1;
-        if (taskIsExpired(row)) expired += 1;
-      });
-      $('ovTasks').textContent = String(rows.length);
-      $('ovTasksSub').textContent = '上架中 ' + live;
-      $('ovExpired').textContent = String(expired);
+      var counts = taskStatusCounts(rows);
+      $('ovTasks').textContent = String(counts.all);
+      $('ovTasksSub').textContent = '上架中 ' + counts.live;
+      $('ovExpired').textContent = String(counts.expired);
+      syncTaskFilter(counts);
     }).catch(function (err) {
       $('ovTasks').textContent = '—';
       $('ovExpired').textContent = '—';
@@ -1690,12 +1717,14 @@
   function renderTasks() {
     var list = $('taskList');
     var tag = $('taskTag');
-    if (tag) tag.textContent = state.tasksLoaded && !state.tasksError ? (state.tasks || []).length + ' 条' : '—';
+    var counts = taskStatusCounts(state.tasks);
+    if (tag) tag.textContent = state.tasksLoaded && !state.tasksError ? counts.all + ' 条' : '—';
     if (!state.tasksLoaded) { list.innerHTML = '<p class="empty">读取任务…</p>'; return; }
     if (state.tasksError) {
       list.innerHTML = '<p class="empty blocked">' + esc(state.tasksError) + '</p>';
       return;
     }
+    syncTaskFilter(counts);
     var rows = state.tasks || [];
     var filter = state.taskFilter || 'all';
     if (filter !== 'all') {
