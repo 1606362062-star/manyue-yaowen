@@ -14540,7 +14540,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (last) {
       if (last.url) $('wbToolUrl').value = last.url;
       if (last.keywords) $('wbToolKeywords').value = last.keywords;
-      if (last.max) $('wbToolMax').value = last.max;
+      if (last.max) $('wbToolMax').value = Math.max(1, Math.min(20, Number(last.max) || 20));
       currentRequest = { id: last.id };
       setStatus('正在查看上次提交的提取结果…');
       poll(last);
