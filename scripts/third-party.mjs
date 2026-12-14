@@ -36,6 +36,26 @@ function readJson(name) {
   }
 }
 
+/* 管理页手动补录（Supabase site_config.manual_record）里的云合 / 灯塔排名优先于自动值；
+   只取最新一天的有效值。读取失败不影响自动数据。 */
+async function readCloudManual() {
+  try {
+    const cfg = fs.readFileSync(path.resolve(ROOT, 'supabase-config.js'), 'utf8');
+    const url = ((cfg.match(/SUPABASE_URL\s*=\s*'([^']+)'/) || [])[1] || '').replace(/\/+$/, '');
+    const key = (cfg.match(/SUPABASE_ANON_KEY\s*=\s*'([^']+)'/) || [])[1] || '';
+    if (!url || !key) return null;
+    const res = await fetch(url + '/rest/v1/site_config?select=value&key=eq.manual_record', {
+      headers: { apikey: key, Authorization: 'Bearer ' + key, accept: 'application/json' }
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return Array.isArray(rows) && rows[0] && rows[0].value ? rows[0].value : null;
+  } catch (e) {
+    log('cloud manual failed', e.message);
+    return null;
+  }
+}
+
 function dateOf(value) {
   const s = String(value || '');
   return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : '';
@@ -52,7 +72,7 @@ function rankOf(value) {
   return /^\d+$/.test(s) ? Number(s) : null;
 }
 
-function buildRows() {
+function buildRows(cloudManual) {
   const rows = { ys2: [], ssbx: [] };
   const checked = [];
 
@@ -134,8 +154,43 @@ function buildRows() {
   }
 
   const stamps = checked.filter(Boolean).sort();
+  /* 手动补录：管理页上传的云合 / 灯塔排名优先于自动值（自动值日期更新时不覆盖）。 */
+  const manualPrograms = cloudManual && cloudManual.programs ? cloudManual.programs : {};
+  [
+    { key: 'yunhe', source: '云合数据', board: '综艺霸屏榜', field: 'yunhe_rank', url: 'https://www.enlightent.cn/' },
+    { key: 'dengta', source: '灯塔专业版', board: '正片播放市占', field: 'dengta_rank', url: 'https://www.dengta.com/' }
+  ].forEach((spec) => {
+    PROGRAMS.forEach((program) => {
+      const entries = manualPrograms[program.key] || {};
+      let best = null;
+      for (const [day, values] of Object.entries(entries)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !values || typeof values !== 'object') continue;
+        const raw = values[spec.field];
+        if (raw === null || raw === undefined || raw === '') continue;
+        if (!best || day > best.date) best = { raw, date: day };
+      }
+      if (!best) return;
+      const existing = rows[program.key].find((row) => row.key === spec.key);
+      if (existing && String(existing.date || '') > best.date) return;
+      const rank = rankOf(best.raw);
+      const row = {
+        key: spec.key,
+        source: spec.source,
+        board: spec.board,
+        status: rank ? 'ok' : 'not_ranked',
+        rank,
+        value: '',
+        date: best.date,
+        url: spec.url
+      };
+      const index = existing ? rows[program.key].indexOf(existing) : -1;
+      if (index >= 0) rows[program.key][index] = row;
+      else rows[program.key].push(row);
+    });
+  });
   const order = { yunhe: 0, maoyan: 1, dengta: 2 };
   rows.ssbx.sort((a, b) => (order[a.key] ?? 9) - (order[b.key] ?? 9));
+  rows.ys2.sort((a, b) => (order[a.key] ?? 9) - (order[b.key] ?? 9));
   return {
     updatedAt: new Date().toISOString(),
     checkedAt: stamps.length ? stamps[stamps.length - 1] : '',
@@ -143,6 +198,13 @@ function buildRows() {
   };
 }
 
-const payload = buildRows();
-fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n');
-log('wrote', OUT, JSON.stringify(payload.programs).slice(0, 200));
+async function main() {
+  const manual = await readCloudManual();
+  const payload = buildRows(manual);
+  fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n');
+  log('wrote', OUT, JSON.stringify(payload.programs).slice(0, 200));
+}
+main().catch((e) => {
+  console.error('third-party failed:', e && e.message ? e.message : e);
+  process.exitCode = 1;
+});

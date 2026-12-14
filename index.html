@@ -9643,9 +9643,123 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       })
       .catch(function () { return null; });
     var xhs = hotFetchJson(XHS_RANK_URL).catch(function () { return null; });
-    return Promise.all([third, xhs]).then(function (res) {
-      renderThirdParty(res[0], res[1]);
+    return Promise.all([third, xhs, loadCloudManual()]).then(function (res) {
+      renderThirdParty(applyManualThirdParty(res[0], res[2]), res[1]);
     });
+  }
+
+  /* ---------- 管理页手动补录（Supabase site_config.manual_record） ---------- */
+  var cloudManualPromise = null;
+  function loadCloudManual() {
+    if (cloudManualPromise) return cloudManualPromise;
+    var url = String(window.SUPABASE_URL || '').replace(/\/+$/, '');
+    var key = String(window.SUPABASE_ANON_KEY || '');
+    if (!url || !key || !window.fetch) return Promise.resolve(null);
+    cloudManualPromise = fetch(url + '/rest/v1/site_config?select=value&key=eq.manual_record', {
+      headers: { apikey: key },
+      cache: 'no-store'
+    }).then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (rows) { return rows && rows[0] && rows[0].value ? rows[0].value : null; })
+      .catch(function () { return null; });
+    return cloudManualPromise;
+  }
+
+  /* 合并仓库 manual-record.json 与 Supabase 手动补录，后者优先。 */
+  function mergeManualData(base, cloud) {
+    var out = { meta: {}, programs: {}, ratings: {}, topics: {} };
+    function mergeOne(src) {
+      if (!src || typeof src !== 'object') return;
+      if (src.meta && typeof src.meta === 'object') out.meta = Object.assign({}, out.meta, src.meta);
+      ['programs', 'ratings', 'topics'].forEach(function (scope) {
+        var group = src[scope];
+        if (!group || typeof group !== 'object') return;
+        Object.keys(group).forEach(function (key) {
+          var val = group[key];
+          if (!val || typeof val !== 'object' || Array.isArray(val)) return;
+          out[scope][key] = out[scope][key] || {};
+          Object.keys(val).forEach(function (sub) {
+            var item = val[sub];
+            if (item && typeof item === 'object' && !Array.isArray(item)) {
+              out[scope][key][sub] = Object.assign({}, out[scope][key][sub] || {}, item);
+            }
+          });
+        });
+      });
+    }
+    mergeOne(base);
+    mergeOne(cloud);
+    return out;
+  }
+
+  /* 把手动补录的每日榜单并进每日记录表格数据（只覆盖对应日期的字段）。 */
+  function mergeManualDaily(data, manual) {
+    var out = data && typeof data === 'object' ? JSON.parse(JSON.stringify(data)) : { programs: {} };
+    out.programs = out.programs || {};
+    Object.keys((manual && manual.programs) || {}).forEach(function (key) {
+      var entries = manual.programs[key] || {};
+      var program = out.programs[key] || (out.programs[key] = { name: key, platform: '', rows: [] });
+      if (!Array.isArray(program.rows)) program.rows = [];
+      Object.keys(entries).forEach(function (day) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
+        var values = entries[day] || {};
+        var row = program.rows.find(function (r) { return r && r.date === day; });
+        if (!row) {
+          row = { date: day, recorded_at: '', values: {}, episode: '' };
+          program.rows.push(row);
+        }
+        row.values = Object.assign({}, row.values || {}, values);
+      });
+      program.rows.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+    });
+    return out;
+  }
+
+  /* 手动补录的云合 / 灯塔排名覆盖第三方指数里的自动值（自动日期更新时保留自动）。 */
+  function applyManualThirdParty(data, manual) {
+    if (!data || !manual || !manual.programs) return data;
+    var out = JSON.parse(JSON.stringify(data));
+    out.programs = out.programs || {};
+    var specs = [
+      { key: 'yunhe', source: '云合数据', board: '综艺霸屏榜', field: 'yunhe_rank', url: 'https://www.enlightent.cn/' },
+      { key: 'dengta', source: '灯塔专业版', board: '正片播放市占', field: 'dengta_rank', url: 'https://www.dengta.com/' }
+    ];
+    ['ys2', 'ssbx'].forEach(function (programKey) {
+      var rows = Array.isArray(out.programs[programKey]) ? out.programs[programKey] : (out.programs[programKey] = []);
+      var entries = manual.programs[programKey] || {};
+      specs.forEach(function (spec) {
+        var best = null;
+        Object.keys(entries).forEach(function (day) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
+          var raw = (entries[day] || {})[spec.field];
+          if (raw === null || typeof raw === 'undefined' || raw === '') return;
+          if (!best || day > best.date) best = { raw: raw, date: day };
+        });
+        if (!best) return;
+        var auto = rows.find(function (row) { return row && row.key === spec.key; });
+        if (auto && String(auto.date || '') > best.date) return;
+        var rank = /^\d+$/.test(String(best.raw).trim()) ? Number(best.raw) : null;
+        var row = {
+          key: spec.key,
+          source: spec.source,
+          board: spec.board,
+          status: rank ? 'ok' : 'not_ranked',
+          rank: rank,
+          value: '',
+          date: best.date,
+          url: spec.url
+        };
+        var index = auto ? rows.indexOf(auto) : -1;
+        if (index >= 0) rows[index] = row;
+        else rows.push(row);
+      });
+      var order = { yunhe: 0, maoyan: 1, dengta: 2 };
+      rows.sort(function (a, b) {
+        var oa = a && order[a.key] !== undefined ? order[a.key] : 9;
+        var ob = b && order[b.key] !== undefined ? order[b.key] : 9;
+        return oa - ob;
+      });
+    });
+    return out;
   }
 
   /* ---------- 每日记录表 ---------- */
@@ -9783,9 +9897,10 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var manual = fetch(bustUrl('./manual-record.json'), { cache: 'no-store' })
       .then(function (response) { return response.ok ? response.json() : null; })
       .catch(function () { return null; });
-    return Promise.all([daily, manual]).then(function (res) {
-      renderDailyRecord(res[0]);
-      renderSsRatings(res[1]);
+    return Promise.all([daily, manual, loadCloudManual()]).then(function (res) {
+      var merged = mergeManualData(res[1], res[2]);
+      renderDailyRecord(mergeManualDaily(res[0], merged));
+      renderSsRatings(merged);
     });
   }
 
@@ -9947,7 +10062,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       readJson(MANGO_METRICS_URL),
       readJson(LYW_METRICS_URL),
       readJson(TOPIC_PLAYS_URL),
-      readJson('./manual-record.json')
+      readJson('./manual-record.json'),
+      loadCloudManual()
     ]).then(function (res) {
       renderSpotlights({
         weibo: res[0],
@@ -9955,7 +10071,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         mango: res[2],
         lyw: res[3],
         topics: res[4],
-        manual: res[5]
+        manual: mergeManualData(res[5], res[6])
       });
     });
   }

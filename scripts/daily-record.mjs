@@ -57,6 +57,45 @@ function readJson(name) {
   }
 }
 
+/* 管理页手动补录存在 Supabase site_config.manual_record；与仓库里的 manual-record.json 合并，
+   Supabase 的值优先。读取失败就只用仓库文件，不阻塞每日记录生成。 */
+async function readCloudManual() {
+  try {
+    const cfg = fs.readFileSync(path.resolve(ROOT, 'supabase-config.js'), 'utf8');
+    const url = ((cfg.match(/SUPABASE_URL\s*=\s*'([^']+)'/) || [])[1] || '').replace(/\/+$/, '');
+    const key = (cfg.match(/SUPABASE_ANON_KEY\s*=\s*'([^']+)'/) || [])[1] || '';
+    if (!url || !key) return null;
+    const res = await fetch(url + '/rest/v1/site_config?select=value&key=eq.manual_record', {
+      headers: { apikey: key, Authorization: 'Bearer ' + key, accept: 'application/json' }
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return Array.isArray(rows) && rows[0] && rows[0].value ? rows[0].value : null;
+  } catch (e) {
+    log('cloud manual failed', e.message);
+    return null;
+  }
+}
+
+function mergeManual(base, cloud) {
+  const out = JSON.parse(JSON.stringify(base || {}));
+  if (!cloud || typeof cloud !== 'object') return out;
+  for (const scope of ['programs', 'ratings', 'topics']) {
+    if (!cloud[scope] || typeof cloud[scope] !== 'object') continue;
+    out[scope] = out[scope] || {};
+    for (const key of Object.keys(cloud[scope])) {
+      const val = cloud[scope][key];
+      if (!val || typeof val !== 'object' || Array.isArray(val)) continue;
+      out[scope][key] = out[scope][key] || {};
+      for (const sub of Object.keys(val)) {
+        out[scope][key][sub] = { ...(out[scope][key][sub] || {}), ...val[sub] };
+      }
+    }
+  }
+  if (cloud.meta && typeof cloud.meta === 'object') out.meta = { ...(out.meta || {}), ...cloud.meta };
+  return out;
+}
+
 const num = (v) => {
   const n = Number(v);
   return isFinite(n) && v !== '' && v !== null && v !== undefined ? n : null;
@@ -214,7 +253,7 @@ function mergeValues(prev, next) {
   return out;
 }
 
-function main() {
+async function main() {
   const now = new Date();
   const date = bjDate(now);
   const files = {
@@ -229,7 +268,7 @@ function main() {
 
   let old = null;
   try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
-  const manual = readJson('manual-record.json');
+  const manual = mergeManual(readJson('manual-record.json'), await readCloudManual());
 
   const programs = {};
   for (const key of Object.keys(PROGRAMS)) {
@@ -352,4 +391,7 @@ function main() {
   log('wrote', OUT, 'rows', Object.keys(programs).map((k) => k + ':' + programs[k].rows.length).join(' '));
 }
 
-main();
+main().catch((e) => {
+  console.error('daily-record failed:', e && e.message ? e.message : e);
+  process.exitCode = 1;
+});

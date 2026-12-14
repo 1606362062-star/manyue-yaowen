@@ -273,6 +273,11 @@
   .mi-page-body[hidden] { display: none; }
   .mi-page-body .mi-list { margin: 0; }
   .mi-page-body .pc-config { margin-top: 8px; }
+  /* 数据页 */
+  #sourcesBody button, #manualBody button { padding: 4px 9px; font-size: 11.5px; margin: 0; }
+  .src-fail { color: var(--err); overflow-wrap: anywhere; }
+  .manual-table td, .manual-table th { vertical-align: middle; }
+  .manual-table td:nth-child(2) { white-space: nowrap; }
   @media (max-width: 420px) {
     .mi-row { grid-template-columns: 22px minmax(0, 1fr); }
     .mi-row .check { grid-column: 2; justify-self: start; }
@@ -519,26 +524,59 @@
     </section>
 
     <section class="tab-panel" id="tab-data" role="tabpanel" aria-label="数据" hidden>
-      <div class="grid">
-        <article class="card panel" id="panel-checkin">
-          <div class="panel-head"><h2>任务打卡人次</h2><span class="tag" id="checkinTag">—</span></div>
-          <p class="panel-note">按浏览器去重；只统计上报过的设备，不代表真实人数。</p>
-          <div class="tools">
-            <label>统计日（北京时间）<input type="date" id="checkinDay" /></label>
-            <button type="button" class="ghost" id="checkinReload">刷新</button>
-          </div>
-          <div id="checkinBody"><p class="empty">登录后加载。</p></div>
-        </article>
+      <div class="cfg-tabs" role="tablist" aria-label="数据分组">
+        <button type="button" class="cfg-tab is-active" data-data-tab="sources" role="tab" aria-selected="true">数据源</button>
+        <button type="button" class="cfg-tab" data-data-tab="stats" role="tab" aria-selected="false">统计</button>
+        <button type="button" class="cfg-tab" data-data-tab="manual" role="tab" aria-selected="false">手动补录</button>
+        <button type="button" class="cfg-tab" data-data-tab="modules" role="tab" aria-selected="false">模块检查</button>
+      </div>
 
-        <article class="card panel" id="panel-visits">
-          <div class="panel-head"><h2>页面访问量</h2><span class="tag" id="visitsTag">自建口径</span></div>
-          <p class="panel-note">PV = 每次加载一行；UV ≈ 按浏览器匿名哈希去重；不采集 IP / UA。</p>
+      <div data-data-pane="sources">
+        <article class="card panel" id="panel-sources">
+          <div class="panel-head"><h2>抓取时间与新鲜度</h2><span class="tag" id="sourcesTag">—</span></div>
+          <p class="panel-note">“最后成功”取自文件时间；失败/延迟会带上采集日志里的错误，超过阈值可点「立即执行」。手动触发由后台同步任务每 5 分钟处理一次。</p>
           <div class="tools">
-            <button type="button" class="ghost" id="visitsReload">刷新最近 14 天</button>
+            <button type="button" class="ghost" id="sourcesReload">刷新</button>
+            <button type="button" class="ghost" id="sourcesTriggerAll">全部立即采集</button>
           </div>
-          <div id="visitsBody"><p class="empty">登录后加载。</p></div>
+          <div id="sourcesBody"><p class="empty">登录后加载。</p></div>
+          <p class="msg" id="triggerMsg" role="status"></p>
+          <p class="sub-note" id="triggerState"></p>
         </article>
+      </div>
 
+      <div data-data-pane="stats" hidden>
+        <div class="grid">
+          <article class="card panel" id="panel-checkin">
+            <div class="panel-head"><h2>任务打卡人次</h2><span class="tag" id="checkinTag">—</span></div>
+            <p class="panel-note">按浏览器去重；只统计上报过的设备，不代表真实人数。</p>
+            <div class="tools">
+              <label>统计日（北京时间）<input type="date" id="checkinDay" /></label>
+              <button type="button" class="ghost" id="checkinReload">刷新</button>
+            </div>
+            <div id="checkinBody"><p class="empty">登录后加载。</p></div>
+          </article>
+
+          <article class="card panel" id="panel-visits">
+            <div class="panel-head"><h2>页面访问量</h2><span class="tag" id="visitsTag">自建口径</span></div>
+            <p class="panel-note">PV = 每次加载一行；UV ≈ 按浏览器匿名哈希去重；不采集 IP / UA。</p>
+            <div class="tools">
+              <button type="button" class="ghost" id="visitsReload">刷新最近 14 天</button>
+            </div>
+            <div id="visitsBody"><p class="empty">登录后加载。</p></div>
+          </article>
+        </div>
+      </div>
+
+      <div data-data-pane="manual" hidden>
+        <article class="card panel" id="panel-manual">
+          <div class="panel-head"><h2>手动补录榜单</h2><span class="tag" id="manualTag">—</span></div>
+          <p class="panel-note">补录没有公开接口或需要修正的指标（云合 / 灯塔 / 猫眼热度、上星收视）。数据存到 Supabase，前台立即读取，不用改代码重新部署。</p>
+          <div id="manualBody"><p class="empty">登录后加载。</p></div>
+        </article>
+      </div>
+
+      <div data-data-pane="modules" hidden>
         <article class="card panel" id="panel-modules">
           <div class="panel-head"><h2>模块静态检查</h2><span class="tag" id="modulesTag">静态检查</span></div>
           <p class="panel-note">检查线上 index.html 结构；实际显隐以「站点配置」为准。</p>
@@ -546,15 +584,6 @@
             <button type="button" class="ghost" id="modulesReload">重新检查</button>
           </div>
           <div id="modulesBody"><p class="empty">登录后加载。</p></div>
-        </article>
-
-        <article class="card panel" id="panel-sources">
-          <div class="panel-head"><h2>抓取时间与新鲜度</h2><span class="tag" id="sourcesTag">—</span></div>
-          <p class="panel-note">时间为“最后成功写入”；状态按期望间隔 ×1.5 / ×3 判定。</p>
-          <div class="tools">
-            <button type="button" class="ghost" id="sourcesReload">刷新</button>
-          </div>
-          <div id="sourcesBody"><p class="empty">登录后加载。</p></div>
         </article>
       </div>
     </section>
@@ -636,6 +665,9 @@
     configLoaded: false,
     publishedModuleItems: null,
     cfgPane: 'appearance',
+    dataPane: 'sources',
+    manual: null,
+    manualRow: null,
     mi: {
       loaded: false,
       sections: [],
@@ -681,6 +713,44 @@
     { name: '精选热搜', file: 'selected-hotsearch.json', fields: ['meta.generated_at'], expectMin: 1440 },
     { name: '小红书', file: 'xhs-rank.json', fields: ['meta.checked_at'], expectMin: 1440 }
   ];
+  /* 数据源 → collect-health.json 里的采集日志来源；用于失败/连续失败检测。 */
+  var SOURCE_HEALTH = {
+    'iqiyi-metrics.json': ['heat', 'iqiyi-metrics'],
+    'hotsearch.json': ['hotsearch'],
+    'rising-hot.json': ['rising'],
+    'weibo.json': ['weibo'],
+    'douyin-hot.json': ['douyin'],
+    'third-party.json': ['third-party'],
+    'maoyan-heat.json': ['maoyan'],
+    'maoyan-variety.json': ['maoyan-variety'],
+    'mango-metrics.json': ['mango'],
+    'topic-plays.json': ['topic-plays'],
+    'ys2-broadcast-heat.json': ['broadcast'],
+    'antiblack.json': ['antiblack'],
+    'music-platforms.json': ['music'],
+    'daily-record.json': ['daily'],
+    'selected-hotsearch.json': ['selected-hot'],
+    'xhs-rank.json': []
+  };
+  /* 数据源 → 手动触发时派发的 GitHub Actions 工作流。 */
+  var SOURCE_TRIGGERS = {
+    'iqiyi-metrics.json': { workflow: 'collect-now.yml', inputs: { group: 'iqiyi' }, label: '爱奇艺指标' },
+    'hotsearch.json': { workflow: 'collect-now.yml', inputs: { group: 'hot' }, label: '热搜' },
+    'rising-hot.json': { workflow: 'collect-now.yml', inputs: { group: 'hot' }, label: '上升热搜' },
+    'weibo.json': { workflow: 'collect-now.yml', inputs: { group: 'weibo' }, label: '微博' },
+    'douyin-hot.json': { workflow: 'collect-now.yml', inputs: { group: 'weibo' }, label: '抖音热榜' },
+    'third-party.json': { workflow: 'collect-now.yml', inputs: { group: 'weibo' }, label: '第三方指数' },
+    'maoyan-heat.json': { workflow: 'collect-now.yml', inputs: { group: 'weibo' }, label: '猫眼热度' },
+    'maoyan-variety.json': { workflow: 'collect-now.yml', inputs: { group: 'mango' }, label: '猫眼综艺' },
+    'mango-metrics.json': { workflow: 'collect-now.yml', inputs: { group: 'mango' }, label: '芒果指标' },
+    'topic-plays.json': { workflow: 'topic-plays.yml', label: '抖音话题' },
+    'ys2-broadcast-heat.json': { workflow: 'broadcast-heat.yml', label: '宇闪播出热度' },
+    'antiblack.json': { workflow: 'antiblack-snapshot.yml', label: '反黑快照' },
+    'music-platforms.json': { workflow: 'music-platforms.yml', label: '音乐平台' },
+    'daily-record.json': { workflow: 'daily-record.yml', label: '每日记录' },
+    'selected-hotsearch.json': { workflow: 'collect-now.yml', inputs: { group: 'hot' }, label: '精选热搜' },
+    'xhs-rank.json': { workflow: 'xhs-rank.yml', inputs: {}, label: '小红书' }
+  };
 
   var MODULES = [
     { name: '行程', sel: '#view-calendar', mode: '底部 tab 切换' },
@@ -3381,10 +3451,27 @@
 
   function loadData(force) {
     if (!isAdmin()) return;
+    setDataPane(state.dataPane);
     loadCheckin(force);
     loadVisits(force);
     loadModules();
     loadSources();
+    loadManual();
+  }
+
+  function setDataPane(name) {
+    var allowed = ['sources', 'stats', 'manual', 'modules'];
+    state.dataPane = allowed.indexOf(name) >= 0 ? name : 'sources';
+    var root = $('tab-data');
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('[data-data-tab]'), function (btn) {
+      var on = btn.getAttribute('data-data-tab') === state.dataPane;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-data-pane]'), function (pane) {
+      pane.hidden = pane.getAttribute('data-data-pane') !== state.dataPane;
+    });
   }
 
   function loadCheckin(force) {
@@ -3529,11 +3616,81 @@
     return cur || '';
   }
 
+  function sourceHealthInfo(source, health) {
+    var ids = SOURCE_HEALTH[source.file] || [];
+    var entries = ids.map(function (id) { return health && health[id]; }).filter(Boolean);
+    var fails = 0;
+    var lastError = '';
+    var lastAttempt = '';
+    entries.forEach(function (h) {
+      fails = Math.max(fails, Number(h.consecutive_failures) || 0);
+      if (h.last_error) lastError = String(h.last_error);
+      if (h.last_attempt_at && (!lastAttempt || String(h.last_attempt_at) > lastAttempt)) lastAttempt = String(h.last_attempt_at);
+    });
+    return { fails: fails, lastError: lastError, lastAttempt: lastAttempt };
+  }
+
+  function loadTriggerState() {
+    return fetch('./data-trigger-state.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .catch(function () { return null; })
+      .then(function (data) {
+        var el = $('triggerState');
+        if (el) {
+          el.textContent = data && data.handled_at
+            ? '最近一次手动触发：' + (data.label || data.workflow || '') + ' · ' + fmtTime(data.handled_at)
+            : '还没有手动触发记录。';
+        }
+        return data;
+      });
+  }
+
+  function requestCollection(trigger) {
+    if (!isAdmin() || !trigger || !trigger.workflow) return;
+    var request = {
+      id: String(Date.now()) + '-' + Math.floor(Math.random() * 1e6).toString(36),
+      workflow: String(trigger.workflow),
+      inputs: trigger.inputs && typeof trigger.inputs === 'object' ? trigger.inputs : {},
+      label: String(trigger.label || ''),
+      at: new Date().toISOString(),
+      by: (state.session && state.session.email) || ''
+    };
+    setMsg('triggerMsg', '', '正在提交手动触发请求…');
+    api('/rest/v1/site_config?select=key,value,updated_at&key=eq.data_trigger').then(function (rows) {
+      var row = rows && rows[0];
+      return saveConfigKey('data_trigger', request, row ? row.updated_at : '', '采集触发', !row);
+    }).then(function () {
+      setMsg('triggerMsg', 'ok', '已排队：' + (request.label || request.workflow) + '。后台同步每 5 分钟处理一次，通常 5~10 分钟内执行。');
+      pollTrigger(request.id);
+    }).catch(function (err) {
+      if (err && err.conflict) setMsg('triggerMsg', 'err', '触发队列刚被别处修改，请稍后重试。');
+      else if (!guard(err)) setMsg('triggerMsg', 'err', errorText(err));
+    });
+  }
+
+  function pollTrigger(id) {
+    var tries = 0;
+    function tick() {
+      tries += 1;
+      loadTriggerState().then(function (data) {
+        if (data && data.last_id === id) {
+          setMsg('triggerMsg', 'ok', '已派发：' + (data.label || data.workflow || '') + ' · ' + fmtTime(data.handled_at));
+          return;
+        }
+        if (tries < 30) setTimeout(tick, 10000);
+      });
+    }
+    setTimeout(tick, 8000);
+  }
+
   function loadSources() {
     var body = $('sourcesBody');
     if (!isAdmin()) { body.innerHTML = '<p class="empty blocked">当前账号没有管理权限（403）。</p>'; return; }
     $('sourcesTag').textContent = '读取中…';
     body.innerHTML = '<p class="empty">读取 ' + SOURCES.length + ' 个数据文件…</p>';
+    var healthPromise = fetch('./collect-health.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .catch(function () { return null; });
     var tasks = SOURCES.map(function (source) {
       return fetch('./' + source.file + '?t=' + Date.now(), { cache: 'no-store' })
         .then(function (res) {
@@ -3553,8 +3710,11 @@
           return { source: source, stamp: '', ok: false, error: err };
         });
     });
-    Promise.all(tasks).then(function (results) {
+    Promise.all([Promise.all(tasks), healthPromise]).then(function (all) {
+      var results = all[0];
+      var health = (all[1] && all[1].sources) || {};
       var okCount = 0;
+      var failCount = 0;
       var rows = results.map(function (item) {
         var source = item.source;
         var status = '读取失败';
@@ -3568,7 +3728,7 @@
           } else {
             var ageMin = Math.max(0, Math.round((Date.now() - time.getTime()) / 60000));
             ageText = ageMin < 60 ? ageMin + ' 分钟' : (ageMin < 1440 ? (ageMin / 60).toFixed(1) + ' 小时' : (ageMin / 1440).toFixed(1) + ' 天');
-            if (ageMin <= source.expectMin * 1.5) { status = '正常'; kind = 'ok'; okCount += 1; }
+            if (ageMin <= source.expectMin * 1.5) { status = '正常'; kind = 'ok'; }
             else if (ageMin <= source.expectMin * 3) { status = '延迟'; kind = 'warn'; }
             else { status = '过期'; kind = 'err'; }
           }
@@ -3576,19 +3736,342 @@
           status = '无时间字段';
           kind = 'warn';
         }
-        return '<tr><td>' + esc(source.name) + '<div class="sub-note">' + esc(source.file) + '</div></td>' +
+        var info = sourceHealthInfo(source, health);
+        if (info.fails > 0) {
+          status = '失败 ×' + info.fails;
+          kind = 'err';
+        }
+        if (kind === 'ok') okCount += 1;
+        if (kind === 'err') failCount += 1;
+        var trigger = SOURCE_TRIGGERS[source.file];
+        var action = trigger
+          ? '<button type="button" class="ghost" data-trigger-source data-trigger-workflow="' + esc(trigger.workflow) +
+            '" data-trigger-label="' + esc(source.name) + '" data-trigger-inputs="' + esc(JSON.stringify(trigger.inputs || {})) + '">立即执行</button>'
+          : '';
+        var extra = '';
+        if (info.lastError) extra += '<div class="sub-note src-fail">' + esc(String(info.lastError).slice(0, 120)) + '</div>';
+        if (info.fails > 0 && info.lastAttempt) extra += '<div class="sub-note">最近尝试：' + esc(fmtTime(info.lastAttempt)) + '</div>';
+        return '<tr><td>' + esc(source.name) + '<div class="sub-note">' + esc(source.file) + '</div>' + extra + '</td>' +
           '<td>' + esc(item.stamp ? fmtTime(item.stamp) : '—') + '</td>' +
           '<td class="num">' + esc(ageText) + '</td>' +
           '<td class="num">' + (source.expectMin >= 60 ? (source.expectMin / 60) + ' 小时' : source.expectMin + ' 分钟') + '</td>' +
-          '<td class="state-' + (kind === 'ok' ? 'ok' : kind === 'err' ? 'err' : 'warn') + '">' + esc(status) + '</td></tr>';
+          '<td class="state-' + (kind === 'ok' ? 'ok' : kind === 'err' ? 'err' : 'warn') + '">' + esc(status) + '</td>' +
+          '<td>' + action + '</td></tr>';
       }).join('');
-      $('sourcesTag').textContent = okCount + ' 正常 / ' + results.length + ' 项';
-      body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>来源</th><th>最后成功（北京）</th><th class="num">距今</th><th class="num">期望</th><th>状态</th></tr></thead><tbody>' +
+      $('sourcesTag').textContent = okCount + ' 正常' + (failCount ? ' / ' + failCount + ' 异常' : '') + ' / ' + results.length + ' 项';
+      body.innerHTML = '<div class="table-wrap"><table class="src-table"><thead><tr><th>来源</th><th>最后成功（北京）</th><th class="num">距今</th><th class="num">期望</th><th>状态</th><th>操作</th></tr></thead><tbody>' +
         rows + '</tbody></table></div>' +
-        '<p class="sub-note">“最后成功”取自文件内时间字段；抓取失败时文件可能仍是旧值，显示为过期而非刚刚更新。</p>';
+        '<p class="sub-note">状态同时参考文件时间与 collect-health.json（连续失败次数 / 最近错误）；「立即执行」会写入 Supabase 触发队列，由后台同步任务在下次轮询时派发 GitHub Actions，通常 5~10 分钟内执行。</p>';
+      loadTriggerState();
     }).catch(function (err) {
       $('sourcesTag').textContent = '读取失败';
       body.innerHTML = '<p class="empty blocked">' + esc(errorText(err)) + '</p>';
+    });
+  }
+
+  /* ---------- 手动补录（存 Supabase site_config.manual_record） ---------- */
+
+  function emptyManual() {
+    return { meta: { note: '管理页手动补录', updated_at: '' }, programs: { ys2: {}, ssbx: {} }, ratings: { ssbx: {} }, topics: {} };
+  }
+
+  function normalizeManual(raw) {
+    var src = raw && typeof raw === 'object' ? raw : {};
+    var out = emptyManual();
+    if (src.meta && typeof src.meta === 'object') out.meta = Object.assign({}, out.meta, src.meta);
+    ['programs', 'ratings', 'topics'].forEach(function (scope) {
+      var group = src[scope];
+      if (!group || typeof group !== 'object' || Array.isArray(group)) return;
+      Object.keys(group).forEach(function (key) {
+        var val = group[key];
+        if (val && typeof val === 'object' && !Array.isArray(val)) out[scope][key] = JSON.parse(JSON.stringify(val));
+      });
+    });
+    return out;
+  }
+
+  function loadManual() {
+    var body = $('manualBody');
+    if (!body) return;
+    if (!isAdmin()) { body.innerHTML = '<p class="empty blocked">当前账号没有管理权限（403）。</p>'; return; }
+    $('manualTag').textContent = '读取中…';
+    body.innerHTML = '<p class="empty">读取手动补录…</p>';
+    api('/rest/v1/site_config?select=key,value,updated_at&key=eq.manual_record').then(function (rows) {
+      var row = rows && rows[0];
+      state.manualRow = row || null;
+      state.manual = normalizeManual(row && row.value);
+      renderManual();
+    }).catch(function (err) {
+      if (guard(err)) return;
+      $('manualTag').textContent = '读取失败';
+      body.innerHTML = '<p class="empty blocked">' + esc(errorText(err)) + '</p>';
+    });
+  }
+
+  function renderManual() {
+    var body = $('manualBody');
+    if (!body || !state.manual) return;
+    var m = state.manual;
+    $('manualTag').textContent = state.manualRow ? '已保存 · ' + fmtTime(state.manualRow.updated_at) : '尚未保存';
+    var programNames = { ys2: '宇宙闪烁请注意2', ssbx: '声生不息' };
+    var dailyRows = [];
+    ['ys2', 'ssbx'].forEach(function (key) {
+      var days = Object.keys(m.programs[key] || {}).sort().reverse();
+      days.forEach(function (day) {
+        var v = m.programs[key][day] || {};
+        dailyRows.push('<tr><td>' + esc(programNames[key]) + '</td><td>' + esc(day) + '</td>' +
+          '<td>' + esc(v.yunhe_rank != null && v.yunhe_rank !== '' ? v.yunhe_rank : '—') + '</td>' +
+          '<td>' + esc(v.dengta_rank != null && v.dengta_rank !== '' ? v.dengta_rank : '—') + '</td>' +
+          '<td>' + esc(v.maoyan_heat != null && v.maoyan_heat !== '' ? v.maoyan_heat : '—') + '</td>' +
+          '<td><button type="button" class="danger" data-manual-del-daily="' + esc(key + '|' + day) + '">删除</button></td></tr>');
+      });
+    });
+    var ratings = (m.ratings && m.ratings.ssbx) || {};
+    var ratingRows = Object.keys(ratings).sort().map(function (ep) {
+      var r = ratings[ep] || {};
+      return '<tr><td>' + esc(ep) + '</td><td>' + esc(r.date || '—') + '</td>' +
+        '<td>' + esc(r.kuyun != null && r.kuyun !== '' ? r.kuyun : '—') + '</td>' +
+        '<td>' + esc(r.peak_min != null && r.peak_min !== '' ? r.peak_min : '—') + '</td>' +
+        '<td>' + esc(r.peak_sec != null && r.peak_sec !== '' ? r.peak_sec : '—') + '</td>' +
+        '<td><button type="button" class="danger" data-manual-del-rating="' + esc(ep) + '">删除</button></td></tr>';
+    });
+    var episodeList = '';
+    for (var i = 1; i <= 40; i += 1) episodeList += '<option value="第' + i + '期"></option>';
+    body.innerHTML =
+      '<div class="cfg-block"><div class="cfg-block-head"><h3>每日榜单补录</h3><span class="cfg-stamp">写入每日记录的 云合 / 灯塔 / 猫眼热度</span></div>' +
+        '<p class="sub-note">日期按北京时间；排名填数字，「非前10」也可以直接填文字。留空表示不覆盖该字段。</p>' +
+        '<div class="cfg-two"><label>节目<select id="manualProgram"><option value="ys2">宇宙闪烁请注意2</option><option value="ssbx">声生不息</option></select></label>' +
+        '<label>日期<input type="date" id="manualDate" /></label></div>' +
+        '<div class="cfg-two"><label>云合排名<input type="text" id="manualYunhe" placeholder="例如 6 或 非前10" /></label>' +
+        '<label>灯塔排名<input type="number" id="manualDengta" min="1" step="1" /></label></div>' +
+        '<div class="cfg-two"><label>猫眼热度<input type="number" id="manualMaoyan" step="0.01" /></label>' +
+        '<label>&nbsp;<button type="button" id="manualSaveDaily">保存这一天</button></label></div>' +
+        (dailyRows.length ? '<div class="table-wrap"><table class="manual-table"><thead><tr><th>节目</th><th>日期</th><th>云合</th><th>灯塔</th><th>猫眼热度</th><th></th></tr></thead><tbody>' + dailyRows.join('') + '</tbody></table></div>' : '<p class="sub-note">还没有补录的每日榜单。</p>') +
+      '</div>' +
+      '<div class="cfg-block"><div class="cfg-block-head"><h3>上星收视（声生不息）</h3></div>' +
+        '<div class="cfg-two"><label>期数<input type="text" id="manualEpisode" list="manualEpisodeList" placeholder="第4期" /></label>' +
+        '<label>播出日期<input type="date" id="manualRatingDate" /></label></div>' +
+        '<datalist id="manualEpisodeList">' + episodeList + '</datalist>' +
+        '<div class="cfg-two"><label>直播收视（小数，如 0.3885）<input type="number" id="manualKuyun" step="0.0001" /></label>' +
+        '<label>峰值/分<input type="number" id="manualPeakMin" step="0.0001" /></label></div>' +
+        '<div class="cfg-two"><label>峰值/秒<input type="number" id="manualPeakSec" step="0.0001" /></label>' +
+        '<label>&nbsp;<button type="button" id="manualSaveRating">保存这一期</button></label></div>' +
+        (ratingRows.length ? '<div class="table-wrap"><table class="manual-table"><thead><tr><th>期数</th><th>播出</th><th>直播收视</th><th>峰值/分</th><th>峰值/秒</th><th></th></tr></thead><tbody>' + ratingRows.join('') + '</tbody></table></div>' : '<p class="sub-note">还没有补录的上星收视。</p>') +
+      '</div>' +
+      '<div class="cfg-block"><div class="cfg-block-head"><h3>文件导入</h3></div>' +
+        '<p class="sub-note">支持 JSON（与 manual-record.json 同结构）或 CSV。每日榜单 CSV 表头：<code>program,date,yunhe_rank,dengta_rank,maoyan_heat</code>；上星收视 CSV 表头：<code>episode,date,kuyun,peak_min,peak_sec</code>。导入与现有数据合并，同日期/同期号覆盖。</p>' +
+        '<input type="file" id="manualFile" accept=".json,.csv,text/csv,application/json" />' +
+        '<div class="tools" style="margin-top:8px"><button type="button" id="manualImport">导入并保存</button></div>' +
+      '</div>' +
+      '<p class="msg" id="manualMsg" role="status"></p>';
+  }
+
+  function saveManual() {
+    if (!isAdmin() || !state.manual) return;
+    var value = state.manual;
+    value.meta = value.meta && typeof value.meta === 'object' ? value.meta : {};
+    value.meta.updated_at = new Date().toISOString();
+    var row = state.manualRow;
+    $('manualTag').textContent = '保存中…';
+    saveConfigKey('manual_record', value, row ? row.updated_at : '', '手动补录', !row).then(function (saved) {
+      state.manualRow = { key: 'manual_record', value: value, updated_at: saved.updated_at };
+      renderManual();
+      setMsg('manualMsg', 'ok', '已保存，前台刷新后立即生效。');
+    }).catch(function (err) {
+      if (err && err.conflict) {
+        $('manualTag').textContent = '有冲突';
+        setMsg('manualMsg', 'err', '手动数据刚被别处修改，请刷新后重试。');
+      } else if (!guard(err)) {
+        $('manualTag').textContent = '保存失败';
+        setMsg('manualMsg', 'err', errorText(err));
+      }
+    });
+  }
+
+  function saveManualDaily() {
+    if (!state.manual) return;
+    var program = ($('manualProgram') || {}).value === 'ys2' ? 'ys2' : 'ssbx';
+    var day = String(($('manualDate') || {}).value || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) { setMsg('manualMsg', 'err', '先选日期（YYYY-MM-DD）。'); return; }
+    var values = {};
+    var yunhe = String(($('manualYunhe') || {}).value || '').trim();
+    if (yunhe) values.yunhe_rank = /^\d+$/.test(yunhe) ? Number(yunhe) : yunhe;
+    var dengta = String(($('manualDengta') || {}).value || '').trim();
+    if (dengta) {
+      var dn = Number(dengta);
+      if (!isFinite(dn) || dn <= 0 || Math.floor(dn) !== dn) { setMsg('manualMsg', 'err', '灯塔排名要填正整数。'); return; }
+      values.dengta_rank = dn;
+    }
+    var maoyan = String(($('manualMaoyan') || {}).value || '').trim();
+    if (maoyan) {
+      var mn = Number(maoyan);
+      if (!isFinite(mn) || mn < 0) { setMsg('manualMsg', 'err', '猫眼热度要填数字。'); return; }
+      values.maoyan_heat = mn;
+    }
+    if (!Object.keys(values).length) { setMsg('manualMsg', 'err', '至少填一项。'); return; }
+    state.manual.programs[program] = state.manual.programs[program] || {};
+    state.manual.programs[program][day] = Object.assign({}, state.manual.programs[program][day] || {}, values);
+    saveManual();
+  }
+
+  function saveManualRating() {
+    if (!state.manual) return;
+    var ep = String(($('manualEpisode') || {}).value || '').trim();
+    if (!ep) { setMsg('manualMsg', 'err', '先填期数，例如 第4期。'); return; }
+    var item = {};
+    var date = String(($('manualRatingDate') || {}).value || '');
+    if (date) item.date = date;
+    [['kuyun', 'manualKuyun'], ['peak_min', 'manualPeakMin'], ['peak_sec', 'manualPeakSec']].forEach(function (pair) {
+      var raw = String(($(pair[1]) || {}).value || '').trim();
+      if (raw !== '') {
+        var n = Number(raw);
+        if (isFinite(n)) item[pair[0]] = n;
+      }
+    });
+    if (!Object.keys(item).length) { setMsg('manualMsg', 'err', '至少填一项（播出日期或收视之一）。'); return; }
+    state.manual.ratings.ssbx = state.manual.ratings.ssbx || {};
+    state.manual.ratings.ssbx[ep] = Object.assign({}, state.manual.ratings.ssbx[ep] || {}, item);
+    saveManual();
+  }
+
+  function deleteManualDaily(key) {
+    if (!state.manual) return;
+    var parts = String(key || '').split('|');
+    if (parts.length !== 2) return;
+    if (!window.confirm('删除 ' + parts[1] + ' 的这条手动补录？')) return;
+    var bucket = state.manual.programs[parts[0]];
+    if (bucket) delete bucket[parts[1]];
+    saveManual();
+  }
+
+  function deleteManualRating(ep) {
+    if (!state.manual) return;
+    if (!window.confirm('删除 ' + ep + ' 的手动收视？')) return;
+    var bucket = state.manual.ratings.ssbx;
+    if (bucket) delete bucket[ep];
+    saveManual();
+  }
+
+  function parseCsv(text) {
+    var lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(function (line) { return line.trim() !== ''; });
+    if (!lines.length) return [];
+    function splitLine(line) {
+      var out = [];
+      var cur = '';
+      var quoted = false;
+      for (var i = 0; i < line.length; i += 1) {
+        var ch = line[i];
+        if (quoted) {
+          if (ch === '"') {
+            if (line[i + 1] === '"') { cur += '"'; i += 1; }
+            else quoted = false;
+          } else cur += ch;
+        } else if (ch === '"') quoted = true;
+        else if (ch === ',') { out.push(cur.trim()); cur = ''; }
+        else cur += ch;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+    var header = splitLine(lines[0]).map(function (h) { return h.trim().toLowerCase(); });
+    var rows = [];
+    for (var i = 1; i < lines.length; i += 1) {
+      var cells = splitLine(lines[i]);
+      var obj = {};
+      header.forEach(function (h, idx) { obj[h] = cells[idx] === undefined ? '' : cells[idx]; });
+      rows.push(obj);
+    }
+    return rows;
+  }
+
+  function mergeManualIntoState(src) {
+    var incoming = normalizeManual(src);
+    var target = state.manual;
+    ['programs', 'ratings', 'topics'].forEach(function (scope) {
+      Object.keys(incoming[scope] || {}).forEach(function (key) {
+        target[scope][key] = target[scope][key] || {};
+        Object.keys(incoming[scope][key]).forEach(function (sub) {
+          var val = incoming[scope][key][sub];
+          target[scope][key][sub] = Object.assign({}, target[scope][key][sub] || {}, val && typeof val === 'object' ? val : {});
+        });
+      });
+    });
+  }
+
+  function importManualCsv(text) {
+    var rows = parseCsv(text);
+    if (!rows.length) throw new Error('CSV 没有数据行');
+    var keys = Object.keys(rows[0]).map(function (k) { return String(k).trim().toLowerCase(); });
+    var has = function (k) { return keys.indexOf(k) >= 0; };
+    var count = 0;
+    if (has('episode') && (has('kuyun') || has('peak_min') || has('peak_sec'))) {
+      rows.forEach(function (row) {
+        var ep = String(row.episode || '').trim();
+        if (!ep) return;
+        var item = {};
+        if (row.date) item.date = String(row.date).trim();
+        ['kuyun', 'peak_min', 'peak_sec'].forEach(function (field) {
+          if (row[field] !== undefined && row[field] !== '') {
+            var n = Number(row[field]);
+            if (isFinite(n)) item[field] = n;
+          }
+        });
+        if (!Object.keys(item).length) return;
+        state.manual.ratings.ssbx = state.manual.ratings.ssbx || {};
+        state.manual.ratings.ssbx[ep] = Object.assign({}, state.manual.ratings.ssbx[ep] || {}, item);
+        count += 1;
+      });
+    } else if (has('date')) {
+      rows.forEach(function (row) {
+        var day = String(row.date || '').trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
+        var progRaw = String(row.program || 'ssbx').trim();
+        var prog = /^(ys2|宇宙)/.test(progRaw) ? 'ys2' : 'ssbx';
+        var values = {};
+        if (row.yunhe_rank !== undefined && row.yunhe_rank !== '') {
+          var yr = String(row.yunhe_rank).trim();
+          values.yunhe_rank = /^\d+$/.test(yr) ? Number(yr) : yr;
+        }
+        if (row.dengta_rank !== undefined && row.dengta_rank !== '') {
+          var dr = String(row.dengta_rank).trim();
+          values.dengta_rank = /^\d+$/.test(dr) ? Number(dr) : dr;
+        }
+        if (row.maoyan_heat !== undefined && row.maoyan_heat !== '') {
+          var mh = Number(row.maoyan_heat);
+          if (isFinite(mh)) values.maoyan_heat = mh;
+        }
+        if (!Object.keys(values).length) return;
+        state.manual.programs[prog] = state.manual.programs[prog] || {};
+        state.manual.programs[prog][day] = Object.assign({}, state.manual.programs[prog][day] || {}, values);
+        count += 1;
+      });
+    } else {
+      throw new Error('CSV 表头无法识别：需要 program,date,... 或 episode,date,...');
+    }
+    return count;
+  }
+
+  function importManualFile() {
+    if (!state.manual) return;
+    var input = $('manualFile');
+    var file = input && input.files && input.files[0];
+    if (!file) { setMsg('manualMsg', 'err', '先选择一个 JSON 或 CSV 文件。'); return; }
+    if (file.size > 2 * 1024 * 1024) { setMsg('manualMsg', 'err', '文件太大（上限 2MB）。'); return; }
+    var name = String(file.name || '').toLowerCase();
+    file.text().then(function (text) {
+      var count = 0;
+      if (/\.json$/.test(name)) {
+        mergeManualIntoState(JSON.parse(text));
+        count = 1;
+      } else if (/\.csv$/.test(name)) {
+        count = importManualCsv(text);
+      } else {
+        throw new Error('只支持 .json / .csv 文件。');
+      }
+      if (!count) throw new Error('文件里没有可导入的数据。');
+      saveManual();
+    }).catch(function (err) {
+      setMsg('manualMsg', 'err', (err && err.message) || '导入失败');
     });
   }
 
@@ -3845,6 +4328,35 @@
     $('visitsReload').addEventListener('click', function () { loadVisits(true); });
     $('modulesReload').addEventListener('click', loadModules);
     $('sourcesReload').addEventListener('click', loadSources);
+    $('sourcesTriggerAll').addEventListener('click', function () {
+      requestCollection({ workflow: 'sync-collect.yml', inputs: { force: 'true' }, label: '全部数据' });
+    });
+
+    var dataRoot = $('tab-data');
+    if (dataRoot) {
+      dataRoot.addEventListener('click', function (event) {
+        var target = event.target;
+        var tab = target && target.closest ? target.closest('[data-data-tab]') : null;
+        if (tab) { setDataPane(tab.getAttribute('data-data-tab')); return; }
+        var trigger = target && target.closest ? target.closest('[data-trigger-source]') : null;
+        if (trigger) {
+          var inputs = {};
+          try { inputs = JSON.parse(trigger.getAttribute('data-trigger-inputs') || '{}') || {}; } catch (e) {}
+          requestCollection({
+            workflow: trigger.getAttribute('data-trigger-workflow'),
+            inputs: inputs,
+            label: trigger.getAttribute('data-trigger-label')
+          });
+          return;
+        }
+        if (!target || !target.id) return;
+        if (target.id === 'manualSaveDaily') saveManualDaily();
+        else if (target.id === 'manualSaveRating') saveManualRating();
+        else if (target.id === 'manualImport') importManualFile();
+        else if (target.getAttribute('data-manual-del-daily')) deleteManualDaily(target.getAttribute('data-manual-del-daily'));
+        else if (target.getAttribute('data-manual-del-rating')) deleteManualRating(target.getAttribute('data-manual-del-rating'));
+      });
+    }
 
     document.addEventListener('visibilitychange', function () {
       if (document.hidden || !state.session) return;

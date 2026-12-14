@@ -49,9 +49,13 @@ const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
 const nowIso = () => new Date().toISOString();
+/* 管理页「立即执行」走 collect-now.yml，会在 env 里带 MANYUE_FORCE_SAMPLE=1，
+   强制绕过“十分钟窗口前半段才采样”的节流。 */
+const FORCE_SAMPLE = process.env.MANYUE_FORCE_SAMPLE === '1';
 const windowIndex = (t) => Math.floor(t / WINDOW_MS);
-const inSampleWindow = (t = Date.now()) => (t % WINDOW_MS) < WINDOW_OPEN_MS;
+const inSampleWindow = (t = Date.now()) => FORCE_SAMPLE || (t % WINDOW_MS) < WINDOW_OPEN_MS;
 const sampledThisWindow = (iso, t = Date.now()) => {
+  if (FORCE_SAMPLE) return false;
   const parsed = Date.parse(iso || '');
   return Number.isFinite(parsed) && windowIndex(parsed) === windowIndex(t);
 };

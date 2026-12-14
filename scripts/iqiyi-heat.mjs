@@ -29,8 +29,10 @@ const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 const VERBOSE = args.has('--verbose') || DRY;
 const nowIso = () => new Date().toISOString();
+/* 管理页「立即执行」强制重采时由 collect-now.yml 注入。 */
+const FORCE_SAMPLE = process.env.MANYUE_FORCE_SAMPLE === '1';
 const windowIndex = (t) => Math.floor(t / WINDOW_MS);
-const inSampleWindow = (t = Date.now()) => (t % WINDOW_MS) < WINDOW_OPEN_MS;
+const inSampleWindow = (t = Date.now()) => FORCE_SAMPLE || (t % WINDOW_MS) < WINDOW_OPEN_MS;
 const log = (...parts) => { if (VERBOSE) console.log(...parts); };
 
 function readFile() {
@@ -106,7 +108,7 @@ async function main() {
   const history = trimHeat(Array.isArray(ys2.heatHistory) ? ys2.heatHistory : []);
   const last = history.length ? history[history.length - 1] : null;
 
-  const sameWindow = last && windowIndex(Date.parse(last.t)) === windowIndex(Date.now());
+  const sameWindow = !FORCE_SAMPLE && last && windowIndex(Date.parse(last.t)) === windowIndex(Date.now());
   if (!inSampleWindow() || sameWindow) {
     console.log('heat: skip, ' + (sameWindow ? 'this window already sampled' : 'outside the first half of the window'));
     ys2.heatHistory = history;

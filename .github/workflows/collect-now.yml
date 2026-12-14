@@ -1,0 +1,59 @@
+name: Collect now
+
+# 管理页「立即执行」的手动触发入口：只强制跑一个采集分组，结果照常提交。
+# 由 sync-collect 的 commit 作业读取 Supabase 触发队列后派发。
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: '采集分组'
+        required: true
+        type: choice
+        options:
+          - iqiyi
+          - hot
+          - mango
+          - weibo
+          - misc
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-now-${{ inputs.group }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MANYUE_FORCE_SAMPLE: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Collect group (force)
+        continue-on-error: true
+        run: node scripts/collect-sync.mjs --group=${{ inputs.group }} --force
+
+      - name: Ensure source status exists
+        if: always()
+        run: |
+          mkdir -p .collect-status
+          if [ ! -f ".collect-status/${{ inputs.group }}.json" ]; then
+            node scripts/collect-status-fallback.mjs "${{ inputs.group }}"
+          fi
+
+      - name: Merge collect health
+        run: node scripts/merge-collect-health.mjs --groups=${{ inputs.group }} --skipped=
+
+      - name: Commit and push
+        run: |
+          rm -rf .collect-status
+          bash scripts/commit-data.sh . collect-health.json

@@ -14,7 +14,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 jobs:
   sync:
@@ -231,6 +231,15 @@ jobs:
         run: |
           skipped=$(printf '%s' "${SKIPPED_GROUPS:-}" | tr ' ' ',')
           node scripts/merge-collect-health.mjs --groups=iqiyi,hot,mango,weibo,misc --skipped="$skipped"
+
+      - name: Handle admin data trigger
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/process-data-trigger.mjs
 
       - name: Commit and push once
         run: |
