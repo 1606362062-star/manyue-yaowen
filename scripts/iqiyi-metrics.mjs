@@ -613,6 +613,33 @@ function trimHeat(list) {
 }
 
 /* ---------- 单项采集 ---------- */
+const SAMPLE_KEEP_MS = 25 * 60 * 60 * 1000;
+const SAMPLE_MAX = 320;
+function mergeSamples(prevSamples, item) {
+  const list = Array.isArray(prevSamples)
+    ? prevSamples.filter((sample) => sample && Number.isFinite(Date.parse(sample.t)))
+    : [];
+  const t = item.capturedAt;
+  const d = typeof item.danmaku === 'number' ? item.danmaku : null;
+  const c = typeof item.comments === 'number' ? item.comments : null;
+  if (t && (d !== null || c !== null)) {
+    const at = Date.parse(t);
+    const sample = {
+      t,
+      d,
+      c,
+      td: item.danmakuCapturedAt || null,
+      tc: item.commentCapturedAt || null
+    };
+    const index = list.findIndex((old) => Date.parse(old.t) === at);
+    if (index >= 0) list[index] = sample;
+    else list.push(sample);
+  }
+  const cutoff = Date.now() - SAMPLE_KEEP_MS;
+  return list.filter((sample) => Date.parse(sample.t) >= cutoff)
+    .sort((a, b) => Date.parse(a.t) - Date.parse(b.t))
+    .slice(-SAMPLE_MAX);
+}
 function previousFor(prevItem, tvId) {
   if (!prevItem) return null;
   if (Array.isArray(prevItem.episodes)) {
@@ -719,6 +746,7 @@ async function collectCandidate(candidate, prevItem) {
   if (baseDanmaku === null && item.danmaku !== null) baseDanmaku = item.danmaku;
   if (baseComments === null && item.comments !== null) baseComments = item.comments;
   item.dailyBase = { day: dayKey, danmaku: baseDanmaku, comments: baseComments };
+  item.samples = mergeSamples(prev && prev.samples, item);
   return item;
 }
 

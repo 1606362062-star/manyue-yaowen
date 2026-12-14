@@ -207,6 +207,22 @@
   .mi-row .check { display: flex; align-items: center; gap: 5px; margin: 0; white-space: nowrap; color: var(--muted); font-size: 11.5px; }
   .mi-row .check input { width: auto; margin: 0; }
   .mi-summary { margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .mi-row--no-hide { grid-template-columns: 24px minmax(0, 1fr); }
+  .pc-config { display: grid; gap: 10px; margin-top: 6px; }
+  .pc-card { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+  .pc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
+  .pc-head b { font-size: 12.5px; }
+  .pc-head span { color: var(--muted); font-size: 10.5px; }
+  .pc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+  .pc-grid label { color: var(--muted); font-size: 11px; }
+  .pc-grid select { width: 100%; margin-top: 3px; }
+  .pc-bg-url { color: var(--muted); font-size: 11px; }
+  .pc-bg-url input { margin-top: 3px; }
+  .pc-bg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+  .pc-bg-tools select { width: auto; max-width: 160px; margin-top: 0; }
+  .pc-bg-tools button { margin: 0; }
+  .pc-bg-name { min-width: 0; color: var(--muted); font-size: 10.5px; word-break: break-all; }
+  .pc-preview img { display: block; width: 100%; max-height: 120px; margin-top: 7px; object-fit: cover; border: 1px solid var(--line); border-radius: 8px; }
   .mi-bar {
     position: sticky; bottom: 0; z-index: 5;
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
@@ -225,6 +241,8 @@
   @media (max-width: 420px) {
     .mi-row { grid-template-columns: 22px minmax(0, 1fr); }
     .mi-row .check { grid-column: 2; justify-self: start; }
+    .mi-row--no-hide { grid-template-columns: 22px minmax(0, 1fr); }
+    .pc-grid { grid-template-columns: 1fr; }
   }
 
   .progress-box { margin: 0 0 12px; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; background: var(--soft); }
@@ -2111,9 +2129,13 @@
           '<div id="miSections" class="mi-list"><p class="empty">读取页面结构…</p></div>' +
         '</div>' +
         '<div class="cfg-block"><h3>内容配置 · 任务卡</h3>' +
-          '<p class="sub-note">顺序写回 goal_tasks.sort_order；隐藏只记在 module_items，不删任务、不影响打卡数据。</p>' +
+          '<p class="sub-note">顺序写回 goal_tasks.sort_order；任务卡不再提供显示/隐藏开关。旧配置里的隐藏项会保留，不会删除任务或影响打卡数据。</p>' +
           '<div id="miTasks" class="mi-list"><p class="empty">读取任务…</p></div>' +
           '<div id="miSummary" class="mi-summary"></div>' +
+        '</div>' +
+        '<div class="cfg-block"><h3>内容配置 · 节目卡展示</h3>' +
+          '<p class="sub-note">tab 配色、卡片背景图、期数排序、弹幕/评论增量周期和统计口径。未配置或读取失败时按现有外观兜底；背景图复用公开图床，上传即公开。</p>' +
+          '<div id="miProgramCards" class="pc-config"><p class="empty">读取中…</p></div>' +
         '</div>' +
         '<div class="mi-bar" id="miBar">' +
           '<span class="mi-draft" id="miDraftState">已发布</span>' +
@@ -2354,6 +2376,56 @@
     { key: 'selected-hot', label: '精选热搜', group: '通用' }
   ];
 
+  /* 节目卡展示配置：与榜单/任务同一条 module_items 发布、预览、回滚链路。 */
+  var PC_PROGRAM_LIST = [
+    { key: 'yushan', label: '宇宙闪烁请注意2', platform: '爱奇艺' },
+    { key: 'shengsheng', label: '声生不息 · 天涯共此时', platform: '芒果TV · 湖南卫视' }
+  ];
+  var PC_COLOR_OPTIONS = [
+    ['default', '默认'], ['rose', '玫瑰'], ['amber', '琥珀'],
+    ['emerald', '翡翠'], ['indigo', '靛蓝'], ['graphite', '石墨']
+  ];
+  var PC_ORDER_OPTIONS = [
+    ['default', '保持现状'], ['asc', '正序（第 1 期在前）'], ['desc', '倒序（最新一期在前）']
+  ];
+  var PC_DELTA_OPTIONS = [['5m', '5 分钟'], ['15m', '15 分钟'], ['1h', '1 小时'], ['24h', '24 小时']];
+  var PC_SCOPE_OPTIONS = [['current', '仅本期'], ['both', '本期 + 往期累计（前台可切换）']];
+  var PC_BG_PRESETS = [
+    ['', '不使用预设'],
+    ['./assets/heat/1.jpg', '热度图 1'],
+    ['./assets/heat/2.jpg', '热度图 2'],
+    ['./assets/heat/3.jpg', '热度图 3'],
+    ['./assets/heat/4.jpg', '热度图 4'],
+    ['./assets/heat/5.jpg', '热度图 5'],
+    ['./assets/heat/6.jpg', '热度图 6'],
+    ['./assets/heat/7.jpg', '热度图 7'],
+    ['./assets/moon.jpg', '月亮']
+  ];
+
+  function pcDefaults() {
+    return { tabColor: 'default', background: '', episodeOrder: 'default', deltaPeriod: '1h', statScope: 'both' };
+  }
+  function pcPickAdmin(value, allowed, fallback) {
+    return allowed.indexOf(value) >= 0 ? value : fallback;
+  }
+  function pcNormAdmin(raw) {
+    var value = raw && typeof raw === 'object' ? raw : {};
+    var background = typeof value.background === 'string' ? value.background.trim() : '';
+    if (background && !/^(https?:\/\/|\.?\/?assets\/)/i.test(background)) background = '';
+    return {
+      tabColor: pcPickAdmin(value.tabColor, ['default', 'rose', 'amber', 'emerald', 'indigo', 'graphite'], 'default'),
+      background: background,
+      episodeOrder: pcPickAdmin(value.episodeOrder, ['default', 'asc', 'desc'], 'default'),
+      deltaPeriod: pcPickAdmin(value.deltaPeriod, ['5m', '15m', '1h', '24h'], '1h'),
+      statScope: pcPickAdmin(value.statScope, ['current', 'both'], 'both')
+    };
+  }
+  function pcOptions(list, current) {
+    return list.map(function (item) {
+      return '<option value="' + esc(item[0]) + '"' + (item[0] === current ? ' selected' : '') + '>' + esc(item[1]) + '</option>';
+    }).join('');
+  }
+
   function miClone(value) {
     return value ? JSON.parse(JSON.stringify(value)) : value;
   }
@@ -2401,6 +2473,8 @@
   }
 
   function miBaseValue() {
+    var programCards = {};
+    PC_PROGRAM_LIST.forEach(function (program) { programCards[program.key] = pcDefaults(); });
     return {
       'data-sections': {
         order: (state.mi.sections || []).map(function (item) { return item.key; }),
@@ -2409,7 +2483,8 @@
       'goal-tasks': {
         order: miTaskIds(),
         hidden: []
-      }
+      },
+      'program-cards': programCards
     };
   }
 
@@ -2436,10 +2511,20 @@
   }
 
   function miMerge(base, stored) {
-    return {
-      'data-sections': miPart(stored && stored['data-sections'], base['data-sections'].order),
-      'goal-tasks': miPart(stored && stored['goal-tasks'], base['goal-tasks'].order)
-    };
+    /* 保留 module_items 里其它未识别的键，避免发布时误删未来配置。 */
+    var out = stored && typeof stored === 'object' ? miClone(stored) : {};
+    out['data-sections'] = miPart(stored && stored['data-sections'], base['data-sections'].order);
+    out['goal-tasks'] = miPart(stored && stored['goal-tasks'], base['goal-tasks'].order);
+    var storedCards = stored && stored['program-cards'] && typeof stored['program-cards'] === 'object'
+      ? stored['program-cards']
+      : {};
+    var cards = {};
+    Object.keys(storedCards).forEach(function (key) { cards[key] = miClone(storedCards[key]); });
+    PC_PROGRAM_LIST.forEach(function (program) {
+      cards[program.key] = pcNormAdmin(storedCards[program.key]);
+    });
+    out['program-cards'] = cards;
+    return out;
   }
 
   function miAfterChange() {
@@ -2493,6 +2578,13 @@
       if (removed.length) bits.push('取消隐藏 ' + removed.length + ' 项');
       parts.push(label + '：' + (bits.length ? bits.join('，') : '无变化'));
     });
+    var pcDraft = draft['program-cards'] || {};
+    var pcBase = base['program-cards'] || {};
+    var pcChanged = 0;
+    PC_PROGRAM_LIST.forEach(function (program) {
+      if (!miSame(pcNormAdmin(pcDraft[program.key]), pcNormAdmin(pcBase[program.key]))) pcChanged += 1;
+    });
+    parts.push('节目卡：' + (pcChanged ? pcChanged + ' 个节目有调整' : '无变化'));
     return parts.join('；');
   }
 
@@ -2503,7 +2595,104 @@
     box.textContent = (state.mi.dirty ? '变更摘要 — ' : '当前状态 — ') + miSummaryText();
   }
 
-  function renderMiList(container, items, keys, hiddenSet, metaFn) {
+  function pcDraftCard(key) {
+    var cards = state.mi.draft && state.mi.draft['program-cards'];
+    return pcNormAdmin(cards && cards[key]);
+  }
+
+  function pcSetField(key, field, value) {
+    if (!state.mi.draft) return;
+    state.mi.draft['program-cards'] = state.mi.draft['program-cards'] || {};
+    var cfg = pcDraftCard(key);
+    cfg[field] = value;
+    state.mi.draft['program-cards'][key] = cfg;
+    miAfterChange();
+  }
+
+  function renderProgramCards() {
+    var box = $('miProgramCards');
+    if (!box || !state.mi.draft) return;
+    box.innerHTML = PC_PROGRAM_LIST.map(function (program) {
+      var cfg = pcDraftCard(program.key);
+      var preset = PC_BG_PRESETS.some(function (item) { return item[0] === cfg.background; })
+        ? cfg.background
+        : '';
+      return '<div class="pc-card" data-pc-program="' + esc(program.key) + '">' +
+        '<div class="pc-head"><b>' + esc(program.label) + '</b><span>' + esc(program.platform) + '</span></div>' +
+        '<div class="pc-grid">' +
+          '<label>tab 配色<select data-pc-field="tabColor">' + pcOptions(PC_COLOR_OPTIONS, cfg.tabColor) + '</select></label>' +
+          '<label>期数排序<select data-pc-field="episodeOrder">' + pcOptions(PC_ORDER_OPTIONS, cfg.episodeOrder) + '</select></label>' +
+          '<label>增量周期<select data-pc-field="deltaPeriod">' + pcOptions(PC_DELTA_OPTIONS, cfg.deltaPeriod) + '</select></label>' +
+          '<label>统计口径<select data-pc-field="statScope">' + pcOptions(PC_SCOPE_OPTIONS, cfg.statScope) + '</select></label>' +
+        '</div>' +
+        '<label class="pc-bg-url">卡片背景 URL' +
+          '<input type="text" data-pc-field="background" value="' + esc(cfg.background) + '" placeholder="https://... 或 ./assets/heat/1.jpg" />' +
+        '</label>' +
+        '<div class="pc-bg-tools">' +
+          '<input type="file" accept="image/*" data-pc-upload hidden />' +
+          '<button type="button" class="ghost" data-pc-upload-btn>上传图片</button>' +
+          '<select data-pc-preset>' + pcOptions(PC_BG_PRESETS, preset) + '</select>' +
+          '<button type="button" class="ghost" data-pc-clear>清除背景</button>' +
+          '<span class="pc-bg-name">' + esc(cfg.background || '未设置') + '</span>' +
+        '</div>' +
+        (cfg.background ? '<div class="pc-preview"><img src="' + esc(cfg.background) + '" alt="背景预览" loading="lazy" /></div>' : '') +
+      '</div>';
+    }).join('');
+    bindProgramCards(box);
+  }
+
+  function bindProgramCards(box) {
+    Array.prototype.forEach.call(box.querySelectorAll('[data-pc-program]'), function (card) {
+      var key = card.getAttribute('data-pc-program');
+      Array.prototype.forEach.call(card.querySelectorAll('select[data-pc-field]'), function (select) {
+        select.addEventListener('change', function () {
+          pcSetField(key, select.getAttribute('data-pc-field'), select.value);
+          renderProgramCards();
+        });
+      });
+      var urlInput = card.querySelector('input[data-pc-field="background"]');
+      if (urlInput) urlInput.addEventListener('change', function () {
+        var value = String(urlInput.value || '').trim();
+        if (value && !/^(https?:\/\/|\.?\/?assets\/)/i.test(value)) {
+          setMsg('miBarMsg', 'err', '背景地址要以 http://、https:// 或 ./assets/ 开头。');
+          renderProgramCards();
+          return;
+        }
+        pcSetField(key, 'background', value);
+        renderProgramCards();
+        setMsg('miBarMsg', 'ok', '背景已更新，记得发布。');
+      });
+      var file = card.querySelector('[data-pc-upload]');
+      var uploadBtn = card.querySelector('[data-pc-upload-btn]');
+      if (uploadBtn && file) uploadBtn.addEventListener('click', function () { file.click(); });
+      if (file) file.addEventListener('change', function () {
+        var picked = file.files && file.files[0];
+        if (!picked) return;
+        setMsg('miBarMsg', '', '正在上传背景…');
+        uploadImage(picked, 'antiblack-images', 'program-bg').then(function (url) {
+          pcSetField(key, 'background', url);
+          renderProgramCards();
+          setMsg('miBarMsg', 'ok', '背景已上传，记得发布。');
+        }).catch(function (err) {
+          setMsg('miBarMsg', 'err', (err && err.message) || '上传失败。');
+        });
+      });
+      var preset = card.querySelector('[data-pc-preset]');
+      if (preset) preset.addEventListener('change', function () {
+        if (!preset.value) return;
+        pcSetField(key, 'background', preset.value);
+        renderProgramCards();
+        setMsg('miBarMsg', 'ok', '背景已更新，记得发布。');
+      });
+      var clear = card.querySelector('[data-pc-clear]');
+      if (clear) clear.addEventListener('click', function () {
+        pcSetField(key, 'background', '');
+        renderProgramCards();
+      });
+    });
+  }
+
+  function renderMiList(container, items, keys, hiddenSet, metaFn, showHide) {
     if (!container) return;
     if (!items.length) {
       container.innerHTML = '<p class="empty">没有可配置的条目。</p>';
@@ -2511,13 +2700,14 @@
     }
     var byKey = {};
     items.forEach(function (item) { byKey[item.key] = item; });
+    var withHide = showHide !== false;
     var rows = keys.map(function (key) {
       var item = byKey[key];
       if (!item) return '';
-      return '<div class="mi-row" data-mi-row data-key="' + esc(key) + '">' +
+      return '<div class="mi-row' + (withHide ? '' : ' mi-row--no-hide') + '" data-mi-row data-key="' + esc(key) + '">' +
         '<span class="mi-grip" data-mi-handle role="button" tabindex="0" aria-label="拖拽调整 ' + esc(item.label) + ' 的顺序" title="拖拽排序">⋮⋮</span>' +
         '<span class="mi-name">' + esc(item.label) + '<i>' + esc(metaFn(item)) + '</i></span>' +
-        '<label class="check"><input type="checkbox" data-mi-hide' + (hiddenSet[key] ? '' : ' checked') + ' /> 显示</label>' +
+        (withHide ? '<label class="check"><input type="checkbox" data-mi-hide' + (hiddenSet[key] ? '' : ' checked') + ' /> 显示</label>' : '') +
       '</div>';
     }).join('');
     container.innerHTML = rows;
@@ -2555,7 +2745,8 @@
       var status = taskStatus(row).label;
       var order = Number(row.sort_order);
       return group + ' · ' + status + ' · 排序 ' + (isFinite(order) ? order : 0);
-    });
+    }, false);
+    renderProgramCards();
 
     renderMiSummary();
     updateMiBar();
@@ -2782,11 +2973,18 @@
   function miValueSummary(value) {
     var data = value && value['data-sections'] || {};
     var tasks = value && value['goal-tasks'] || {};
+    var cards = value && value['program-cards'] || {};
     var dataOrder = Array.isArray(data.order) ? data.order.length : 0;
     var dataHidden = Array.isArray(data.hidden) ? data.hidden.length : 0;
     var taskOrder = Array.isArray(tasks.order) ? tasks.order.length : 0;
     var taskHidden = Array.isArray(tasks.hidden) ? tasks.hidden.length : 0;
-    return '榜单 ' + dataOrder + ' 项 / 隐藏 ' + dataHidden + '；任务 ' + taskOrder + ' 项 / 隐藏 ' + taskHidden;
+    var cardCount = 0;
+    PC_PROGRAM_LIST.forEach(function (program) {
+      var cfg = pcNormAdmin(cards[program.key]);
+      if (!miSame(cfg, pcDefaults())) cardCount += 1;
+    });
+    return '榜单 ' + dataOrder + ' 项 / 隐藏 ' + dataHidden + '；任务 ' + taskOrder + ' 项 / 隐藏 ' + taskHidden +
+      '；节目卡 ' + cardCount + ' 个已配置';
   }
 
   function renderMiHistory() {

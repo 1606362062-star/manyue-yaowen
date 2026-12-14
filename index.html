@@ -3428,6 +3428,18 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   body.theme-b .goal-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4a4e54, #26282c); transition: width .45s ease; }
   body.theme-b .goal-hint, body.theme-b .goal-total { margin: 6px 0 0; color: #8b8e93; font-size: 10px; line-height: 1.55; }
   body.theme-b .goal-total { color: #9a9da2; }
+  body.theme-b .goal-scope { display: flex; align-items: center; gap: 4px; margin: 12px 0 0; }
+  body.theme-b .goal-scope-btn { padding: 4px 11px; border: 0; border-radius: 999px; background: rgba(34, 36, 39, .06); color: #6f7277; font-family: inherit; font-size: 10.5px; font-weight: 600; line-height: 1.5; cursor: pointer; }
+  body.theme-b .goal-scope-btn.is-active { background: #2a2c30; color: #fff; }
+  body.theme-b .goal-scope-note { margin-left: auto; color: #9a9da2; font-size: 10px; }
+  body.theme-b .goal-history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 2px; }
+  body.theme-b .goal-history-item { padding: 9px 10px; border-radius: 11px; background: rgba(34, 36, 39, .04); }
+  body.theme-b .goal-history-item span { display: block; color: #8b8e93; font-size: 10px; line-height: 1.5; }
+  body.theme-b .goal-history-item b { display: block; margin-top: 2px; color: #2a2c30; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  body.theme-b .goal-card.has-local-bg .goal-history-item { background: rgba(255, 255, 255, .1); }
+  body.theme-b .goal-card.has-local-bg .goal-history-item span { color: rgba(224, 230, 242, .74); }
+  body.theme-b .goal-card.has-local-bg .goal-history-item b { color: #fff; }
+  body.theme-b .goal-bar-head .goal-delta.is-empty { color: #b0b3b8; font-weight: 600; }
   /* 本期任务：正片直达 + 每日清单 */
   body.theme-b .goal-tasks {
     margin-top: 14px; padding: 12px 12px 10px;
@@ -3793,6 +3805,14 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   }
   .pg-tabs--programs .pg-tab.is-active i { color: #5f636a; }
   .pg-tabs--programs .pg-tab:focus-visible { outline: 2px solid #222427; outline-offset: 2px; }
+  /* 节目卡展示配置：tab 配色 / 背景图 */
+  .pg-tab.is-active[data-pc-color] {
+    background: var(--pc-tab-bg, #fff);
+    color: var(--pc-tab-fg, #2a2c30);
+    border-color: var(--pc-tab-border, transparent);
+  }
+  .pg-tabs--programs .pg-tab.is-active[data-pc-color]::before { background: var(--pc-tab-line, #2b2e33); }
+  .pg-tab.is-active[data-pc-color] i { color: var(--pc-tab-fg, #8b8e93); opacity: .78; }
   .pg-panel[hidden] { display: none; }
 
   .board-card,
@@ -5275,6 +5295,86 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   })();
   var miConfig = null;
 
+  /* 节目卡展示配置：与 module_items 同一条发布/回滚链路，键名 program-cards。 */
+  var PC_PROGRAMS = {
+    yushan: { label: '宇宙闪烁请注意2', goalId: 'ys2' },
+    shengsheng: { label: '声生不息 · 天涯共此时', goalId: 'ssbx' }
+  };
+  var PC_GOAL_PROGRAM = { ys2: 'yushan', ssbx: 'shengsheng' };
+  var PC_DEFAULTS = {
+    tabColor: 'default',
+    background: '',
+    episodeOrder: 'default',
+    deltaPeriod: '1h',
+    statScope: 'both'
+  };
+  var PC_COLORS = {
+    rose: { bg: '#fdecef', fg: '#8a2f47', line: '#e58aa0', border: 'rgba(229, 138, 160, .55)' },
+    amber: { bg: '#fdf3e3', fg: '#8a5a12', line: '#e0b05a', border: 'rgba(224, 176, 90, .55)' },
+    emerald: { bg: '#e9f6ee', fg: '#1f6b40', line: '#6fbf8f', border: 'rgba(111, 191, 143, .55)' },
+    indigo: { bg: '#edf0fb', fg: '#3d4a8a', line: '#8e9bdc', border: 'rgba(142, 155, 220, .55)' },
+    graphite: { bg: '#eef0f3', fg: '#3a3d42', line: '#8b9098', border: 'rgba(139, 144, 152, .55)' }
+  };
+  var PC_DELTA_MS = { '5m': 5 * 60 * 1000, '15m': 15 * 60 * 1000, '1h': 60 * 60 * 1000, '24h': 24 * 60 * 60 * 1000 };
+  var PC_DELTA_LABEL = { '5m': '5 分钟', '15m': '15 分钟', '1h': '1 小时', '24h': '24 小时' };
+
+  function pcPick(value, allowed, fallback) {
+    return allowed.indexOf(value) >= 0 ? value : fallback;
+  }
+
+  function pcNormalize(raw) {
+    var value = raw && typeof raw === 'object' ? raw : {};
+    var background = typeof value.background === 'string' ? value.background.trim() : '';
+    if (background && !/^(https?:\/\/|\.?\/?assets\/)/i.test(background)) background = '';
+    return {
+      tabColor: pcPick(value.tabColor, ['default'].concat(Object.keys(PC_COLORS)), PC_DEFAULTS.tabColor),
+      background: background,
+      episodeOrder: pcPick(value.episodeOrder, ['default', 'asc', 'desc'], PC_DEFAULTS.episodeOrder),
+      deltaPeriod: pcPick(value.deltaPeriod, Object.keys(PC_DELTA_MS), PC_DEFAULTS.deltaPeriod),
+      statScope: pcPick(value.statScope, ['current', 'both'], PC_DEFAULTS.statScope)
+    };
+  }
+
+  function pcFor(programKey) {
+    var all = miConfig && miConfig['program-cards'];
+    return pcNormalize(all && all[programKey]);
+  }
+
+  function pcForGoal(goalId) {
+    return pcFor(PC_GOAL_PROGRAM[String(goalId)] || String(goalId));
+  }
+
+  function pcTabConfig(tabKey) {
+    if (PC_PROGRAMS[tabKey]) return pcFor(tabKey);
+    return pcForGoal(tabKey);
+  }
+
+  function pcApplyTabs() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-program-tab],[data-goal-tab]'), function (btn) {
+      var key = btn.getAttribute('data-program-tab') || btn.getAttribute('data-goal-tab');
+      var cfg = pcTabConfig(key);
+      var color = PC_COLORS[cfg.tabColor];
+      if (color) {
+        btn.setAttribute('data-pc-color', cfg.tabColor);
+        btn.style.setProperty('--pc-tab-bg', color.bg);
+        btn.style.setProperty('--pc-tab-fg', color.fg);
+        btn.style.setProperty('--pc-tab-line', color.line);
+        btn.style.setProperty('--pc-tab-border', color.border);
+      } else {
+        btn.removeAttribute('data-pc-color');
+        btn.style.removeProperty('--pc-tab-bg');
+        btn.style.removeProperty('--pc-tab-fg');
+        btn.style.removeProperty('--pc-tab-line');
+        btn.style.removeProperty('--pc-tab-border');
+      }
+    });
+  }
+
+  function applyProgramCards() {
+    pcApplyTabs();
+    if (typeof applyGoalBackgrounds === 'function') applyGoalBackgrounds();
+  }
+
   function miPreviewBadge() {
     if (!MI_PREVIEW || document.getElementById('miPreviewBadge')) return;
     var el = document.createElement('div');
@@ -5375,6 +5475,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   function applyModuleItems(value) {
     miConfig = value && typeof value === 'object' ? value : null;
     applyDataSections(miConfig);
+    applyProgramCards();
     if (typeof goalRerenderDynamic === 'function') goalRerenderDynamic();
   }
 
@@ -5884,6 +5985,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   var goalTutExpanded = false;
   var goalTutLbBound = false;
   var goalGroupSelection = {};
+  var goalScope = {};
   var goalTab = 'ys2';
 
   function goalNumber(value) {
@@ -6011,7 +6113,29 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (/^宣传片/.test(label) || /宣传片/.test(text)) return 'promo';
     return 'material';
   }
-  function metricEpisodes(metric) {
+  function episodeNumber(ep) {
+    if (!ep || typeof ep !== 'object') return null;
+    var direct = Number(ep.episode);
+    if (isFinite(direct) && direct > 0) return direct;
+    var match = String(ep.label || ep.title || '').match(/第\s*(\d+)\s*期/);
+    return match ? Number(match[1]) : null;
+  }
+  function orderEpisodeChunk(chunk, dir) {
+    var known = [];
+    var unknown = [];
+    chunk.forEach(function (ep) {
+      if (episodeNumber(ep) === null) unknown.push(ep);
+      else known.push(ep);
+    });
+    known = known.map(function (ep, index) { return { ep: ep, index: index, no: episodeNumber(ep) }; })
+      .sort(function (a, b) {
+        if (a.no !== b.no) return dir === 'desc' ? b.no - a.no : a.no - b.no;
+        return a.index - b.index;
+      })
+      .map(function (item) { return item.ep; });
+    return known.concat(unknown);
+  }
+  function metricEpisodes(metric, goalId) {
     if (!metric) return [];
     var eps = [];
     if (Array.isArray(metric.episodes) && metric.episodes.length) {
@@ -6034,7 +6158,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         return [ep.title, ep.label, ep.note].join(' ').indexOf(focus) !== -1;
       });
     }
-    return eps.map(function (ep, index) {
+    var sorted = eps.map(function (ep, index) {
       return { ep: ep, index: index };
     }).sort(function (a, b) {
       var ga = METRIC_GROUPS.indexOf(metricGroup(a.ep));
@@ -6043,6 +6167,19 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     }).map(function (item) {
       return item.ep;
     });
+    var order = goalId ? pcForGoal(goalId).episodeOrder : 'default';
+    if (order === 'asc' || order === 'desc') {
+      var out = [];
+      for (var i = 0; i < sorted.length;) {
+        var group = metricGroup(sorted[i]);
+        var j = i;
+        while (j < sorted.length && metricGroup(sorted[j]) === group) j += 1;
+        out = out.concat(orderEpisodeChunk(sorted.slice(i, j), order));
+        i = j;
+      }
+      sorted = out;
+    }
+    return sorted;
   }
   function episodeKey(ep, index) {
     return String((ep && (ep.key || ep.tvId)) || ('ep-' + index));
@@ -6060,7 +6197,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     return covered ? total : null;
   }
   function pickEpisode(goal, metric) {
-    var eps = metricEpisodes(metric);
+    var eps = metricEpisodes(metric, goal && goal.id);
     if (!eps.length) return null;
     var wanted = goal && goal.metric ? goalSelection[goal.metric] : '';
     var i;
@@ -7152,19 +7289,69 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (!isFinite(from) || !isFinite(to) || to < from) return null;
     return to - from;
   }
-  /* 两次采样之间的增量：同时返回真实间隔，红色标注才不会把“多久的涨幅”说错。 */
-  function goalBarStep(selected, key) {
-    if (!selected || (key !== 'danmaku' && key !== 'comments')) return null;
+  /* 周期增量：读取采集脚本写入的 samples，旧快照用 prev* 合成样本兜底。 */
+  function goalSampleSeries(selected, key) {
+    if (!selected || (key !== 'danmaku' && key !== 'comments')) return [];
+    var out = [];
+    var samples = Array.isArray(selected.samples) ? selected.samples : [];
+    samples.forEach(function (sample) {
+      if (!sample || typeof sample !== 'object') return;
+      var at = Date.parse((key === 'comments' ? sample.tc : sample.td) || sample.t || '');
+      var raw = key === 'comments' ? sample.c : sample.d;
+      var value = Number(raw);
+      if (!isFinite(at) || raw === null || typeof raw === 'undefined' || !isFinite(value) || value < 0) return;
+      out.push({ t: at, v: value });
+    });
     var prevKey = key === 'comments' ? 'prevComments' : 'prevDanmaku';
     var prevAtKey = key === 'comments' ? 'prevCommentsCapturedAt' : 'prevDanmakuCapturedAt';
     var nowAtKey = key === 'comments' ? 'commentCapturedAt' : 'danmakuCapturedAt';
-    var from = Number(selected[prevKey]);
-    var to = Number(selected[key]);
-    if (!isFinite(from) || !isFinite(to) || to < from) return null;
-    var fromAt = Date.parse(selected[prevAtKey] || '');
-    var toAt = Date.parse(selected[nowAtKey] || '');
-    var spanMs = isFinite(fromAt) && isFinite(toAt) && toAt > fromAt ? toAt - fromAt : 0;
-    return { value: to - from, spanMs: spanMs };
+    var prevRaw = selected[prevKey];
+    var prevValue = Number(prevRaw);
+    var prevAt = Date.parse(selected[prevAtKey] || '');
+    if (isFinite(prevAt) && prevRaw !== null && typeof prevRaw !== 'undefined' && isFinite(prevValue) && prevValue >= 0) {
+      out.push({ t: prevAt, v: prevValue });
+    }
+    var nowRaw = selected[key];
+    var nowValue = Number(nowRaw);
+    var nowAt = Date.parse(selected[nowAtKey] || '');
+    if (isFinite(nowAt) && nowRaw !== null && typeof nowRaw !== 'undefined' && isFinite(nowValue) && nowValue >= 0) {
+      out.push({ t: nowAt, v: nowValue });
+    }
+    out.sort(function (a, b) { return a.t - b.t; });
+    var dedup = [];
+    out.forEach(function (point) {
+      var last = dedup[dedup.length - 1];
+      if (last && last.t === point.t) dedup[dedup.length - 1] = point;
+      else dedup.push(point);
+    });
+    return dedup;
+  }
+  function goalPeriodDelta(selected, key, period) {
+    if (!selected || (key !== 'danmaku' && key !== 'comments')) return null;
+    var series = goalSampleSeries(selected, key);
+    if (!series.length) return { value: null, spanMs: 0, period: period, missing: true };
+    var nowPoint = series[series.length - 1];
+    var older = series.filter(function (point) { return point.t < nowPoint.t; });
+    if (!older.length) return { value: null, spanMs: 0, period: period, missing: true };
+    var periodMs = PC_DELTA_MS[period] || PC_DELTA_MS['1h'];
+    var maxAge = Math.max(periodMs * 1.5, 15 * 60 * 1000);
+    var target = nowPoint.t - periodMs;
+    var candidate = null;
+    older.forEach(function (point) {
+      if (nowPoint.t - point.t > maxAge) return;
+      if (point.t <= target && (!candidate || point.t > candidate.t)) candidate = point;
+    });
+    if (!candidate) {
+      /* 采样不足一个周期时，用时间上最接近目标的老样本，标注真实间隔。 */
+      older.forEach(function (point) {
+        if (nowPoint.t - point.t > maxAge) return;
+        if (!candidate || point.t < candidate.t) candidate = point;
+      });
+    }
+    if (!candidate) return { value: null, spanMs: 0, period: period, missing: true };
+    var diff = nowPoint.v - candidate.v;
+    if (!isFinite(diff) || diff < 0) return { value: null, spanMs: 0, period: period, missing: true };
+    return { value: diff, spanMs: nowPoint.t - candidate.t, period: period, missing: false };
   }
   function goalSpanText(ms) {
     if (!(ms > 0)) return '上次';
@@ -7176,7 +7363,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   }
   function goalBarState(bar, selected, goal) {
     var raw = selected && bar && bar.key ? selected[bar.key] : null;
-    var delta = goalBarStep(selected, bar && bar.key);
+    var period = goal && goal.id ? pcForGoal(goal.id).deltaPeriod : PC_DEFAULTS.deltaPeriod;
+    var delta = goalPeriodDelta(selected, bar && bar.key, period);
     var dailyDelta = goalDailyDelta(selected, bar && bar.key);
     var hasCurrent = raw !== null && typeof raw !== 'undefined' && raw !== '' && isFinite(Number(raw)) && Number(raw) >= 0;
     var current = hasCurrent ? Number(raw) : 0;
@@ -7187,6 +7375,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         reached: hasCurrent && current >= custom,
         capturedAt: goalBarCapturedAt(selected, bar && bar.key),
         delta: delta,
+        deltaPeriod: period,
         dailyDelta: dailyDelta,
         pct: hasCurrent ? Math.max(0, Math.min(100, (current / custom) * 100)) : 0
       };
@@ -7211,7 +7400,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (hasCurrent && next) {
       pct = Math.max(0, Math.min(100, (current / next) * 100));
     }
-    return { tiers: tiers, current: current, hasCurrent: hasCurrent, next: next, prev: prev, reached: reached, pct: pct, capturedAt: goalBarCapturedAt(selected, bar && bar.key), delta: delta, dailyDelta: dailyDelta };
+    return { tiers: tiers, current: current, hasCurrent: hasCurrent, next: next, prev: prev, reached: reached, pct: pct, capturedAt: goalBarCapturedAt(selected, bar && bar.key), delta: delta, deltaPeriod: period, dailyDelta: dailyDelta };
   }
   function goalBarHtml(bar, state, unit) {
     if (!bar || !bar.key) return '';
@@ -7220,11 +7409,18 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var exact = state.hasCurrent ? goalExact(state.current) : '-';
     var tip = label + ' ' + exact + unit + (state.capturedAt ? ' · ' + goalCaptured(state.capturedAt) : '');
     var deltaHtml = '';
-    if (state.delta && state.delta.value > 0) {
-      var span = goalSpanText(state.delta.spanMs);
-      var deltaTip = span + ' +' + goalExact(state.delta.value) + unit +
-        (state.dailyDelta > 0 ? ' · 今日 +' + goalExact(state.dailyDelta) + unit : '');
-      deltaHtml = '<span class="goal-delta" title="' + esc(deltaTip) + '">' + span + ' +' + goalExact(state.delta.value) + '</span>';
+    if (bar.key === 'danmaku' || bar.key === 'comments') {
+      var periodLabel = PC_DELTA_LABEL[state.deltaPeriod] || '1 小时';
+      var deltaValue = state.delta && typeof state.delta.value === 'number' ? state.delta.value : null;
+      if (deltaValue !== null) {
+        var span = goalSpanText(state.delta.spanMs);
+        var deltaTip = '近 ' + periodLabel + '（实际 ' + span + '） +' + goalExact(deltaValue) + unit +
+          (state.dailyDelta > 0 ? ' · 今日 +' + goalExact(state.dailyDelta) + unit : '');
+        deltaHtml = '<span class="goal-delta" title="' + esc(deltaTip) + '">' + span +
+          (deltaValue > 0 ? ' +' : ' ') + goalExact(deltaValue) + '</span>';
+      } else {
+        deltaHtml = '<span class="goal-delta is-empty" title="近 ' + esc(periodLabel) + '暂无足够采样">—</span>';
+      }
     }
     return '<div class="goal-bar-row">' +
       '<div class="goal-bar-head"><span class="goal-bar-label">' + esc(label) + '</span>' +
@@ -7572,16 +7768,19 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   function applyGoalBackgrounds() {
     Array.prototype.forEach.call(document.querySelectorAll('.goal-card[data-goal-card]'), function (card) {
       var id = card.getAttribute('data-goal-card');
+      /* 本机选择的背景优先；没有本机背景时使用后台发布的节目卡背景。 */
       var url = goalBgFor(id);
+      var local = !!url;
+      if (!url) url = pcForGoal(id).background || '';
       if (url) {
         card.classList.add('has-local-bg');
-        card.style.setProperty('--goal-bg', 'url("' + url + '")');
+        card.style.setProperty('--goal-bg', 'url("' + String(url).replace(/"/g, '%22') + '")');
       } else {
         card.classList.remove('has-local-bg');
         card.style.removeProperty('--goal-bg');
       }
       var clear = card.querySelector('[data-goal-bg-clear]');
-      if (clear) clear.hidden = !url;
+      if (clear) clear.hidden = !local;
       var pick = card.querySelector('[data-goal-bg]');
       if (pick) pick.hidden = !!url;
     });
@@ -8006,12 +8205,15 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     if (!activeGoals.length) activeGoals = goals.slice(0, 1);
     list.innerHTML = activeGoals.map(function (goal) {
       var metric = goalMetric(goal);
-      var episodes = metricEpisodes(metric);
+      var episodes = metricEpisodes(metric, goal.id);
       var browser = !!(metric && metric.browser);
       var picked = browser ? goalBrowserPick(goal, metric, episodes) : pickEpisode(goal, metric);
       var selected = picked ? (browser ? (picked.item ? picked.item.ep : null) : picked.ep) : null;
       var selectedIndex = picked ? (browser ? (picked.item ? picked.item.index : -1) : picked.index) : -1;
       var unit = goal.unit ? String(goal.unit) : '';
+      var pcCfg = pcForGoal(goal.id);
+      var scope = pcCfg.statScope === 'both' ? (goalScope[goal.id] || 'current') : 'current';
+      var history = scope === 'history';
       var bars = Array.isArray(goal.bars) ? goal.bars.filter(function (bar) { return bar && bar.key; }) : [];
       var barSource = selected;
       var hasBarMetric = !!(barSource && bars.some(function (bar) {
@@ -8053,6 +8255,26 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       var totalLine = (!browser || hasBarMetric) && episodes.length > 1 && totalParts.length
         ? '<p class="goal-total">合计：' + totalParts.join(' · ') + '</p>'
         : '';
+      var scopeHtml = pcCfg.statScope === 'both'
+        ? '<div class="goal-scope" role="group" aria-label="统计口径">' +
+            '<button type="button" class="goal-scope-btn' + (history ? '' : ' is-active') + '" data-goal-scope="current" data-goal-id="' + esc(goal.id) + '" aria-pressed="' + (history ? 'false' : 'true') + '">本期</button>' +
+            '<button type="button" class="goal-scope-btn' + (history ? ' is-active' : '') + '" data-goal-scope="history" data-goal-id="' + esc(goal.id) + '" aria-pressed="' + (history ? 'true' : 'false') + '">往期累计</button>' +
+            '<span class="goal-scope-note">统计口径</span>' +
+          '</div>'
+        : '';
+      var coveredEpisodes = episodes.filter(function (ep) {
+        return typeof ep.danmaku === 'number' || typeof ep.comments === 'number';
+      }).length;
+      var historyHtml = '';
+      if (history) {
+        historyHtml = totalParts.length
+          ? '<div class="goal-history">' +
+              (danmakuSum !== null ? '<div class="goal-history-item"><span>弹幕累计</span><b>' + goalFormat(danmakuSum) + '</b></div>' : '') +
+              (commentsSum !== null ? '<div class="goal-history-item"><span>评论累计</span><b>' + goalFormat(commentsSum) + '</b></div>' : '') +
+            '</div>' +
+            '<p class="goal-hint">往期累计按 ' + coveredEpisodes + ' 期已采集数据汇总，不套用单期目标。</p>'
+          : '<p class="goal-hint">还没有可汇总的往期数据。</p>';
+      }
       var capturedLine = goal.metric === 'ys2' ? '' : goalCapturedLine(selected);
       var tasks = Array.isArray(goal.tasks) ? goal.tasks.filter(function (task) { return task && task.id && task.label; }) : [];
       goalDbForGoal(goal.id).forEach(function (row) {
@@ -8066,18 +8288,13 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         '<button type="button" class="goal-bg-btn" data-goal-bg="' + esc(goal.id) + '" title="设置背景图（只存在本机）" aria-label="设置背景图（只存在本机）">' + GOAL_BG_ICON + '</button>' +
         '<button type="button" class="goal-bg-btn is-clear" data-goal-bg-clear="' + esc(goal.id) + '" title="移除背景图" aria-label="移除背景图" hidden>' + SILVER_HEART_FILLED_ICON + '</button>' +
         (goal.platform ? '<span class="goal-platform">' + esc(goal.platform) + '</span>' : '') + '</span></div>' +
-        selector +
-        materialHtml +
-        episode +
-        materialHint +
-        watchHtml +
+        scopeHtml +
+        (history ? '' : selector + materialHtml + episode + materialHint + watchHtml) +
         goalUpdatesHtml(metric) +
         tasksHtml +
-        barsHtml +
-        metricHint +
-        totalLine +
-        (capturedLine ? '<div class="goal-meta"><span>' + esc(capturedLine) + '</span></div>' : '') +
-        (episodes.length ? '' : '<div class="goal-meta"><span>数据接入中</span></div>') +
+        (history ? historyHtml : (barsHtml + metricHint + totalLine)) +
+        (history ? '' : ((capturedLine ? '<div class="goal-meta"><span>' + esc(capturedLine) + '</span></div>' : '') +
+          (episodes.length ? '' : '<div class="goal-meta"><span>数据接入中</span></div>'))) +
         '</article>';
     }).join('');
     applyGoalBackgrounds();
@@ -8093,6 +8310,15 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         renderGoals(goalsCache);
       });
     });
+    Array.prototype.forEach.call(list.querySelectorAll('[data-goal-scope]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-goal-id');
+        var value = btn.getAttribute('data-goal-scope');
+        if (value === 'history') goalScope[id] = 'history';
+        else delete goalScope[id];
+        renderGoals(goalsCache);
+      });
+    });
     Array.prototype.forEach.call(list.querySelectorAll('[data-goal-group]'), function (btn) {
       btn.addEventListener('click', function () {
         var metricKey = btn.getAttribute('data-goal-group');
@@ -8100,7 +8326,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         goalGroupSelection[metricKey] = group;
         var goal = goalForMetric(metricKey);
         var metric = goalMetric(goal);
-        var groups = goalBrowserGroups(metricEpisodes(metric), metricBrowserGroups(metric));
+        var groups = goalBrowserGroups(metricEpisodes(metric, goal && goal.id), metricBrowserGroups(metric));
         var first = groups[group] && groups[group][0];
         goalSelection[metricKey] = first ? episodeKey(first.ep, first.index) : '';
         renderGoals(goalsCache);
@@ -11806,7 +12032,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var def = GOAL_TASK_TYPES[type];
     if (!def || !goalMetrics || !goalMetrics.items) return [];
     var metric = goalMetrics.items[def.source];
-    return metricEpisodes(metric).map(function (ep, index) {
+    return metricEpisodes(metric, def.goalId).map(function (ep, index) {
       return {
         key: String(ep.tvId || ep.key || ('ep-' + index)),
         label: String(ep.label || ep.title || ('第 ' + (index + 1) + ' 条')),

@@ -422,6 +422,33 @@ async function fetchCommentCount(vid) {
 }
 
 /* ---------- 单项采集 ---------- */
+const SAMPLE_KEEP_MS = 25 * 60 * 60 * 1000;
+const SAMPLE_MAX = 320;
+function mergeSamples(prevSamples, item) {
+  const list = Array.isArray(prevSamples)
+    ? prevSamples.filter((sample) => sample && Number.isFinite(Date.parse(sample.t)))
+    : [];
+  const t = item.capturedAt;
+  const d = typeof item.danmaku === 'number' ? item.danmaku : null;
+  const c = typeof item.comments === 'number' ? item.comments : null;
+  if (t && (d !== null || c !== null)) {
+    const at = Date.parse(t);
+    const sample = {
+      t,
+      d,
+      c,
+      td: item.danmakuCapturedAt || null,
+      tc: item.commentCapturedAt || null
+    };
+    const index = list.findIndex((old) => Date.parse(old.t) === at);
+    if (index >= 0) list[index] = sample;
+    else list.push(sample);
+  }
+  const cutoff = Date.now() - SAMPLE_KEEP_MS;
+  return list.filter((sample) => Date.parse(sample.t) >= cutoff)
+    .sort((a, b) => Date.parse(a.t) - Date.parse(b.t))
+    .slice(-SAMPLE_MAX);
+}
 function previousFor(prevItem, vid) {
   if (!prevItem || !Array.isArray(prevItem.episodes)) return null;
   return prevItem.episodes.find((ep) => ep && ep.tvId === vid) || null;
@@ -496,6 +523,7 @@ async function collectMetrics(vid, durationSec, prev, notes, date) {
   if (item.comments === null) notes.push('评论量暂未获取');
   item.note = Array.from(new Set(notes)).join('；');
   item.capturedAt = maxIso(item.danmakuCapturedAt, item.commentCapturedAt);
+  item.samples = mergeSamples(prev && prev.samples, item);
   return item;
 }
 
