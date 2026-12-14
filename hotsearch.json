@@ -1,20 +1,20 @@
 {
   "meta": {
-    "checked_at": "2026-12-14T16:40:19.424Z",
+    "checked_at": "2026-12-14T16:50:19.208Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-14T16:30:20.921Z",
+    "previous_checked_at": "2026-12-14T16:40:19.424Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
       "word": "买车买首饰消费税新规来了",
-      "hot": 781254,
+      "hot": 701028,
       "label": "",
       "category": "财经",
       "onboard_time": 1797253162,
@@ -25,7 +25,7 @@
     {
       "rank": 2,
       "word": "脂肪含量超级高的6种肉",
-      "hot": 765320,
+      "hot": 502171,
       "label": "",
       "category": "美食",
       "onboard_time": 1797247400,
@@ -36,7 +36,7 @@
     {
       "rank": 3,
       "word": "外媒聚焦G20中国方案",
-      "hot": 755706,
+      "hot": 389998,
       "label": "",
       "category": "国际时政",
       "onboard_time": 1797249980,
@@ -46,30 +46,30 @@
     },
     {
       "rank": 4,
+      "word": "G20",
+      "hot": 242292,
+      "label": "新",
+      "category": "国内时政",
+      "onboard_time": 1797263180,
+      "rank_delta": 15,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23G20%23"
+    },
+    {
+      "rank": 5,
       "word": "DeepSeek正式发布新模型",
-      "hot": 735506,
+      "hot": 217098,
       "label": "",
       "category": "互联网",
       "onboard_time": 1797255203,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23DeepSeek%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83%E6%96%B0%E6%A8%A1%E5%9E%8B%23"
     },
     {
-      "rank": 5,
-      "word": "MingSkr单挑王1v1获胜",
-      "hot": 713573,
-      "label": "",
-      "category": "游戏",
-      "onboard_time": 1797260241,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23MingSkr%E5%8D%95%E6%8C%91%E7%8E%8B1v1%E8%8E%B7%E8%83%9C%23"
-    },
-    {
       "rank": 6,
       "word": "贾冰编辑记录",
-      "hot": 693777,
+      "hot": 216894,
       "label": "热",
       "category": "综艺",
       "onboard_time": 1797255142,
@@ -79,52 +79,52 @@
     },
     {
       "rank": 7,
-      "word": "男子假死了19年",
-      "hot": 687940,
+      "word": "MingSkr单挑王1v1获胜",
+      "hot": 213524,
       "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797243681,
-      "rank_delta": 1,
+      "category": "游戏",
+      "onboard_time": 1797260241,
+      "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B7%E5%AD%90%E5%81%87%E6%AD%BB%E4%BA%8619%E5%B9%B4%23"
+      "url": "https://s.weibo.com/weibo?q=%23MingSkr%E5%8D%95%E6%8C%91%E7%8E%8B1v1%E8%8E%B7%E8%83%9C%23"
     },
     {
       "rank": 8,
       "word": "沈腾晒现发4收官合照",
-      "hot": 673596,
+      "hot": 212513,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797246441,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%B2%88%E8%85%BE%E6%99%92%E7%8E%B0%E5%8F%914%E6%94%B6%E5%AE%98%E5%90%88%E7%85%A7%23"
     },
     {
       "rank": 9,
-      "word": "2026国剧盛典阵容发布",
-      "hot": 657001,
-      "label": "新",
-      "category": "剧集",
-      "onboard_time": 1797263840,
+      "word": "男子假死了19年",
+      "hot": 212464,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797243681,
       "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%232026%E5%9B%BD%E5%89%A7%E7%9B%9B%E5%85%B8%E9%98%B5%E5%AE%B9%E5%8F%91%E5%B8%83%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B7%E5%AD%90%E5%81%87%E6%AD%BB%E4%BA%8619%E5%B9%B4%23"
     },
     {
       "rank": 10,
-      "word": "航拍今夜的甘肃震区",
-      "hot": 638523,
-      "label": "",
-      "category": "突发/灾害",
-      "onboard_time": 1797255742,
-      "rank_delta": 10,
+      "word": "儿子400元帽子被亲妈给牛犊戴上了",
+      "hot": 211297,
+      "label": "新",
+      "category": "幽默",
+      "onboard_time": 1797265458,
+      "rank_delta": 32,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%88%AA%E6%8B%8D%E4%BB%8A%E5%A4%9C%E7%9A%84%E7%94%98%E8%82%83%E9%9C%87%E5%8C%BA%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%84%BF%E5%AD%90400%E5%85%83%E5%B8%BD%E5%AD%90%E8%A2%AB%E4%BA%B2%E5%A6%88%E7%BB%99%E7%89%9B%E7%8A%8A%E6%88%B4%E4%B8%8A%E4%BA%86%23"
     },
     {
       "rank": 11,
       "word": "李嘉欣全程低头没看何超琼",
-      "hot": 611806,
+      "hot": 210836,
       "label": "热",
       "category": "艺人",
       "onboard_time": 1797259942,
@@ -135,8 +135,8 @@
     {
       "rank": 12,
       "word": "男护工因百元嫖资杀害53岁女子",
-      "hot": 604787,
-      "label": "新",
+      "hot": 209762,
+      "label": "",
       "category": "民生新闻",
       "onboard_time": 1797261262,
       "rank_delta": 0,
@@ -146,7 +146,7 @@
     {
       "rank": 13,
       "word": "维嘉自曝父亲快忘了自己",
-      "hot": 581744,
+      "hot": 208989,
       "label": "热",
       "category": "艺人",
       "onboard_time": 1797260182,
@@ -156,118 +156,118 @@
     },
     {
       "rank": 14,
-      "word": "许飞发文称我永远爱着这片国土",
-      "hot": 535728,
-      "label": "热",
-      "category": "艺人",
-      "onboard_time": 1797253761,
-      "rank_delta": 1,
+      "word": "甲亢哥喜欢中国不是你们想的那样",
+      "hot": 208662,
+      "label": "",
+      "category": "民生新闻,网红",
+      "onboard_time": 1797260902,
+      "rank_delta": 2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%8F%91%E6%96%87%E7%A7%B0%E6%88%91%E6%B0%B8%E8%BF%9C%E7%88%B1%E7%9D%80%E8%BF%99%E7%89%87%E5%9B%BD%E5%9C%9F%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B2%E4%BA%A2%E5%93%A5%E5%96%9C%E6%AC%A2%E4%B8%AD%E5%9B%BD%E4%B8%8D%E6%98%AF%E4%BD%A0%E4%BB%AC%E6%83%B3%E7%9A%84%E9%82%A3%E6%A0%B7%23"
     },
     {
       "rank": 15,
       "word": "调整消费税",
-      "hot": 532462,
+      "hot": 207717,
       "label": "",
       "category": "财经",
       "onboard_time": 1797246560,
-      "rank_delta": -5,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%B0%83%E6%95%B4%E6%B6%88%E8%B4%B9%E7%A8%8E%23"
     },
     {
       "rank": 16,
-      "word": "甲亢哥喜欢中国不是你们想的那样",
-      "hot": 531573,
-      "label": "",
-      "category": "民生新闻,网红",
-      "onboard_time": 1797260902,
+      "word": "许飞发文称我永远爱着这片国土",
+      "hot": 206436,
+      "label": "热",
+      "category": "艺人",
+      "onboard_time": 1797253761,
       "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B2%E4%BA%A2%E5%93%A5%E5%96%9C%E6%AC%A2%E4%B8%AD%E5%9B%BD%E4%B8%8D%E6%98%AF%E4%BD%A0%E4%BB%AC%E6%83%B3%E7%9A%84%E9%82%A3%E6%A0%B7%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%8F%91%E6%96%87%E7%A7%B0%E6%88%91%E6%B0%B8%E8%BF%9C%E7%88%B1%E7%9D%80%E8%BF%99%E7%89%87%E5%9B%BD%E5%9C%9F%23"
     },
     {
       "rank": 17,
       "word": "问GPT6.3如何毁掉年轻人",
-      "hot": 309781,
+      "hot": 206342,
       "label": "",
       "category": "互联网",
       "onboard_time": 1797260662,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%97%AEGPT6.3%E5%A6%82%E4%BD%95%E6%AF%81%E6%8E%89%E5%B9%B4%E8%BD%BB%E4%BA%BA%23"
     },
     {
       "rank": 18,
       "word": "何超琼许晋亨离婚18年后再同框",
-      "hot": 278044,
+      "hot": 205458,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797251240,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BD%95%E8%B6%85%E7%90%BC%E8%AE%B8%E6%99%8B%E4%BA%A8%E7%A6%BB%E5%A9%9A18%E5%B9%B4%E5%90%8E%E5%86%8D%E5%90%8C%E6%A1%86%23"
     },
     {
       "rank": 19,
-      "word": "G20",
-      "hot": 250145,
-      "label": "新",
-      "category": "国内时政",
-      "onboard_time": 1797263180,
-      "rank_delta": 0,
+      "word": "航拍今夜的甘肃震区",
+      "hot": 204756,
+      "label": "",
+      "category": "突发/灾害",
+      "onboard_time": 1797255742,
+      "rank_delta": -9,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23G20%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%88%AA%E6%8B%8D%E4%BB%8A%E5%A4%9C%E7%9A%84%E7%94%98%E8%82%83%E9%9C%87%E5%8C%BA%23"
     },
     {
       "rank": 20,
-      "word": "娜然家世背景",
-      "hot": 243624,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797251481,
-      "rank_delta": -2,
+      "word": "2026国剧盛典阵容发布",
+      "hot": 203551,
+      "label": "新",
+      "category": "剧集",
+      "onboard_time": 1797263840,
+      "rank_delta": -11,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A8%9C%E7%84%B6%E5%AE%B6%E4%B8%96%E8%83%8C%E6%99%AF%23"
+      "url": "https://s.weibo.com/weibo?q=%232026%E5%9B%BD%E5%89%A7%E7%9B%9B%E5%85%B8%E9%98%B5%E5%AE%B9%E5%8F%91%E5%B8%83%23"
     },
     {
       "rank": 21,
       "word": "小泡芙疑因月嫂呛奶离世",
-      "hot": 232133,
+      "hot": 203056,
       "label": "热",
       "category": "民生新闻",
       "onboard_time": 1797244520,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E6%B3%A1%E8%8A%99%E7%96%91%E5%9B%A0%E6%9C%88%E5%AB%82%E5%91%9B%E5%A5%B6%E7%A6%BB%E4%B8%96%23"
     },
     {
       "rank": 22,
       "word": "我求你们都去吃水煮蛋",
-      "hot": 224905,
+      "hot": 202364,
       "label": "",
       "category": "美食",
       "onboard_time": 1797256461,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%88%91%E6%B1%82%E4%BD%A0%E4%BB%AC%E9%83%BD%E5%8E%BB%E5%90%83%E6%B0%B4%E7%85%AE%E8%9B%8B%23"
     },
     {
       "rank": 23,
-      "word": "范丞丞 你要哥哥死吗",
-      "hot": 210014,
+      "word": "娜然家世背景",
+      "hot": 201876,
       "label": "",
       "category": "艺人",
-      "onboard_time": 1797241220,
-      "rank_delta": 2,
+      "onboard_time": 1797251481,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%8C%83%E4%B8%9E%E4%B8%9E%20%E4%BD%A0%E8%A6%81%E5%93%A5%E5%93%A5%E6%AD%BB%E5%90%97%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A8%9C%E7%84%B6%E5%AE%B6%E4%B8%96%E8%83%8C%E6%99%AF%23"
     },
     {
       "rank": 24,
       "word": "天霸 醒醒",
-      "hot": 206704,
+      "hot": 201118,
       "label": "",
       "category": "电竞",
       "onboard_time": 1797257182,
@@ -277,52 +277,52 @@
     },
     {
       "rank": 25,
-      "word": "打工后不敢小瞧任何打工人",
-      "hot": 189891,
-      "label": "新",
-      "category": "幽默",
-      "onboard_time": 1797263061,
-      "rank_delta": 11,
+      "word": "范丞丞 你要哥哥死吗",
+      "hot": 187406,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797241220,
+      "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%89%93%E5%B7%A5%E5%90%8E%E4%B8%8D%E6%95%A2%E5%B0%8F%E7%9E%A7%E4%BB%BB%E4%BD%95%E6%89%93%E5%B7%A5%E4%BA%BA%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%8C%83%E4%B8%9E%E4%B8%9E%20%E4%BD%A0%E8%A6%81%E5%93%A5%E5%93%A5%E6%AD%BB%E5%90%97%23"
     },
     {
       "rank": 26,
       "word": "霍震霆一句话就提高了郭晶晶的家庭地位",
-      "hot": 189526,
+      "hot": 186332,
       "label": "",
       "category": "体育",
       "onboard_time": 1797259642,
-      "rank_delta": 5,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E9%9C%87%E9%9C%86%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%B0%B1%E6%8F%90%E9%AB%98%E4%BA%86%E9%83%AD%E6%99%B6%E6%99%B6%E7%9A%84%E5%AE%B6%E5%BA%AD%E5%9C%B0%E4%BD%8D%23"
     },
     {
       "rank": 27,
       "word": "信号2",
-      "hot": 189479,
+      "hot": 184806,
       "label": "",
       "category": "剧集",
       "onboard_time": 1797256521,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BF%A1%E5%8F%B72%23"
     },
     {
       "rank": 28,
       "word": "田曦薇张凌赫双人剧宣818.3w",
-      "hot": 188888,
+      "hot": 184155,
       "label": "",
       "category": "剧集",
       "onboard_time": 1797256763,
-      "rank_delta": 13,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%94%B0%E6%9B%A6%E8%96%87%E5%BC%A0%E5%87%8C%E8%B5%AB%E5%8F%8C%E4%BA%BA%E5%89%A7%E5%AE%A3818.3w%23"
     },
     {
       "rank": 29,
       "word": "黑人男子挑衅亚裔老兵挨回旋踢",
-      "hot": 188516,
+      "hot": 182585,
       "label": "新",
       "category": "海外新闻",
       "onboard_time": 1797263180,
@@ -333,8 +333,8 @@
     {
       "rank": 30,
       "word": "郑钦文获年度最佳复出球员",
-      "hot": 188303,
-      "label": "新",
+      "hot": 180344,
+      "label": "",
       "category": "体育",
       "onboard_time": 1797261142,
       "rank_delta": 0,
@@ -343,118 +343,140 @@
     },
     {
       "rank": 31,
+      "word": "打工后不敢小瞧任何打工人",
+      "hot": 178963,
+      "label": "新",
+      "category": "幽默",
+      "onboard_time": 1797263061,
+      "rank_delta": -6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%89%93%E5%B7%A5%E5%90%8E%E4%B8%8D%E6%95%A2%E5%B0%8F%E7%9E%A7%E4%BB%BB%E4%BD%95%E6%89%93%E5%B7%A5%E4%BA%BA%23"
+    },
+    {
+      "rank": 32,
       "word": "青稚Prada首封",
-      "hot": 188026,
+      "hot": 178895,
       "label": "",
       "category": "电竞",
       "onboard_time": 1797259402,
-      "rank_delta": 2,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%9D%92%E7%A8%9APrada%E9%A6%96%E5%B0%81%23"
     },
     {
-      "rank": 32,
-      "word": "许飞置顶",
-      "hot": 187673,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797259582,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E7%BD%AE%E9%A1%B6%23"
-    },
-    {
       "rank": 33,
-      "word": "郭晶晶在霍家的家庭地位有多高",
-      "hot": 187442,
-      "label": "",
-      "category": "体育",
-      "onboard_time": 1797262702,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%83%AD%E6%99%B6%E6%99%B6%E5%9C%A8%E9%9C%8D%E5%AE%B6%E7%9A%84%E5%AE%B6%E5%BA%AD%E5%9C%B0%E4%BD%8D%E6%9C%89%E5%A4%9A%E9%AB%98%23"
-    },
-    {
-      "rank": 34,
-      "word": "胡先煦王安宇黄景瑜身高差",
-      "hot": 186819,
-      "label": "新",
-      "category": "综艺",
-      "onboard_time": 1797264920,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%83%A1%E5%85%88%E7%85%A6%E7%8E%8B%E5%AE%89%E5%AE%87%E9%BB%84%E6%99%AF%E7%91%9C%E8%BA%AB%E9%AB%98%E5%B7%AE%23"
-    },
-    {
-      "rank": 35,
-      "word": "娜然妹妹婚礼甜妹私下假小子",
-      "hot": 186762,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797260842,
-      "rank_delta": -9,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A8%9C%E7%84%B6%E5%A6%B9%E5%A6%B9%E5%A9%9A%E7%A4%BC%E7%94%9C%E5%A6%B9%E7%A7%81%E4%B8%8B%E5%81%87%E5%B0%8F%E5%AD%90%23"
-    },
-    {
-      "rank": 36,
-      "word": "郭晶晶的婚礼主桌有多难上",
-      "hot": 167904,
-      "label": "",
-      "category": "体育",
-      "onboard_time": 1797254602,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%83%AD%E6%99%B6%E6%99%B6%E7%9A%84%E5%A9%9A%E7%A4%BC%E4%B8%BB%E6%A1%8C%E6%9C%89%E5%A4%9A%E9%9A%BE%E4%B8%8A%23"
-    },
-    {
-      "rank": 37,
-      "word": "日本男偷拍被抓英语道歉后日语喊痛",
-      "hot": 141860,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797261981,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%97%A5%E6%9C%AC%E7%94%B7%E5%81%B7%E6%8B%8D%E8%A2%AB%E6%8A%93%E8%8B%B1%E8%AF%AD%E9%81%93%E6%AD%89%E5%90%8E%E6%97%A5%E8%AF%AD%E5%96%8A%E7%97%9B%23"
-    },
-    {
-      "rank": 38,
       "word": "白敬亭现发4告别发文",
-      "hot": 141204,
+      "hot": 178573,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797254841,
-      "rank_delta": -11,
+      "rank_delta": 5,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E6%95%AC%E4%BA%AD%E7%8E%B0%E5%8F%914%E5%91%8A%E5%88%AB%E5%8F%91%E6%96%87%23"
     },
     {
-      "rank": 39,
+      "rank": 34,
+      "word": "许飞置顶",
+      "hot": 177884,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797259582,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E7%BD%AE%E9%A1%B6%23"
+    },
+    {
+      "rank": 35,
+      "word": "郭晶晶在霍家的家庭地位有多高",
+      "hot": 177738,
+      "label": "",
+      "category": "体育",
+      "onboard_time": 1797262702,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%83%AD%E6%99%B6%E6%99%B6%E5%9C%A8%E9%9C%8D%E5%AE%B6%E7%9A%84%E5%AE%B6%E5%BA%AD%E5%9C%B0%E4%BD%8D%E6%9C%89%E5%A4%9A%E9%AB%98%23"
+    },
+    {
+      "rank": 36,
+      "word": "胡先煦王安宇黄景瑜身高差",
+      "hot": 177283,
+      "label": "新",
+      "category": "综艺",
+      "onboard_time": 1797264920,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%83%A1%E5%85%88%E7%85%A6%E7%8E%8B%E5%AE%89%E5%AE%87%E9%BB%84%E6%99%AF%E7%91%9C%E8%BA%AB%E9%AB%98%E5%B7%AE%23"
+    },
+    {
+      "rank": 37,
       "word": "白小纯连麦天霸护青稚",
-      "hot": 140709,
+      "hot": 177127,
       "label": "新",
       "category": "电竞",
       "onboard_time": 1797265578,
-      "rank_delta": 6,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E5%B0%8F%E7%BA%AF%E8%BF%9E%E9%BA%A6%E5%A4%A9%E9%9C%B8%E6%8A%A4%E9%9D%92%E7%A8%9A%23"
     },
     {
-      "rank": 40,
+      "rank": 38,
+      "word": "郭晶晶的婚礼主桌有多难上",
+      "hot": 155575,
+      "label": "",
+      "category": "体育",
+      "onboard_time": 1797254602,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%83%AD%E6%99%B6%E6%99%B6%E7%9A%84%E5%A9%9A%E7%A4%BC%E4%B8%BB%E6%A1%8C%E6%9C%89%E5%A4%9A%E9%9A%BE%E4%B8%8A%23"
+    },
+    {
+      "rank": 39,
       "word": "会宁5.8级地震已有62人遇难",
-      "hot": 115343,
+      "hot": 145643,
       "label": "",
       "category": "突发/灾害",
       "onboard_time": 1797225019,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BC%9A%E5%AE%815.8%E7%BA%A7%E5%9C%B0%E9%9C%87%E5%B7%B2%E6%9C%8962%E4%BA%BA%E9%81%87%E9%9A%BE%23"
     },
     {
+      "rank": 40,
+      "word": "封神古琴老师参加娜然婚礼",
+      "hot": 140714,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797266538,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%B0%81%E7%A5%9E%E5%8F%A4%E7%90%B4%E8%80%81%E5%B8%88%E5%8F%82%E5%8A%A0%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC%23"
+    },
+    {
       "rank": 41,
+      "word": "日本男偷拍被抓英语道歉后日语喊痛",
+      "hot": 138440,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797261981,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%97%A5%E6%9C%AC%E7%94%B7%E5%81%B7%E6%8B%8D%E8%A2%AB%E6%8A%93%E8%8B%B1%E8%AF%AD%E9%81%93%E6%AD%89%E5%90%8E%E6%97%A5%E8%AF%AD%E5%96%8A%E7%97%9B%23"
+    },
+    {
+      "rank": 42,
+      "word": "吴彤拿病危通知单后暂停工作",
+      "hot": 123914,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797266420,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%90%B4%E5%BD%A4%E6%8B%BF%E7%97%85%E5%8D%B1%E9%80%9A%E7%9F%A5%E5%8D%95%E5%90%8E%E6%9A%82%E5%81%9C%E5%B7%A5%E4%BD%9C%23"
+    },
+    {
+      "rank": 43,
       "word": "王楚然黑裙红唇",
-      "hot": 114236,
+      "hot": 105779,
       "label": "",
       "category": "作品衍生",
       "onboard_time": 1797256582,
@@ -463,405 +485,383 @@
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B6%E9%BB%91%E8%A3%99%E7%BA%A2%E5%94%87%23"
     },
     {
-      "rank": 42,
-      "word": "儿子400元帽子被亲妈给牛犊戴上了",
-      "hot": 103999,
-      "label": "新",
-      "category": "幽默",
-      "onboard_time": 1797265458,
-      "rank_delta": 6,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%84%BF%E5%AD%90400%E5%85%83%E5%B8%BD%E5%AD%90%E8%A2%AB%E4%BA%B2%E5%A6%88%E7%BB%99%E7%89%9B%E7%8A%8A%E6%88%B4%E4%B8%8A%E4%BA%86%23"
-    },
-    {
-      "rank": 43,
-      "word": "王嘉尔你要赔多少",
-      "hot": 99701,
-      "label": "",
-      "category": "演出",
-      "onboard_time": 1797239421,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E5%98%89%E5%B0%94%E4%BD%A0%E8%A6%81%E8%B5%94%E5%A4%9A%E5%B0%91%23"
-    },
-    {
       "rank": 44,
+      "word": "DeepSeek成本仅GPT零头",
+      "hot": 102852,
+      "label": "新",
+      "category": "互联网",
+      "onboard_time": 1797263660,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23DeepSeek%E6%88%90%E6%9C%AC%E4%BB%85GPT%E9%9B%B6%E5%A4%B4%23"
+    },
+    {
+      "rank": 45,
       "word": "郭晶晶带着儿女低调离开婚礼现场",
-      "hot": 96726,
+      "hot": 102842,
       "label": "",
       "category": "体育",
       "onboard_time": 1797255142,
-      "rank_delta": 5,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%83%AD%E6%99%B6%E6%99%B6%E5%B8%A6%E7%9D%80%E5%84%BF%E5%A5%B3%E4%BD%8E%E8%B0%83%E7%A6%BB%E5%BC%80%E5%A9%9A%E7%A4%BC%E7%8E%B0%E5%9C%BA%23"
     },
     {
-      "rank": 45,
+      "rank": 46,
       "word": "驱逐学生事件已致2名班主任抑郁",
-      "hot": 96485,
+      "hot": 102786,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797259282,
-      "rank_delta": -2,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%A9%B1%E9%80%90%E5%AD%A6%E7%94%9F%E4%BA%8B%E4%BB%B6%E5%B7%B2%E8%87%B42%E5%90%8D%E7%8F%AD%E4%B8%BB%E4%BB%BB%E6%8A%91%E9%83%81%23"
     },
     {
-      "rank": 46,
-      "word": "范丞丞王楚然都把合照放C位了",
-      "hot": 95559,
-      "label": "",
-      "category": "综艺",
-      "onboard_time": 1797237440,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%8C%83%E4%B8%9E%E4%B8%9E%E7%8E%8B%E6%A5%9A%E7%84%B6%E9%83%BD%E6%8A%8A%E5%90%88%E7%85%A7%E6%94%BEC%E4%BD%8D%E4%BA%86%23"
+      "rank": 47,
+      "word": "DeepSeek新模型跑分",
+      "hot": 102718,
+      "label": "新",
+      "category": "互联网",
+      "onboard_time": 1797266778,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23DeepSeek%E6%96%B0%E6%A8%A1%E5%9E%8B%E8%B7%91%E5%88%86%23"
     },
     {
-      "rank": 47,
+      "rank": 48,
+      "word": "王嘉尔你要赔多少",
+      "hot": 102666,
+      "label": "",
+      "category": "演出",
+      "onboard_time": 1797239421,
+      "rank_delta": -5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E5%98%89%E5%B0%94%E4%BD%A0%E8%A6%81%E8%B5%94%E5%A4%9A%E5%B0%91%23"
+    },
+    {
+      "rank": 49,
       "word": "证监会研究投融资改革跨部委机制",
-      "hot": 92513,
+      "hot": 102642,
       "label": "",
       "category": "财经",
       "onboard_time": 1797260061,
-      "rank_delta": 0,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%AF%81%E7%9B%91%E4%BC%9A%E7%A0%94%E7%A9%B6%E6%8A%95%E8%9E%8D%E8%B5%84%E6%94%B9%E9%9D%A9%E8%B7%A8%E9%83%A8%E5%A7%94%E6%9C%BA%E5%88%B6%23"
     },
     {
-      "rank": 48,
+      "rank": 50,
       "word": "孙颖莎王楚钦出战上海冠军赛",
-      "hot": 92004,
+      "hot": 102578,
       "label": "",
       "category": "体育",
       "onboard_time": 1797246380,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": -2,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E7%8E%8B%E6%A5%9A%E9%92%A6%E5%87%BA%E6%88%98%E4%B8%8A%E6%B5%B7%E5%86%A0%E5%86%9B%E8%B5%9B%23"
-    },
-    {
-      "rank": 49,
-      "word": "上海98元清蒸翡翠是一根豇豆",
-      "hot": 91842,
-      "label": "",
-      "category": "美食",
-      "onboard_time": 1797248480,
-      "rank_delta": -3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%B8%8A%E6%B5%B798%E5%85%83%E6%B8%85%E8%92%B8%E7%BF%A1%E7%BF%A0%E6%98%AF%E4%B8%80%E6%A0%B9%E8%B1%87%E8%B1%86%23"
-    },
-    {
-      "rank": 50,
-      "word": "打流感疫苗可以预防心梗",
-      "hot": 91841,
-      "label": "新",
-      "category": "健康医疗",
-      "onboard_time": 1797264201,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%89%93%E6%B5%81%E6%84%9F%E7%96%AB%E8%8B%97%E5%8F%AF%E4%BB%A5%E9%A2%84%E9%98%B2%E5%BF%83%E6%A2%97%23"
     }
   ],
   "top": [
     {
       "rank": 1,
       "word": "买车买首饰消费税新规来了",
-      "hot": 781254,
+      "hot": 701028,
       "label": ""
     },
     {
       "rank": 2,
       "word": "脂肪含量超级高的6种肉",
-      "hot": 765320,
+      "hot": 502171,
       "label": ""
     },
     {
       "rank": 3,
       "word": "外媒聚焦G20中国方案",
-      "hot": 755706,
+      "hot": 389998,
       "label": ""
     },
     {
       "rank": 4,
-      "word": "DeepSeek正式发布新模型",
-      "hot": 735506,
-      "label": ""
+      "word": "G20",
+      "hot": 242292,
+      "label": "新"
     },
     {
       "rank": 5,
-      "word": "MingSkr单挑王1v1获胜",
-      "hot": 713573,
+      "word": "DeepSeek正式发布新模型",
+      "hot": 217098,
       "label": ""
     },
     {
       "rank": 6,
       "word": "贾冰编辑记录",
-      "hot": 693777,
+      "hot": 216894,
       "label": "热"
     },
     {
       "rank": 7,
-      "word": "男子假死了19年",
-      "hot": 687940,
+      "word": "MingSkr单挑王1v1获胜",
+      "hot": 213524,
       "label": ""
     },
     {
       "rank": 8,
       "word": "沈腾晒现发4收官合照",
-      "hot": 673596,
+      "hot": 212513,
       "label": ""
     },
     {
       "rank": 9,
-      "word": "2026国剧盛典阵容发布",
-      "hot": 657001,
-      "label": "新"
+      "word": "男子假死了19年",
+      "hot": 212464,
+      "label": ""
     },
     {
       "rank": 10,
-      "word": "航拍今夜的甘肃震区",
-      "hot": 638523,
-      "label": ""
+      "word": "儿子400元帽子被亲妈给牛犊戴上了",
+      "hot": 211297,
+      "label": "新"
     },
     {
       "rank": 11,
       "word": "李嘉欣全程低头没看何超琼",
-      "hot": 611806,
+      "hot": 210836,
       "label": "热"
     },
     {
       "rank": 12,
       "word": "男护工因百元嫖资杀害53岁女子",
-      "hot": 604787,
-      "label": "新"
+      "hot": 209762,
+      "label": ""
     },
     {
       "rank": 13,
       "word": "维嘉自曝父亲快忘了自己",
-      "hot": 581744,
+      "hot": 208989,
       "label": "热"
     },
     {
       "rank": 14,
-      "word": "许飞发文称我永远爱着这片国土",
-      "hot": 535728,
-      "label": "热"
+      "word": "甲亢哥喜欢中国不是你们想的那样",
+      "hot": 208662,
+      "label": ""
     },
     {
       "rank": 15,
       "word": "调整消费税",
-      "hot": 532462,
+      "hot": 207717,
       "label": ""
     },
     {
       "rank": 16,
-      "word": "甲亢哥喜欢中国不是你们想的那样",
-      "hot": 531573,
-      "label": ""
+      "word": "许飞发文称我永远爱着这片国土",
+      "hot": 206436,
+      "label": "热"
     },
     {
       "rank": 17,
       "word": "问GPT6.3如何毁掉年轻人",
-      "hot": 309781,
+      "hot": 206342,
       "label": ""
     },
     {
       "rank": 18,
       "word": "何超琼许晋亨离婚18年后再同框",
-      "hot": 278044,
+      "hot": 205458,
       "label": ""
     },
     {
       "rank": 19,
-      "word": "G20",
-      "hot": 250145,
-      "label": "新"
+      "word": "航拍今夜的甘肃震区",
+      "hot": 204756,
+      "label": ""
     },
     {
       "rank": 20,
-      "word": "娜然家世背景",
-      "hot": 243624,
-      "label": ""
+      "word": "2026国剧盛典阵容发布",
+      "hot": 203551,
+      "label": "新"
     },
     {
       "rank": 21,
       "word": "小泡芙疑因月嫂呛奶离世",
-      "hot": 232133,
+      "hot": 203056,
       "label": "热"
     },
     {
       "rank": 22,
       "word": "我求你们都去吃水煮蛋",
-      "hot": 224905,
+      "hot": 202364,
       "label": ""
     },
     {
       "rank": 23,
-      "word": "范丞丞 你要哥哥死吗",
-      "hot": 210014,
+      "word": "娜然家世背景",
+      "hot": 201876,
       "label": ""
     },
     {
       "rank": 24,
       "word": "天霸 醒醒",
-      "hot": 206704,
+      "hot": 201118,
       "label": ""
     },
     {
       "rank": 25,
-      "word": "打工后不敢小瞧任何打工人",
-      "hot": 189891,
-      "label": "新"
+      "word": "范丞丞 你要哥哥死吗",
+      "hot": 187406,
+      "label": ""
     },
     {
       "rank": 26,
       "word": "霍震霆一句话就提高了郭晶晶的家庭地位",
-      "hot": 189526,
+      "hot": 186332,
       "label": ""
     },
     {
       "rank": 27,
       "word": "信号2",
-      "hot": 189479,
+      "hot": 184806,
       "label": ""
     },
     {
       "rank": 28,
       "word": "田曦薇张凌赫双人剧宣818.3w",
-      "hot": 188888,
+      "hot": 184155,
       "label": ""
     },
     {
       "rank": 29,
       "word": "黑人男子挑衅亚裔老兵挨回旋踢",
-      "hot": 188516,
+      "hot": 182585,
       "label": "新"
     },
     {
       "rank": 30,
       "word": "郑钦文获年度最佳复出球员",
-      "hot": 188303,
-      "label": "新"
-    },
-    {
-      "rank": 31,
-      "word": "青稚Prada首封",
-      "hot": 188026,
+      "hot": 180344,
       "label": ""
     },
     {
+      "rank": 31,
+      "word": "打工后不敢小瞧任何打工人",
+      "hot": 178963,
+      "label": "新"
+    },
+    {
       "rank": 32,
-      "word": "许飞置顶",
-      "hot": 187673,
+      "word": "青稚Prada首封",
+      "hot": 178895,
       "label": ""
     },
     {
       "rank": 33,
-      "word": "郭晶晶在霍家的家庭地位有多高",
-      "hot": 187442,
+      "word": "白敬亭现发4告别发文",
+      "hot": 178573,
       "label": ""
     },
     {
       "rank": 34,
-      "word": "胡先煦王安宇黄景瑜身高差",
-      "hot": 186819,
-      "label": "新"
+      "word": "许飞置顶",
+      "hot": 177884,
+      "label": ""
     },
     {
       "rank": 35,
-      "word": "娜然妹妹婚礼甜妹私下假小子",
-      "hot": 186762,
+      "word": "郭晶晶在霍家的家庭地位有多高",
+      "hot": 177738,
       "label": ""
     },
     {
       "rank": 36,
-      "word": "郭晶晶的婚礼主桌有多难上",
-      "hot": 167904,
-      "label": ""
+      "word": "胡先煦王安宇黄景瑜身高差",
+      "hot": 177283,
+      "label": "新"
     },
     {
       "rank": 37,
-      "word": "日本男偷拍被抓英语道歉后日语喊痛",
-      "hot": 141860,
+      "word": "白小纯连麦天霸护青稚",
+      "hot": 177127,
       "label": "新"
     },
     {
       "rank": 38,
-      "word": "白敬亭现发4告别发文",
-      "hot": 141204,
+      "word": "郭晶晶的婚礼主桌有多难上",
+      "hot": 155575,
       "label": ""
     },
     {
       "rank": 39,
-      "word": "白小纯连麦天霸护青稚",
-      "hot": 140709,
-      "label": "新"
+      "word": "会宁5.8级地震已有62人遇难",
+      "hot": 145643,
+      "label": ""
     },
     {
       "rank": 40,
-      "word": "会宁5.8级地震已有62人遇难",
-      "hot": 115343,
-      "label": ""
+      "word": "封神古琴老师参加娜然婚礼",
+      "hot": 140714,
+      "label": "新"
     },
     {
       "rank": 41,
-      "word": "王楚然黑裙红唇",
-      "hot": 114236,
-      "label": ""
+      "word": "日本男偷拍被抓英语道歉后日语喊痛",
+      "hot": 138440,
+      "label": "新"
     },
     {
       "rank": 42,
-      "word": "儿子400元帽子被亲妈给牛犊戴上了",
-      "hot": 103999,
+      "word": "吴彤拿病危通知单后暂停工作",
+      "hot": 123914,
       "label": "新"
     },
     {
       "rank": 43,
-      "word": "王嘉尔你要赔多少",
-      "hot": 99701,
+      "word": "王楚然黑裙红唇",
+      "hot": 105779,
       "label": ""
     },
     {
       "rank": 44,
-      "word": "郭晶晶带着儿女低调离开婚礼现场",
-      "hot": 96726,
-      "label": ""
+      "word": "DeepSeek成本仅GPT零头",
+      "hot": 102852,
+      "label": "新"
     },
     {
       "rank": 45,
-      "word": "驱逐学生事件已致2名班主任抑郁",
-      "hot": 96485,
+      "word": "郭晶晶带着儿女低调离开婚礼现场",
+      "hot": 102842,
       "label": ""
     },
     {
       "rank": 46,
-      "word": "范丞丞王楚然都把合照放C位了",
-      "hot": 95559,
+      "word": "驱逐学生事件已致2名班主任抑郁",
+      "hot": 102786,
       "label": ""
     },
     {
       "rank": 47,
-      "word": "证监会研究投融资改革跨部委机制",
-      "hot": 92513,
-      "label": ""
+      "word": "DeepSeek新模型跑分",
+      "hot": 102718,
+      "label": "新"
     },
     {
       "rank": 48,
-      "word": "孙颖莎王楚钦出战上海冠军赛",
-      "hot": 92004,
+      "word": "王嘉尔你要赔多少",
+      "hot": 102666,
       "label": ""
     },
     {
       "rank": 49,
-      "word": "上海98元清蒸翡翠是一根豇豆",
-      "hot": 91842,
+      "word": "证监会研究投融资改革跨部委机制",
+      "hot": 102642,
       "label": ""
     },
     {
       "rank": 50,
-      "word": "打流感疫苗可以预防心梗",
-      "hot": 91841,
-      "label": "新"
+      "word": "孙颖莎王楚钦出战上海冠军赛",
+      "hot": 102578,
+      "label": ""
     }
   ]
 }
