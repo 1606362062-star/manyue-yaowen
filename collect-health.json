@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T22:46:23.780Z",
+  "updated_at": "2026-12-14T22:51:31.674Z",
   "sources": {
     "antiblack": {
       "source": "antiblack",
@@ -10,8 +10,8 @@
     },
     "broadcast": {
       "source": "broadcast",
-      "last_success_at": "2026-12-14T22:45:19.918Z",
-      "last_attempt_at": "2026-12-14T22:45:19.918Z",
+      "last_success_at": "2026-12-14T22:50:20.545Z",
+      "last_attempt_at": "2026-12-14T22:50:20.545Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -36,24 +36,31 @@
       "consecutive_failures": 0,
       "last_error": null
     },
+    "group:weibo": {
+      "source": "group:weibo",
+      "last_success_at": null,
+      "last_attempt_at": "2026-12-14T22:51:31.674Z",
+      "consecutive_failures": 1,
+      "last_error": "未收到该组状态文件（作业可能在上传前失败）"
+    },
     "heat": {
       "source": "heat",
-      "last_success_at": "2026-12-14T22:45:19.877Z",
-      "last_attempt_at": "2026-12-14T22:45:19.877Z",
+      "last_success_at": "2026-12-14T22:50:18.365Z",
+      "last_attempt_at": "2026-12-14T22:50:18.365Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "hotsearch": {
       "source": "hotsearch",
-      "last_success_at": "2026-12-14T22:40:19.372Z",
-      "last_attempt_at": "2026-12-14T22:40:19.372Z",
+      "last_success_at": "2026-12-14T22:50:18.253Z",
+      "last_attempt_at": "2026-12-14T22:50:18.253Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "iqiyi-metrics": {
       "source": "iqiyi-metrics",
-      "last_success_at": "2026-12-14T22:45:19.952Z",
-      "last_attempt_at": "2026-12-14T22:45:19.952Z",
+      "last_success_at": "2026-12-14T22:50:20.578Z",
+      "last_attempt_at": "2026-12-14T22:50:20.578Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -66,8 +73,8 @@
     },
     "mango": {
       "source": "mango",
-      "last_success_at": "2026-12-14T22:45:19.923Z",
-      "last_attempt_at": "2026-12-14T22:45:19.923Z",
+      "last_success_at": "2026-12-14T22:50:18.866Z",
+      "last_attempt_at": "2026-12-14T22:50:18.866Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -94,22 +101,22 @@
     },
     "rising": {
       "source": "rising",
-      "last_success_at": "2026-12-14T22:40:20.827Z",
-      "last_attempt_at": "2026-12-14T22:40:20.827Z",
+      "last_success_at": "2026-12-14T22:50:19.422Z",
+      "last_attempt_at": "2026-12-14T22:50:19.422Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "selected-hot": {
       "source": "selected-hot",
-      "last_success_at": "2026-12-14T22:45:19.404Z",
-      "last_attempt_at": "2026-12-14T22:45:19.404Z",
+      "last_success_at": "2026-12-14T22:50:24.518Z",
+      "last_attempt_at": "2026-12-14T22:50:24.518Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "task-progress": {
       "source": "task-progress",
-      "last_success_at": "2026-12-14T22:40:52.834Z",
-      "last_attempt_at": "2026-12-14T22:40:52.834Z",
+      "last_success_at": "2026-12-14T22:50:49.718Z",
+      "last_attempt_at": "2026-12-14T22:50:49.718Z",
       "consecutive_failures": 0,
       "last_error": null
     },
