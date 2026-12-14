@@ -14216,7 +14216,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   }
   function safeUrl(value) {
     var text = String(value || '');
-    return /^https?:\/\//i.test(text) ? text : '#';
+    return /^(?:https?:\/\/|sinaweibo:\/\/)/i.test(text) ? text : '#';
   }
   function readSession() {
     try {
@@ -14415,7 +14415,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       scheme = 'sinaweibo://detailbulletincomment?is_show_bulletin=3&comment_id=' +
         encodeURIComponent(item.id);
     }
-    return 'https://weibo.cn/sinaurl?goto=' + encodeURIComponent(scheme);
+    return scheme;
   }
   function preferAppLink() {
     return /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent || '');
