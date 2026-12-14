@@ -26,7 +26,7 @@ const REQUEST_ID = String(process.env.WB_REQUEST_ID || ('manual-' + Date.now()))
 const RAW_URL = String(process.env.WB_URL || process.env.WB_MID || '').trim();
 const RAW_KEYWORDS = String(process.env.WB_KEYWORDS || '');
 const DRY = process.env.WB_DRY === '1';
-const MAX_RESULTS = clamp(Number(process.env.WB_MAX) || 100, 1, 200);
+const MAX_RESULTS = clamp(Number(process.env.WB_MAX) || 20, 1, 20);
 const MAX_FETCH = 1500;
 const MAX_PAGES = 40;
 const FETCH_TIMEOUT_MS = 20000;
@@ -359,6 +359,9 @@ function writeResult(result) {
   }
   const file = readResultFile();
   file.results[result.requestId] = result;
+  const handled = Array.isArray(file.handled) ? file.handled.map(String) : [];
+  if (handled.indexOf(String(result.requestId)) < 0) handled.push(String(result.requestId));
+  file.handled = handled.slice(-200);
   const ids = Object.keys(file.results).sort((a, b) =>
     String(file.results[b].generatedAt || '').localeCompare(String(file.results[a].generatedAt || '')));
   ids.slice(20).forEach((id) => { delete file.results[id]; });

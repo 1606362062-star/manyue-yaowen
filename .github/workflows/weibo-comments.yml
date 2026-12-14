@@ -19,9 +19,9 @@ on:
         default: ''
         type: string
       max:
-        description: '最多返回条数'
+        description: '最多返回条数（上限 20）'
         required: false
-        default: '100'
+        default: '20'
         type: string
 
 permissions:

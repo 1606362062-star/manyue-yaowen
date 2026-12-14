@@ -1,0 +1,50 @@
+name: Weibo comments watcher
+
+# 评论提取专用长驻任务：独立于 sync-collect 的 5 分钟数据队列。
+# 每 3 秒轮询 site_config.weibo_comments_task，发现请求立即在本 runner 内抓取并提交结果。
+# 运行约 5.5 小时后自动派发下一个 watcher，保证任务连续。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: weibo-comments-watcher
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Watch comment queue
+        env:
+          WATCH_MINUTES: '330'
+        run: node scripts/weibo-comments-watcher.mjs
+
+      - name: Hand off to the next watcher
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          code=$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/weibo-comments-watcher.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "handoff weibo-comments-watcher -> $code"
+          test "$code" = "204"

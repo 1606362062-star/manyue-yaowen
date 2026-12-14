@@ -4934,7 +4934,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
           <div class="wb-tool-head">
             <div>
               <h3>微博评论提取</h3>
-              <p class="wb-tool-sub">按关键词提取一条微博下的评论，每条给出直达链接。</p>
+              <p class="wb-tool-sub">按关键词提取一条微博下的评论，每条给出直达链接；最多 20 条，通常 30~60 秒出结果。</p>
               <p class="wb-tool-sub">未登录微博时最多只能抓取热门第一页和最新前几页，结果里会标明抓取范围。</p>
             </div>
             <span class="tag" id="wbToolAuth">需要管理员登录</span>
@@ -4947,8 +4947,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               <input type="text" id="wbToolKeywords" placeholder="例如：开播 预约" autocomplete="off">
             </label>
             <div class="wb-tool-grid">
-              <label class="wb-field">最多提取
-                <input type="number" id="wbToolMax" min="1" max="200" value="100">
+              <label class="wb-field">最多提取（上限 20）
+                <input type="number" id="wbToolMax" min="1" max="20" value="20">
               </label>
               <button type="submit" class="btn btn-primary" id="wbToolSubmit">提取评论</button>
             </div>
@@ -7423,10 +7423,22 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var maxAge = Math.max(periodMs * 1.5, 15 * 60 * 1000);
     var target = nowPoint.t - periodMs;
     var candidate = null;
+    var nearest = null;
+    var nearestDistance = Infinity;
+    var sampleTolerance = 5 * 60 * 1000;
     older.forEach(function (point) {
       if (nowPoint.t - point.t > maxAge) return;
+      var distance = Math.abs(point.t - target);
+      if (distance <= sampleTolerance && distance < nearestDistance) {
+        nearest = point;
+        nearestDistance = distance;
+      }
       if (point.t <= target && (!candidate || point.t > candidate.t)) candidate = point;
     });
+    /* 采样点落在整十分钟附近，目标时刻可能刚好错开几秒；
+       优先用离目标最近的 ±5 分钟采样点，避免回退到更早一档（如把 1 小时取成 1 小时 10 分钟）。
+       这里只比较时间，不改变 valid / sum 的字段选择，两个口径各自使用对应的值。 */
+    if (nearest) candidate = nearest;
     if (!candidate) {
       /* 采样不足一个周期时，用时间上最接近目标的老样本，标注真实间隔。 */
       older.forEach(function (point) {
@@ -14284,14 +14296,14 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       return Promise.reject(noSession);
     }
     if (!CFG.url || !CFG.key) return Promise.reject(new Error('缺少 Supabase 配置'));
-    return api('/rest/v1/site_config?select=key,value,updated_at&key=eq.data_trigger', { token: session.access_token })
+    return api('/rest/v1/site_config?select=key,value,updated_at&key=eq.weibo_comments_task', { token: session.access_token })
       .then(function (rows) {
         var row = rows && rows[0];
         var queue = sanitizeQueueItems(normalizeTriggerQueue(row && row.value));
         if (!queue.some(function (item) { return String(item.id) === request.id; })) queue.push(request);
         queue = queue.slice(-20);
         if (row) {
-          return api('/rest/v1/site_config?key=eq.data_trigger&updated_at=eq.' + encodeURIComponent(row.updated_at), {
+          return api('/rest/v1/site_config?key=eq.weibo_comments_task&updated_at=eq.' + encodeURIComponent(row.updated_at), {
             method: 'PATCH',
             token: session.access_token,
             body: { value: { requests: queue }, updated_at: new Date().toISOString() },
@@ -14308,7 +14320,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         return api('/rest/v1/site_config', {
           method: 'POST',
           token: session.access_token,
-          body: { key: 'data_trigger', value: { requests: queue } },
+          body: { key: 'weibo_comments_task', value: { requests: queue } },
           prefer: 'return=representation'
         });
       })
@@ -14359,25 +14371,18 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     clearTimeout(pollTimer);
     var startedAt = Date.now();
     function tick() {
-      Promise.all([fetchJson('./weibo-comments.json'), fetchJson('./data-trigger-state.json')]).then(function (pair) {
-        var file = pair[0];
-        var triggerState = pair[1];
+      fetchJson('./weibo-comments.json').then(function (file) {
         var result = file && file.results && file.results[request.id];
         if (result) {
           renderResult(result);
           return;
         }
-        var handled = [];
-        if (triggerState && Array.isArray(triggerState.handled_ids)) handled = triggerState.handled_ids.map(String);
-        var dispatched = handled.indexOf(String(request.id)) >= 0 ||
-          (triggerState && String(triggerState.last_id) === String(request.id));
-        if (Date.now() - startedAt > 30 * 60 * 1000) {
-          setStatus('等待超时，请稍后刷新页面查看，或清空后重新提交。', 'err');
+        if (Date.now() - startedAt > 5 * 60 * 1000) {
+          setStatus('专用任务 5 分钟内没有返回结果，请稍后刷新页面或重新提交。', 'err');
           return;
         }
-        if (dispatched) setStatus('后台已开始抓取评论，等待结果写入…', 'ok');
-        else setStatus('已排队，等待后台派发（每 5 分钟检查一次）…', 'ok');
-        pollTimer = setTimeout(tick, dispatched ? 5000 : 10000);
+        setStatus('已提交给专用提取任务，正在抓取评论…', 'ok');
+        pollTimer = setTimeout(tick, 2000);
       });
     }
     tick();
@@ -14483,7 +14488,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     }
     var url = String(($('wbToolUrl') || {}).value || '').trim();
     var keywordsRaw = String(($('wbToolKeywords') || {}).value || '').trim();
-    var max = Math.max(1, Math.min(200, Number(($('wbToolMax') || {}).value) || 100));
+    var max = Math.max(1, Math.min(20, Number(($('wbToolMax') || {}).value) || 20));
     if (!url) {
       setStatus('请粘贴一条微博链接。', 'err');
       return;
@@ -14513,7 +14518,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       var actions = $('wbToolActions');
       if (wrap) wrap.innerHTML = '';
       if (actions) actions.hidden = true;
-      setStatus('已排队：后台每 5 分钟派发一次，通常 5~10 分钟出结果。', 'ok');
+      setStatus('已提交给专用提取任务，通常 30~60 秒内出结果。', 'ok');
       poll(request);
     }).catch(function (err) {
       if (err && err.notAdmin) setStatus('请先在「反黑」页登录管理员账号。', 'err');
