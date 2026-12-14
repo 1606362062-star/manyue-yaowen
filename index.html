@@ -508,6 +508,8 @@
   .letter-note { margin-top: 8px; }
   .letter-note.is-stale,
   .data-section-label span.is-stale { color: #b06a3b; font-weight: 600; }
+  .mi-section + .mi-section { margin-top: 16px; }
+  .mi-off { display: none !important; }
 
   /* ---------- Tasks ---------- */
   .segmented {
@@ -4497,7 +4499,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     <!-- ==================== 外务数据 ==================== -->
     <section class="view" id="view-outbound" data-view="outbound" data-cfg-module="outbound" role="tabpanel" aria-labelledby="tab-outbound" hidden>
       <section class="section" id="outbound">
-        <section class="lyw-today" id="lywToday" aria-labelledby="lywTodayTitle" hidden>
+        <section class="lyw-today" id="lywToday" data-mi-section="lyw-today" data-mi-label="今日关注" data-mi-group="外务页" aria-labelledby="lywTodayTitle" hidden>
           <div class="section-head section-head-sm">
             <div>
               <h3 id="lywTodayTitle">刘耀文 · 今日关注</h3>
@@ -4525,7 +4527,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
           </div>
         </section>
 
-        <section class="hotrise" id="hotrise" aria-labelledby="hotriseTitle" hidden>
+        <section class="hotrise" id="hotrise" data-mi-section="hotrise" data-mi-label="微博热搜榜" data-mi-group="外务页" aria-labelledby="hotriseTitle" hidden>
           <div class="section-head section-head-sm">
             <div>
               <h3 id="hotriseTitle">微博热搜榜</h3>
@@ -4557,6 +4559,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
 
           <div class="pg-panel" data-program-panel="yushan">
             <div class="xh-board" id="xhBoard" hidden></div>
+            <div class="mi-section" data-mi-section="ys-board" data-mi-label="爱奇艺风云榜" data-mi-group="宇宙闪烁请注意2">
             <div class="data-section-label"><h3>站内榜</h3><span>30 分钟更新</span></div>
             <article class="board-card">
               <div class="board-head">
@@ -4568,8 +4571,9 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               <div class="board-list" id="yushanBoardList"><p class="board-empty">读取中…</p></div>
               <p class="fine">来源：<a href="https://www.iqiyi.com/ranks1PCA/6/0" target="_blank" rel="noopener">爱奇艺风云榜</a></p>
             </article>
+            </div>
 
-            <article class="board-card focus-card" id="ysFocusCard" hidden>
+            <article class="board-card focus-card" id="ysFocusCard" data-mi-section="ys-focus" data-mi-label="节目焦点" data-mi-group="宇宙闪烁请注意2" hidden>
               <div class="focus-head">
                 <span class="focus-kicker">节目焦点</span>
                 <span class="focus-scope">站内热度 · 社交动态</span>
@@ -4592,6 +4596,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               </a>
             </article>
 
+            <div class="mi-section" data-mi-section="ys-social" data-mi-label="社媒话题" data-mi-group="宇宙闪烁请注意2">
             <div class="data-section-label"><h3>社媒话题</h3><span>抖音</span></div>
             <article class="spot-card" data-spot="ys2">
               <div class="spot-grid">
@@ -4608,15 +4613,19 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               </div>
               <p class="spot-note">数据源：抖音话题页；播放量为公开累计值。</p>
             </article>
+            </div>
 
+            <div class="mi-section" data-mi-section="ys-third" data-mi-label="第三方指数" data-mi-group="宇宙闪烁请注意2">
             <div class="data-section-label"><h3>第三方指数</h3><span id="ysThirdPartyTag">读取中</span></div>
             <article class="index-card">
               <div class="tp-list" id="ysThirdParty"><p class="tp-empty">读取中…</p></div>
             </article>
+            </div>
 
           </div>
 
           <div class="pg-panel" data-program-panel="shengsheng" hidden>
+            <div class="mi-section" data-mi-section="ss-focus" data-mi-label="节目热点" data-mi-group="声生不息">
             <div class="data-section-label"><h3>节目热点</h3><span>微博 · 收视 · 互动 · 抖音</span></div>
             <article class="spot-card" data-spot="ssbx">
               <div class="spot-post">
@@ -4643,6 +4652,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               </div>
               <p class="spot-note">数据源：酷云 EYE / 芒果TV 节目页 / 抖音话题页 / 微博。</p>
             </article>
+            </div>
 
             <div class="data-section-label" style="display:none"><h3>上星收视</h3><span>湖南卫视 · 按每期</span></div>
             <article class="board-card" style="display:none">
@@ -4658,11 +4668,14 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               <p class="record-note">三个数值均来自酷云 EYE；CVB 暂未获取，不混填</p>
             </article>
 
+            <div class="mi-section" data-mi-section="ss-third" data-mi-label="第三方指数" data-mi-group="声生不息">
             <div class="data-section-label"><h3>第三方指数</h3><span id="ssThirdPartyTag">读取中</span></div>
             <article class="index-card">
               <div class="tp-list" id="ssThirdParty"><p class="tp-empty">读取中…</p></div>
             </article>
+            </div>
 
+            <div class="mi-section" data-mi-section="ss-record" data-mi-label="每日记录" data-mi-group="声生不息">
             <div class="data-section-label"><h3>声生不息 · 每日记录</h3><span id="ssRecordTag">每日 03:00 汇总</span></div>
             <article class="index-card record-card">
               <div class="record-scroll">
@@ -4671,9 +4684,10 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               <p class="record-note">云合 / 灯塔 / 猫眼：手动记录合并进每日表；猫眼为节目页当日累计热度</p>
               <p class="record-foot"><a href="./daily-record-ssbx.csv" download="声生不息·天涯共此时-每日记录.csv">下载表格 CSV ↗</a></p>
             </article>
+            </div>
           </div>
 
-          <section class="lyw-today selected-hot" id="selectedHot" aria-labelledby="selectedHotTitle">
+          <section class="lyw-today selected-hot" id="selectedHot" data-mi-section="selected-hot" data-mi-label="精选热搜" data-mi-group="通用" aria-labelledby="selectedHotTitle">
             <div class="section-head section-head-sm">
               <div>
                 <h3 id="selectedHotTitle">精选热搜</h3>
@@ -5244,6 +5258,125 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
 <script>
 (function () {
   'use strict';
+
+  /* 内容配置预览：?preview=<base64url(JSON)> 只覆盖 module_items，不写库。
+     预览模式同时关闭访问上报与打卡上报，避免测试数据进生产统计。 */
+  var MI_PREVIEW = (function () {
+    try {
+      var raw = new URLSearchParams(location.search).get('preview');
+      if (!raw) return null;
+      var b64 = raw.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      var text = decodeURIComponent(escape(atob(b64)));
+      var data = JSON.parse(text);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+      return data.module_items && typeof data.module_items === 'object' ? data : null;
+    } catch (e) { return null; }
+  })();
+  var miConfig = null;
+
+  function miPreviewBadge() {
+    if (!MI_PREVIEW || document.getElementById('miPreviewBadge')) return;
+    var el = document.createElement('div');
+    el.id = 'miPreviewBadge';
+    el.textContent = '预览模式 · 未发布 · 不计入统计';
+    el.setAttribute('style', 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;padding:6px 12px;border-radius:999px;background:#2b2e33;color:#fff;font-size:11px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none;opacity:.92');
+    document.body.appendChild(el);
+  }
+
+  function miKeyList(list) {
+    return Array.isArray(list) ? list.filter(function (key) { return typeof key === 'string' && key; }) : [];
+  }
+
+  function miRankMap(list) {
+    var rank = {};
+    miKeyList(list).forEach(function (key, index) {
+      if (rank[key] === undefined) rank[key] = index;
+    });
+    return rank;
+  }
+
+  function miTaskConfig() {
+    var value = miConfig && miConfig['goal-tasks'];
+    return value && typeof value === 'object' ? value : null;
+  }
+
+  var miOriginalOrder = null;
+
+  function miCaptureOriginal(nodes) {
+    if (miOriginalOrder) return;
+    var parents = [];
+    nodes.forEach(function (node) {
+      if (node.parentNode && parents.indexOf(node.parentNode) < 0) parents.push(node.parentNode);
+    });
+    miOriginalOrder = parents.map(function (parent) {
+      return {
+        parent: parent,
+        nodes: nodes.filter(function (node) { return node.parentNode === parent; })
+      };
+    });
+  }
+
+  function miReorder(parent, list) {
+    if (!parent || list.length < 2) return;
+    // 标记按当前 DOM 顺序插入，再把目标顺序的节点填回这些槽位。
+    var current = [];
+    Array.prototype.forEach.call(parent.children, function (child) {
+      if (list.indexOf(child) >= 0) current.push(child);
+    });
+    if (current.length !== list.length) return;
+    var marks = current.map(function (node) {
+      var mark = document.createComment('mi');
+      parent.insertBefore(mark, node);
+      return mark;
+    });
+    list.forEach(function (node, index) { parent.insertBefore(node, marks[index]); });
+    marks.forEach(function (mark) { if (mark.parentNode) mark.parentNode.removeChild(mark); });
+  }
+
+  function applyDataSections(value) {
+    var cfg = value && value['data-sections'];
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-mi-section]'));
+    if (!nodes.length) return;
+    miCaptureOriginal(nodes);
+    var hidden = {};
+    var order = [];
+    if (cfg && typeof cfg === 'object') {
+      miKeyList(cfg.hidden).forEach(function (key) { hidden[key] = true; });
+      order = miKeyList(cfg.order);
+    }
+    nodes.forEach(function (node) {
+      var key = node.getAttribute('data-mi-section');
+      if (hidden[key]) node.classList.add('mi-off');
+      else node.classList.remove('mi-off');
+    });
+    if (!order.length) {
+      (miOriginalOrder || []).forEach(function (group) { miReorder(group.parent, group.nodes); });
+      return;
+    }
+    var rank = miRankMap(order);
+    (miOriginalOrder || []).forEach(function (group) {
+      var list = group.nodes.slice();
+      var base = {};
+      list.forEach(function (node, index) {
+        base[node.getAttribute('data-mi-section')] = index;
+      });
+      list.sort(function (a, b) {
+        var ka = a.getAttribute('data-mi-section');
+        var kb = b.getAttribute('data-mi-section');
+        var ra = rank[ka] === undefined ? 100000 + base[ka] : rank[ka];
+        var rb = rank[kb] === undefined ? 100000 + base[kb] : rank[kb];
+        return ra - rb;
+      });
+      miReorder(group.parent, list);
+    });
+  }
+
+  function applyModuleItems(value) {
+    miConfig = value && typeof value === 'object' ? value : null;
+    applyDataSections(miConfig);
+    if (typeof goalRerenderDynamic === 'function') goalRerenderDynamic();
+  }
 
   var pad = function (n) { return String(n).padStart(2, '0'); };
   var keyOf = function (y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); };
@@ -7216,10 +7349,26 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     };
   }
   function goalDbForGoal(goalId) {
+    var cfg = miTaskConfig();
+    var hidden = {};
+    miKeyList(cfg && cfg.hidden).forEach(function (id) { hidden[String(id)] = true; });
+    var rank = miRankMap(cfg && cfg.order);
+    function sortOrder(row) {
+      var byDb = Number(row && row.sort_order);
+      return isFinite(byDb) ? byDb : 0;
+    }
     return goalDbRows.filter(function (row) {
-      return row && row.goal_id === goalId && String(row.title || '').trim() && goalDbVisible(row);
+      return row && row.goal_id === goalId && String(row.title || '').trim() &&
+        !hidden[String(row.id)] && goalDbVisible(row);
     }).sort(function (a, b) {
-      return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
+      var ra = rank[String(a.id)];
+      var rb = rank[String(b.id)];
+      if (ra !== undefined || rb !== undefined) {
+        if (ra === undefined) ra = 100000 + sortOrder(a);
+        if (rb === undefined) rb = 100000 + sortOrder(b);
+        return ra - rb;
+      }
+      return sortOrder(a) - sortOrder(b);
     });
   }
   function goalDbSignature() {
@@ -11796,6 +11945,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   function flowerAdd(taskId) {
+    if (MI_PREVIEW) return;
     taskId = flowerTaskId(taskId);
     if (!taskId || !antiConfigured() || !window.fetch) return;
     var sent = flowerSentSet();
@@ -11847,6 +11997,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     });
   }
   function goalTaskCheckinDay(taskId) {
+    if (MI_PREVIEW) return;
     taskId = flowerTaskId(taskId);
     if (!taskId || !antiConfigured() || !window.fetch) return;
     fetch(ANTI_CONFIG.url + '/rest/v1/rpc/goal_task_checkin_day', {
@@ -11859,6 +12010,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   }
   /* ---------- 访问统计：每次页面加载上报一次（PV），同一浏览器哈希去重（近似 UV） ---------- */
   function siteVisitBeacon() {
+    if (MI_PREVIEW) return;
     if (!antiConfigured() || !window.fetch) return;
     if (!/^https?:$/.test(location.protocol)) return;
     if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname)) return;
@@ -12736,6 +12888,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   var cfgAnnSig = '';
 
   function readCfgCache() {
+    if (MI_PREVIEW) return null;
     try {
       var raw = localStorage.getItem(CFG_CACHE_KEY);
       var data = raw ? JSON.parse(raw) : null;
@@ -12743,12 +12896,14 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     } catch (e) { return null; }
   }
 
-  function writeCfgCache(modules, announcement, page) {
+  function writeCfgCache(modules, announcement, page, moduleItems) {
+    if (MI_PREVIEW) return;
     try {
       localStorage.setItem(CFG_CACHE_KEY, JSON.stringify({
         modules: modules,
         announcement: announcement,
-        page: page
+        page: page,
+        module_items: moduleItems
       }));
     } catch (e) {}
   }
@@ -12914,6 +13069,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       applyModules(cached.modules);
       applyAnnouncement(cached.announcement);
       applyPage(cached.page);
+      applyModuleItems(cached.module_items);
       cfgFinish();
     }
 
@@ -12925,11 +13081,14 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       var modules = map.modules !== undefined ? map.modules : (cached ? cached.modules : null);
       var announcement = map.announcement !== undefined ? map.announcement : (cached ? cached.announcement : null);
       var page = map.page !== undefined ? map.page : (cached ? cached.page : null);
+      var moduleItems = MI_PREVIEW ? MI_PREVIEW.module_items
+        : (map.module_items !== undefined ? map.module_items : (cached ? cached.module_items : null));
       applyModules(modules);
       applyAnnouncement(announcement);
       applyPage(page);
-      if (map.modules !== undefined || map.announcement !== undefined || map.page !== undefined) {
-        writeCfgCache(modules, announcement, page);
+      applyModuleItems(moduleItems);
+      if (map.modules !== undefined || map.announcement !== undefined || map.page !== undefined || map.module_items !== undefined) {
+        writeCfgCache(modules, announcement, page, moduleItems);
       }
       cfgFinish();
     }
@@ -12956,7 +13115,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     }
 
     var url = String(window.SUPABASE_URL).replace(/\/+$/, '') +
-      '/rest/v1/site_config?select=key,value&key=in.(modules,announcement,page)';
+      '/rest/v1/site_config?select=key,value&key=in.(modules,announcement,page,module_items)';
     fetch(url, {
       headers: { apikey: String(window.SUPABASE_ANON_KEY) },
       signal: controller ? controller.signal : undefined,
@@ -12972,6 +13131,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   }
 
   bootSiteConfig();
+  if (MI_PREVIEW) miPreviewBadge();
   siteVisitBeacon();
 
   snapshotTasks();
