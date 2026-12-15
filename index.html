@@ -14417,6 +14417,9 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     }
     return scheme;
   }
+  function commentAppShareUrl(item) {
+    return 'https://weibo.cn/sinaurl?goto=' + encodeURIComponent(commentAppUrl(item));
+  }
   function preferAppLink() {
     return /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent || '');
   }
@@ -14461,8 +14464,8 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         var appUrl = commentAppUrl(item);
         var webLink = '<a class="wb-comment-link" href="' + esc(safeUrl(webUrl)) +
           '" target="_blank" rel="noopener">网页查看</a>';
-    var appLink = '<a class="wb-comment-link" href="' + esc(safeUrl(appUrl)) +
-      '" data-app-scheme="1" data-web-fallback="' + esc(safeUrl(webUrl)) +
+    var appLink = '<a class="wb-comment-link" href="' + esc(safeUrl(commentAppShareUrl(item))) +
+      '" data-app-scheme="' + esc(appUrl) + '" data-web-fallback="' + esc(safeUrl(webUrl)) +
       '" title="需安装微博 App">手机 App 直达</a>';
         return '<article class="wb-comment">' +
           '<div class="wb-comment-head"><b>' + esc(item.author || '未知用户') + '</b><span>' + esc(meta.join(' · ')) + '</span></div>' +
@@ -14502,7 +14505,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     var post = currentResult.post || {};
     var web = kind === 'web';
     var links = currentResult.comments.map(function (item) {
-      return web ? commentWebUrl(post, item) : commentAppUrl(item);
+    return web ? commentWebUrl(post, item) : commentAppShareUrl(item);
     }).filter(Boolean).join('\n');
     if (!links) {
       setStatus('还没有可复制的评论链接。', 'err');
@@ -14578,8 +14581,11 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     document.addEventListener('click', function (event) {
       var link = event.target && event.target.closest ? event.target.closest('[data-app-scheme]') : null;
       if (!link) return;
+      var scheme = link.getAttribute('data-app-scheme') || '';
       var fallback = link.getAttribute('data-web-fallback') || '';
-      if (!fallback) return;
+      if (!scheme) return;
+      event.preventDefault();
+      try { window.location.href = scheme; } catch (e) {}
       var started = Date.now();
       setTimeout(function () {
         if (!document.hidden && document.hasFocus && document.hasFocus() && Date.now() - started < 6000) {
