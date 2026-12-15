@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T21:26:18.063Z",
+  "updated_at": "2026-12-15T21:31:16.557Z",
   "sources": {
     "antiblack": {
       "source": "antiblack",
@@ -10,8 +10,8 @@
     },
     "broadcast": {
       "source": "broadcast",
-      "last_success_at": "2026-12-15T21:25:23.659Z",
-      "last_attempt_at": "2026-12-15T21:25:23.659Z",
+      "last_success_at": "2026-12-15T21:30:30.559Z",
+      "last_attempt_at": "2026-12-15T21:30:30.559Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -36,10 +36,17 @@
       "consecutive_failures": 0,
       "last_error": null
     },
+    "group:weibo": {
+      "source": "group:weibo",
+      "last_success_at": null,
+      "last_attempt_at": "2026-12-15T21:31:16.557Z",
+      "consecutive_failures": 1,
+      "last_error": "未收到该组状态文件（作业可能在上传前失败）"
+    },
     "heat": {
       "source": "heat",
-      "last_success_at": "2026-12-15T21:25:23.555Z",
-      "last_attempt_at": "2026-12-15T21:25:23.555Z",
+      "last_success_at": "2026-12-15T21:30:20.390Z",
+      "last_attempt_at": "2026-12-15T21:30:20.390Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -52,8 +59,8 @@
     },
     "iqiyi-metrics": {
       "source": "iqiyi-metrics",
-      "last_success_at": "2026-12-15T21:25:23.690Z",
-      "last_attempt_at": "2026-12-15T21:25:23.690Z",
+      "last_success_at": "2026-12-15T21:30:30.598Z",
+      "last_attempt_at": "2026-12-15T21:30:30.598Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -66,8 +73,8 @@
     },
     "mango": {
       "source": "mango",
-      "last_success_at": "2026-12-15T21:25:21.857Z",
-      "last_attempt_at": "2026-12-15T21:25:21.857Z",
+      "last_success_at": "2026-12-15T21:30:20.282Z",
+      "last_attempt_at": "2026-12-15T21:30:20.282Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -101,15 +108,15 @@
     },
     "selected-hot": {
       "source": "selected-hot",
-      "last_success_at": "2026-12-15T21:25:31.254Z",
-      "last_attempt_at": "2026-12-15T21:25:31.254Z",
+      "last_success_at": "2026-12-15T21:30:20.383Z",
+      "last_attempt_at": "2026-12-15T21:30:20.383Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "task-progress": {
       "source": "task-progress",
-      "last_success_at": "2026-12-15T21:21:00.188Z",
-      "last_attempt_at": "2026-12-15T21:21:00.188Z",
+      "last_success_at": "2026-12-15T21:31:04.473Z",
+      "last_attempt_at": "2026-12-15T21:31:04.473Z",
       "consecutive_failures": 0,
       "last_error": null
     },
