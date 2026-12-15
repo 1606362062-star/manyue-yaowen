@@ -14461,8 +14461,9 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         var appUrl = commentAppUrl(item);
         var webLink = '<a class="wb-comment-link" href="' + esc(safeUrl(webUrl)) +
           '" target="_blank" rel="noopener">网页查看</a>';
-        var appLink = '<a class="wb-comment-link" href="' + esc(safeUrl(appUrl)) +
-          '" target="_blank" rel="noopener" title="需安装微博 App">手机 App 直达</a>';
+    var appLink = '<a class="wb-comment-link" href="' + esc(safeUrl(appUrl)) +
+      '" data-app-scheme="1" data-web-fallback="' + esc(safeUrl(webUrl)) +
+      '" title="需安装微博 App">手机 App 直达</a>';
         return '<article class="wb-comment">' +
           '<div class="wb-comment-head"><b>' + esc(item.author || '未知用户') + '</b><span>' + esc(meta.join(' · ')) + '</span></div>' +
           '<p class="wb-comment-text">' + esc(item.text) + '</p>' +
@@ -14574,6 +14575,18 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   }
   function init() {
     if (!$('wbToolForm')) return;
+    document.addEventListener('click', function (event) {
+      var link = event.target && event.target.closest ? event.target.closest('[data-app-scheme]') : null;
+      if (!link) return;
+      var fallback = link.getAttribute('data-web-fallback') || '';
+      if (!fallback) return;
+      var started = Date.now();
+      setTimeout(function () {
+        if (!document.hidden && document.hasFocus && document.hasFocus() && Date.now() - started < 6000) {
+          window.location.href = fallback;
+        }
+      }, 2200);
+    });
     $('wbToolForm').addEventListener('submit', onSubmit);
     $('wbToolCopy').addEventListener('click', function () { copyLinks('app'); });
     if ($('wbToolCopyWeb')) $('wbToolCopyWeb').addEventListener('click', function () { copyLinks('web'); });
