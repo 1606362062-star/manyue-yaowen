@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T04:05:44.107Z",
+  "updated_at": "2026-12-15T04:11:25.687Z",
   "sources": {
     "antiblack": {
       "source": "antiblack",
@@ -10,8 +10,8 @@
     },
     "broadcast": {
       "source": "broadcast",
-      "last_success_at": "2026-12-15T04:05:19.704Z",
-      "last_attempt_at": "2026-12-15T04:05:19.704Z",
+      "last_success_at": "2026-12-15T04:10:36.108Z",
+      "last_attempt_at": "2026-12-15T04:10:36.108Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -39,21 +39,21 @@
     "heat": {
       "source": "heat",
       "last_success_at": "2026-12-15T04:05:19.662Z",
-      "last_attempt_at": "2026-12-15T04:05:19.662Z",
-      "consecutive_failures": 0,
-      "last_error": null
+      "last_attempt_at": "2026-12-15T04:10:36.108Z",
+      "consecutive_failures": 1,
+      "last_error": "heat: failed, keep old value: heat not found"
     },
     "hotsearch": {
       "source": "hotsearch",
-      "last_success_at": "2026-12-15T04:00:19.701Z",
-      "last_attempt_at": "2026-12-15T04:00:19.701Z",
+      "last_success_at": "2026-12-15T04:10:30.754Z",
+      "last_attempt_at": "2026-12-15T04:10:30.754Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "iqiyi-metrics": {
       "source": "iqiyi-metrics",
-      "last_success_at": "2026-12-15T04:05:19.740Z",
-      "last_attempt_at": "2026-12-15T04:05:19.740Z",
+      "last_success_at": "2026-12-15T04:10:36.140Z",
+      "last_attempt_at": "2026-12-15T04:10:36.140Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -66,8 +66,8 @@
     },
     "mango": {
       "source": "mango",
-      "last_success_at": "2026-12-15T04:05:29.043Z",
-      "last_attempt_at": "2026-12-15T04:05:29.043Z",
+      "last_success_at": "2026-12-15T04:10:19.349Z",
+      "last_attempt_at": "2026-12-15T04:10:19.349Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -94,22 +94,22 @@
     },
     "rising": {
       "source": "rising",
-      "last_success_at": "2026-12-15T04:00:21.101Z",
-      "last_attempt_at": "2026-12-15T04:00:21.101Z",
+      "last_success_at": "2026-12-15T04:10:32.004Z",
+      "last_attempt_at": "2026-12-15T04:10:32.004Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "selected-hot": {
       "source": "selected-hot",
-      "last_success_at": "2026-12-15T04:05:18.749Z",
-      "last_attempt_at": "2026-12-15T04:05:18.749Z",
+      "last_success_at": "2026-12-15T04:10:35.958Z",
+      "last_attempt_at": "2026-12-15T04:10:35.958Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "task-progress": {
       "source": "task-progress",
-      "last_success_at": "2026-12-15T04:00:52.259Z",
-      "last_attempt_at": "2026-12-15T04:00:52.259Z",
+      "last_success_at": "2026-12-15T04:11:15.262Z",
+      "last_attempt_at": "2026-12-15T04:11:15.262Z",
       "consecutive_failures": 0,
       "last_error": null
     },
