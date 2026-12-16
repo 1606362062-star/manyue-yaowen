@@ -3964,6 +3964,10 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   body.theme-b .puzzle-stats i { display: block; font-style: normal; font-size: 9px; color: #a4a7ac; }
   body.theme-b .puzzle-stats b { display: block; margin-top: 1px; font-size: 13px; font-weight: 600; color: #2a2c2f; line-height: 1.2; }
   body.theme-b .puzzle-photos { display: flex; align-items: center; gap: 8px; margin: 11px 0 10px; }
+  body.theme-b .puzzle-photos { flex-wrap: wrap; }
+  body.theme-b .puzzle-photo[hidden] { display: none; }
+  body.theme-b .puzzle-upload-row { margin: 0 0 10px; }
+  body.theme-b .puzzle-upload-row .puzzle-btn { width: 100%; flex: 0 0 auto; }
   body.theme-b .puzzle-photo { width: 38px; height: 52px; padding: 0; overflow: hidden; border: 1px solid #e3e5e8; border-radius: 9px; background: #fff; cursor: pointer; }
   body.theme-b .puzzle-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
   body.theme-b .puzzle-photo.is-active { border-color: #222427; box-shadow: 0 0 0 2px rgba(34, 36, 39, .14); }
@@ -4930,7 +4934,13 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
           </ul>
         </article>
 
-        <article class="card wb-tool" id="wbToolCard">
+<div class="section-head section-head-sm">
+<div>
+<h3>工具箱</h3>
+</div>
+</div>
+
+<article class="card wb-tool" id="wbToolCard">
           <div class="wb-tool-head">
             <div>
               <h3>微博评论提取</h3>
@@ -4980,12 +4990,18 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               </div>
             </div>
 
-            <div class="puzzle-photos" role="group" aria-label="选择照片">
-              <button class="puzzle-photo is-active" type="button" data-puzzle-photo="0" aria-pressed="true" aria-label="切换照片：银色头盔"><img src="./assets/puzzle-helmet.webp" alt="" loading="lazy" decoding="async"></button>
-              <button class="puzzle-photo" type="button" data-puzzle-photo="1" aria-pressed="false" aria-label="切换照片：小憩"><img src="./assets/puzzle-rest.webp" alt="" loading="lazy" decoding="async"></button>
-              <button class="puzzle-photo" type="button" data-puzzle-photo="2" aria-pressed="false" aria-label="切换照片：白毛衣"><img src="./assets/puzzle-knit.webp" alt="" loading="lazy" decoding="async"></button>
-              <span class="puzzle-photo-note" id="puzzlePhotoNote">银色头盔</span>
-            </div>
+<div class="puzzle-photos" role="group" aria-label="选择照片">
+<button class="puzzle-photo is-active" type="button" data-puzzle-photo="0" aria-pressed="true" aria-label="切换照片：银色头盔"><img src="./assets/puzzle-helmet.webp" alt="" loading="lazy" decoding="async"></button>
+<button class="puzzle-photo" type="button" data-puzzle-photo="1" aria-pressed="false" aria-label="切换照片：小憩"><img src="./assets/puzzle-rest.webp" alt="" loading="lazy" decoding="async"></button>
+<button class="puzzle-photo" type="button" data-puzzle-photo="2" aria-pressed="false" aria-label="切换照片：白毛衣"><img src="./assets/puzzle-knit.webp" alt="" loading="lazy" decoding="async"></button>
+<button class="puzzle-photo" id="puzzleCustomPhoto" type="button" aria-label="切换照片：我的图片" aria-pressed="false" hidden><img id="puzzleCustomThumb" alt="" decoding="async"></button>
+<span class="puzzle-photo-note" id="puzzlePhotoNote">银色头盔</span>
+</div>
+
+<div class="puzzle-upload-row">
+<input type="file" id="puzzleUploadInput" accept="image/*" hidden>
+<button class="puzzle-btn" type="button" id="puzzleUploadBtn">上传自己的图片</button>
+</div>
 
             <div class="puzzle-stage" id="puzzleStage">
               <div class="puzzle-peek" id="puzzlePeek" aria-hidden="true"></div>
@@ -5001,7 +5017,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
               <button class="puzzle-btn is-dark" type="button" id="puzzleShuffle">重新打乱</button>
               <button class="puzzle-btn" type="button" id="puzzlePeekBtn" aria-pressed="false">看原图</button>
             </div>
-            <p class="puzzle-note">换照片或重新打乱会重置步数与计时。</p>
+<p class="puzzle-note">换照片或重新打乱会重置步数与计时。自定义图片只在你的浏览器本地处理，不会上传。</p>
           </article>
         </section>
 
@@ -13938,6 +13954,10 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   var againBtn = document.getElementById('puzzleAgain');
   var noteEl = document.getElementById('puzzlePhotoNote');
   var photoBtns = Array.prototype.slice.call(document.querySelectorAll('[data-puzzle-photo]'));
+  var uploadBtn = document.getElementById('puzzleUploadBtn');
+  var uploadInput = document.getElementById('puzzleUploadInput');
+  var customBtn = document.getElementById('puzzleCustomPhoto');
+  var customThumb = document.getElementById('puzzleCustomThumb');
   var PHOTOS = [
     { src: './assets/puzzle-helmet.webp', label: '银色头盔' },
     { src: './assets/puzzle-rest.webp', label: '小憩' },
@@ -13954,6 +13974,7 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
   var solved = false;
   var tiles = [];
   var blankEl = null;
+  var customIndex = -1;
 
   function solvedOrder() {
     var list = [];
@@ -14017,6 +14038,11 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    if (customBtn) {
+      var customOn = customIndex >= 0 && photo === customIndex;
+      customBtn.classList.toggle('is-active', customOn);
+      customBtn.setAttribute('aria-pressed', customOn ? 'true' : 'false');
+    }
   }
   function buildTiles() {
     board.innerHTML = '';
@@ -14101,6 +14127,89 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
       newGame();
     });
   });
+  if (customBtn) {
+    customBtn.addEventListener('click', function () {
+      if (customIndex < 0 || photo === customIndex) return;
+      photo = customIndex;
+      paintPhoto();
+      newGame();
+    });
+  }
+  if (uploadBtn && uploadInput) {
+    uploadBtn.addEventListener('click', function () {
+      uploadInput.click();
+    });
+    uploadInput.addEventListener('change', function () {
+      var file = uploadInput.files && uploadInput.files[0];
+      uploadInput.value = '';
+      if (!file) return;
+      if (!/^image\//.test(file.type || '')) {
+        if (noteEl) noteEl.textContent = '请选择图片文件（JPG/PNG）';
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        if (noteEl) noteEl.textContent = '图片超过 15MB，请换一张小一点的';
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var canvas = document.createElement('canvas');
+          var targetW = 600;
+          var targetH = 900;
+          canvas.width = targetW;
+          canvas.height = targetH;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) {
+            if (noteEl) noteEl.textContent = '图片处理失败';
+            return;
+          }
+          var iw = img.naturalWidth || img.width;
+          var ih = img.naturalHeight || img.height;
+          if (!iw || !ih) {
+            if (noteEl) noteEl.textContent = '图片尺寸读取失败';
+            return;
+          }
+          var scale = Math.max(targetW / iw, targetH / ih);
+          var sw = targetW / scale;
+          var sh = targetH / scale;
+          var sx = (iw - sw) / 2;
+          var sy = (ih - sh) / 2;
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, targetW, targetH);
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+          var dataUrl;
+          try {
+            dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+          } catch (e) {
+            if (noteEl) noteEl.textContent = '图片读取失败，换一张试试';
+            return;
+          }
+          if (customIndex < 0) {
+            customIndex = PHOTOS.length;
+            PHOTOS.push({ src: dataUrl, label: '我的图片' });
+          } else {
+            PHOTOS[customIndex] = { src: dataUrl, label: '我的图片' };
+          }
+          if (customThumb) customThumb.src = dataUrl;
+          if (customBtn) customBtn.hidden = false;
+          photo = customIndex;
+          setPeek(false);
+          paintPhoto();
+          newGame();
+        };
+        img.onerror = function () {
+          if (noteEl) noteEl.textContent = '这张图片无法读取，换 JPG/PNG 试试';
+        };
+        img.src = reader.result;
+      };
+      reader.onerror = function () {
+        if (noteEl) noteEl.textContent = '图片读取失败';
+      };
+      reader.readAsDataURL(file);
+    });
+  }
   peekBtn.addEventListener('click', function () {
     setPeek(!stage.classList.contains('is-peek'));
   });
