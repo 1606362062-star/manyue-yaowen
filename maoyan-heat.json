@@ -1,11 +1,11 @@
 {
   "meta": {
-    "checked_at": "2026-12-16T06:06:13.240Z",
+    "checked_at": "2026-12-16T06:11:34.740Z",
     "source": "猫眼专业版",
     "source_url": "https://piaofang.maoyan.com/dashboard/web-heat",
     "board": "综艺网播热度",
     "date": "2026-12-16",
-    "update_time": "14:05",
+    "update_time": "14:11",
     "status": "ok",
     "total": 10
   },
@@ -15,76 +15,76 @@
       "name": "现在就出发 第4季",
       "platform": "腾讯视频独播",
       "release": "上线68天",
-      "heat": 5236.93
+      "heat": 5278.85
     },
     {
       "rank": 2,
       "name": "哈哈哈哈哈特别篇",
       "platform": "多平台播放",
       "release": "上线11天",
-      "heat": 4645.14
+      "heat": 4680.8
     },
     {
       "rank": 3,
       "name": "偏爱之恋 第二季",
       "platform": "优酷独播",
       "release": "上线58天",
-      "heat": 4172.36
+      "heat": 4205.22
     },
     {
       "rank": 4,
-      "name": "宇宙闪烁请注意 第2季",
-      "platform": "爱奇艺独播",
-      "release": "上线5天",
-      "heat": 3842.6
-    },
-    {
-      "rank": 5,
       "name": "喜人奇妙夜 第3季",
       "platform": "腾讯视频独播",
       "release": "上线6天",
-      "heat": 3545.28
+      "heat": 3875.1
+    },
+    {
+      "rank": 5,
+      "name": "宇宙闪烁请注意 第2季",
+      "platform": "爱奇艺独播",
+      "release": "上线5天",
+      "heat": 3573.39
     },
     {
       "rank": 6,
       "name": "后会友期",
       "platform": "芒果TV独播",
       "release": "上线56天",
-      "heat": 3215.64
+      "heat": 3223.7
     },
     {
       "rank": 7,
       "name": "奔跑吧·大湾区篇",
       "platform": "多平台播放",
       "release": "上线26天",
-      "heat": 2935.41
+      "heat": 2958.54
     },
     {
       "rank": 8,
       "name": "爱的修学旅行 第二季",
       "platform": "芒果TV独播",
       "release": "上线57天",
-      "heat": 2673.97
+      "heat": 2694.8
     },
     {
       "rank": 9,
       "name": "声生不息·天涯共此时",
       "platform": "芒果TV独播",
       "release": "上线27天",
-      "heat": 2430.55
+      "heat": 2433.24
     },
     {
       "rank": 10,
       "name": "快乐老家 第二季",
       "platform": "芒果TV独播",
       "release": "上线24天",
-      "heat": 2232.16
+      "heat": 2235.33
     }
   ],
   "programs": {
     "ys2": {
       "name": "宇宙闪烁请注意 第2季",
-      "rank": 4,
+      "rank": 5,
       "heat": 4846.73,
       "listed": true,
       "history": [
@@ -113,9 +113,13 @@
     "ssbx": {
       "name": "声生不息·天涯共此时",
       "rank": 9,
-      "heat": 4621.74,
-      "listed": true,
+      "heat": null,
+      "listed": false,
       "history": [
+        {
+          "date": "2026-12-11",
+          "heat": 8792.29
+        },
         {
           "date": "2026-12-12",
           "heat": 9453.24
@@ -131,10 +135,6 @@
         {
           "date": "2026-12-15",
           "heat": 8703.46
-        },
-        {
-          "date": "2026-12-16",
-          "heat": 4621.74
         }
       ]
     }
