@@ -1,20 +1,20 @@
 {
   "meta": {
-    "checked_at": "2026-12-17T10:25:18.684Z",
+    "checked_at": "2026-12-17T10:35:19.119Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-17T10:15:20.027Z",
+    "previous_checked_at": "2026-12-17T10:25:18.684Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
       "word": "羊年春晚官宣",
-      "hot": 1116036,
+      "hot": 1120894,
       "label": "沸",
       "category": "综艺",
       "onboard_time": 1797474860,
@@ -24,19 +24,19 @@
     },
     {
       "rank": 2,
-      "word": "弟媳抚养去世哥哥的5个孩子5年",
-      "hot": 782004,
-      "label": "",
-      "category": "正能量",
-      "onboard_time": 1797495021,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%9F%E5%AA%B3%E6%8A%9A%E5%85%BB%E5%8E%BB%E4%B8%96%E5%93%A5%E5%93%A5%E7%9A%845%E4%B8%AA%E5%AD%A9%E5%AD%905%E5%B9%B4%23"
+      "word": "快手被罚4.17亿元",
+      "hot": 813530,
+      "label": "新",
+      "category": "互联网",
+      "onboard_time": 1797503422,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%BF%AB%E6%89%8B%E8%A2%AB%E7%BD%9A4.17%E4%BA%BF%E5%85%83%23"
     },
     {
       "rank": 3,
       "word": "中国在G20发出强音",
-      "hot": 656524,
+      "hot": 636277,
       "label": "",
       "category": "国内时政",
       "onboard_time": 1797491720,
@@ -47,7 +47,7 @@
     {
       "rank": 4,
       "word": "羊年春晚彩排的明星",
-      "hot": 564038,
+      "hot": 602448,
       "label": "新",
       "category": "综艺",
       "onboard_time": 1797499701,
@@ -57,52 +57,52 @@
     },
     {
       "rank": 5,
-      "word": "DeepSeek投资了一位95后",
-      "hot": 529652,
-      "label": "新",
-      "category": "互联网",
-      "onboard_time": 1797499822,
-      "rank_delta": 3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23DeepSeek%E6%8A%95%E8%B5%84%E4%BA%86%E4%B8%80%E4%BD%8D95%E5%90%8E%23"
-    },
-    {
-      "rank": 6,
-      "word": "白小纯赢了凌杀",
-      "hot": 516904,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797501739,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E5%B0%8F%E7%BA%AF%E8%B5%A2%E4%BA%86%E5%87%8C%E6%9D%80%23"
-    },
-    {
-      "rank": 7,
-      "word": "复联6",
-      "hot": 456146,
-      "label": "新",
-      "category": "电影",
-      "onboard_time": 1797499520,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%8D%E8%81%946%23"
-    },
-    {
-      "rank": 8,
       "word": "复联5票房预期已崩溃",
-      "hot": 445892,
+      "hot": 519530,
       "label": "新",
       "category": "电影",
       "onboard_time": 1797500720,
-      "rank_delta": 15,
+      "rank_delta": 3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%A4%8D%E8%81%945%E7%A5%A8%E6%88%BF%E9%A2%84%E6%9C%9F%E5%B7%B2%E5%B4%A9%E6%BA%83%23"
     },
     {
+      "rank": 6,
+      "word": "弟媳抚养去世哥哥的5个孩子5年",
+      "hot": 519427,
+      "label": "",
+      "category": "正能量",
+      "onboard_time": 1797495021,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%9F%E5%AA%B3%E6%8A%9A%E5%85%BB%E5%8E%BB%E4%B8%96%E5%93%A5%E5%93%A5%E7%9A%845%E4%B8%AA%E5%AD%A9%E5%AD%905%E5%B9%B4%23"
+    },
+    {
+      "rank": 7,
+      "word": "白小纯赢了凌杀",
+      "hot": 519248,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797501739,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E5%B0%8F%E7%BA%AF%E8%B5%A2%E4%BA%86%E5%87%8C%E6%9D%80%23"
+    },
+    {
+      "rank": 8,
+      "word": "荣梓杉被刑拘",
+      "hot": 519062,
+      "label": "新",
+      "category": "民生新闻,艺人",
+      "onboard_time": 1797503603,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%8D%A3%E6%A2%93%E6%9D%89%E8%A2%AB%E5%88%91%E6%8B%98%23"
+    },
+    {
       "rank": 9,
       "word": "统筹好近中远期发展",
-      "hot": 445713,
+      "hot": 518759,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797491540,
@@ -112,452 +112,452 @@
     },
     {
       "rank": 10,
-      "word": "高市在G20告了中国三状被无视",
-      "hot": 444078,
-      "label": "",
-      "category": "国际时政",
-      "onboard_time": 1797489981,
-      "rank_delta": 0,
+      "word": "DeepSeek投资了一位95后",
+      "hot": 518578,
+      "label": "新",
+      "category": "互联网",
+      "onboard_time": 1797499822,
+      "rank_delta": -5,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E5%B8%82%E5%9C%A8G20%E5%91%8A%E4%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E7%8A%B6%E8%A2%AB%E6%97%A0%E8%A7%86%23"
+      "url": "https://s.weibo.com/weibo?q=%23DeepSeek%E6%8A%95%E8%B5%84%E4%BA%86%E4%B8%80%E4%BD%8D95%E5%90%8E%23"
     },
     {
       "rank": 11,
-      "word": "体坛童家堡白小纯",
-      "hot": 443229,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797500720,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BD%93%E5%9D%9B%E7%AB%A5%E5%AE%B6%E5%A0%A1%E7%99%BD%E5%B0%8F%E7%BA%AF%23"
-    },
-    {
-      "rank": 12,
       "word": "影视寒冬已经寒到代拍了",
-      "hot": 441285,
+      "hot": 518490,
       "label": "热",
       "category": "艺人",
       "onboard_time": 1797494000,
-      "rank_delta": -1,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%BD%B1%E8%A7%86%E5%AF%92%E5%86%AC%E5%B7%B2%E7%BB%8F%E5%AF%92%E5%88%B0%E4%BB%A3%E6%8B%8D%E4%BA%86%23"
     },
     {
+      "rank": 12,
+      "word": "复联6",
+      "hot": 518316,
+      "label": "新",
+      "category": "电影",
+      "onboard_time": 1797499520,
+      "rank_delta": -5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%8D%E8%81%946%23"
+    },
+    {
       "rank": 13,
+      "word": "体坛童家堡白小纯",
+      "hot": 518093,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797500720,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BD%93%E5%9D%9B%E7%AB%A5%E5%AE%B6%E5%A0%A1%E7%99%BD%E5%B0%8F%E7%BA%AF%23"
+    },
+    {
+      "rank": 14,
+      "word": "高市在G20告了中国三状被无视",
+      "hot": 517963,
+      "label": "",
+      "category": "国际时政",
+      "onboard_time": 1797489981,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E5%B8%82%E5%9C%A8G20%E5%91%8A%E4%BA%86%E4%B8%AD%E5%9B%BD%E4%B8%89%E7%8A%B6%E8%A2%AB%E6%97%A0%E8%A7%86%23"
+    },
+    {
+      "rank": 15,
       "word": "胡一菲回来了",
-      "hot": 440582,
+      "hot": 517707,
       "label": "热",
       "category": "艺人",
       "onboard_time": 1797496701,
-      "rank_delta": 1,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%83%A1%E4%B8%80%E8%8F%B2%E5%9B%9E%E6%9D%A5%E4%BA%86%23"
     },
     {
-      "rank": 14,
+      "rank": 16,
+      "word": "曝穆祉丞半夜点女陪玩游戏",
+      "hot": 517588,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797503422,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E7%A9%86%E7%A5%89%E4%B8%9E%E5%8D%8A%E5%A4%9C%E7%82%B9%E5%A5%B3%E9%99%AA%E7%8E%A9%E6%B8%B8%E6%88%8F%23"
+    },
+    {
+      "rank": 17,
       "word": "月嫂谎称40多岁雇主发现实为29岁",
-      "hot": 439746,
+      "hot": 480855,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797493401,
-      "rank_delta": 3,
+      "rank_delta": -3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9C%88%E5%AB%82%E8%B0%8E%E7%A7%B040%E5%A4%9A%E5%B2%81%E9%9B%87%E4%B8%BB%E5%8F%91%E7%8E%B0%E5%AE%9E%E4%B8%BA29%E5%B2%81%23"
     },
     {
-      "rank": 15,
-      "word": "电动CC最美大众轿车L5上市",
-      "hot": 427210,
-      "label": "新",
-      "category": "汽车",
-      "onboard_time": 1797500661,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B5%E5%8A%A8CC%E6%9C%80%E7%BE%8E%E5%A4%A7%E4%BC%97%E8%BD%BF%E8%BD%A6L5%E4%B8%8A%E5%B8%82%23"
-    },
-    {
-      "rank": 16,
+      "rank": 18,
       "word": "湖南跨年晚会报批歌单",
-      "hot": 415610,
+      "hot": 392431,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797496520,
-      "rank_delta": -11,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%B9%96%E5%8D%97%E8%B7%A8%E5%B9%B4%E6%99%9A%E4%BC%9A%E6%8A%A5%E6%89%B9%E6%AD%8C%E5%8D%95%23"
     },
     {
-      "rank": 17,
-      "word": "新入职老师发布极端思想博文被开除",
-      "hot": 412242,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797496821,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%96%B0%E5%85%A5%E8%81%8C%E8%80%81%E5%B8%88%E5%8F%91%E5%B8%83%E6%9E%81%E7%AB%AF%E6%80%9D%E6%83%B3%E5%8D%9A%E6%96%87%E8%A2%AB%E5%BC%80%E9%99%A4%23"
-    },
-    {
-      "rank": 18,
-      "word": "复联5里最搞笑的就是尚气",
-      "hot": 404329,
-      "label": "新",
-      "category": "电影",
-      "onboard_time": 1797502041,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%8D%E8%81%945%E9%87%8C%E6%9C%80%E6%90%9E%E7%AC%91%E7%9A%84%E5%B0%B1%E6%98%AF%E5%B0%9A%E6%B0%94%23"
-    },
-    {
       "rank": 19,
-      "word": "错抱孩子4年夫妻俩出现抑郁症状",
-      "hot": 390999,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797498020,
-      "rank_delta": 10,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%94%99%E6%8A%B1%E5%AD%A9%E5%AD%904%E5%B9%B4%E5%A4%AB%E5%A6%BB%E4%BF%A9%E5%87%BA%E7%8E%B0%E6%8A%91%E9%83%81%E7%97%87%E7%8A%B6%23"
-    },
-    {
-      "rank": 20,
       "word": "老外组团到荣耀扫货数码特产",
-      "hot": 384041,
+      "hot": 354579,
       "label": "新",
       "category": "数码",
       "onboard_time": 1797502041,
-      "rank_delta": 13,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%80%81%E5%A4%96%E7%BB%84%E5%9B%A2%E5%88%B0%E8%8D%A3%E8%80%80%E6%89%AB%E8%B4%A7%E6%95%B0%E7%A0%81%E7%89%B9%E4%BA%A7%23"
     },
     {
+      "rank": 20,
+      "word": "新入职老师发布极端思想博文被开除",
+      "hot": 322757,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797496821,
+      "rank_delta": -3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%96%B0%E5%85%A5%E8%81%8C%E8%80%81%E5%B8%88%E5%8F%91%E5%B8%83%E6%9E%81%E7%AB%AF%E6%80%9D%E6%83%B3%E5%8D%9A%E6%96%87%E8%A2%AB%E5%BC%80%E9%99%A4%23"
+    },
+    {
       "rank": 21,
-      "word": "高迪大美正式离婚",
-      "hot": 366872,
-      "label": "新",
-      "category": "网红",
-      "onboard_time": 1797498860,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%BF%AA%E5%A4%A7%E7%BE%8E%E6%AD%A3%E5%BC%8F%E7%A6%BB%E5%A9%9A%23"
-    },
-    {
-      "rank": 22,
-      "word": "怪不得南方人有钱是真能吃苦",
-      "hot": 359732,
-      "label": "新",
-      "category": "幽默",
-      "onboard_time": 1797498620,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%80%AA%E4%B8%8D%E5%BE%97%E5%8D%97%E6%96%B9%E4%BA%BA%E6%9C%89%E9%92%B1%E6%98%AF%E7%9C%9F%E8%83%BD%E5%90%83%E8%8B%A6%23"
-    },
-    {
-      "rank": 23,
       "word": "刘恺威女友说不会见小糯米",
-      "hot": 356143,
+      "hot": 322556,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797482362,
-      "rank_delta": 1,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E6%81%BA%E5%A8%81%E5%A5%B3%E5%8F%8B%E8%AF%B4%E4%B8%8D%E4%BC%9A%E8%A7%81%E5%B0%8F%E7%B3%AF%E7%B1%B3%23"
     },
     {
-      "rank": 24,
-      "word": "大美晒离婚判决书",
-      "hot": 322885,
+      "rank": 22,
+      "word": "电动CC最美大众轿车L5上市",
+      "hot": 291598,
       "label": "新",
-      "category": "网红",
-      "onboard_time": 1797502221,
-      "rank_delta": 4,
+      "category": "汽车",
+      "onboard_time": 1797500661,
+      "rank_delta": -7,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%A7%E7%BE%8E%E6%99%92%E7%A6%BB%E5%A9%9A%E5%88%A4%E5%86%B3%E4%B9%A6%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B5%E5%8A%A8CC%E6%9C%80%E7%BE%8E%E5%A4%A7%E4%BC%97%E8%BD%BF%E8%BD%A6L5%E4%B8%8A%E5%B8%82%23"
     },
     {
-      "rank": 25,
-      "word": "易烊千玺喜欢自驾的原因",
-      "hot": 321833,
-      "label": "",
-      "category": "音乐",
-      "onboard_time": 1797493161,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%98%93%E7%83%8A%E5%8D%83%E7%8E%BA%E5%96%9C%E6%AC%A2%E8%87%AA%E9%A9%BE%E7%9A%84%E5%8E%9F%E5%9B%A0%23"
-    },
-    {
-      "rank": 26,
-      "word": "英文直译的中国各省份",
-      "hot": 296329,
-      "label": "",
-      "category": "科学科普",
-      "onboard_time": 1797497060,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%8B%B1%E6%96%87%E7%9B%B4%E8%AF%91%E7%9A%84%E4%B8%AD%E5%9B%BD%E5%90%84%E7%9C%81%E4%BB%BD%23"
-    },
-    {
-      "rank": 27,
+      "rank": 23,
       "word": "现在就出发",
-      "hot": 287905,
+      "hot": 281679,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797487280,
-      "rank_delta": 0,
+      "rank_delta": 4,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%91%23"
     },
     {
+      "rank": 24,
+      "word": "高迪大美正式离婚",
+      "hot": 281593,
+      "label": "新",
+      "category": "网红",
+      "onboard_time": 1797498860,
+      "rank_delta": -3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%BF%AA%E5%A4%A7%E7%BE%8E%E6%AD%A3%E5%BC%8F%E7%A6%BB%E5%A9%9A%23"
+    },
+    {
+      "rank": 25,
+      "word": "大美晒离婚判决书",
+      "hot": 281078,
+      "label": "新",
+      "category": "网红",
+      "onboard_time": 1797502221,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%A7%E7%BE%8E%E6%99%92%E7%A6%BB%E5%A9%9A%E5%88%A4%E5%86%B3%E4%B9%A6%23"
+    },
+    {
+      "rank": 26,
+      "word": "怪不得南方人有钱是真能吃苦",
+      "hot": 280843,
+      "label": "新",
+      "category": "幽默",
+      "onboard_time": 1797498620,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%80%AA%E4%B8%8D%E5%BE%97%E5%8D%97%E6%96%B9%E4%BA%BA%E6%9C%89%E9%92%B1%E6%98%AF%E7%9C%9F%E8%83%BD%E5%90%83%E8%8B%A6%23"
+    },
+    {
+      "rank": 27,
+      "word": "易烊千玺喜欢自驾的原因",
+      "hot": 280393,
+      "label": "",
+      "category": "音乐",
+      "onboard_time": 1797493161,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%98%93%E7%83%8A%E5%8D%83%E7%8E%BA%E5%96%9C%E6%AC%A2%E8%87%AA%E9%A9%BE%E7%9A%84%E5%8E%9F%E5%9B%A0%23"
+    },
+    {
       "rank": 28,
-      "word": "22人销售病死猪32头被判刑",
-      "hot": 239993,
+      "word": "错抱孩子4年夫妻俩出现抑郁症状",
+      "hot": 280234,
       "label": "",
       "category": "民生新闻",
-      "onboard_time": 1797496941,
-      "rank_delta": 3,
+      "onboard_time": 1797498020,
+      "rank_delta": -9,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%2322%E4%BA%BA%E9%94%80%E5%94%AE%E7%97%85%E6%AD%BB%E7%8C%AA32%E5%A4%B4%E8%A2%AB%E5%88%A4%E5%88%91%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E9%94%99%E6%8A%B1%E5%AD%A9%E5%AD%904%E5%B9%B4%E5%A4%AB%E5%A6%BB%E4%BF%A9%E5%87%BA%E7%8E%B0%E6%8A%91%E9%83%81%E7%97%87%E7%8A%B6%23"
     },
     {
       "rank": 29,
+      "word": "印度女演员感叹凌晨1点中国这么安全",
+      "hot": 279876,
+      "label": "",
+      "category": "国际时政",
+      "onboard_time": 1797484881,
+      "rank_delta": 4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8D%B0%E5%BA%A6%E5%A5%B3%E6%BC%94%E5%91%98%E6%84%9F%E5%8F%B9%E5%87%8C%E6%99%A81%E7%82%B9%E4%B8%AD%E5%9B%BD%E8%BF%99%E4%B9%88%E5%AE%89%E5%85%A8%23"
+    },
+    {
+      "rank": 30,
       "word": "NBA交易",
-      "hot": 230094,
+      "hot": 279467,
       "label": "",
       "category": "体育",
       "onboard_time": 1797481823,
-      "rank_delta": 1,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23NBA%E4%BA%A4%E6%98%93%23"
     },
     {
-      "rank": 30,
-      "word": "欧洲人突然称赞人民币大骂欧元",
-      "hot": 227588,
-      "label": "新",
-      "category": "财经",
-      "onboard_time": 1797502700,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%AC%A7%E6%B4%B2%E4%BA%BA%E7%AA%81%E7%84%B6%E7%A7%B0%E8%B5%9E%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E9%AA%82%E6%AC%A7%E5%85%83%23"
-    },
-    {
       "rank": 31,
       "word": "腾势Z量产电车纽北圈速第一",
-      "hot": 227532,
+      "hot": 279337,
       "label": "新",
       "category": "汽车",
       "onboard_time": 1797502041,
-      "rank_delta": 4,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%85%BE%E5%8A%BFZ%E9%87%8F%E4%BA%A7%E7%94%B5%E8%BD%A6%E7%BA%BD%E5%8C%97%E5%9C%88%E9%80%9F%E7%AC%AC%E4%B8%80%23"
     },
     {
       "rank": 32,
-      "word": "娜然现在的黑头发都是染的",
-      "hot": 227278,
+      "word": "英文直译的中国各省份",
+      "hot": 279004,
       "label": "",
-      "category": "艺人",
-      "onboard_time": 1797466821,
-      "rank_delta": 2,
+      "category": "科学科普",
+      "onboard_time": 1797497060,
+      "rank_delta": -6,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A8%9C%E7%84%B6%E7%8E%B0%E5%9C%A8%E7%9A%84%E9%BB%91%E5%A4%B4%E5%8F%91%E9%83%BD%E6%98%AF%E6%9F%93%E7%9A%84%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%8B%B1%E6%96%87%E7%9B%B4%E8%AF%91%E7%9A%84%E4%B8%AD%E5%9B%BD%E5%90%84%E7%9C%81%E4%BB%BD%23"
     },
     {
       "rank": 33,
-      "word": "印度女演员感叹凌晨1点中国这么安全",
-      "hot": 210031,
+      "word": "22人销售病死猪32头被判刑",
+      "hot": 251108,
       "label": "",
-      "category": "国际时政",
-      "onboard_time": 1797484881,
-      "rank_delta": -1,
+      "category": "民生新闻",
+      "onboard_time": 1797496941,
+      "rank_delta": -5,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%8D%B0%E5%BA%A6%E5%A5%B3%E6%BC%94%E5%91%98%E6%84%9F%E5%8F%B9%E5%87%8C%E6%99%A81%E7%82%B9%E4%B8%AD%E5%9B%BD%E8%BF%99%E4%B9%88%E5%AE%89%E5%85%A8%23"
+      "url": "https://s.weibo.com/weibo?q=%2322%E4%BA%BA%E9%94%80%E5%94%AE%E7%97%85%E6%AD%BB%E7%8C%AA32%E5%A4%B4%E8%A2%AB%E5%88%A4%E5%88%91%23"
     },
     {
       "rank": 34,
+      "word": "恋与深空",
+      "hot": 231249,
+      "label": "新",
+      "category": "游戏",
+      "onboard_time": 1797500600,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%81%8B%E4%B8%8E%E6%B7%B1%E7%A9%BA%23"
+    },
+    {
+      "rank": 35,
+      "word": "王俊凯王源易烊千玺暴力长开",
+      "hot": 220279,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797502342,
+      "rank_delta": 3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%BF%8A%E5%87%AF%E7%8E%8B%E6%BA%90%E6%98%93%E7%83%8A%E5%8D%83%E7%8E%BA%E6%9A%B4%E5%8A%9B%E9%95%BF%E5%BC%80%23"
+    },
+    {
+      "rank": 36,
       "word": "女生一定要注意对卵巢的抗衰养护",
-      "hot": 196948,
+      "hot": 211240,
       "label": "",
       "category": "健康医疗",
       "onboard_time": 1797496761,
-      "rank_delta": 4,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E7%94%9F%E4%B8%80%E5%AE%9A%E8%A6%81%E6%B3%A8%E6%84%8F%E5%AF%B9%E5%8D%B5%E5%B7%A2%E7%9A%84%E6%8A%97%E8%A1%B0%E5%85%BB%E6%8A%A4%23"
     },
     {
-      "rank": 35,
-      "word": "青稚射箭准度跟游戏里一模一样",
-      "hot": 184846,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797499280,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%9D%92%E7%A8%9A%E5%B0%84%E7%AE%AD%E5%87%86%E5%BA%A6%E8%B7%9F%E6%B8%B8%E6%88%8F%E9%87%8C%E4%B8%80%E6%A8%A1%E4%B8%80%E6%A0%B7%23"
-    },
-    {
-      "rank": 36,
-      "word": "卫健局回应男子称孩子被错抱4年",
-      "hot": 179491,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797486801,
-      "rank_delta": 6,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%8D%AB%E5%81%A5%E5%B1%80%E5%9B%9E%E5%BA%94%E7%94%B7%E5%AD%90%E7%A7%B0%E5%AD%A9%E5%AD%90%E8%A2%AB%E9%94%99%E6%8A%B14%E5%B9%B4%23"
-    },
-    {
       "rank": 37,
-      "word": "易立竞都拿白小纯青稚没办法吗",
-      "hot": 177844,
+      "word": "娜然现在的黑头发都是染的",
+      "hot": 205590,
       "label": "",
-      "category": "综艺",
-      "onboard_time": 1797491781,
-      "rank_delta": 0,
+      "category": "艺人",
+      "onboard_time": 1797466821,
+      "rank_delta": -5,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%98%93%E7%AB%8B%E7%AB%9E%E9%83%BD%E6%8B%BF%E7%99%BD%E5%B0%8F%E7%BA%AF%E9%9D%92%E7%A8%9A%E6%B2%A1%E5%8A%9E%E6%B3%95%E5%90%97%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A8%9C%E7%84%B6%E7%8E%B0%E5%9C%A8%E7%9A%84%E9%BB%91%E5%A4%B4%E5%8F%91%E9%83%BD%E6%98%AF%E6%9F%93%E7%9A%84%23"
     },
     {
       "rank": 38,
-      "word": "王俊凯王源易烊千玺暴力长开",
-      "hot": 171309,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797502342,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%BF%8A%E5%87%AF%E7%8E%8B%E6%BA%90%E6%98%93%E7%83%8A%E5%8D%83%E7%8E%BA%E6%9A%B4%E5%8A%9B%E9%95%BF%E5%BC%80%23"
-    },
-    {
-      "rank": 39,
-      "word": "刺激杯技术暂停",
-      "hot": 154249,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797501739,
-      "rank_delta": 5,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%88%BA%E6%BF%80%E6%9D%AF%E6%8A%80%E6%9C%AF%E6%9A%82%E5%81%9C%23"
-    },
-    {
-      "rank": 40,
       "word": "孙颖莎一句马导我得打太戳了",
-      "hot": 149134,
+      "hot": 177579,
       "label": "",
       "category": "体育",
       "onboard_time": 1797493340,
-      "rank_delta": -1,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E9%A2%96%E8%8E%8E%E4%B8%80%E5%8F%A5%E9%A9%AC%E5%AF%BC%E6%88%91%E5%BE%97%E6%89%93%E5%A4%AA%E6%88%B3%E4%BA%86%23"
     },
     {
+      "rank": 39,
+      "word": "赵樱子获亚洲人气女演员奖",
+      "hot": 173506,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797503001,
+      "rank_delta": 8,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%B5%B5%E6%A8%B1%E5%AD%90%E8%8E%B7%E4%BA%9A%E6%B4%B2%E4%BA%BA%E6%B0%94%E5%A5%B3%E6%BC%94%E5%91%98%E5%A5%96%23"
+    },
+    {
+      "rank": 40,
+      "word": "海底捞夫妻攒10份黄金",
+      "hot": 168948,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797503180,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B5%B7%E5%BA%95%E6%8D%9E%E5%A4%AB%E5%A6%BB%E6%94%9210%E4%BB%BD%E9%BB%84%E9%87%91%23"
+    },
+    {
       "rank": 41,
+      "word": "青稚射箭准度跟游戏里一模一样",
+      "hot": 168302,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797499280,
+      "rank_delta": -6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%9D%92%E7%A8%9A%E5%B0%84%E7%AE%AD%E5%87%86%E5%BA%A6%E8%B7%9F%E6%B8%B8%E6%88%8F%E9%87%8C%E4%B8%80%E6%A8%A1%E4%B8%80%E6%A0%B7%23"
+    },
+    {
+      "rank": 42,
       "word": "蓝盈莹镜头下的畲族婚礼",
-      "hot": 145791,
+      "hot": 166154,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1797501020,
-      "rank_delta": 8,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%93%9D%E7%9B%88%E8%8E%B9%E9%95%9C%E5%A4%B4%E4%B8%8B%E7%9A%84%E7%95%B2%E6%97%8F%E5%A9%9A%E7%A4%BC%23"
     },
     {
-      "rank": 42,
-      "word": "特朗普把G20办成自家品牌年会",
-      "hot": 145510,
-      "label": "新",
-      "category": "国际时政",
-      "onboard_time": 1797501682,
-      "rank_delta": -23,
+      "rank": 43,
+      "word": "卫健局回应男子称孩子被错抱4年",
+      "hot": 165082,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797486801,
+      "rank_delta": -7,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E6%8A%8AG20%E5%8A%9E%E6%88%90%E8%87%AA%E5%AE%B6%E5%93%81%E7%89%8C%E5%B9%B4%E4%BC%9A%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8D%AB%E5%81%A5%E5%B1%80%E5%9B%9E%E5%BA%94%E7%94%B7%E5%AD%90%E7%A7%B0%E5%AD%A9%E5%AD%90%E8%A2%AB%E9%94%99%E6%8A%B14%E5%B9%B4%23"
     },
     {
-      "rank": 43,
+      "rank": 44,
+      "word": "欧洲人突然称赞人民币大骂欧元",
+      "hot": 164516,
+      "label": "新",
+      "category": "财经",
+      "onboard_time": 1797502700,
+      "rank_delta": -14,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%AC%A7%E6%B4%B2%E4%BA%BA%E7%AA%81%E7%84%B6%E7%A7%B0%E8%B5%9E%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E9%AA%82%E6%AC%A7%E5%85%83%23"
+    },
+    {
+      "rank": 45,
+      "word": "易立竞都拿白小纯青稚没办法吗",
+      "hot": 164514,
+      "label": "",
+      "category": "综艺",
+      "onboard_time": 1797491781,
+      "rank_delta": -8,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%98%93%E7%AB%8B%E7%AB%9E%E9%83%BD%E6%8B%BF%E7%99%BD%E5%B0%8F%E7%BA%AF%E9%9D%92%E7%A8%9A%E6%B2%A1%E5%8A%9E%E6%B3%95%E5%90%97%23"
+    },
+    {
+      "rank": 46,
+      "word": "刺激杯技术暂停",
+      "hot": 163646,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797501739,
+      "rank_delta": -7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%88%BA%E6%BF%80%E6%9D%AF%E6%8A%80%E6%9C%AF%E6%9A%82%E5%81%9C%23"
+    },
+    {
+      "rank": 47,
       "word": "高迪没净身出户",
-      "hot": 145279,
+      "hot": 158638,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1797502342,
-      "rank_delta": 7,
+      "rank_delta": -4,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%BF%AA%E6%B2%A1%E5%87%80%E8%BA%AB%E5%87%BA%E6%88%B7%23"
     },
     {
-      "rank": 44,
-      "word": "特朗普说不能让他等我是真心话",
-      "hot": 144500,
+      "rank": 48,
+      "word": "男子肛门塞瓶医生提醒千万别自己取",
+      "hot": 139571,
       "label": "新",
-      "category": "国内时政",
-      "onboard_time": 1797501682,
-      "rank_delta": -24,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E8%AF%B4%E4%B8%8D%E8%83%BD%E8%AE%A9%E4%BB%96%E7%AD%89%E6%88%91%E6%98%AF%E7%9C%9F%E5%BF%83%E8%AF%9D%23"
-    },
-    {
-      "rank": 45,
-      "word": "孙恩盛签售会价格",
-      "hot": 144182,
-      "label": "新",
-      "category": "音乐",
-      "onboard_time": 1797498140,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E6%81%A9%E7%9B%9B%E7%AD%BE%E5%94%AE%E4%BC%9A%E4%BB%B7%E6%A0%BC%23"
-    },
-    {
-      "rank": 46,
-      "word": "PEL刺激杯单挑王",
-      "hot": 135400,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797501920,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23PEL%E5%88%BA%E6%BF%80%E6%9D%AF%E5%8D%95%E6%8C%91%E7%8E%8B%23"
-    },
-    {
-      "rank": 47,
-      "word": "赵樱子获亚洲人气女演员奖",
-      "hot": 133663,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797503001,
+      "category": "民生新闻",
+      "onboard_time": 1797503665,
       "rank_delta": null,
       "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%B5%B5%E6%A8%B1%E5%AD%90%E8%8E%B7%E4%BA%9A%E6%B4%B2%E4%BA%BA%E6%B0%94%E5%A5%B3%E6%BC%94%E5%91%98%E5%A5%96%23"
-    },
-    {
-      "rank": 48,
-      "word": "性商教母被罚后改名继续授课",
-      "hot": 132694,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797482061,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%80%A7%E5%95%86%E6%95%99%E6%AF%8D%E8%A2%AB%E7%BD%9A%E5%90%8E%E6%94%B9%E5%90%8D%E7%BB%A7%E7%BB%AD%E6%8E%88%E8%AF%BE%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B7%E5%AD%90%E8%82%9B%E9%97%A8%E5%A1%9E%E7%93%B6%E5%8C%BB%E7%94%9F%E6%8F%90%E9%86%92%E5%8D%83%E4%B8%87%E5%88%AB%E8%87%AA%E5%B7%B1%E5%8F%96%23"
     },
     {
       "rank": 49,
       "word": "一只虾为了不被吃逃遍中国美术史",
-      "hot": 132471,
+      "hot": 127505,
       "label": "新",
       "category": "幽默",
       "onboard_time": 1797503060,
-      "rank_delta": null,
-      "is_new": true,
+      "rank_delta": 0,
+      "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%80%E5%8F%AA%E8%99%BE%E4%B8%BA%E4%BA%86%E4%B8%8D%E8%A2%AB%E5%90%83%E9%80%83%E9%81%8D%E4%B8%AD%E5%9B%BD%E7%BE%8E%E6%9C%AF%E5%8F%B2%23"
     },
     {
       "rank": 50,
       "word": "心肌炎前期易被误认为感冒",
-      "hot": 131344,
+      "hot": 127282,
       "label": "",
       "category": "健康医疗",
       "onboard_time": 1797482603,
-      "rank_delta": -3,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%BF%83%E8%82%8C%E7%82%8E%E5%89%8D%E6%9C%9F%E6%98%93%E8%A2%AB%E8%AF%AF%E8%AE%A4%E4%B8%BA%E6%84%9F%E5%86%92%23"
     }
@@ -566,301 +566,301 @@
     {
       "rank": 1,
       "word": "羊年春晚官宣",
-      "hot": 1116036,
+      "hot": 1120894,
       "label": "沸"
     },
     {
       "rank": 2,
-      "word": "弟媳抚养去世哥哥的5个孩子5年",
-      "hot": 782004,
-      "label": ""
+      "word": "快手被罚4.17亿元",
+      "hot": 813530,
+      "label": "新"
     },
     {
       "rank": 3,
       "word": "中国在G20发出强音",
-      "hot": 656524,
+      "hot": 636277,
       "label": ""
     },
     {
       "rank": 4,
       "word": "羊年春晚彩排的明星",
-      "hot": 564038,
+      "hot": 602448,
       "label": "新"
     },
     {
       "rank": 5,
-      "word": "DeepSeek投资了一位95后",
-      "hot": 529652,
+      "word": "复联5票房预期已崩溃",
+      "hot": 519530,
       "label": "新"
     },
     {
       "rank": 6,
-      "word": "白小纯赢了凌杀",
-      "hot": 516904,
-      "label": "新"
+      "word": "弟媳抚养去世哥哥的5个孩子5年",
+      "hot": 519427,
+      "label": ""
     },
     {
       "rank": 7,
-      "word": "复联6",
-      "hot": 456146,
+      "word": "白小纯赢了凌杀",
+      "hot": 519248,
       "label": "新"
     },
     {
       "rank": 8,
-      "word": "复联5票房预期已崩溃",
-      "hot": 445892,
+      "word": "荣梓杉被刑拘",
+      "hot": 519062,
       "label": "新"
     },
     {
       "rank": 9,
       "word": "统筹好近中远期发展",
-      "hot": 445713,
+      "hot": 518759,
       "label": ""
     },
     {
       "rank": 10,
-      "word": "高市在G20告了中国三状被无视",
-      "hot": 444078,
-      "label": ""
-    },
-    {
-      "rank": 11,
-      "word": "体坛童家堡白小纯",
-      "hot": 443229,
+      "word": "DeepSeek投资了一位95后",
+      "hot": 518578,
       "label": "新"
     },
     {
-      "rank": 12,
+      "rank": 11,
       "word": "影视寒冬已经寒到代拍了",
-      "hot": 441285,
+      "hot": 518490,
       "label": "热"
+    },
+    {
+      "rank": 12,
+      "word": "复联6",
+      "hot": 518316,
+      "label": "新"
     },
     {
       "rank": 13,
-      "word": "胡一菲回来了",
-      "hot": 440582,
-      "label": "热"
+      "word": "体坛童家堡白小纯",
+      "hot": 518093,
+      "label": "新"
     },
     {
       "rank": 14,
-      "word": "月嫂谎称40多岁雇主发现实为29岁",
-      "hot": 439746,
+      "word": "高市在G20告了中国三状被无视",
+      "hot": 517963,
       "label": ""
     },
     {
       "rank": 15,
-      "word": "电动CC最美大众轿车L5上市",
-      "hot": 427210,
-      "label": "新"
+      "word": "胡一菲回来了",
+      "hot": 517707,
+      "label": "热"
     },
     {
       "rank": 16,
-      "word": "湖南跨年晚会报批歌单",
-      "hot": 415610,
-      "label": ""
+      "word": "曝穆祉丞半夜点女陪玩游戏",
+      "hot": 517588,
+      "label": "新"
     },
     {
       "rank": 17,
-      "word": "新入职老师发布极端思想博文被开除",
-      "hot": 412242,
+      "word": "月嫂谎称40多岁雇主发现实为29岁",
+      "hot": 480855,
       "label": ""
     },
     {
       "rank": 18,
-      "word": "复联5里最搞笑的就是尚气",
-      "hot": 404329,
-      "label": "新"
+      "word": "湖南跨年晚会报批歌单",
+      "hot": 392431,
+      "label": ""
     },
     {
       "rank": 19,
-      "word": "错抱孩子4年夫妻俩出现抑郁症状",
-      "hot": 390999,
+      "word": "老外组团到荣耀扫货数码特产",
+      "hot": 354579,
       "label": "新"
     },
     {
       "rank": 20,
-      "word": "老外组团到荣耀扫货数码特产",
-      "hot": 384041,
-      "label": "新"
+      "word": "新入职老师发布极端思想博文被开除",
+      "hot": 322757,
+      "label": ""
     },
     {
       "rank": 21,
-      "word": "高迪大美正式离婚",
-      "hot": 366872,
-      "label": "新"
+      "word": "刘恺威女友说不会见小糯米",
+      "hot": 322556,
+      "label": ""
     },
     {
       "rank": 22,
-      "word": "怪不得南方人有钱是真能吃苦",
-      "hot": 359732,
+      "word": "电动CC最美大众轿车L5上市",
+      "hot": 291598,
       "label": "新"
     },
     {
       "rank": 23,
-      "word": "刘恺威女友说不会见小糯米",
-      "hot": 356143,
+      "word": "现在就出发",
+      "hot": 281679,
       "label": ""
     },
     {
       "rank": 24,
-      "word": "大美晒离婚判决书",
-      "hot": 322885,
+      "word": "高迪大美正式离婚",
+      "hot": 281593,
       "label": "新"
     },
     {
       "rank": 25,
-      "word": "易烊千玺喜欢自驾的原因",
-      "hot": 321833,
-      "label": ""
+      "word": "大美晒离婚判决书",
+      "hot": 281078,
+      "label": "新"
     },
     {
       "rank": 26,
-      "word": "英文直译的中国各省份",
-      "hot": 296329,
-      "label": ""
+      "word": "怪不得南方人有钱是真能吃苦",
+      "hot": 280843,
+      "label": "新"
     },
     {
       "rank": 27,
-      "word": "现在就出发",
-      "hot": 287905,
+      "word": "易烊千玺喜欢自驾的原因",
+      "hot": 280393,
       "label": ""
     },
     {
       "rank": 28,
-      "word": "22人销售病死猪32头被判刑",
-      "hot": 239993,
+      "word": "错抱孩子4年夫妻俩出现抑郁症状",
+      "hot": 280234,
       "label": ""
     },
     {
       "rank": 29,
-      "word": "NBA交易",
-      "hot": 230094,
+      "word": "印度女演员感叹凌晨1点中国这么安全",
+      "hot": 279876,
       "label": ""
     },
     {
       "rank": 30,
-      "word": "欧洲人突然称赞人民币大骂欧元",
-      "hot": 227588,
-      "label": "新"
+      "word": "NBA交易",
+      "hot": 279467,
+      "label": ""
     },
     {
       "rank": 31,
       "word": "腾势Z量产电车纽北圈速第一",
-      "hot": 227532,
+      "hot": 279337,
       "label": "新"
     },
     {
       "rank": 32,
-      "word": "娜然现在的黑头发都是染的",
-      "hot": 227278,
+      "word": "英文直译的中国各省份",
+      "hot": 279004,
       "label": ""
     },
     {
       "rank": 33,
-      "word": "印度女演员感叹凌晨1点中国这么安全",
-      "hot": 210031,
+      "word": "22人销售病死猪32头被判刑",
+      "hot": 251108,
       "label": ""
     },
     {
       "rank": 34,
-      "word": "女生一定要注意对卵巢的抗衰养护",
-      "hot": 196948,
-      "label": ""
+      "word": "恋与深空",
+      "hot": 231249,
+      "label": "新"
     },
     {
       "rank": 35,
-      "word": "青稚射箭准度跟游戏里一模一样",
-      "hot": 184846,
+      "word": "王俊凯王源易烊千玺暴力长开",
+      "hot": 220279,
       "label": "新"
     },
     {
       "rank": 36,
-      "word": "卫健局回应男子称孩子被错抱4年",
-      "hot": 179491,
+      "word": "女生一定要注意对卵巢的抗衰养护",
+      "hot": 211240,
       "label": ""
     },
     {
       "rank": 37,
-      "word": "易立竞都拿白小纯青稚没办法吗",
-      "hot": 177844,
+      "word": "娜然现在的黑头发都是染的",
+      "hot": 205590,
       "label": ""
     },
     {
       "rank": 38,
-      "word": "王俊凯王源易烊千玺暴力长开",
-      "hot": 171309,
-      "label": "新"
+      "word": "孙颖莎一句马导我得打太戳了",
+      "hot": 177579,
+      "label": ""
     },
     {
       "rank": 39,
-      "word": "刺激杯技术暂停",
-      "hot": 154249,
+      "word": "赵樱子获亚洲人气女演员奖",
+      "hot": 173506,
       "label": "新"
     },
     {
       "rank": 40,
-      "word": "孙颖莎一句马导我得打太戳了",
-      "hot": 149134,
-      "label": ""
+      "word": "海底捞夫妻攒10份黄金",
+      "hot": 168948,
+      "label": "新"
     },
     {
       "rank": 41,
-      "word": "蓝盈莹镜头下的畲族婚礼",
-      "hot": 145791,
+      "word": "青稚射箭准度跟游戏里一模一样",
+      "hot": 168302,
       "label": "新"
     },
     {
       "rank": 42,
-      "word": "特朗普把G20办成自家品牌年会",
-      "hot": 145510,
+      "word": "蓝盈莹镜头下的畲族婚礼",
+      "hot": 166154,
       "label": "新"
     },
     {
       "rank": 43,
-      "word": "高迪没净身出户",
-      "hot": 145279,
-      "label": "新"
+      "word": "卫健局回应男子称孩子被错抱4年",
+      "hot": 165082,
+      "label": ""
     },
     {
       "rank": 44,
-      "word": "特朗普说不能让他等我是真心话",
-      "hot": 144500,
+      "word": "欧洲人突然称赞人民币大骂欧元",
+      "hot": 164516,
       "label": "新"
     },
     {
       "rank": 45,
-      "word": "孙恩盛签售会价格",
-      "hot": 144182,
-      "label": "新"
+      "word": "易立竞都拿白小纯青稚没办法吗",
+      "hot": 164514,
+      "label": ""
     },
     {
       "rank": 46,
-      "word": "PEL刺激杯单挑王",
-      "hot": 135400,
+      "word": "刺激杯技术暂停",
+      "hot": 163646,
       "label": "新"
     },
     {
       "rank": 47,
-      "word": "赵樱子获亚洲人气女演员奖",
-      "hot": 133663,
+      "word": "高迪没净身出户",
+      "hot": 158638,
       "label": "新"
     },
     {
       "rank": 48,
-      "word": "性商教母被罚后改名继续授课",
-      "hot": 132694,
-      "label": ""
+      "word": "男子肛门塞瓶医生提醒千万别自己取",
+      "hot": 139571,
+      "label": "新"
     },
     {
       "rank": 49,
       "word": "一只虾为了不被吃逃遍中国美术史",
-      "hot": 132471,
+      "hot": 127505,
       "label": "新"
     },
     {
       "rank": 50,
       "word": "心肌炎前期易被误认为感冒",
-      "hot": 131344,
+      "hot": 127282,
       "label": ""
     }
   ]
