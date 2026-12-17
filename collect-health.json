@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T15:16:21.632Z",
+  "updated_at": "2026-12-17T15:21:15.862Z",
   "sources": {
     "antiblack": {
       "source": "antiblack",
@@ -36,6 +36,13 @@
       "consecutive_failures": 0,
       "last_error": null
     },
+    "group:iqiyi": {
+      "source": "group:iqiyi",
+      "last_success_at": null,
+      "last_attempt_at": "2026-12-17T15:21:15.862Z",
+      "consecutive_failures": 1,
+      "last_error": "未收到该组状态文件（作业可能在上传前失败）"
+    },
     "heat": {
       "source": "heat",
       "last_success_at": "2026-12-17T15:15:20.661Z",
@@ -66,8 +73,8 @@
     },
     "mango": {
       "source": "mango",
-      "last_success_at": "2026-12-17T15:15:26.073Z",
-      "last_attempt_at": "2026-12-17T15:15:26.073Z",
+      "last_success_at": "2026-12-17T15:20:20.380Z",
+      "last_attempt_at": "2026-12-17T15:20:20.380Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -101,8 +108,8 @@
     },
     "selected-hot": {
       "source": "selected-hot",
-      "last_success_at": "2026-12-17T15:15:25.461Z",
-      "last_attempt_at": "2026-12-17T15:15:25.461Z",
+      "last_success_at": "2026-12-17T15:20:19.563Z",
+      "last_attempt_at": "2026-12-17T15:20:19.563Z",
       "consecutive_failures": 0,
       "last_error": null
     },
