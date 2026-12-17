@@ -1,42 +1,42 @@
 {
   "meta": {
-    "checked_at": "2026-12-17T15:05:22.755Z",
+    "checked_at": "2026-12-17T15:15:19.778Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-17T14:55:18.588Z",
+    "previous_checked_at": "2026-12-17T15:05:22.755Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
-      "word": "霍震霆卸任港奥委会会长霍启刚接棒",
-      "hot": 1125683,
-      "label": "",
-      "category": "体育",
-      "onboard_time": 1797511284,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E9%9C%87%E9%9C%86%E5%8D%B8%E4%BB%BB%E6%B8%AF%E5%A5%A5%E5%A7%94%E4%BC%9A%E4%BC%9A%E9%95%BF%E9%9C%8D%E5%90%AF%E5%88%9A%E6%8E%A5%E6%A3%92%23"
-    },
-    {
-      "rank": 2,
       "word": "一天三顿热饭把德国女友逼疯了",
-      "hot": 843424,
+      "hot": 1123244,
       "label": "",
       "category": "情感",
       "onboard_time": 1797510863,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%80%E5%A4%A9%E4%B8%89%E9%A1%BF%E7%83%AD%E9%A5%AD%E6%8A%8A%E5%BE%B7%E5%9B%BD%E5%A5%B3%E5%8F%8B%E9%80%BC%E7%96%AF%E4%BA%86%23"
     },
     {
+      "rank": 2,
+      "word": "霍震霆卸任港奥委会会长霍启刚接棒",
+      "hot": 836487,
+      "label": "",
+      "category": "体育",
+      "onboard_time": 1797511284,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E9%9C%87%E9%9C%86%E5%8D%B8%E4%BB%BB%E6%B8%AF%E5%A5%A5%E5%A7%94%E4%BC%9A%E4%BC%9A%E9%95%BF%E9%9C%8D%E5%90%AF%E5%88%9A%E6%8E%A5%E6%A3%92%23"
+    },
+    {
       "rank": 3,
       "word": "我国三农发展成果亮眼",
-      "hot": 661906,
+      "hot": 835430,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797510323,
@@ -47,7 +47,7 @@
     {
       "rank": 4,
       "word": "星星人春晚吉祥物",
-      "hot": 526626,
+      "hot": 833524,
       "label": "",
       "category": "综艺,动漫",
       "onboard_time": 1797507205,
@@ -57,19 +57,19 @@
     },
     {
       "rank": 5,
-      "word": "歌手2027名单",
-      "hot": 459132,
-      "label": "",
-      "category": "综艺",
-      "onboard_time": 1797512843,
-      "rank_delta": 0,
+      "word": "死亡数月被发现中国留学生长期独居",
+      "hot": 832348,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797515845,
+      "rank_delta": 2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%AD%8C%E6%89%8B2027%E5%90%8D%E5%8D%95%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%AD%BB%E4%BA%A1%E6%95%B0%E6%9C%88%E8%A2%AB%E5%8F%91%E7%8E%B0%E4%B8%AD%E5%9B%BD%E7%95%99%E5%AD%A6%E7%94%9F%E9%95%BF%E6%9C%9F%E7%8B%AC%E5%B1%85%23"
     },
     {
       "rank": 6,
       "word": "雪中悍刀行",
-      "hot": 447707,
+      "hot": 830726,
       "label": "",
       "category": "动漫",
       "onboard_time": 1797509184,
@@ -79,41 +79,41 @@
     },
     {
       "rank": 7,
-      "word": "死亡数月被发现中国留学生长期独居",
-      "hot": 411408,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797515845,
-      "rank_delta": 2,
+      "word": "歌手2027名单",
+      "hot": 828340,
+      "label": "",
+      "category": "综艺",
+      "onboard_time": 1797512843,
+      "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%AD%BB%E4%BA%A1%E6%95%B0%E6%9C%88%E8%A2%AB%E5%8F%91%E7%8E%B0%E4%B8%AD%E5%9B%BD%E7%95%99%E5%AD%A6%E7%94%9F%E9%95%BF%E6%9C%9F%E7%8B%AC%E5%B1%85%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%AD%8C%E6%89%8B2027%E5%90%8D%E5%8D%95%23"
     },
     {
       "rank": 8,
-      "word": "后会友期这段空镜请神上身了",
-      "hot": 366432,
-      "label": "",
-      "category": "综艺",
-      "onboard_time": 1797505946,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E8%BF%99%E6%AE%B5%E7%A9%BA%E9%95%9C%E8%AF%B7%E7%A5%9E%E4%B8%8A%E8%BA%AB%E4%BA%86%23"
-    },
-    {
-      "rank": 9,
       "word": "发明这个攒钱法的人是天才",
-      "hot": 366223,
+      "hot": 827343,
       "label": "新",
       "category": "幽默",
       "onboard_time": 1797517224,
-      "rank_delta": 13,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%8F%91%E6%98%8E%E8%BF%99%E4%B8%AA%E6%94%92%E9%92%B1%E6%B3%95%E7%9A%84%E4%BA%BA%E6%98%AF%E5%A4%A9%E6%89%8D%23"
     },
     {
+      "rank": 9,
+      "word": "后会友期这段空镜请神上身了",
+      "hot": 825903,
+      "label": "",
+      "category": "综艺",
+      "onboard_time": 1797505946,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E8%BF%99%E6%AE%B5%E7%A9%BA%E9%95%9C%E8%AF%B7%E7%A5%9E%E4%B8%8A%E8%BA%AB%E4%BA%86%23"
+    },
+    {
       "rank": 10,
       "word": "对哈尔滨猪肉事件挂牌督办",
-      "hot": 366042,
+      "hot": 823311,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797509783,
@@ -123,107 +123,107 @@
     },
     {
       "rank": 11,
-      "word": "怪不得老一辈觉得考公简单",
-      "hot": 365831,
-      "label": "",
-      "category": "教育",
-      "onboard_time": 1797513503,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%80%AA%E4%B8%8D%E5%BE%97%E8%80%81%E4%B8%80%E8%BE%88%E8%A7%89%E5%BE%97%E8%80%83%E5%85%AC%E7%AE%80%E5%8D%95%23"
+      "word": "王大陆",
+      "hot": 823211,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797520103,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E5%A4%A7%E9%99%86%23"
     },
     {
       "rank": 12,
       "word": "王楚然17年艺考已经是一脸星相",
-      "hot": 365629,
+      "hot": 573534,
       "label": "新",
       "category": "艺人",
       "onboard_time": 1797518724,
-      "rank_delta": 4,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B617%E5%B9%B4%E8%89%BA%E8%80%83%E5%B7%B2%E7%BB%8F%E6%98%AF%E4%B8%80%E8%84%B8%E6%98%9F%E7%9B%B8%23"
     },
     {
       "rank": 13,
+      "word": "怪不得老一辈觉得考公简单",
+      "hot": 554722,
+      "label": "",
+      "category": "教育",
+      "onboard_time": 1797513503,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%80%AA%E4%B8%8D%E5%BE%97%E8%80%81%E4%B8%80%E8%BE%88%E8%A7%89%E5%BE%97%E8%80%83%E5%85%AC%E7%AE%80%E5%8D%95%23"
+    },
+    {
+      "rank": 14,
       "word": "张云龙首个破万剧",
-      "hot": 365407,
-      "label": "新",
+      "hot": 387522,
+      "label": "",
       "category": "剧集",
       "onboard_time": 1797514824,
-      "rank_delta": -6,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E4%BA%91%E9%BE%99%E9%A6%96%E4%B8%AA%E7%A0%B4%E4%B8%87%E5%89%A7%23"
     },
     {
-      "rank": 14,
-      "word": "平台可下架劣迹艺人已播作品",
-      "hot": 365279,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797518003,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%B9%B3%E5%8F%B0%E5%8F%AF%E4%B8%8B%E6%9E%B6%E5%8A%A3%E8%BF%B9%E8%89%BA%E4%BA%BA%E5%B7%B2%E6%92%AD%E4%BD%9C%E5%93%81%23"
-    },
-    {
       "rank": 15,
-      "word": "4AM 气人",
-      "hot": 318055,
-      "label": "",
-      "category": "电竞",
-      "onboard_time": 1797514405,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%234AM%20%E6%B0%94%E4%BA%BA%23"
-    },
-    {
-      "rank": 16,
       "word": "学生被露臀鞭打还要说谢谢",
-      "hot": 314567,
+      "hot": 358027,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797512484,
-      "rank_delta": 3,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%AD%A6%E7%94%9F%E8%A2%AB%E9%9C%B2%E8%87%80%E9%9E%AD%E6%89%93%E8%BF%98%E8%A6%81%E8%AF%B4%E8%B0%A2%E8%B0%A2%23"
     },
     {
-      "rank": 17,
-      "word": "大美晒跟高迪聊天记录",
-      "hot": 311869,
-      "label": "",
-      "category": "网红",
-      "onboard_time": 1797506844,
-      "rank_delta": -5,
+      "rank": 16,
+      "word": "平台可下架劣迹艺人已播作品",
+      "hot": 340507,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797518003,
+      "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%A7%E7%BE%8E%E6%99%92%E8%B7%9F%E9%AB%98%E8%BF%AA%E8%81%8A%E5%A4%A9%E8%AE%B0%E5%BD%95%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%B9%B3%E5%8F%B0%E5%8F%AF%E4%B8%8B%E6%9E%B6%E5%8A%A3%E8%BF%B9%E8%89%BA%E4%BA%BA%E5%B7%B2%E6%92%AD%E4%BD%9C%E5%93%81%23"
+    },
+    {
+      "rank": 17,
+      "word": "4AM 气人",
+      "hot": 310297,
+      "label": "",
+      "category": "电竞",
+      "onboard_time": 1797514405,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%234AM%20%E6%B0%94%E4%BA%BA%23"
     },
     {
       "rank": 18,
-      "word": "善绵绵星星人造型",
-      "hot": 286663,
-      "label": "新",
-      "category": "综艺,动漫",
-      "onboard_time": 1797514644,
-      "rank_delta": 3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%96%84%E7%BB%B5%E7%BB%B5%E6%98%9F%E6%98%9F%E4%BA%BA%E9%80%A0%E5%9E%8B%23"
-    },
-    {
-      "rank": 19,
       "word": "韩国人都在中国爽吃",
-      "hot": 279723,
+      "hot": 309676,
       "label": "",
       "category": "海外新闻",
       "onboard_time": 1797507446,
-      "rank_delta": -1,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%9F%A9%E5%9B%BD%E4%BA%BA%E9%83%BD%E5%9C%A8%E4%B8%AD%E5%9B%BD%E7%88%BD%E5%90%83%23"
     },
     {
+      "rank": 19,
+      "word": "多家充电宝品牌回应是否会涨价",
+      "hot": 308176,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797519805,
+      "rank_delta": 17,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%9A%E5%AE%B6%E5%85%85%E7%94%B5%E5%AE%9D%E5%93%81%E7%89%8C%E5%9B%9E%E5%BA%94%E6%98%AF%E5%90%A6%E4%BC%9A%E6%B6%A8%E4%BB%B7%23"
+    },
+    {
       "rank": 20,
       "word": "DeepSeek投资了一位95后",
-      "hot": 278448,
+      "hot": 307159,
       "label": "",
       "category": "互联网",
       "onboard_time": 1797499822,
@@ -233,118 +233,118 @@
     },
     {
       "rank": 21,
-      "word": "曝霍启山婚礼信托出钱礼金自留",
-      "hot": 278252,
+      "word": "江苏男大学生堆出婚纱雪雕走红",
+      "hot": 305998,
       "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797516865,
-      "rank_delta": 2,
+      "category": "民生新闻",
+      "onboard_time": 1797519684,
+      "rank_delta": 7,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A9%9A%E7%A4%BC%E4%BF%A1%E6%89%98%E5%87%BA%E9%92%B1%E7%A4%BC%E9%87%91%E8%87%AA%E7%95%99%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B1%9F%E8%8B%8F%E7%94%B7%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%A0%86%E5%87%BA%E5%A9%9A%E7%BA%B1%E9%9B%AA%E9%9B%95%E8%B5%B0%E7%BA%A2%23"
     },
     {
       "rank": 22,
+      "word": "李在明G20与墨西哥总统交谈视频走红",
+      "hot": 305000,
+      "label": "新",
+      "category": "国际时政",
+      "onboard_time": 1797519805,
+      "rank_delta": 15,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%8E%E5%9C%A8%E6%98%8EG20%E4%B8%8E%E5%A2%A8%E8%A5%BF%E5%93%A5%E6%80%BB%E7%BB%9F%E4%BA%A4%E8%B0%88%E8%A7%86%E9%A2%91%E8%B5%B0%E7%BA%A2%23"
+    },
+    {
+      "rank": 23,
+      "word": "大美晒跟高迪聊天记录",
+      "hot": 304498,
+      "label": "",
+      "category": "网红",
+      "onboard_time": 1797506844,
+      "rank_delta": -6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%A7%E7%BE%8E%E6%99%92%E8%B7%9F%E9%AB%98%E8%BF%AA%E8%81%8A%E5%A4%A9%E8%AE%B0%E5%BD%95%23"
+    },
+    {
+      "rank": 24,
       "word": "一个爱吃焖子的人轻轻地碎了",
-      "hot": 277524,
+      "hot": 301345,
       "label": "新",
       "category": "美食",
       "onboard_time": 1797517105,
-      "rank_delta": 15,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%80%E4%B8%AA%E7%88%B1%E5%90%83%E7%84%96%E5%AD%90%E7%9A%84%E4%BA%BA%E8%BD%BB%E8%BD%BB%E5%9C%B0%E7%A2%8E%E4%BA%86%23"
     },
     {
-      "rank": 23,
-      "word": "高迪让大美从自己家出去",
-      "hot": 266384,
+      "rank": 25,
+      "word": "善绵绵星星人造型",
+      "hot": 274963,
       "label": "",
-      "category": "网红",
-      "onboard_time": 1797514225,
-      "rank_delta": -9,
+      "category": "综艺,动漫",
+      "onboard_time": 1797514644,
+      "rank_delta": -7,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%BF%AA%E8%AE%A9%E5%A4%A7%E7%BE%8E%E4%BB%8E%E8%87%AA%E5%B7%B1%E5%AE%B6%E5%87%BA%E5%8E%BB%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%96%84%E7%BB%B5%E7%BB%B5%E6%98%9F%E6%98%9F%E4%BA%BA%E9%80%A0%E5%9E%8B%23"
     },
     {
-      "rank": 24,
+      "rank": 26,
+      "word": "曝霍启山婚礼信托出钱礼金自留",
+      "hot": 251883,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797516865,
+      "rank_delta": -5,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A9%9A%E7%A4%BC%E4%BF%A1%E6%89%98%E5%87%BA%E9%92%B1%E7%A4%BC%E9%87%91%E8%87%AA%E7%95%99%23"
+    },
+    {
+      "rank": 27,
       "word": "怪不得南方人有钱是真能吃苦",
-      "hot": 264914,
+      "hot": 243269,
       "label": "",
       "category": "幽默",
       "onboard_time": 1797498620,
-      "rank_delta": 2,
+      "rank_delta": -3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%80%AA%E4%B8%8D%E5%BE%97%E5%8D%97%E6%96%B9%E4%BA%BA%E6%9C%89%E9%92%B1%E6%98%AF%E7%9C%9F%E8%83%BD%E5%90%83%E8%8B%A6%23"
     },
     {
-      "rank": 25,
-      "word": "恋与深空实习生泄密",
-      "hot": 244981,
-      "label": "",
-      "category": "游戏",
-      "onboard_time": 1797511404,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%81%8B%E4%B8%8E%E6%B7%B1%E7%A9%BA%E5%AE%9E%E4%B9%A0%E7%94%9F%E6%B3%84%E5%AF%86%23"
-    },
-    {
-      "rank": 26,
+      "rank": 28,
       "word": "2000多张女童照片被标注性暗示出售",
-      "hot": 236337,
+      "hot": 242384,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1797517284,
-      "rank_delta": 12,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%232000%E5%A4%9A%E5%BC%A0%E5%A5%B3%E7%AB%A5%E7%85%A7%E7%89%87%E8%A2%AB%E6%A0%87%E6%B3%A8%E6%80%A7%E6%9A%97%E7%A4%BA%E5%87%BA%E5%94%AE%23"
     },
     {
-      "rank": 27,
-      "word": "高迪大美正式离婚",
-      "hot": 235580,
-      "label": "",
-      "category": "网红",
-      "onboard_time": 1797498860,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%BF%AA%E5%A4%A7%E7%BE%8E%E6%AD%A3%E5%BC%8F%E7%A6%BB%E5%A9%9A%23"
-    },
-    {
-      "rank": 28,
-      "word": "江苏男大学生堆出婚纱雪雕走红",
-      "hot": 234507,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797519684,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%B1%9F%E8%8B%8F%E7%94%B7%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%A0%86%E5%87%BA%E5%A9%9A%E7%BA%B1%E9%9B%AA%E9%9B%95%E8%B5%B0%E7%BA%A2%23"
-    },
-    {
       "rank": 29,
-      "word": "2027立春除夕春节连一块了",
-      "hot": 232829,
+      "word": "Viper EDG",
+      "hot": 236674,
       "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797515905,
-      "rank_delta": 1,
+      "category": "电竞",
+      "onboard_time": 1797519504,
+      "rank_delta": 11,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%232027%E7%AB%8B%E6%98%A5%E9%99%A4%E5%A4%95%E6%98%A5%E8%8A%82%E8%BF%9E%E4%B8%80%E5%9D%97%E4%BA%86%23"
+      "url": "https://s.weibo.com/weibo?q=%23Viper%20EDG%23"
     },
     {
       "rank": 30,
-      "word": "名创优品 胖东来",
-      "hot": 231536,
-      "label": "新",
-      "category": "财经",
-      "onboard_time": 1797515964,
-      "rank_delta": -1,
+      "word": "恋与深空实习生泄密",
+      "hot": 225489,
+      "label": "",
+      "category": "游戏",
+      "onboard_time": 1797511404,
+      "rank_delta": -5,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%90%8D%E5%88%9B%E4%BC%98%E5%93%81%20%E8%83%96%E4%B8%9C%E6%9D%A5%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%81%8B%E4%B8%8E%E6%B7%B1%E7%A9%BA%E5%AE%9E%E4%B9%A0%E7%94%9F%E6%B3%84%E5%AF%86%23"
     },
     {
       "rank": 31,
       "word": "凌杀回应白小纯赢了",
-      "hot": 229713,
+      "hot": 221458,
       "label": "新",
       "category": "电竞",
       "onboard_time": 1797517704,
@@ -355,7 +355,7 @@
     {
       "rank": 32,
       "word": "虞书欣只剩一部待播剧了",
-      "hot": 227342,
+      "hot": 218707,
       "label": "新",
       "category": "剧集",
       "onboard_time": 1797518245,
@@ -366,198 +366,198 @@
     {
       "rank": 33,
       "word": "泡泡玛特回应星星人春晚吉祥物",
-      "hot": 226123,
+      "hot": 217517,
       "label": "新",
       "category": "综艺,动漫",
       "onboard_time": 1797518065,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%B3%A1%E6%B3%A1%E7%8E%9B%E7%89%B9%E5%9B%9E%E5%BA%94%E6%98%9F%E6%98%9F%E4%BA%BA%E6%98%A5%E6%99%9A%E5%90%89%E7%A5%A5%E7%89%A9%23"
     },
     {
       "rank": 34,
-      "word": "凌杀 白小纯",
-      "hot": 224389,
+      "word": "高迪让大美从自己家出去",
+      "hot": 215901,
       "label": "",
-      "category": "电竞",
-      "onboard_time": 1797511343,
-      "rank_delta": -6,
+      "category": "网红",
+      "onboard_time": 1797514225,
+      "rank_delta": -11,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%87%8C%E6%9D%80%20%E7%99%BD%E5%B0%8F%E7%BA%AF%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%BF%AA%E8%AE%A9%E5%A4%A7%E7%BE%8E%E4%BB%8E%E8%87%AA%E5%B7%B1%E5%AE%B6%E5%87%BA%E5%8E%BB%23"
     },
     {
       "rank": 35,
+      "word": "2027立春除夕春节连一块了",
+      "hot": 214682,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797515905,
+      "rank_delta": -6,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%232027%E7%AB%8B%E6%98%A5%E9%99%A4%E5%A4%95%E6%98%A5%E8%8A%82%E8%BF%9E%E4%B8%80%E5%9D%97%E4%BA%86%23"
+    },
+    {
+      "rank": 36,
+      "word": "高迪大美正式离婚",
+      "hot": 213787,
+      "label": "",
+      "category": "网红",
+      "onboard_time": 1797498860,
+      "rank_delta": -9,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%BF%AA%E5%A4%A7%E7%BE%8E%E6%AD%A3%E5%BC%8F%E7%A6%BB%E5%A9%9A%23"
+    },
+    {
+      "rank": 37,
+      "word": "虞书欣首位三平台一番四破万女演员",
+      "hot": 213594,
+      "label": "",
+      "category": "剧集",
+      "onboard_time": 1797511044,
+      "rank_delta": 2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E9%A6%96%E4%BD%8D%E4%B8%89%E5%B9%B3%E5%8F%B0%E4%B8%80%E7%95%AA%E5%9B%9B%E7%A0%B4%E4%B8%87%E5%A5%B3%E6%BC%94%E5%91%98%23"
+    },
+    {
+      "rank": 38,
+      "word": "微博之夜",
+      "hot": 206336,
+      "label": "新",
+      "category": "作品衍生",
+      "onboard_time": 1797519983,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%BE%AE%E5%8D%9A%E4%B9%8B%E5%A4%9C%23"
+    },
+    {
+      "rank": 39,
+      "word": "TC拿46分逆转第一",
+      "hot": 185887,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797519444,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23TC%E6%8B%BF46%E5%88%86%E9%80%86%E8%BD%AC%E7%AC%AC%E4%B8%80%23"
+    },
+    {
+      "rank": 40,
       "word": "霍启刚谈2028洛杉矶奥运筹备",
-      "hot": 221856,
+      "hot": 173055,
       "label": "新",
       "category": "体育",
       "onboard_time": 1797518003,
-      "rank_delta": 13,
+      "rank_delta": -5,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E5%90%AF%E5%88%9A%E8%B0%882028%E6%B4%9B%E6%9D%89%E7%9F%B6%E5%A5%A5%E8%BF%90%E7%AD%B9%E5%A4%87%23"
     },
     {
-      "rank": 36,
-      "word": "多家充电宝品牌回应是否会涨价",
-      "hot": 220412,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797519805,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%9A%E5%AE%B6%E5%85%85%E7%94%B5%E5%AE%9D%E5%93%81%E7%89%8C%E5%9B%9E%E5%BA%94%E6%98%AF%E5%90%A6%E4%BC%9A%E6%B6%A8%E4%BB%B7%23"
-    },
-    {
-      "rank": 37,
-      "word": "李在明G20与墨西哥总统交谈视频走红",
-      "hot": 218477,
-      "label": "新",
-      "category": "国际时政",
-      "onboard_time": 1797519805,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%8E%E5%9C%A8%E6%98%8EG20%E4%B8%8E%E5%A2%A8%E8%A5%BF%E5%93%A5%E6%80%BB%E7%BB%9F%E4%BA%A4%E8%B0%88%E8%A7%86%E9%A2%91%E8%B5%B0%E7%BA%A2%23"
-    },
-    {
-      "rank": 38,
-      "word": "羊年春晚官宣",
-      "hot": 218158,
-      "label": "",
-      "category": "综艺",
-      "onboard_time": 1797474860,
-      "rank_delta": -21,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%BE%8A%E5%B9%B4%E6%98%A5%E6%99%9A%E5%AE%98%E5%AE%A3%23"
-    },
-    {
-      "rank": 39,
-      "word": "虞书欣首位三平台一番四破万女演员",
-      "hot": 218144,
-      "label": "",
-      "category": "剧集",
-      "onboard_time": 1797511044,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E9%A6%96%E4%BD%8D%E4%B8%89%E5%B9%B3%E5%8F%B0%E4%B8%80%E7%95%AA%E5%9B%9B%E7%A0%B4%E4%B8%87%E5%A5%B3%E6%BC%94%E5%91%98%23"
-    },
-    {
-      "rank": 40,
-      "word": "Viper EDG",
-      "hot": 218132,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797519504,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23Viper%20EDG%23"
-    },
-    {
       "rank": 41,
       "word": "ally给张元英姐姐颁奖",
-      "hot": 218110,
+      "hot": 170493,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797505166,
-      "rank_delta": -2,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23ally%E7%BB%99%E5%BC%A0%E5%85%83%E8%8B%B1%E5%A7%90%E5%A7%90%E9%A2%81%E5%A5%96%23"
     },
     {
       "rank": 42,
       "word": "极氪推出光辉车型专属徽标",
-      "hot": 218084,
+      "hot": 170430,
       "label": "",
       "category": "汽车",
       "onboard_time": 1797513203,
-      "rank_delta": -2,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9E%81%E6%B0%AA%E6%8E%A8%E5%87%BA%E5%85%89%E8%BE%89%E8%BD%A6%E5%9E%8B%E4%B8%93%E5%B1%9E%E5%BE%BD%E6%A0%87%23"
     },
     {
       "rank": 43,
+      "word": "凌杀 白小纯",
+      "hot": 161585,
+      "label": "",
+      "category": "电竞",
+      "onboard_time": 1797511343,
+      "rank_delta": -9,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%87%8C%E6%9D%80%20%E7%99%BD%E5%B0%8F%E7%BA%AF%23"
+    },
+    {
+      "rank": 44,
       "word": "复联5票房预期已崩溃",
-      "hot": 218066,
+      "hot": 157918,
       "label": "",
       "category": "电影",
       "onboard_time": 1797500720,
-      "rank_delta": -2,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%A4%8D%E8%81%945%E7%A5%A8%E6%88%BF%E9%A2%84%E6%9C%9F%E5%B7%B2%E5%B4%A9%E6%BA%83%23"
     },
     {
-      "rank": 44,
-      "word": "薛凯琪眼神比娜然还像妲己",
-      "hot": 218040,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797507565,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%96%9B%E5%87%AF%E7%90%AA%E7%9C%BC%E7%A5%9E%E6%AF%94%E5%A8%9C%E7%84%B6%E8%BF%98%E5%83%8F%E5%A6%B2%E5%B7%B1%23"
-    },
-    {
       "rank": 45,
-      "word": "女生一定要注意对卵巢的抗衰养护",
-      "hot": 218019,
+      "word": "羊年春晚官宣",
+      "hot": 134514,
       "label": "",
-      "category": "健康医疗",
-      "onboard_time": 1797496761,
-      "rank_delta": -1,
+      "category": "综艺",
+      "onboard_time": 1797474860,
+      "rank_delta": -7,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E7%94%9F%E4%B8%80%E5%AE%9A%E8%A6%81%E6%B3%A8%E6%84%8F%E5%AF%B9%E5%8D%B5%E5%B7%A2%E7%9A%84%E6%8A%97%E8%A1%B0%E5%85%BB%E6%8A%A4%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%BE%8A%E5%B9%B4%E6%98%A5%E6%99%9A%E5%AE%98%E5%AE%A3%23"
     },
     {
       "rank": 46,
+      "word": "TC刺激杯18淘汰吃鸡",
+      "hot": 132862,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797519504,
+      "rank_delta": 1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23TC%E5%88%BA%E6%BF%80%E6%9D%AF18%E6%B7%98%E6%B1%B0%E5%90%83%E9%B8%A1%23"
+    },
+    {
+      "rank": 47,
       "word": "羊年春晚彩排的明星",
-      "hot": 217990,
+      "hot": 132377,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797499701,
-      "rank_delta": -3,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%BE%8A%E5%B9%B4%E6%98%A5%E6%99%9A%E5%BD%A9%E6%8E%92%E7%9A%84%E6%98%8E%E6%98%9F%23"
     },
     {
-      "rank": 47,
-      "word": "TC刺激杯18淘汰吃鸡",
-      "hot": 217967,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797519504,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23TC%E5%88%BA%E6%BF%80%E6%9D%AF18%E6%B7%98%E6%B1%B0%E5%90%83%E9%B8%A1%23"
-    },
-    {
       "rank": 48,
-      "word": "刘亦菲称生活怎么转都自有方向",
-      "hot": 217936,
-      "label": "新",
+      "word": "薛凯琪眼神比娜然还像妲己",
+      "hot": 132343,
+      "label": "",
       "category": "艺人",
-      "onboard_time": 1797515785,
-      "rank_delta": -6,
+      "onboard_time": 1797507565,
+      "rank_delta": -4,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E4%BA%A6%E8%8F%B2%E7%A7%B0%E7%94%9F%E6%B4%BB%E6%80%8E%E4%B9%88%E8%BD%AC%E9%83%BD%E8%87%AA%E6%9C%89%E6%96%B9%E5%90%91%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%96%9B%E5%87%AF%E7%90%AA%E7%9C%BC%E7%A5%9E%E6%AF%94%E5%A8%9C%E7%84%B6%E8%BF%98%E5%83%8F%E5%A6%B2%E5%B7%B1%23"
     },
     {
       "rank": 49,
-      "word": "在公寓死亡中国留学生事发前已被退学",
-      "hot": 217914,
+      "word": "杜伦大学前中国留学生尸体木乃伊化",
+      "hot": 132313,
       "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797513144,
-      "rank_delta": -16,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%9C%A8%E5%85%AC%E5%AF%93%E6%AD%BB%E4%BA%A1%E4%B8%AD%E5%9B%BD%E7%95%99%E5%AD%A6%E7%94%9F%E4%BA%8B%E5%8F%91%E5%89%8D%E5%B7%B2%E8%A2%AB%E9%80%80%E5%AD%A6%23"
+      "category": "海外新闻",
+      "onboard_time": 1797505107,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%9C%E4%BC%A6%E5%A4%A7%E5%AD%A6%E5%89%8D%E4%B8%AD%E5%9B%BD%E7%95%99%E5%AD%A6%E7%94%9F%E5%B0%B8%E4%BD%93%E6%9C%A8%E4%B9%83%E4%BC%8A%E5%8C%96%23"
     },
     {
       "rank": 50,
       "word": "一只虾为了不被吃逃遍中国美术史",
-      "hot": 217887,
+      "hot": 132256,
       "label": "",
       "category": "幽默",
       "onboard_time": 1797503060,
-      "rank_delta": -4,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%80%E5%8F%AA%E8%99%BE%E4%B8%BA%E4%BA%86%E4%B8%8D%E8%A2%AB%E5%90%83%E9%80%83%E9%81%8D%E4%B8%AD%E5%9B%BD%E7%BE%8E%E6%9C%AF%E5%8F%B2%23"
     }
@@ -565,302 +565,302 @@
   "top": [
     {
       "rank": 1,
-      "word": "霍震霆卸任港奥委会会长霍启刚接棒",
-      "hot": 1125683,
+      "word": "一天三顿热饭把德国女友逼疯了",
+      "hot": 1123244,
       "label": ""
     },
     {
       "rank": 2,
-      "word": "一天三顿热饭把德国女友逼疯了",
-      "hot": 843424,
+      "word": "霍震霆卸任港奥委会会长霍启刚接棒",
+      "hot": 836487,
       "label": ""
     },
     {
       "rank": 3,
       "word": "我国三农发展成果亮眼",
-      "hot": 661906,
+      "hot": 835430,
       "label": ""
     },
     {
       "rank": 4,
       "word": "星星人春晚吉祥物",
-      "hot": 526626,
+      "hot": 833524,
       "label": ""
     },
     {
       "rank": 5,
-      "word": "歌手2027名单",
-      "hot": 459132,
-      "label": ""
+      "word": "死亡数月被发现中国留学生长期独居",
+      "hot": 832348,
+      "label": "新"
     },
     {
       "rank": 6,
       "word": "雪中悍刀行",
-      "hot": 447707,
+      "hot": 830726,
       "label": ""
     },
     {
       "rank": 7,
-      "word": "死亡数月被发现中国留学生长期独居",
-      "hot": 411408,
-      "label": "新"
-    },
-    {
-      "rank": 8,
-      "word": "后会友期这段空镜请神上身了",
-      "hot": 366432,
+      "word": "歌手2027名单",
+      "hot": 828340,
       "label": ""
     },
     {
-      "rank": 9,
+      "rank": 8,
       "word": "发明这个攒钱法的人是天才",
-      "hot": 366223,
+      "hot": 827343,
       "label": "新"
+    },
+    {
+      "rank": 9,
+      "word": "后会友期这段空镜请神上身了",
+      "hot": 825903,
+      "label": ""
     },
     {
       "rank": 10,
       "word": "对哈尔滨猪肉事件挂牌督办",
-      "hot": 366042,
+      "hot": 823311,
       "label": ""
     },
     {
       "rank": 11,
-      "word": "怪不得老一辈觉得考公简单",
-      "hot": 365831,
-      "label": ""
+      "word": "王大陆",
+      "hot": 823211,
+      "label": "新"
     },
     {
       "rank": 12,
       "word": "王楚然17年艺考已经是一脸星相",
-      "hot": 365629,
+      "hot": 573534,
       "label": "新"
     },
     {
       "rank": 13,
-      "word": "张云龙首个破万剧",
-      "hot": 365407,
-      "label": "新"
+      "word": "怪不得老一辈觉得考公简单",
+      "hot": 554722,
+      "label": ""
     },
     {
       "rank": 14,
-      "word": "平台可下架劣迹艺人已播作品",
-      "hot": 365279,
-      "label": "新"
+      "word": "张云龙首个破万剧",
+      "hot": 387522,
+      "label": ""
     },
     {
       "rank": 15,
-      "word": "4AM 气人",
-      "hot": 318055,
+      "word": "学生被露臀鞭打还要说谢谢",
+      "hot": 358027,
       "label": ""
     },
     {
       "rank": 16,
-      "word": "学生被露臀鞭打还要说谢谢",
-      "hot": 314567,
-      "label": ""
+      "word": "平台可下架劣迹艺人已播作品",
+      "hot": 340507,
+      "label": "新"
     },
     {
       "rank": 17,
-      "word": "大美晒跟高迪聊天记录",
-      "hot": 311869,
+      "word": "4AM 气人",
+      "hot": 310297,
       "label": ""
     },
     {
       "rank": 18,
-      "word": "善绵绵星星人造型",
-      "hot": 286663,
-      "label": "新"
+      "word": "韩国人都在中国爽吃",
+      "hot": 309676,
+      "label": ""
     },
     {
       "rank": 19,
-      "word": "韩国人都在中国爽吃",
-      "hot": 279723,
-      "label": ""
+      "word": "多家充电宝品牌回应是否会涨价",
+      "hot": 308176,
+      "label": "新"
     },
     {
       "rank": 20,
       "word": "DeepSeek投资了一位95后",
-      "hot": 278448,
+      "hot": 307159,
       "label": ""
     },
     {
       "rank": 21,
-      "word": "曝霍启山婚礼信托出钱礼金自留",
-      "hot": 278252,
+      "word": "江苏男大学生堆出婚纱雪雕走红",
+      "hot": 305998,
       "label": "新"
     },
     {
       "rank": 22,
-      "word": "一个爱吃焖子的人轻轻地碎了",
-      "hot": 277524,
+      "word": "李在明G20与墨西哥总统交谈视频走红",
+      "hot": 305000,
       "label": "新"
     },
     {
       "rank": 23,
-      "word": "高迪让大美从自己家出去",
-      "hot": 266384,
+      "word": "大美晒跟高迪聊天记录",
+      "hot": 304498,
       "label": ""
     },
     {
       "rank": 24,
-      "word": "怪不得南方人有钱是真能吃苦",
-      "hot": 264914,
-      "label": ""
+      "word": "一个爱吃焖子的人轻轻地碎了",
+      "hot": 301345,
+      "label": "新"
     },
     {
       "rank": 25,
-      "word": "恋与深空实习生泄密",
-      "hot": 244981,
+      "word": "善绵绵星星人造型",
+      "hot": 274963,
       "label": ""
     },
     {
       "rank": 26,
-      "word": "2000多张女童照片被标注性暗示出售",
-      "hot": 236337,
+      "word": "曝霍启山婚礼信托出钱礼金自留",
+      "hot": 251883,
       "label": "新"
     },
     {
       "rank": 27,
-      "word": "高迪大美正式离婚",
-      "hot": 235580,
+      "word": "怪不得南方人有钱是真能吃苦",
+      "hot": 243269,
       "label": ""
     },
     {
       "rank": 28,
-      "word": "江苏男大学生堆出婚纱雪雕走红",
-      "hot": 234507,
+      "word": "2000多张女童照片被标注性暗示出售",
+      "hot": 242384,
       "label": "新"
     },
     {
       "rank": 29,
-      "word": "2027立春除夕春节连一块了",
-      "hot": 232829,
+      "word": "Viper EDG",
+      "hot": 236674,
       "label": "新"
     },
     {
       "rank": 30,
-      "word": "名创优品 胖东来",
-      "hot": 231536,
-      "label": "新"
+      "word": "恋与深空实习生泄密",
+      "hot": 225489,
+      "label": ""
     },
     {
       "rank": 31,
       "word": "凌杀回应白小纯赢了",
-      "hot": 229713,
+      "hot": 221458,
       "label": "新"
     },
     {
       "rank": 32,
       "word": "虞书欣只剩一部待播剧了",
-      "hot": 227342,
+      "hot": 218707,
       "label": "新"
     },
     {
       "rank": 33,
       "word": "泡泡玛特回应星星人春晚吉祥物",
-      "hot": 226123,
+      "hot": 217517,
       "label": "新"
     },
     {
       "rank": 34,
-      "word": "凌杀 白小纯",
-      "hot": 224389,
+      "word": "高迪让大美从自己家出去",
+      "hot": 215901,
       "label": ""
     },
     {
       "rank": 35,
-      "word": "霍启刚谈2028洛杉矶奥运筹备",
-      "hot": 221856,
+      "word": "2027立春除夕春节连一块了",
+      "hot": 214682,
       "label": "新"
     },
     {
       "rank": 36,
-      "word": "多家充电宝品牌回应是否会涨价",
-      "hot": 220412,
-      "label": "新"
+      "word": "高迪大美正式离婚",
+      "hot": 213787,
+      "label": ""
     },
     {
       "rank": 37,
-      "word": "李在明G20与墨西哥总统交谈视频走红",
-      "hot": 218477,
-      "label": "新"
+      "word": "虞书欣首位三平台一番四破万女演员",
+      "hot": 213594,
+      "label": ""
     },
     {
       "rank": 38,
-      "word": "羊年春晚官宣",
-      "hot": 218158,
-      "label": ""
+      "word": "微博之夜",
+      "hot": 206336,
+      "label": "新"
     },
     {
       "rank": 39,
-      "word": "虞书欣首位三平台一番四破万女演员",
-      "hot": 218144,
-      "label": ""
+      "word": "TC拿46分逆转第一",
+      "hot": 185887,
+      "label": "新"
     },
     {
       "rank": 40,
-      "word": "Viper EDG",
-      "hot": 218132,
+      "word": "霍启刚谈2028洛杉矶奥运筹备",
+      "hot": 173055,
       "label": "新"
     },
     {
       "rank": 41,
       "word": "ally给张元英姐姐颁奖",
-      "hot": 218110,
+      "hot": 170493,
       "label": ""
     },
     {
       "rank": 42,
       "word": "极氪推出光辉车型专属徽标",
-      "hot": 218084,
+      "hot": 170430,
       "label": ""
     },
     {
       "rank": 43,
-      "word": "复联5票房预期已崩溃",
-      "hot": 218066,
+      "word": "凌杀 白小纯",
+      "hot": 161585,
       "label": ""
     },
     {
       "rank": 44,
-      "word": "薛凯琪眼神比娜然还像妲己",
-      "hot": 218040,
+      "word": "复联5票房预期已崩溃",
+      "hot": 157918,
       "label": ""
     },
     {
       "rank": 45,
-      "word": "女生一定要注意对卵巢的抗衰养护",
-      "hot": 218019,
+      "word": "羊年春晚官宣",
+      "hot": 134514,
       "label": ""
     },
     {
       "rank": 46,
-      "word": "羊年春晚彩排的明星",
-      "hot": 217990,
-      "label": ""
+      "word": "TC刺激杯18淘汰吃鸡",
+      "hot": 132862,
+      "label": "新"
     },
     {
       "rank": 47,
-      "word": "TC刺激杯18淘汰吃鸡",
-      "hot": 217967,
-      "label": "新"
+      "word": "羊年春晚彩排的明星",
+      "hot": 132377,
+      "label": ""
     },
     {
       "rank": 48,
-      "word": "刘亦菲称生活怎么转都自有方向",
-      "hot": 217936,
-      "label": "新"
+      "word": "薛凯琪眼神比娜然还像妲己",
+      "hot": 132343,
+      "label": ""
     },
     {
       "rank": 49,
-      "word": "在公寓死亡中国留学生事发前已被退学",
-      "hot": 217914,
+      "word": "杜伦大学前中国留学生尸体木乃伊化",
+      "hot": 132313,
       "label": ""
     },
     {
       "rank": 50,
       "word": "一只虾为了不被吃逃遍中国美术史",
-      "hot": 217887,
+      "hot": 132256,
       "label": ""
     }
   ]
