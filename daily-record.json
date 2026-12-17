@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-16T16:00:20.160Z",
-  "date": "2026-12-17",
+  "updatedAt": "2026-12-17T16:00:25.571Z",
+  "date": "2026-12-18",
   "programs": {
     "ys2": {
       "name": "宇宙闪烁请注意2",
@@ -22,7 +22,7 @@
             "weibo": null,
             "maoyan_heat": null,
             "maoyan_rank": null,
-            "heat_max": 923
+            "heat_max": 918
           },
           "episode": ""
         },
@@ -31,7 +31,7 @@
           "recorded_at": "2026-12-10T08:34:26.934Z",
           "values": {
             "heat": 889,
-            "heat_max": 1117,
+            "heat_max": 1116,
             "danmaku": 2240,
             "comments": 66,
             "rank_rising": 4,
@@ -150,7 +150,7 @@
             "rank_mustsee": 10,
             "rank_hot": 2,
             "rank_score": 17,
-            "maoyan_heat": 9025.78,
+            "maoyan_heat": 9101.74,
             "maoyan_rank": null,
             "douyin": "",
             "weibo": null
@@ -162,13 +162,33 @@
           "recorded_at": "2026-12-16T16:00:20.160Z",
           "values": {
             "heat": 5161,
-            "heat_max": null,
+            "heat_max": 5153,
             "danmaku": 232626,
             "comments": 294957,
             "rank_rising": 5,
             "rank_reality": 2,
             "rank_mustsee": 10,
             "rank_hot": 2,
+            "rank_score": 17,
+            "maoyan_heat": 9012.93,
+            "maoyan_rank": null,
+            "douyin": "",
+            "weibo": null
+          },
+          "episode": "第1期"
+        },
+        {
+          "date": "2026-12-18",
+          "recorded_at": "2026-12-17T16:00:25.571Z",
+          "values": {
+            "heat": 4952,
+            "heat_max": null,
+            "danmaku": 238048,
+            "comments": 299494,
+            "rank_rising": null,
+            "rank_reality": 2,
+            "rank_mustsee": 10,
+            "rank_hot": 3,
             "rank_score": 17,
             "maoyan_heat": null,
             "maoyan_rank": null,
@@ -472,7 +492,7 @@
           "values": {
             "danmaku": 109594,
             "comments": 9774,
-            "maoyan_heat": 7202.17,
+            "maoyan_heat": 7232.69,
             "maoyan_rank": null,
             "douyin": "",
             "weibo": null
@@ -485,12 +505,25 @@
           "values": {
             "danmaku": 109987,
             "comments": 9797,
-            "maoyan_heat": null,
+            "maoyan_heat": 6980.29,
             "maoyan_rank": null,
             "douyin": "",
             "weibo": null
           },
           "episode": "第4期"
+        },
+        {
+          "date": "2026-12-18",
+          "recorded_at": "2026-12-17T16:00:25.571Z",
+          "values": {
+            "danmaku": 110547,
+            "comments": 9921,
+            "maoyan_heat": null,
+            "maoyan_rank": null,
+            "douyin": "种草 #24",
+            "weibo": null
+          },
+          "episode": "第5期"
         }
       ]
     }
