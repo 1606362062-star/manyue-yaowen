@@ -1,20 +1,20 @@
 {
   "meta": {
-    "checked_at": "2026-12-17T23:25:27.141Z",
+    "checked_at": "2026-12-17T23:35:22.233Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-17T23:15:25.218Z",
+    "previous_checked_at": "2026-12-17T23:25:27.141Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
       "word": "官方通报哈尔滨猪肉事件",
-      "hot": 838126,
+      "hot": 924685,
       "label": "热",
       "category": "民生新闻",
       "onboard_time": 1797525560,
@@ -24,19 +24,19 @@
     },
     {
       "rank": 2,
-      "word": "后会友期正片删光文王线",
-      "hot": 590328,
-      "label": "热",
-      "category": "综艺",
-      "onboard_time": 1797524661,
-      "rank_delta": 0,
+      "word": "PEL官方给LGD道歉",
+      "hot": 786011,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797549439,
+      "rank_delta": 4,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E6%AD%A3%E7%89%87%E5%88%A0%E5%85%89%E6%96%87%E7%8E%8B%E7%BA%BF%23"
+      "url": "https://s.weibo.com/weibo?q=%23PEL%E5%AE%98%E6%96%B9%E7%BB%99LGD%E9%81%93%E6%AD%89%23"
     },
     {
       "rank": 3,
       "word": "统筹好近中远期发展",
-      "hot": 473789,
+      "hot": 517052,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797491540,
@@ -46,41 +46,52 @@
     },
     {
       "rank": 4,
+      "word": "后会友期正片删光文王线",
+      "hot": 350370,
+      "label": "热",
+      "category": "综艺",
+      "onboard_time": 1797524661,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E6%AD%A3%E7%89%87%E5%88%A0%E5%85%89%E6%96%87%E7%8E%8B%E7%BA%BF%23"
+    },
+    {
+      "rank": 5,
       "word": "智驾免费将成历史",
-      "hot": 292695,
+      "hot": 339807,
       "label": "",
       "category": "汽车",
       "onboard_time": 1797525979,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%99%BA%E9%A9%BE%E5%85%8D%E8%B4%B9%E5%B0%86%E6%88%90%E5%8E%86%E5%8F%B2%23"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "word": "一天三顿热饭把德国女友逼疯了",
-      "hot": 252024,
+      "hot": 234749,
       "label": "",
       "category": "情感",
       "onboard_time": 1797510863,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%80%E5%A4%A9%E4%B8%89%E9%A1%BF%E7%83%AD%E9%A5%AD%E6%8A%8A%E5%BE%B7%E5%9B%BD%E5%A5%B3%E5%8F%8B%E9%80%BC%E7%96%AF%E4%BA%86%23"
     },
     {
-      "rank": 6,
-      "word": "PEL官方给LGD道歉",
-      "hot": 221046,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797549439,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23PEL%E5%AE%98%E6%96%B9%E7%BB%99LGD%E9%81%93%E6%AD%89%23"
+      "rank": 7,
+      "word": "宇树科技35亿买理财研发不足3亿",
+      "hot": 223645,
+      "label": "",
+      "category": "财经,互联网",
+      "onboard_time": 1797520223,
+      "rank_delta": 7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AE%87%E6%A0%91%E7%A7%91%E6%8A%8035%E4%BA%BF%E4%B9%B0%E7%90%86%E8%B4%A2%E7%A0%94%E5%8F%91%E4%B8%8D%E8%B6%B33%E4%BA%BF%23"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "word": "苹果收紧Apple账户限制",
-      "hot": 179931,
+      "hot": 201619,
       "label": "",
       "category": "数码",
       "onboard_time": 1797522143,
@@ -89,42 +100,31 @@
       "url": "https://s.weibo.com/weibo?q=%23%E8%8B%B9%E6%9E%9C%E6%94%B6%E7%B4%A7Apple%E8%B4%A6%E6%88%B7%E9%99%90%E5%88%B6%23"
     },
     {
-      "rank": 8,
+      "rank": 9,
+      "word": "杨紫内娱唯一拥有四大平台顶级爆剧",
+      "hot": 190790,
+      "label": "新",
+      "category": "剧集",
+      "onboard_time": 1797549559,
+      "rank_delta": 10,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%A8%E7%B4%AB%E5%86%85%E5%A8%B1%E5%94%AF%E4%B8%80%E6%8B%A5%E6%9C%89%E5%9B%9B%E5%A4%A7%E5%B9%B3%E5%8F%B0%E9%A1%B6%E7%BA%A7%E7%88%86%E5%89%A7%23"
+    },
+    {
+      "rank": 10,
       "word": "英伟达美股盘前大涨",
-      "hot": 160755,
+      "hot": 175776,
       "label": "",
       "category": "财经",
       "onboard_time": 1797527898,
-      "rank_delta": 0,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%8B%B1%E4%BC%9F%E8%BE%BE%E7%BE%8E%E8%82%A1%E7%9B%98%E5%89%8D%E5%A4%A7%E6%B6%A8%23"
     },
     {
-      "rank": 9,
-      "word": "霍震霆卸任港奥委会会长霍启刚接棒",
-      "hot": 153069,
-      "label": "",
-      "category": "体育",
-      "onboard_time": 1797511284,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E9%9C%87%E9%9C%86%E5%8D%B8%E4%BB%BB%E6%B8%AF%E5%A5%A5%E5%A7%94%E4%BC%9A%E4%BC%9A%E9%95%BF%E9%9C%8D%E5%90%AF%E5%88%9A%E6%8E%A5%E6%A3%92%23"
-    },
-    {
-      "rank": 10,
-      "word": "星星人春晚吉祥物",
-      "hot": 153045,
-      "label": "",
-      "category": "综艺,动漫",
-      "onboard_time": 1797507205,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%98%9F%E6%98%9F%E4%BA%BA%E6%98%A5%E6%99%9A%E5%90%89%E7%A5%A5%E7%89%A9%23"
-    },
-    {
       "rank": 11,
       "word": "王大陆",
-      "hot": 151277,
+      "hot": 175292,
       "label": "热",
       "category": "艺人",
       "onboard_time": 1797520103,
@@ -135,95 +135,95 @@
     {
       "rank": 12,
       "word": "LGD猫猫谈S12K争议",
-      "hot": 150138,
+      "hot": 174565,
       "label": "新",
       "category": "电竞",
       "onboard_time": 1797548718,
-      "rank_delta": 19,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23LGD%E7%8C%AB%E7%8C%AB%E8%B0%88S12K%E4%BA%89%E8%AE%AE%23"
     },
     {
       "rank": 13,
+      "word": "LGD置顶",
+      "hot": 173684,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797549559,
+      "rank_delta": 2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23LGD%E7%BD%AE%E9%A1%B6%23"
+    },
+    {
+      "rank": 14,
+      "word": "LGD猫猫",
+      "hot": 172747,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797550158,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23LGD%E7%8C%AB%E7%8C%AB%23"
+    },
+    {
+      "rank": 15,
       "word": "怪不得老一辈觉得考公简单",
-      "hot": 149904,
+      "hot": 171988,
       "label": "",
       "category": "教育",
       "onboard_time": 1797513503,
-      "rank_delta": 0,
+      "rank_delta": -2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%80%AA%E4%B8%8D%E5%BE%97%E8%80%81%E4%B8%80%E8%BE%88%E8%A7%89%E5%BE%97%E8%80%83%E5%85%AC%E7%AE%80%E5%8D%95%23"
     },
     {
-      "rank": 14,
-      "word": "宇树科技35亿买理财研发不足3亿",
-      "hot": 148761,
-      "label": "",
-      "category": "财经,互联网",
-      "onboard_time": 1797520223,
-      "rank_delta": -2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AE%87%E6%A0%91%E7%A7%91%E6%8A%8035%E4%BA%BF%E4%B9%B0%E7%90%86%E8%B4%A2%E7%A0%94%E5%8F%91%E4%B8%8D%E8%B6%B33%E4%BA%BF%23"
-    },
-    {
-      "rank": 15,
-      "word": "LGD置顶",
-      "hot": 148034,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797549559,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23LGD%E7%BD%AE%E9%A1%B6%23"
-    },
-    {
       "rank": 16,
-      "word": "凌杀回应白小纯赢了",
-      "hot": 123912,
+      "word": "霍震霆卸任港奥委会会长霍启刚接棒",
+      "hot": 164233,
       "label": "",
-      "category": "电竞",
-      "onboard_time": 1797517704,
-      "rank_delta": -1,
+      "category": "体育",
+      "onboard_time": 1797511284,
+      "rank_delta": -7,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%87%8C%E6%9D%80%E5%9B%9E%E5%BA%94%E7%99%BD%E5%B0%8F%E7%BA%AF%E8%B5%A2%E4%BA%86%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E9%9C%87%E9%9C%86%E5%8D%B8%E4%BB%BB%E6%B8%AF%E5%A5%A5%E5%A7%94%E4%BC%9A%E4%BC%9A%E9%95%BF%E9%9C%8D%E5%90%AF%E5%88%9A%E6%8E%A5%E6%A3%92%23"
     },
     {
       "rank": 17,
       "word": "上海女子买54元彩票中1717万大奖",
-      "hot": 117476,
+      "hot": 161201,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1797548238,
-      "rank_delta": 16,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B8%8A%E6%B5%B7%E5%A5%B3%E5%AD%90%E4%B9%B054%E5%85%83%E5%BD%A9%E7%A5%A8%E4%B8%AD1717%E4%B8%87%E5%A4%A7%E5%A5%96%23"
     },
     {
       "rank": 18,
-      "word": "王楚然17年艺考已经是一脸星相",
-      "hot": 111548,
+      "word": "凌杀回应白小纯赢了",
+      "hot": 134012,
       "label": "",
-      "category": "艺人",
-      "onboard_time": 1797518724,
-      "rank_delta": 0,
+      "category": "电竞",
+      "onboard_time": 1797517704,
+      "rank_delta": -2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B617%E5%B9%B4%E8%89%BA%E8%80%83%E5%B7%B2%E7%BB%8F%E6%98%AF%E4%B8%80%E8%84%B8%E6%98%9F%E7%9B%B8%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%87%8C%E6%9D%80%E5%9B%9E%E5%BA%94%E7%99%BD%E5%B0%8F%E7%BA%AF%E8%B5%A2%E4%BA%86%23"
     },
     {
       "rank": 19,
-      "word": "杨紫内娱唯一拥有四大平台顶级爆剧",
-      "hot": 108010,
-      "label": "新",
-      "category": "剧集",
-      "onboard_time": 1797549559,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%A8%E7%B4%AB%E5%86%85%E5%A8%B1%E5%94%AF%E4%B8%80%E6%8B%A5%E6%9C%89%E5%9B%9B%E5%A4%A7%E5%B9%B3%E5%8F%B0%E9%A1%B6%E7%BA%A7%E7%88%86%E5%89%A7%23"
+      "word": "星星人春晚吉祥物",
+      "hot": 111524,
+      "label": "",
+      "category": "综艺,动漫",
+      "onboard_time": 1797507205,
+      "rank_delta": -9,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%98%9F%E6%98%9F%E4%BA%BA%E6%98%A5%E6%99%9A%E5%90%89%E7%A5%A5%E7%89%A9%23"
     },
     {
       "rank": 20,
       "word": "美国四州起诉OpenAI等AI企业",
-      "hot": 107725,
+      "hot": 111154,
       "label": "新",
       "category": "互联网",
       "onboard_time": 1797548419,
@@ -234,7 +234,7 @@
     {
       "rank": 21,
       "word": "中国人更瘦却更易得糖尿病",
-      "hot": 107701,
+      "hot": 111140,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797522442,
@@ -245,194 +245,205 @@
     {
       "rank": 22,
       "word": "死亡数月留学生曾向校方发性内容邮件",
-      "hot": 107521,
+      "hot": 111135,
       "label": "",
       "category": "海外新闻",
       "onboard_time": 1797527837,
-      "rank_delta": -8,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%AD%BB%E4%BA%A1%E6%95%B0%E6%9C%88%E7%95%99%E5%AD%A6%E7%94%9F%E6%9B%BE%E5%90%91%E6%A0%A1%E6%96%B9%E5%8F%91%E6%80%A7%E5%86%85%E5%AE%B9%E9%82%AE%E4%BB%B6%23"
     },
     {
       "rank": 23,
-      "word": "高迪回应与大美离婚",
-      "hot": 106700,
+      "word": "狗子去医院看病遇见狮子出尽洋相",
+      "hot": 111059,
       "label": "",
-      "category": "网红",
-      "onboard_time": 1797522742,
-      "rank_delta": -1,
+      "category": "幽默",
+      "onboard_time": 1797536535,
+      "rank_delta": 2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%BF%AA%E5%9B%9E%E5%BA%94%E4%B8%8E%E5%A4%A7%E7%BE%8E%E7%A6%BB%E5%A9%9A%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8B%97%E5%AD%90%E5%8E%BB%E5%8C%BB%E9%99%A2%E7%9C%8B%E7%97%85%E9%81%87%E8%A7%81%E7%8B%AE%E5%AD%90%E5%87%BA%E5%B0%BD%E6%B4%8B%E7%9B%B8%23"
     },
     {
       "rank": 24,
       "word": "云初令大结局口碑",
-      "hot": 104433,
+      "hot": 106646,
       "label": "",
       "category": "剧集",
       "onboard_time": 1797538634,
-      "rank_delta": -1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%E5%A4%A7%E7%BB%93%E5%B1%80%E5%8F%A3%E7%A2%91%23"
     },
     {
       "rank": 25,
-      "word": "狗子去医院看病遇见狮子出尽洋相",
-      "hot": 102534,
-      "label": "",
-      "category": "幽默",
-      "onboard_time": 1797536535,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8B%97%E5%AD%90%E5%8E%BB%E5%8C%BB%E9%99%A2%E7%9C%8B%E7%97%85%E9%81%87%E8%A7%81%E7%8B%AE%E5%AD%90%E5%87%BA%E5%B0%BD%E6%B4%8B%E7%9B%B8%23"
-    },
-    {
-      "rank": 26,
-      "word": "雪中悍刀行",
-      "hot": 89823,
-      "label": "",
-      "category": "动漫",
-      "onboard_time": 1797509184,
-      "rank_delta": -17,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%9B%AA%E4%B8%AD%E6%82%8D%E5%88%80%E8%A1%8C%23"
-    },
-    {
-      "rank": 27,
-      "word": "发明这个攒钱法的人是天才",
-      "hot": 85560,
-      "label": "",
-      "category": "幽默",
-      "onboard_time": 1797517224,
-      "rank_delta": -11,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%8F%91%E6%98%8E%E8%BF%99%E4%B8%AA%E6%94%92%E9%92%B1%E6%B3%95%E7%9A%84%E4%BA%BA%E6%98%AF%E5%A4%A9%E6%89%8D%23"
-    },
-    {
-      "rank": 28,
-      "word": "900多吨货病猪肉究竟占比多少",
-      "hot": 82550,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797545836,
-      "rank_delta": -11,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23900%E5%A4%9A%E5%90%A8%E8%B4%A7%E7%97%85%E7%8C%AA%E8%82%89%E7%A9%B6%E7%AB%9F%E5%8D%A0%E6%AF%94%E5%A4%9A%E5%B0%91%23"
-    },
-    {
-      "rank": 29,
       "word": "薛记炒货被韩国人包围了",
-      "hot": 71446,
+      "hot": 105075,
       "label": "",
       "category": "美食",
       "onboard_time": 1797526578,
-      "rank_delta": -4,
+      "rank_delta": 4,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%96%9B%E8%AE%B0%E7%82%92%E8%B4%A7%E8%A2%AB%E9%9F%A9%E5%9B%BD%E4%BA%BA%E5%8C%85%E5%9B%B4%E4%BA%86%23"
     },
     {
-      "rank": 30,
-      "word": "复联5豆瓣评分低于牛来",
-      "hot": 71446,
+      "rank": 26,
+      "word": "高迪回应与大美离婚",
+      "hot": 100612,
       "label": "",
-      "category": "电影",
-      "onboard_time": 1797531795,
-      "rank_delta": -11,
+      "category": "网红",
+      "onboard_time": 1797522742,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%8D%E8%81%945%E8%B1%86%E7%93%A3%E8%AF%84%E5%88%86%E4%BD%8E%E4%BA%8E%E7%89%9B%E6%9D%A5%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%BF%AA%E5%9B%9E%E5%BA%94%E4%B8%8E%E5%A4%A7%E7%BE%8E%E7%A6%BB%E5%A9%9A%23"
+    },
+    {
+      "rank": 27,
+      "word": "雪中悍刀行",
+      "hot": 99480,
+      "label": "",
+      "category": "动漫",
+      "onboard_time": 1797509184,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%9B%AA%E4%B8%AD%E6%82%8D%E5%88%80%E8%A1%8C%23"
+    },
+    {
+      "rank": 28,
+      "word": "王楚然17年艺考已经是一脸星相",
+      "hot": 91366,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797518724,
+      "rank_delta": -10,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B617%E5%B9%B4%E8%89%BA%E8%80%83%E5%B7%B2%E7%BB%8F%E6%98%AF%E4%B8%80%E8%84%B8%E6%98%9F%E7%9B%B8%23"
+    },
+    {
+      "rank": 29,
+      "word": "云初令",
+      "hot": 79522,
+      "label": "新",
+      "category": "剧集",
+      "onboard_time": 1797549918,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%23"
+    },
+    {
+      "rank": 30,
+      "word": "发明这个攒钱法的人是天才",
+      "hot": 77462,
+      "label": "",
+      "category": "幽默",
+      "onboard_time": 1797517224,
+      "rank_delta": -3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%8F%91%E6%98%8E%E8%BF%99%E4%B8%AA%E6%94%92%E9%92%B1%E6%B3%95%E7%9A%84%E4%BA%BA%E6%98%AF%E5%A4%A9%E6%89%8D%23"
     },
     {
       "rank": 31,
-      "word": "云初令剧组给虞书欣庆生",
-      "hot": 71446,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797544394,
-      "rank_delta": 1,
+      "word": "900多吨货病猪肉究竟占比多少",
+      "hot": 76991,
+      "label": "新",
+      "category": "民生新闻",
+      "onboard_time": 1797545836,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%E5%89%A7%E7%BB%84%E7%BB%99%E8%99%9E%E4%B9%A6%E6%AC%A3%E5%BA%86%E7%94%9F%23"
+      "url": "https://s.weibo.com/weibo?q=%23900%E5%A4%9A%E5%90%A8%E8%B4%A7%E7%97%85%E7%8C%AA%E8%82%89%E7%A9%B6%E7%AB%9F%E5%8D%A0%E6%AF%94%E5%A4%9A%E5%B0%91%23"
     },
     {
       "rank": 32,
       "word": "霍启刚回应接棒父亲压力",
-      "hot": 71446,
+      "hot": 67100,
       "label": "",
       "category": "体育",
       "onboard_time": 1797527177,
-      "rank_delta": -5,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E5%90%AF%E5%88%9A%E5%9B%9E%E5%BA%94%E6%8E%A5%E6%A3%92%E7%88%B6%E4%BA%B2%E5%8E%8B%E5%8A%9B%23"
     },
     {
       "rank": 33,
-      "word": "霍震霆等孙子写完作业",
-      "hot": 71446,
-      "label": "新",
-      "category": "民生新闻",
-      "onboard_time": 1797546496,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%9C%8D%E9%9C%87%E9%9C%86%E7%AD%89%E5%AD%99%E5%AD%90%E5%86%99%E5%AE%8C%E4%BD%9C%E4%B8%9A%23"
-    },
-    {
-      "rank": 34,
-      "word": "魔鬼加多宝质疑PEL赛训规则",
-      "hot": 71445,
-      "label": "",
-      "category": "电竞",
-      "onboard_time": 1797537975,
-      "rank_delta": -8,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%AD%94%E9%AC%BC%E5%8A%A0%E5%A4%9A%E5%AE%9D%E8%B4%A8%E7%96%91PEL%E8%B5%9B%E8%AE%AD%E8%A7%84%E5%88%99%23"
-    },
-    {
-      "rank": 35,
-      "word": "施伯雄回应没去霍启山娜然婚礼酒会",
-      "hot": 71445,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797546195,
-      "rank_delta": -7,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%96%BD%E4%BC%AF%E9%9B%84%E5%9B%9E%E5%BA%94%E6%B2%A1%E5%8E%BB%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC%E9%85%92%E4%BC%9A%23"
-    },
-    {
-      "rank": 36,
       "word": "Viper EDG",
-      "hot": 71445,
+      "hot": 64105,
       "label": "",
       "category": "电竞",
       "onboard_time": 1797519504,
-      "rank_delta": 0,
+      "rank_delta": 3,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23Viper%20EDG%23"
     },
     {
-      "rank": 37,
-      "word": "死亡数月被发现中国留学生长期独居",
-      "hot": 71445,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797515845,
-      "rank_delta": -8,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%AD%BB%E4%BA%A1%E6%95%B0%E6%9C%88%E8%A2%AB%E5%8F%91%E7%8E%B0%E4%B8%AD%E5%9B%BD%E7%95%99%E5%AD%A6%E7%94%9F%E9%95%BF%E6%9C%9F%E7%8B%AC%E5%B1%85%23"
+      "rank": 34,
+      "word": "虞书欣生日口碑",
+      "hot": 63998,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797550398,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E7%94%9F%E6%97%A5%E5%8F%A3%E7%A2%91%23"
     },
     {
-      "rank": 38,
+      "rank": 35,
+      "word": "新聊斋素秋海报女配站C位",
+      "hot": 63569,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797521602,
+      "rank_delta": 8,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%96%B0%E8%81%8A%E6%96%8B%E7%B4%A0%E7%A7%8B%E6%B5%B7%E6%8A%A5%E5%A5%B3%E9%85%8D%E7%AB%99C%E4%BD%8D%23"
+    },
+    {
+      "rank": 36,
       "word": "凌杀输给白小纯的原因",
-      "hot": 71445,
+      "hot": 63567,
       "label": "",
       "category": "电竞",
       "onboard_time": 1797518184,
-      "rank_delta": -1,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%87%8C%E6%9D%80%E8%BE%93%E7%BB%99%E7%99%BD%E5%B0%8F%E7%BA%AF%E7%9A%84%E5%8E%9F%E5%9B%A0%23"
     },
     {
+      "rank": 37,
+      "word": "LGD",
+      "hot": 63557,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797550220,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23LGD%23"
+    },
+    {
+      "rank": 38,
+      "word": "死亡数月被发现中国留学生长期独居",
+      "hot": 63550,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797515845,
+      "rank_delta": -1,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%AD%BB%E4%BA%A1%E6%95%B0%E6%9C%88%E8%A2%AB%E5%8F%91%E7%8E%B0%E4%B8%AD%E5%9B%BD%E7%95%99%E5%AD%A6%E7%94%9F%E9%95%BF%E6%9C%9F%E7%8B%AC%E5%B1%85%23"
+    },
+    {
       "rank": 39,
+      "word": "云初令剧组给虞书欣庆生",
+      "hot": 63533,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797544394,
+      "rank_delta": -8,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BA%91%E5%88%9D%E4%BB%A4%E5%89%A7%E7%BB%84%E7%BB%99%E8%99%9E%E4%B9%A6%E6%AC%A3%E5%BA%86%E7%94%9F%23"
+    },
+    {
+      "rank": 40,
       "word": "哈尔滨病猪事件急需一个明确答案",
-      "hot": 71445,
+      "hot": 63531,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797537794,
@@ -441,9 +452,9 @@
       "url": "https://s.weibo.com/weibo?q=%23%E5%93%88%E5%B0%94%E6%BB%A8%E7%97%85%E7%8C%AA%E4%BA%8B%E4%BB%B6%E6%80%A5%E9%9C%80%E4%B8%80%E4%B8%AA%E6%98%8E%E7%A1%AE%E7%AD%94%E6%A1%88%23"
     },
     {
-      "rank": 40,
+      "rank": 41,
       "word": "赵心童创两项纪录",
-      "hot": 71445,
+      "hot": 63524,
       "label": "新",
       "category": "体育",
       "onboard_time": 1797548778,
@@ -452,416 +463,405 @@
       "url": "https://s.weibo.com/weibo?q=%23%E8%B5%B5%E5%BF%83%E7%AB%A5%E5%88%9B%E4%B8%A4%E9%A1%B9%E7%BA%AA%E5%BD%95%23"
     },
     {
-      "rank": 41,
-      "word": "学生被露臀鞭打还要说谢谢",
-      "hot": 71444,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797512484,
-      "rank_delta": 4,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%A6%E7%94%9F%E8%A2%AB%E9%9C%B2%E8%87%80%E9%9E%AD%E6%89%93%E8%BF%98%E8%A6%81%E8%AF%B4%E8%B0%A2%E8%B0%A2%23"
-    },
-    {
       "rank": 42,
-      "word": "高血压不吃药的代价有多大",
-      "hot": 71444,
+      "word": "魔鬼加多宝质疑PEL赛训规则",
+      "hot": 63511,
       "label": "",
-      "category": "健康医疗",
-      "onboard_time": 1797542354,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%A1%80%E5%8E%8B%E4%B8%8D%E5%90%83%E8%8D%AF%E7%9A%84%E4%BB%A3%E4%BB%B7%E6%9C%89%E5%A4%9A%E5%A4%A7%23"
+      "category": "电竞",
+      "onboard_time": 1797537975,
+      "rank_delta": -8,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E9%AD%94%E9%AC%BC%E5%8A%A0%E5%A4%9A%E5%AE%9D%E8%B4%A8%E7%96%91PEL%E8%B5%9B%E8%AE%AD%E8%A7%84%E5%88%99%23"
     },
     {
       "rank": 43,
-      "word": "新聊斋素秋海报女配站C位",
-      "hot": 71444,
-      "label": "",
+      "word": "王一博独占乐华62.5%激励额度",
+      "hot": 63505,
+      "label": "新",
       "category": "艺人",
-      "onboard_time": 1797521602,
-      "rank_delta": 1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%96%B0%E8%81%8A%E6%96%8B%E7%B4%A0%E7%A7%8B%E6%B5%B7%E6%8A%A5%E5%A5%B3%E9%85%8D%E7%AB%99C%E4%BD%8D%23"
+      "onboard_time": 1797550460,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E7%8B%AC%E5%8D%A0%E4%B9%90%E5%8D%8E62.5%25%E6%BF%80%E5%8A%B1%E9%A2%9D%E5%BA%A6%23"
     },
     {
       "rank": 44,
       "word": "原来真的有人出生就自带全妆",
-      "hot": 71444,
+      "hot": 63491,
       "label": "",
       "category": "美妆",
       "onboard_time": 1797536954,
-      "rank_delta": -10,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%8E%9F%E6%9D%A5%E7%9C%9F%E7%9A%84%E6%9C%89%E4%BA%BA%E5%87%BA%E7%94%9F%E5%B0%B1%E8%87%AA%E5%B8%A6%E5%85%A8%E5%A6%86%23"
     },
     {
       "rank": 45,
-      "word": "白小纯手雷险胜凌杀",
-      "hot": 71444,
+      "word": "学生被露臀鞭打还要说谢谢",
+      "hot": 63488,
       "label": "",
-      "category": "电竞",
-      "onboard_time": 1797535335,
-      "rank_delta": -3,
+      "category": "民生新闻",
+      "onboard_time": 1797512484,
+      "rank_delta": -4,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E5%B0%8F%E7%BA%AF%E6%89%8B%E9%9B%B7%E9%99%A9%E8%83%9C%E5%87%8C%E6%9D%80%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%A6%E7%94%9F%E8%A2%AB%E9%9C%B2%E8%87%80%E9%9E%AD%E6%89%93%E8%BF%98%E8%A6%81%E8%AF%B4%E8%B0%A2%E8%B0%A2%23"
     },
     {
       "rank": 46,
-      "word": "恋与深空三周年沉浸式婚典直播",
-      "hot": 71443,
-      "label": "",
-      "category": "游戏",
-      "onboard_time": 1797527297,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%81%8B%E4%B8%8E%E6%B7%B1%E7%A9%BA%E4%B8%89%E5%91%A8%E5%B9%B4%E6%B2%89%E6%B5%B8%E5%BC%8F%E5%A9%9A%E5%85%B8%E7%9B%B4%E6%92%AD%23"
+      "word": "施伯雄回应没去霍启山娜然婚礼酒会",
+      "hot": 63472,
+      "label": "新",
+      "category": "艺人",
+      "onboard_time": 1797546195,
+      "rank_delta": -11,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%96%BD%E4%BC%AF%E9%9B%84%E5%9B%9E%E5%BA%94%E6%B2%A1%E5%8E%BB%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC%E9%85%92%E4%BC%9A%23"
     },
     {
       "rank": 47,
-      "word": "歌手2027名单",
-      "hot": 71443,
+      "word": "复联5豆瓣评分低于牛来",
+      "hot": 63466,
       "label": "",
-      "category": "综艺",
-      "onboard_time": 1797512843,
+      "category": "电影",
+      "onboard_time": 1797531795,
       "rank_delta": -17,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%AD%8C%E6%89%8B2027%E5%90%8D%E5%8D%95%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%8D%E8%81%945%E8%B1%86%E7%93%A3%E8%AF%84%E5%88%86%E4%BD%8E%E4%BA%8E%E7%89%9B%E6%9D%A5%23"
     },
     {
       "rank": 48,
+      "word": "LGD老板回应凌杀比赛争议",
+      "hot": 63463,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797550280,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23LGD%E8%80%81%E6%9D%BF%E5%9B%9E%E5%BA%94%E5%87%8C%E6%9D%80%E6%AF%94%E8%B5%9B%E4%BA%89%E8%AE%AE%23"
+    },
+    {
+      "rank": 49,
       "word": "泡泡玛特回应星星人春晚吉祥物",
-      "hot": 71443,
+      "hot": 63453,
       "label": "",
       "category": "综艺,动漫",
       "onboard_time": 1797518065,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%B3%A1%E6%B3%A1%E7%8E%9B%E7%89%B9%E5%9B%9E%E5%BA%94%E6%98%9F%E6%98%9F%E4%BA%BA%E6%98%A5%E6%99%9A%E5%90%89%E7%A5%A5%E7%89%A9%23"
     },
     {
-      "rank": 49,
-      "word": "张云龙首个破万剧",
-      "hot": 71443,
-      "label": "",
-      "category": "剧集",
-      "onboard_time": 1797514824,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E4%BA%91%E9%BE%99%E9%A6%96%E4%B8%AA%E7%A0%B4%E4%B8%87%E5%89%A7%23"
-    },
-    {
       "rank": 50,
-      "word": "DeepSeek投资一家新成立公司的原因",
-      "hot": 71443,
-      "label": "新",
-      "category": "互联网",
-      "onboard_time": 1797548478,
-      "rank_delta": 0,
+      "word": "歌手2027名单",
+      "hot": 63445,
+      "label": "",
+      "category": "综艺",
+      "onboard_time": 1797512843,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23DeepSeek%E6%8A%95%E8%B5%84%E4%B8%80%E5%AE%B6%E6%96%B0%E6%88%90%E7%AB%8B%E5%85%AC%E5%8F%B8%E7%9A%84%E5%8E%9F%E5%9B%A0%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E6%AD%8C%E6%89%8B2027%E5%90%8D%E5%8D%95%23"
     }
   ],
   "top": [
     {
       "rank": 1,
       "word": "官方通报哈尔滨猪肉事件",
-      "hot": 838126,
+      "hot": 924685,
       "label": "热"
     },
     {
       "rank": 2,
-      "word": "后会友期正片删光文王线",
-      "hot": 590328,
-      "label": "热"
+      "word": "PEL官方给LGD道歉",
+      "hot": 786011,
+      "label": "新"
     },
     {
       "rank": 3,
       "word": "统筹好近中远期发展",
-      "hot": 473789,
+      "hot": 517052,
       "label": ""
     },
     {
       "rank": 4,
-      "word": "智驾免费将成历史",
-      "hot": 292695,
-      "label": ""
+      "word": "后会友期正片删光文王线",
+      "hot": 350370,
+      "label": "热"
     },
     {
       "rank": 5,
-      "word": "一天三顿热饭把德国女友逼疯了",
-      "hot": 252024,
+      "word": "智驾免费将成历史",
+      "hot": 339807,
       "label": ""
     },
     {
       "rank": 6,
-      "word": "PEL官方给LGD道歉",
-      "hot": 221046,
-      "label": "新"
+      "word": "一天三顿热饭把德国女友逼疯了",
+      "hot": 234749,
+      "label": ""
     },
     {
       "rank": 7,
-      "word": "苹果收紧Apple账户限制",
-      "hot": 179931,
+      "word": "宇树科技35亿买理财研发不足3亿",
+      "hot": 223645,
       "label": ""
     },
     {
       "rank": 8,
-      "word": "英伟达美股盘前大涨",
-      "hot": 160755,
+      "word": "苹果收紧Apple账户限制",
+      "hot": 201619,
       "label": ""
     },
     {
       "rank": 9,
-      "word": "霍震霆卸任港奥委会会长霍启刚接棒",
-      "hot": 153069,
-      "label": ""
+      "word": "杨紫内娱唯一拥有四大平台顶级爆剧",
+      "hot": 190790,
+      "label": "新"
     },
     {
       "rank": 10,
-      "word": "星星人春晚吉祥物",
-      "hot": 153045,
+      "word": "英伟达美股盘前大涨",
+      "hot": 175776,
       "label": ""
     },
     {
       "rank": 11,
       "word": "王大陆",
-      "hot": 151277,
+      "hot": 175292,
       "label": "热"
     },
     {
       "rank": 12,
       "word": "LGD猫猫谈S12K争议",
-      "hot": 150138,
+      "hot": 174565,
       "label": "新"
     },
     {
       "rank": 13,
-      "word": "怪不得老一辈觉得考公简单",
-      "hot": 149904,
-      "label": ""
-    },
-    {
-      "rank": 14,
-      "word": "宇树科技35亿买理财研发不足3亿",
-      "hot": 148761,
-      "label": ""
-    },
-    {
-      "rank": 15,
       "word": "LGD置顶",
-      "hot": 148034,
+      "hot": 173684,
       "label": "新"
     },
     {
+      "rank": 14,
+      "word": "LGD猫猫",
+      "hot": 172747,
+      "label": "新"
+    },
+    {
+      "rank": 15,
+      "word": "怪不得老一辈觉得考公简单",
+      "hot": 171988,
+      "label": ""
+    },
+    {
       "rank": 16,
-      "word": "凌杀回应白小纯赢了",
-      "hot": 123912,
+      "word": "霍震霆卸任港奥委会会长霍启刚接棒",
+      "hot": 164233,
       "label": ""
     },
     {
       "rank": 17,
       "word": "上海女子买54元彩票中1717万大奖",
-      "hot": 117476,
+      "hot": 161201,
       "label": "新"
     },
     {
       "rank": 18,
-      "word": "王楚然17年艺考已经是一脸星相",
-      "hot": 111548,
+      "word": "凌杀回应白小纯赢了",
+      "hot": 134012,
       "label": ""
     },
     {
       "rank": 19,
-      "word": "杨紫内娱唯一拥有四大平台顶级爆剧",
-      "hot": 108010,
-      "label": "新"
+      "word": "星星人春晚吉祥物",
+      "hot": 111524,
+      "label": ""
     },
     {
       "rank": 20,
       "word": "美国四州起诉OpenAI等AI企业",
-      "hot": 107725,
+      "hot": 111154,
       "label": "新"
     },
     {
       "rank": 21,
       "word": "中国人更瘦却更易得糖尿病",
-      "hot": 107701,
+      "hot": 111140,
       "label": ""
     },
     {
       "rank": 22,
       "word": "死亡数月留学生曾向校方发性内容邮件",
-      "hot": 107521,
+      "hot": 111135,
       "label": ""
     },
     {
       "rank": 23,
-      "word": "高迪回应与大美离婚",
-      "hot": 106700,
+      "word": "狗子去医院看病遇见狮子出尽洋相",
+      "hot": 111059,
       "label": ""
     },
     {
       "rank": 24,
       "word": "云初令大结局口碑",
-      "hot": 104433,
+      "hot": 106646,
       "label": ""
     },
     {
       "rank": 25,
-      "word": "狗子去医院看病遇见狮子出尽洋相",
-      "hot": 102534,
+      "word": "薛记炒货被韩国人包围了",
+      "hot": 105075,
       "label": ""
     },
     {
       "rank": 26,
-      "word": "雪中悍刀行",
-      "hot": 89823,
+      "word": "高迪回应与大美离婚",
+      "hot": 100612,
       "label": ""
     },
     {
       "rank": 27,
-      "word": "发明这个攒钱法的人是天才",
-      "hot": 85560,
+      "word": "雪中悍刀行",
+      "hot": 99480,
       "label": ""
     },
     {
       "rank": 28,
-      "word": "900多吨货病猪肉究竟占比多少",
-      "hot": 82550,
-      "label": "新"
-    },
-    {
-      "rank": 29,
-      "word": "薛记炒货被韩国人包围了",
-      "hot": 71446,
+      "word": "王楚然17年艺考已经是一脸星相",
+      "hot": 91366,
       "label": ""
     },
     {
+      "rank": 29,
+      "word": "云初令",
+      "hot": 79522,
+      "label": "新"
+    },
+    {
       "rank": 30,
-      "word": "复联5豆瓣评分低于牛来",
-      "hot": 71446,
+      "word": "发明这个攒钱法的人是天才",
+      "hot": 77462,
       "label": ""
     },
     {
       "rank": 31,
-      "word": "云初令剧组给虞书欣庆生",
-      "hot": 71446,
-      "label": ""
+      "word": "900多吨货病猪肉究竟占比多少",
+      "hot": 76991,
+      "label": "新"
     },
     {
       "rank": 32,
       "word": "霍启刚回应接棒父亲压力",
-      "hot": 71446,
+      "hot": 67100,
       "label": ""
     },
     {
       "rank": 33,
-      "word": "霍震霆等孙子写完作业",
-      "hot": 71446,
-      "label": "新"
-    },
-    {
-      "rank": 34,
-      "word": "魔鬼加多宝质疑PEL赛训规则",
-      "hot": 71445,
+      "word": "Viper EDG",
+      "hot": 64105,
       "label": ""
     },
     {
-      "rank": 35,
-      "word": "施伯雄回应没去霍启山娜然婚礼酒会",
-      "hot": 71445,
+      "rank": 34,
+      "word": "虞书欣生日口碑",
+      "hot": 63998,
       "label": "新"
     },
     {
+      "rank": 35,
+      "word": "新聊斋素秋海报女配站C位",
+      "hot": 63569,
+      "label": ""
+    },
+    {
       "rank": 36,
-      "word": "Viper EDG",
-      "hot": 71445,
+      "word": "凌杀输给白小纯的原因",
+      "hot": 63567,
       "label": ""
     },
     {
       "rank": 37,
-      "word": "死亡数月被发现中国留学生长期独居",
-      "hot": 71445,
-      "label": ""
+      "word": "LGD",
+      "hot": 63557,
+      "label": "新"
     },
     {
       "rank": 38,
-      "word": "凌杀输给白小纯的原因",
-      "hot": 71445,
+      "word": "死亡数月被发现中国留学生长期独居",
+      "hot": 63550,
       "label": ""
     },
     {
       "rank": 39,
-      "word": "哈尔滨病猪事件急需一个明确答案",
-      "hot": 71445,
+      "word": "云初令剧组给虞书欣庆生",
+      "hot": 63533,
       "label": ""
     },
     {
       "rank": 40,
-      "word": "赵心童创两项纪录",
-      "hot": 71445,
-      "label": "新"
-    },
-    {
-      "rank": 41,
-      "word": "学生被露臀鞭打还要说谢谢",
-      "hot": 71444,
+      "word": "哈尔滨病猪事件急需一个明确答案",
+      "hot": 63531,
       "label": ""
     },
     {
+      "rank": 41,
+      "word": "赵心童创两项纪录",
+      "hot": 63524,
+      "label": "新"
+    },
+    {
       "rank": 42,
-      "word": "高血压不吃药的代价有多大",
-      "hot": 71444,
+      "word": "魔鬼加多宝质疑PEL赛训规则",
+      "hot": 63511,
       "label": ""
     },
     {
       "rank": 43,
-      "word": "新聊斋素秋海报女配站C位",
-      "hot": 71444,
-      "label": ""
+      "word": "王一博独占乐华62.5%激励额度",
+      "hot": 63505,
+      "label": "新"
     },
     {
       "rank": 44,
       "word": "原来真的有人出生就自带全妆",
-      "hot": 71444,
+      "hot": 63491,
       "label": ""
     },
     {
       "rank": 45,
-      "word": "白小纯手雷险胜凌杀",
-      "hot": 71444,
+      "word": "学生被露臀鞭打还要说谢谢",
+      "hot": 63488,
       "label": ""
     },
     {
       "rank": 46,
-      "word": "恋与深空三周年沉浸式婚典直播",
-      "hot": 71443,
-      "label": ""
+      "word": "施伯雄回应没去霍启山娜然婚礼酒会",
+      "hot": 63472,
+      "label": "新"
     },
     {
       "rank": 47,
-      "word": "歌手2027名单",
-      "hot": 71443,
+      "word": "复联5豆瓣评分低于牛来",
+      "hot": 63466,
       "label": ""
     },
     {
       "rank": 48,
-      "word": "泡泡玛特回应星星人春晚吉祥物",
-      "hot": 71443,
-      "label": ""
+      "word": "LGD老板回应凌杀比赛争议",
+      "hot": 63463,
+      "label": "新"
     },
     {
       "rank": 49,
-      "word": "张云龙首个破万剧",
-      "hot": 71443,
+      "word": "泡泡玛特回应星星人春晚吉祥物",
+      "hot": 63453,
       "label": ""
     },
     {
       "rank": 50,
-      "word": "DeepSeek投资一家新成立公司的原因",
-      "hot": 71443,
-      "label": "新"
+      "word": "歌手2027名单",
+      "hot": 63445,
+      "label": ""
     }
   ]
 }
