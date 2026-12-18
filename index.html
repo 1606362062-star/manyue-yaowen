@@ -8847,8 +8847,9 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
 
 
   /* ---------- Calendar ---------- */
-  var YS2_NOTE = '首周双更，后续排播以官方上线为准。';
-  var YS2_SCHEDULE_END = '2026-12-18';
+var YS2_NOTE = '每周六、周日 12:00 正片（会员抢先看一周）；周一至周五衍生、花絮、游戏、抢先看；实际以官方上线为准。';
+var YS2_SCHEDULE_START = '2026-12-19';
+var YS2_SCHEDULE_END = '2027-01-17';
   var YS2_LINK = 'https://www.iqiyi.com/a_1qa82m2hda9.html';
   var SSBX_LINK = 'https://www.mgtv.com/h/918293.html';
   function ys2(date, time, label, short) {
@@ -8882,8 +8883,35 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
     { date: '2027-01-01', type: 'variety', title: '声生不息·天涯共此时 第七期', short: '第7期', place: '芒果TV / 湖南卫视', note: '每周五正片 + 直拍。', link: SSBX_LINK, linkLabel: '去芒果节目页', major: true },
     { date: '2027-01-02', type: 'variety', title: '声生不息·天涯共此时 加更 / 舞台纯享版', short: '加更', place: '芒果TV', note: '每周六加更 / 舞台纯享版。', link: SSBX_LINK, linkLabel: '去芒果节目页' },
     { date: '2027-01-03', type: 'variety', title: '声生不息·天涯共此时 特别企划', short: '企划', place: '芒果TV', note: '每周日特别企划。', link: SSBX_LINK, linkLabel: '去芒果节目页' }
-  ];
-  var TYPE_LABEL = { schedule: '行程', variety: '综艺', live: '直播', offline: '线下', sale: '周边', birthday: '生日', festival: '节日' };
+];
+/* 追综日历只给到首周；后续按图片的七日循环排到 2027-01-17，官方后续有变更再改结束日期。 */
+var YS2_WEEKLY = {
+  0: ['12:00', '正片下集', '正片下'],
+  1: ['', '衍生上线', '衍生'],
+  2: ['', '超长花絮', '花絮'],
+  3: ['', '游戏纯享', '游戏'],
+  4: ['', '花絮合集', '合集'],
+  5: ['', '精彩抢先看', '抢先看'],
+  6: ['12:00', '正片上集', '正片上']
+};
+function addYs2FutureEvents(list) {
+  if (!Array.isArray(list)) return list;
+  var known = {};
+  list.forEach(function (event) {
+    if (event && /宇宙闪烁/.test(String(event.title || ''))) known[String(event.date)] = true;
+  });
+  var day = parseKey(YS2_SCHEDULE_START);
+  var end = parseKey(YS2_SCHEDULE_END);
+  while (day <= end) {
+    var key = keyOf(day.getFullYear(), day.getMonth(), day.getDate());
+    var pat = YS2_WEEKLY[day.getDay()];
+    if (pat && !known[key]) list.push(ys2(key, pat[0], pat[1], pat[2]));
+    day.setDate(day.getDate() + 1);
+  }
+  return list;
+}
+addYs2FutureEvents(EVENTS);
+var TYPE_LABEL = { schedule: '行程', variety: '综艺', live: '直播', offline: '线下', sale: '周边', birthday: '生日', festival: '节日' };
   function kindOf(event) {
     if (event.type === 'festival') return 'festival';
     var title = String(event.title || '');
@@ -9149,9 +9177,10 @@ body.theme-b .goal-tut-lb-count { min-width: 46px; color: rgba(255, 255, 255, .8
         linkLabel: item.link_text ? String(item.link_text) : '去看看',
         major: !!item.major
       });
-    });
-    if (!normalized.length && list.length) return;
-    EVENTS.length = 0;
+  });
+  if (!normalized.length && list.length) return;
+  addYs2FutureEvents(normalized);
+  EVENTS.length = 0;
     Array.prototype.push.apply(EVENTS, normalized);
     assignEventIds();
     calendarIsSample = isSample === true;
