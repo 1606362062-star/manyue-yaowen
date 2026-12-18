@@ -1,20 +1,20 @@
 {
   "meta": {
-    "checked_at": "2026-12-18T16:35:23.854Z",
+    "checked_at": "2026-12-18T16:45:25.216Z",
     "source": "微博热搜",
     "source_url": "https://weibo.com/",
     "api": "https://weibo.com/ajax/statuses/hot_band",
     "method": "desktop_public_ajax",
     "status": "ok",
     "total": 50,
-    "previous_checked_at": "2026-12-18T16:25:24.416Z",
+    "previous_checked_at": "2026-12-18T16:35:23.854Z",
     "note": "热度为官方热度值，非阅读量；接口未提供阅读量/讨论量。"
   },
   "items": [
     {
       "rank": 1,
       "word": "suk 青稚白小纯",
-      "hot": 1135511,
+      "hot": 1011976,
       "label": "",
       "category": "电竞",
       "onboard_time": 1797604943,
@@ -25,7 +25,7 @@
     {
       "rank": 2,
       "word": "男子订婚后因是试管婴儿被退婚",
-      "hot": 776141,
+      "hot": 611414,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1797607282,
@@ -36,7 +36,7 @@
     {
       "rank": 3,
       "word": "2027年三农工作怎么干",
-      "hot": 521530,
+      "hot": 587360,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797594382,
@@ -47,40 +47,51 @@
     {
       "rank": 4,
       "word": "suk说训练像坐牢",
-      "hot": 495277,
+      "hot": 566053,
       "label": "新",
       "category": "电竞",
       "onboard_time": 1797609920,
-      "rank_delta": 3,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23suk%E8%AF%B4%E8%AE%AD%E7%BB%83%E5%83%8F%E5%9D%90%E7%89%A2%23"
     },
     {
       "rank": 5,
+      "word": "QQ音乐2026年度单曲播放量TOP50",
+      "hot": 517734,
+      "label": "新",
+      "category": "音乐",
+      "onboard_time": 1797610939,
+      "rank_delta": 3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23QQ%E9%9F%B3%E4%B9%902026%E5%B9%B4%E5%BA%A6%E5%8D%95%E6%9B%B2%E6%92%AD%E6%94%BE%E9%87%8FTOP50%23"
+    },
+    {
+      "rank": 6,
       "word": "日本北海道7.2级地震",
-      "hot": 469550,
+      "hot": 425252,
       "label": "",
       "category": "海外新闻",
       "onboard_time": 1797602424,
-      "rank_delta": 0,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%97%A5%E6%9C%AC%E5%8C%97%E6%B5%B7%E9%81%937.2%E7%BA%A7%E5%9C%B0%E9%9C%87%23"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "word": "大多数985高校已本研倒挂",
-      "hot": 466113,
+      "hot": 394877,
       "label": "",
       "category": "教育",
       "onboard_time": 1797595821,
-      "rank_delta": -2,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%A4%A7%E5%A4%9A%E6%95%B0985%E9%AB%98%E6%A0%A1%E5%B7%B2%E6%9C%AC%E7%A0%94%E5%80%92%E6%8C%82%23"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "word": "在外裤里穿宽松的裤子才会暖和",
-      "hot": 442795,
+      "hot": 369764,
       "label": "",
       "category": "情感",
       "onboard_time": 1797603504,
@@ -89,20 +100,9 @@
       "url": "https://s.weibo.com/weibo?q=%23%E5%9C%A8%E5%A4%96%E8%A3%A4%E9%87%8C%E7%A9%BF%E5%AE%BD%E6%9D%BE%E7%9A%84%E8%A3%A4%E5%AD%90%E6%89%8D%E4%BC%9A%E6%9A%96%E5%92%8C%23"
     },
     {
-      "rank": 8,
-      "word": "QQ音乐2026年度单曲播放量TOP50",
-      "hot": 288450,
-      "label": "新",
-      "category": "音乐",
-      "onboard_time": 1797610939,
-      "rank_delta": 2,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23QQ%E9%9F%B3%E4%B9%902026%E5%B9%B4%E5%BA%A6%E5%8D%95%E6%9B%B2%E6%92%AD%E6%94%BE%E9%87%8FTOP50%23"
-    },
-    {
       "rank": 9,
       "word": "侯明昊花少6正常人",
-      "hot": 287859,
+      "hot": 369637,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797602603,
@@ -113,18 +113,18 @@
     {
       "rank": 10,
       "word": "章莹颖遇害近10年连头发都找不到",
-      "hot": 285960,
+      "hot": 369404,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1797607403,
-      "rank_delta": -2,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%AB%A0%E8%8E%B9%E9%A2%96%E9%81%87%E5%AE%B3%E8%BF%9110%E5%B9%B4%E8%BF%9E%E5%A4%B4%E5%8F%91%E9%83%BD%E6%89%BE%E4%B8%8D%E5%88%B0%23"
     },
     {
       "rank": 11,
       "word": "曝短剧演员赵早儿死因",
-      "hot": 285504,
+      "hot": 369167,
       "label": "热",
       "category": "艺人",
       "onboard_time": 1797590481,
@@ -134,19 +134,8 @@
     },
     {
       "rank": 12,
-      "word": "TFBOYS 私下聚会",
-      "hot": 283982,
-      "label": "热",
-      "category": "艺人",
-      "onboard_time": 1797579621,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23TFBOYS%20%E7%A7%81%E4%B8%8B%E8%81%9A%E4%BC%9A%23"
-    },
-    {
-      "rank": 13,
       "word": "黄子韬徐艺洋儿子长这么高了",
-      "hot": 281779,
+      "hot": 369133,
       "label": "热",
       "category": "艺人",
       "onboard_time": 1797580462,
@@ -155,9 +144,9 @@
       "url": "https://s.weibo.com/weibo?q=%23%E9%BB%84%E5%AD%90%E9%9F%AC%E5%BE%90%E8%89%BA%E6%B4%8B%E5%84%BF%E5%AD%90%E9%95%BF%E8%BF%99%E4%B9%88%E9%AB%98%E4%BA%86%23"
     },
     {
-      "rank": 14,
+      "rank": 13,
       "word": "何猷君甲亢哥因C罗相互攀比",
-      "hot": 280297,
+      "hot": 368886,
       "label": "新",
       "category": "网红,体育",
       "onboard_time": 1797608781,
@@ -166,20 +155,31 @@
       "url": "https://s.weibo.com/weibo?q=%23%E4%BD%95%E7%8C%B7%E5%90%9B%E7%94%B2%E4%BA%A2%E5%93%A5%E5%9B%A0C%E7%BD%97%E7%9B%B8%E4%BA%92%E6%94%80%E6%AF%94%23"
     },
     {
+      "rank": 14,
+      "word": "TFBOYS 私下聚会",
+      "hot": 368727,
+      "label": "热",
+      "category": "艺人",
+      "onboard_time": 1797579621,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23TFBOYS%20%E7%A7%81%E4%B8%8B%E8%81%9A%E4%BC%9A%23"
+    },
+    {
       "rank": 15,
       "word": "梁杰财葬礼",
-      "hot": 279230,
+      "hot": 368531,
       "label": "新",
       "category": "海外新闻",
       "onboard_time": 1797608719,
-      "rank_delta": -2,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%A2%81%E6%9D%B0%E8%B4%A2%E8%91%AC%E7%A4%BC%23"
     },
     {
       "rank": 16,
       "word": "青稚听到白小纯留给青稚的反应",
-      "hot": 278757,
+      "hot": 255815,
       "label": "",
       "category": "电竞",
       "onboard_time": 1797600262,
@@ -189,240 +189,196 @@
     },
     {
       "rank": 17,
-      "word": "朱铭骏家属发布讣告",
-      "hot": 269100,
-      "label": "",
-      "category": "民生新闻",
-      "onboard_time": 1797603982,
-      "rank_delta": 0,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%9C%B1%E9%93%AD%E9%AA%8F%E5%AE%B6%E5%B1%9E%E5%8F%91%E5%B8%83%E8%AE%A3%E5%91%8A%23"
-    },
-    {
-      "rank": 18,
       "word": "买车的底层逻辑不一样了",
-      "hot": 267222,
+      "hot": 252437,
       "label": "",
       "category": "汽车",
       "onboard_time": 1797599901,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%B9%B0%E8%BD%A6%E7%9A%84%E5%BA%95%E5%B1%82%E9%80%BB%E8%BE%91%E4%B8%8D%E4%B8%80%E6%A0%B7%E4%BA%86%23"
     },
     {
-      "rank": 19,
+      "rank": 18,
       "word": "孔刘宋慧乔新剧半裸镜头",
-      "hot": 265085,
+      "hot": 252109,
       "label": "新",
       "category": "剧集",
       "onboard_time": 1797609680,
-      "rank_delta": 16,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%AD%94%E5%88%98%E5%AE%8B%E6%85%A7%E4%B9%94%E6%96%B0%E5%89%A7%E5%8D%8A%E8%A3%B8%E9%95%9C%E5%A4%B4%23"
     },
     {
+      "rank": 19,
+      "word": "朱铭骏家属发布讣告",
+      "hot": 236970,
+      "label": "",
+      "category": "民生新闻",
+      "onboard_time": 1797603982,
+      "rank_delta": -2,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9C%B1%E9%93%AD%E9%AA%8F%E5%AE%B6%E5%B1%9E%E5%8F%91%E5%B8%83%E8%AE%A3%E5%91%8A%23"
+    },
+    {
       "rank": 20,
       "word": "漂亮的恶意把韩剧卷了",
-      "hot": 265007,
+      "hot": 236159,
       "label": "",
       "category": "剧集",
       "onboard_time": 1797606261,
-      "rank_delta": 10,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%BC%82%E4%BA%AE%E7%9A%84%E6%81%B6%E6%84%8F%E6%8A%8A%E9%9F%A9%E5%89%A7%E5%8D%B7%E4%BA%86%23"
     },
     {
       "rank": 21,
       "word": "贷款70万买迈巴赫跑网约车",
-      "hot": 265005,
+      "hot": 236057,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797600742,
-      "rank_delta": 1,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%B4%B7%E6%AC%BE70%E4%B8%87%E4%B9%B0%E8%BF%88%E5%B7%B4%E8%B5%AB%E8%B7%91%E7%BD%91%E7%BA%A6%E8%BD%A6%23"
     },
     {
       "rank": 22,
-      "word": "高迪公关骂大美",
-      "hot": 264967,
-      "label": "",
-      "category": "网红",
-      "onboard_time": 1797596421,
-      "rank_delta": 2,
+      "word": "外交部连发4个严重",
+      "hot": 236038,
+      "label": "新",
+      "category": "国内时政",
+      "onboard_time": 1797610700,
+      "rank_delta": 6,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%BF%AA%E5%85%AC%E5%85%B3%E9%AA%82%E5%A4%A7%E7%BE%8E%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%96%E4%BA%A4%E9%83%A8%E8%BF%9E%E5%8F%914%E4%B8%AA%E4%B8%A5%E9%87%8D%23"
     },
     {
       "rank": 23,
-      "word": "俄士兵临终说我爱你妻子吼怎么拿钱",
-      "hot": 236034,
+      "word": "甲亢哥问何猷君是不是亿万富翁",
+      "hot": 235925,
       "label": "",
-      "category": "海外新闻",
-      "onboard_time": 1797598882,
-      "rank_delta": 4,
+      "category": "网红",
+      "onboard_time": 1797596002,
+      "rank_delta": 2,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E4%BF%84%E5%A3%AB%E5%85%B5%E4%B8%B4%E7%BB%88%E8%AF%B4%E6%88%91%E7%88%B1%E4%BD%A0%E5%A6%BB%E5%AD%90%E5%90%BC%E6%80%8E%E4%B9%88%E6%8B%BF%E9%92%B1%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B2%E4%BA%A2%E5%93%A5%E9%97%AE%E4%BD%95%E7%8C%B7%E5%90%9B%E6%98%AF%E4%B8%8D%E6%98%AF%E4%BA%BF%E4%B8%87%E5%AF%8C%E7%BF%81%23"
     },
     {
       "rank": 24,
       "word": "孔刘宋慧乔床戏",
-      "hot": 235644,
+      "hot": 235295,
       "label": "热",
       "category": "剧集",
       "onboard_time": 1797599181,
-      "rank_delta": -3,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%AD%94%E5%88%98%E5%AE%8B%E6%85%A7%E4%B9%94%E5%BA%8A%E6%88%8F%23"
     },
     {
       "rank": 25,
-      "word": "甲亢哥问何猷君是不是亿万富翁",
-      "hot": 227708,
+      "word": "高迪公关骂大美",
+      "hot": 228605,
       "label": "",
       "category": "网红",
-      "onboard_time": 1797596002,
-      "rank_delta": -2,
+      "onboard_time": 1797596421,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B2%E4%BA%A2%E5%93%A5%E9%97%AE%E4%BD%95%E7%8C%B7%E5%90%9B%E6%98%AF%E4%B8%8D%E6%98%AF%E4%BA%BF%E4%B8%87%E5%AF%8C%E7%BF%81%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E8%BF%AA%E5%85%AC%E5%85%B3%E9%AA%82%E5%A4%A7%E7%BE%8E%23"
     },
     {
       "rank": 26,
-      "word": "日本地震",
-      "hot": 212608,
+      "word": "俄士兵临终说我爱你妻子吼怎么拿钱",
+      "hot": 216409,
       "label": "",
       "category": "海外新闻",
-      "onboard_time": 1797599901,
-      "rank_delta": 2,
+      "onboard_time": 1797598882,
+      "rank_delta": -3,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%97%A5%E6%9C%AC%E5%9C%B0%E9%9C%87%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E4%BF%84%E5%A3%AB%E5%85%B5%E4%B8%B4%E7%BB%88%E8%AF%B4%E6%88%91%E7%88%B1%E4%BD%A0%E5%A6%BB%E5%AD%90%E5%90%BC%E6%80%8E%E4%B9%88%E6%8B%BF%E9%92%B1%23"
     },
     {
       "rank": 27,
       "word": "5年初恋死在30分钟视频里",
-      "hot": 206216,
+      "hot": 189558,
       "label": "",
       "category": "情感",
       "onboard_time": 1797598941,
-      "rank_delta": 5,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%235%E5%B9%B4%E5%88%9D%E6%81%8B%E6%AD%BB%E5%9C%A830%E5%88%86%E9%92%9F%E8%A7%86%E9%A2%91%E9%87%8C%23"
     },
     {
       "rank": 28,
-      "word": "外交部连发4个严重",
-      "hot": 202405,
-      "label": "新",
-      "category": "国内时政",
-      "onboard_time": 1797610700,
-      "rank_delta": 17,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%96%E4%BA%A4%E9%83%A8%E8%BF%9E%E5%8F%914%E4%B8%AA%E4%B8%A5%E9%87%8D%23"
-    },
-    {
-      "rank": 29,
       "word": "虞书欣演唱会怼脸视频",
-      "hot": 187816,
+      "hot": 175752,
       "label": "",
       "category": "演出",
       "onboard_time": 1797599123,
-      "rank_delta": -10,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E6%BC%94%E5%94%B1%E4%BC%9A%E6%80%BC%E8%84%B8%E8%A7%86%E9%A2%91%23"
     },
     {
+      "rank": 29,
+      "word": "大美拉黑高迪",
+      "hot": 167191,
+      "label": "",
+      "category": "网红",
+      "onboard_time": 1797604881,
+      "rank_delta": 4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%A7%E7%BE%8E%E6%8B%89%E9%BB%91%E9%AB%98%E8%BF%AA%23"
+    },
+    {
       "rank": 30,
       "word": "日军挖走南京大屠杀泥土建造观音",
-      "hot": 186979,
+      "hot": 162659,
       "label": "",
       "category": "民生新闻",
       "onboard_time": 1797592281,
-      "rank_delta": 16,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%97%A5%E5%86%9B%E6%8C%96%E8%B5%B0%E5%8D%97%E4%BA%AC%E5%A4%A7%E5%B1%A0%E6%9D%80%E6%B3%A5%E5%9C%9F%E5%BB%BA%E9%80%A0%E8%A7%82%E9%9F%B3%23"
     },
     {
       "rank": 31,
-      "word": "王一博和美之夜送祝福",
-      "hot": 186502,
-      "label": "新",
-      "category": "艺人",
-      "onboard_time": 1797606862,
-      "rank_delta": -6,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E5%92%8C%E7%BE%8E%E4%B9%8B%E5%A4%9C%E9%80%81%E7%A5%9D%E7%A6%8F%23"
-    },
-    {
-      "rank": 32,
       "word": "白鹿不去星光大赏的原因",
-      "hot": 186478,
+      "hot": 162533,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797605902,
-      "rank_delta": -1,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E9%B9%BF%E4%B8%8D%E5%8E%BB%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F%E7%9A%84%E5%8E%9F%E5%9B%A0%23"
     },
     {
-      "rank": 33,
-      "word": "大美拉黑高迪",
-      "hot": 186204,
-      "label": "",
-      "category": "网红",
-      "onboard_time": 1797604881,
-      "rank_delta": -4,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%A7%E7%BE%8E%E6%8B%89%E9%BB%91%E9%AB%98%E8%BF%AA%23"
-    },
-    {
-      "rank": 34,
-      "word": "律师谈井柏然背后拥抱迟蓬引争议",
-      "hot": 179067,
-      "label": "",
-      "category": "艺人",
-      "onboard_time": 1797601343,
-      "rank_delta": -1,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%BE%8B%E5%B8%88%E8%B0%88%E4%BA%95%E6%9F%8F%E7%84%B6%E8%83%8C%E5%90%8E%E6%8B%A5%E6%8A%B1%E8%BF%9F%E8%93%AC%E5%BC%95%E4%BA%89%E8%AE%AE%23"
-    },
-    {
-      "rank": 35,
-      "word": "无痕状态",
-      "hot": 171371,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797610100,
-      "rank_delta": 9,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E6%97%A0%E7%97%95%E7%8A%B6%E6%80%81%23"
-    },
-    {
-      "rank": 36,
+      "rank": 32,
       "word": "917吨猪肉跨三省无人拦",
-      "hot": 161278,
+      "hot": 162128,
       "label": "新",
       "category": "民生新闻",
       "onboard_time": 1797608660,
-      "rank_delta": -2,
+      "rank_delta": 4,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23917%E5%90%A8%E7%8C%AA%E8%82%89%E8%B7%A8%E4%B8%89%E7%9C%81%E6%97%A0%E4%BA%BA%E6%8B%A6%23"
     },
     {
-      "rank": 37,
-      "word": "考研时间",
-      "hot": 141415,
-      "label": "",
-      "category": "教育",
-      "onboard_time": 1797605542,
-      "rank_delta": -1,
+      "rank": 33,
+      "word": "虞书欣龙哥说他唱不来",
+      "hot": 161880,
+      "label": "新",
+      "category": "演出",
+      "onboard_time": 1797611540,
+      "rank_delta": 8,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%80%83%E7%A0%94%E6%97%B6%E9%97%B4%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E9%BE%99%E5%93%A5%E8%AF%B4%E4%BB%96%E5%94%B1%E4%B8%8D%E6%9D%A5%23"
     },
     {
-      "rank": 38,
+      "rank": 34,
       "word": "大美怒斥高迪骂她妈",
-      "hot": 132876,
-      "label": "新",
+      "hot": 158495,
+      "label": "",
       "category": "网红",
       "onboard_time": 1797606322,
       "rank_delta": 4,
@@ -430,130 +386,174 @@
       "url": "https://s.weibo.com/weibo?q=%23%E5%A4%A7%E7%BE%8E%E6%80%92%E6%96%A5%E9%AB%98%E8%BF%AA%E9%AA%82%E5%A5%B9%E5%A6%88%23"
     },
     {
+      "rank": 35,
+      "word": "无痕状态",
+      "hot": 156898,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797610100,
+      "rank_delta": 0,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%97%A0%E7%97%95%E7%8A%B6%E6%80%81%23"
+    },
+    {
+      "rank": 36,
+      "word": "日本地震",
+      "hot": 151351,
+      "label": "",
+      "category": "海外新闻",
+      "onboard_time": 1797599901,
+      "rank_delta": -10,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%97%A5%E6%9C%AC%E5%9C%B0%E9%9C%87%23"
+    },
+    {
+      "rank": 37,
+      "word": "律师谈井柏然背后拥抱迟蓬引争议",
+      "hot": 149395,
+      "label": "",
+      "category": "艺人",
+      "onboard_time": 1797601343,
+      "rank_delta": -3,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E5%BE%8B%E5%B8%88%E8%B0%88%E4%BA%95%E6%9F%8F%E7%84%B6%E8%83%8C%E5%90%8E%E6%8B%A5%E6%8A%B1%E8%BF%9F%E8%93%AC%E5%BC%95%E4%BA%89%E8%AE%AE%23"
+    },
+    {
+      "rank": 38,
+      "word": "神森森 4AM",
+      "hot": 138074,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797611240,
+      "rank_delta": 9,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%A5%9E%E6%A3%AE%E6%A3%AE%204AM%23"
+    },
+    {
       "rank": 39,
+      "word": "2027年KPL春季赛",
+      "hot": 129686,
+      "label": "新",
+      "category": "电竞",
+      "onboard_time": 1797611179,
+      "rank_delta": 7,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%232027%E5%B9%B4KPL%E6%98%A5%E5%AD%A3%E8%B5%9B%23"
+    },
+    {
+      "rank": 40,
       "word": "杨洋羊年春晚",
-      "hot": 131942,
+      "hot": 128164,
       "label": "",
       "category": "综艺",
       "onboard_time": 1797604043,
-      "rank_delta": 1,
+      "rank_delta": -1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%9D%A8%E6%B4%8B%E7%BE%8A%E5%B9%B4%E6%98%A5%E6%99%9A%23"
     },
     {
-      "rank": 40,
-      "word": "刘宇宁回丹东哭了",
-      "hot": 131908,
-      "label": "",
-      "category": "综艺",
-      "onboard_time": 1797604043,
-      "rank_delta": -3,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E5%AE%87%E5%AE%81%E5%9B%9E%E4%B8%B9%E4%B8%9C%E5%93%AD%E4%BA%86%23"
-    },
-    {
       "rank": 41,
-      "word": "虞书欣龙哥说他唱不来",
-      "hot": 131616,
-      "label": "新",
-      "category": "演出",
-      "onboard_time": 1797611540,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E8%99%9E%E4%B9%A6%E6%AC%A3%E9%BE%99%E5%93%A5%E8%AF%B4%E4%BB%96%E5%94%B1%E4%B8%8D%E6%9D%A5%23"
+      "word": "考研时间",
+      "hot": 119488,
+      "label": "",
+      "category": "教育",
+      "onboard_time": 1797605542,
+      "rank_delta": -4,
+      "is_new": false,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%80%83%E7%A0%94%E6%97%B6%E9%97%B4%23"
     },
     {
       "rank": 42,
-      "word": "外交部就日本通过新版安保三文件答问",
-      "hot": 129240,
-      "label": "新",
-      "category": "国内时政",
-      "onboard_time": 1797610280,
-      "rank_delta": -22,
-      "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%96%E4%BA%A4%E9%83%A8%E5%B0%B1%E6%97%A5%E6%9C%AC%E9%80%9A%E8%BF%87%E6%96%B0%E7%89%88%E5%AE%89%E4%BF%9D%E4%B8%89%E6%96%87%E4%BB%B6%E7%AD%94%E9%97%AE%23"
-    },
-    {
-      "rank": 43,
       "word": "井柏然背后拥抱迟蓬引争议",
-      "hot": 128452,
+      "hot": 119334,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797585981,
-      "rank_delta": 0,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E4%BA%95%E6%9F%8F%E7%84%B6%E8%83%8C%E5%90%8E%E6%8B%A5%E6%8A%B1%E8%BF%9F%E8%93%AC%E5%BC%95%E4%BA%89%E8%AE%AE%23"
     },
     {
-      "rank": 44,
-      "word": "章莹颖父亲想到女儿还在垃圾场就愧疚",
-      "hot": 127065,
+      "rank": 43,
+      "word": "李川 白云苍",
+      "hot": 113986,
       "label": "新",
-      "category": "海外新闻",
-      "onboard_time": 1797609081,
-      "rank_delta": -3,
+      "category": "综艺",
+      "onboard_time": 1797612200,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%8E%E5%B7%9D%20%E7%99%BD%E4%BA%91%E8%8B%8D%23"
+    },
+    {
+      "rank": 44,
+      "word": "刘宇宁回丹东哭了",
+      "hot": 113722,
+      "label": "",
+      "category": "综艺",
+      "onboard_time": 1797604043,
+      "rank_delta": -4,
       "is_new": false,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%AB%A0%E8%8E%B9%E9%A2%96%E7%88%B6%E4%BA%B2%E6%83%B3%E5%88%B0%E5%A5%B3%E5%84%BF%E8%BF%98%E5%9C%A8%E5%9E%83%E5%9C%BE%E5%9C%BA%E5%B0%B1%E6%84%A7%E7%96%9A%23"
+      "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E5%AE%87%E5%AE%81%E5%9B%9E%E4%B8%B9%E4%B8%9C%E5%93%AD%E4%BA%86%23"
     },
     {
       "rank": 45,
       "word": "张伟丽教穆祉丞拳击",
-      "hot": 126524,
+      "hot": 103738,
       "label": "",
       "category": "体育",
       "onboard_time": 1797604703,
-      "rank_delta": -7,
+      "rank_delta": 0,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E4%BC%9F%E4%B8%BD%E6%95%99%E7%A9%86%E7%A5%89%E4%B8%9E%E6%8B%B3%E5%87%BB%23"
     },
     {
       "rank": 46,
-      "word": "2027年KPL春季赛",
-      "hot": 119157,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797611179,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%232027%E5%B9%B4KPL%E6%98%A5%E5%AD%A3%E8%B5%9B%23"
-    },
-    {
-      "rank": 47,
-      "word": "神森森 4AM",
-      "hot": 117984,
-      "label": "新",
-      "category": "电竞",
-      "onboard_time": 1797611240,
-      "rank_delta": null,
-      "is_new": true,
-      "url": "https://s.weibo.com/weibo?q=%23%E7%A5%9E%E6%A3%AE%E6%A3%AE%204AM%23"
-    },
-    {
-      "rank": 48,
       "word": "沙玥儿赵希伦在一起半年了",
-      "hot": 111067,
+      "hot": 100207,
       "label": "",
       "category": "艺人",
       "onboard_time": 1797600983,
-      "rank_delta": -1,
+      "rank_delta": 2,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E6%B2%99%E7%8E%A5%E5%84%BF%E8%B5%B5%E5%B8%8C%E4%BC%A6%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%8D%8A%E5%B9%B4%E4%BA%86%23"
     },
     {
-      "rank": 49,
+      "rank": 47,
+      "word": "网贷坦白金额只有实际十分之一",
+      "hot": 98521,
+      "label": "新",
+      "category": "情感",
+      "onboard_time": 1797611780,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E7%BD%91%E8%B4%B7%E5%9D%A6%E7%99%BD%E9%87%91%E9%A2%9D%E5%8F%AA%E6%9C%89%E5%AE%9E%E9%99%85%E5%8D%81%E5%88%86%E4%B9%8B%E4%B8%80%23"
+    },
+    {
+      "rank": 48,
       "word": "花少北复播",
-      "hot": 111048,
+      "hot": 97157,
       "label": "",
       "category": "游戏",
       "onboard_time": 1797596182,
-      "rank_delta": -1,
+      "rank_delta": 1,
       "is_new": false,
       "url": "https://s.weibo.com/weibo?q=%23%E8%8A%B1%E5%B0%91%E5%8C%97%E5%A4%8D%E6%92%AD%23"
     },
     {
+      "rank": 49,
+      "word": "证监会开出2.12亿元巨额罚单",
+      "hot": 92777,
+      "label": "新",
+      "category": "财经",
+      "onboard_time": 1797610398,
+      "rank_delta": null,
+      "is_new": true,
+      "url": "https://s.weibo.com/weibo?q=%23%E8%AF%81%E7%9B%91%E4%BC%9A%E5%BC%80%E5%87%BA2.12%E4%BA%BF%E5%85%83%E5%B7%A8%E9%A2%9D%E7%BD%9A%E5%8D%95%23"
+    },
+    {
       "rank": 50,
       "word": "小米18标准版卖爆了遭质疑",
-      "hot": 111005,
+      "hot": 90863,
       "label": "",
       "category": "数码",
       "onboard_time": 1797604043,
@@ -566,301 +566,301 @@
     {
       "rank": 1,
       "word": "suk 青稚白小纯",
-      "hot": 1135511,
+      "hot": 1011976,
       "label": ""
     },
     {
       "rank": 2,
       "word": "男子订婚后因是试管婴儿被退婚",
-      "hot": 776141,
+      "hot": 611414,
       "label": "新"
     },
     {
       "rank": 3,
       "word": "2027年三农工作怎么干",
-      "hot": 521530,
+      "hot": 587360,
       "label": ""
     },
     {
       "rank": 4,
       "word": "suk说训练像坐牢",
-      "hot": 495277,
+      "hot": 566053,
       "label": "新"
     },
     {
       "rank": 5,
-      "word": "日本北海道7.2级地震",
-      "hot": 469550,
-      "label": ""
+      "word": "QQ音乐2026年度单曲播放量TOP50",
+      "hot": 517734,
+      "label": "新"
     },
     {
       "rank": 6,
-      "word": "大多数985高校已本研倒挂",
-      "hot": 466113,
+      "word": "日本北海道7.2级地震",
+      "hot": 425252,
       "label": ""
     },
     {
       "rank": 7,
-      "word": "在外裤里穿宽松的裤子才会暖和",
-      "hot": 442795,
+      "word": "大多数985高校已本研倒挂",
+      "hot": 394877,
       "label": ""
     },
     {
       "rank": 8,
-      "word": "QQ音乐2026年度单曲播放量TOP50",
-      "hot": 288450,
-      "label": "新"
+      "word": "在外裤里穿宽松的裤子才会暖和",
+      "hot": 369764,
+      "label": ""
     },
     {
       "rank": 9,
       "word": "侯明昊花少6正常人",
-      "hot": 287859,
+      "hot": 369637,
       "label": ""
     },
     {
       "rank": 10,
       "word": "章莹颖遇害近10年连头发都找不到",
-      "hot": 285960,
+      "hot": 369404,
       "label": "新"
     },
     {
       "rank": 11,
       "word": "曝短剧演员赵早儿死因",
-      "hot": 285504,
+      "hot": 369167,
       "label": "热"
     },
     {
       "rank": 12,
-      "word": "TFBOYS 私下聚会",
-      "hot": 283982,
+      "word": "黄子韬徐艺洋儿子长这么高了",
+      "hot": 369133,
       "label": "热"
     },
     {
       "rank": 13,
-      "word": "黄子韬徐艺洋儿子长这么高了",
-      "hot": 281779,
-      "label": "热"
+      "word": "何猷君甲亢哥因C罗相互攀比",
+      "hot": 368886,
+      "label": "新"
     },
     {
       "rank": 14,
-      "word": "何猷君甲亢哥因C罗相互攀比",
-      "hot": 280297,
-      "label": "新"
+      "word": "TFBOYS 私下聚会",
+      "hot": 368727,
+      "label": "热"
     },
     {
       "rank": 15,
       "word": "梁杰财葬礼",
-      "hot": 279230,
+      "hot": 368531,
       "label": "新"
     },
     {
       "rank": 16,
       "word": "青稚听到白小纯留给青稚的反应",
-      "hot": 278757,
+      "hot": 255815,
       "label": ""
     },
     {
       "rank": 17,
-      "word": "朱铭骏家属发布讣告",
-      "hot": 269100,
+      "word": "买车的底层逻辑不一样了",
+      "hot": 252437,
       "label": ""
     },
     {
       "rank": 18,
-      "word": "买车的底层逻辑不一样了",
-      "hot": 267222,
-      "label": ""
+      "word": "孔刘宋慧乔新剧半裸镜头",
+      "hot": 252109,
+      "label": "新"
     },
     {
       "rank": 19,
-      "word": "孔刘宋慧乔新剧半裸镜头",
-      "hot": 265085,
-      "label": "新"
+      "word": "朱铭骏家属发布讣告",
+      "hot": 236970,
+      "label": ""
     },
     {
       "rank": 20,
       "word": "漂亮的恶意把韩剧卷了",
-      "hot": 265007,
+      "hot": 236159,
       "label": ""
     },
     {
       "rank": 21,
       "word": "贷款70万买迈巴赫跑网约车",
-      "hot": 265005,
+      "hot": 236057,
       "label": ""
     },
     {
       "rank": 22,
-      "word": "高迪公关骂大美",
-      "hot": 264967,
-      "label": ""
+      "word": "外交部连发4个严重",
+      "hot": 236038,
+      "label": "新"
     },
     {
       "rank": 23,
-      "word": "俄士兵临终说我爱你妻子吼怎么拿钱",
-      "hot": 236034,
+      "word": "甲亢哥问何猷君是不是亿万富翁",
+      "hot": 235925,
       "label": ""
     },
     {
       "rank": 24,
       "word": "孔刘宋慧乔床戏",
-      "hot": 235644,
+      "hot": 235295,
       "label": "热"
     },
     {
       "rank": 25,
-      "word": "甲亢哥问何猷君是不是亿万富翁",
-      "hot": 227708,
+      "word": "高迪公关骂大美",
+      "hot": 228605,
       "label": ""
     },
     {
       "rank": 26,
-      "word": "日本地震",
-      "hot": 212608,
+      "word": "俄士兵临终说我爱你妻子吼怎么拿钱",
+      "hot": 216409,
       "label": ""
     },
     {
       "rank": 27,
       "word": "5年初恋死在30分钟视频里",
-      "hot": 206216,
+      "hot": 189558,
       "label": ""
     },
     {
       "rank": 28,
-      "word": "外交部连发4个严重",
-      "hot": 202405,
-      "label": "新"
+      "word": "虞书欣演唱会怼脸视频",
+      "hot": 175752,
+      "label": ""
     },
     {
       "rank": 29,
-      "word": "虞书欣演唱会怼脸视频",
-      "hot": 187816,
+      "word": "大美拉黑高迪",
+      "hot": 167191,
       "label": ""
     },
     {
       "rank": 30,
       "word": "日军挖走南京大屠杀泥土建造观音",
-      "hot": 186979,
+      "hot": 162659,
       "label": ""
     },
     {
       "rank": 31,
-      "word": "王一博和美之夜送祝福",
-      "hot": 186502,
-      "label": "新"
+      "word": "白鹿不去星光大赏的原因",
+      "hot": 162533,
+      "label": ""
     },
     {
       "rank": 32,
-      "word": "白鹿不去星光大赏的原因",
-      "hot": 186478,
-      "label": ""
+      "word": "917吨猪肉跨三省无人拦",
+      "hot": 162128,
+      "label": "新"
     },
     {
       "rank": 33,
-      "word": "大美拉黑高迪",
-      "hot": 186204,
-      "label": ""
+      "word": "虞书欣龙哥说他唱不来",
+      "hot": 161880,
+      "label": "新"
     },
     {
       "rank": 34,
-      "word": "律师谈井柏然背后拥抱迟蓬引争议",
-      "hot": 179067,
+      "word": "大美怒斥高迪骂她妈",
+      "hot": 158495,
       "label": ""
     },
     {
       "rank": 35,
       "word": "无痕状态",
-      "hot": 171371,
+      "hot": 156898,
       "label": "新"
     },
     {
       "rank": 36,
-      "word": "917吨猪肉跨三省无人拦",
-      "hot": 161278,
-      "label": "新"
+      "word": "日本地震",
+      "hot": 151351,
+      "label": ""
     },
     {
       "rank": 37,
-      "word": "考研时间",
-      "hot": 141415,
+      "word": "律师谈井柏然背后拥抱迟蓬引争议",
+      "hot": 149395,
       "label": ""
     },
     {
       "rank": 38,
-      "word": "大美怒斥高迪骂她妈",
-      "hot": 132876,
+      "word": "神森森 4AM",
+      "hot": 138074,
       "label": "新"
     },
     {
       "rank": 39,
-      "word": "杨洋羊年春晚",
-      "hot": 131942,
-      "label": ""
+      "word": "2027年KPL春季赛",
+      "hot": 129686,
+      "label": "新"
     },
     {
       "rank": 40,
-      "word": "刘宇宁回丹东哭了",
-      "hot": 131908,
+      "word": "杨洋羊年春晚",
+      "hot": 128164,
       "label": ""
     },
     {
       "rank": 41,
-      "word": "虞书欣龙哥说他唱不来",
-      "hot": 131616,
-      "label": "新"
-    },
-    {
-      "rank": 42,
-      "word": "外交部就日本通过新版安保三文件答问",
-      "hot": 129240,
-      "label": "新"
-    },
-    {
-      "rank": 43,
-      "word": "井柏然背后拥抱迟蓬引争议",
-      "hot": 128452,
+      "word": "考研时间",
+      "hot": 119488,
       "label": ""
     },
     {
-      "rank": 44,
-      "word": "章莹颖父亲想到女儿还在垃圾场就愧疚",
-      "hot": 127065,
+      "rank": 42,
+      "word": "井柏然背后拥抱迟蓬引争议",
+      "hot": 119334,
+      "label": ""
+    },
+    {
+      "rank": 43,
+      "word": "李川 白云苍",
+      "hot": 113986,
       "label": "新"
+    },
+    {
+      "rank": 44,
+      "word": "刘宇宁回丹东哭了",
+      "hot": 113722,
+      "label": ""
     },
     {
       "rank": 45,
       "word": "张伟丽教穆祉丞拳击",
-      "hot": 126524,
+      "hot": 103738,
       "label": ""
     },
     {
       "rank": 46,
-      "word": "2027年KPL春季赛",
-      "hot": 119157,
-      "label": "新"
+      "word": "沙玥儿赵希伦在一起半年了",
+      "hot": 100207,
+      "label": ""
     },
     {
       "rank": 47,
-      "word": "神森森 4AM",
-      "hot": 117984,
+      "word": "网贷坦白金额只有实际十分之一",
+      "hot": 98521,
       "label": "新"
     },
     {
       "rank": 48,
-      "word": "沙玥儿赵希伦在一起半年了",
-      "hot": 111067,
+      "word": "花少北复播",
+      "hot": 97157,
       "label": ""
     },
     {
       "rank": 49,
-      "word": "花少北复播",
-      "hot": 111048,
-      "label": ""
+      "word": "证监会开出2.12亿元巨额罚单",
+      "hot": 92777,
+      "label": "新"
     },
     {
       "rank": 50,
       "word": "小米18标准版卖爆了遭质疑",
-      "hot": 111005,
+      "hot": 90863,
       "label": ""
     }
   ]
