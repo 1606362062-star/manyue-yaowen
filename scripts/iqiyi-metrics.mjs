@@ -242,6 +242,7 @@ function collectEpisodes(data) {
             rows.push({
               tvid,
               title: ep.short_display_name || ep.title || '',
+              subtitle: ep.subtitle || '',
               order: Number(ep.album_order) || 0,
               contentType: Number(ep.content_type),
               cover: mediaCover(ep)
@@ -267,12 +268,17 @@ function prevuesOf(album) {
 }
 function clipLabel(title) {
   const text = String(title || '');
-  const ep = text.match(/^第\s*\d+\s*期预告/);
+  const ep = text.match(/^第\s*\d+\s*期(?:衍生)?预告/);
   if (ep) return ep[0].replace(/\s+/g, '');
   if (/^抢先看/.test(text)) return '抢先看';
   if (/^(高能回顾|高光回顾)/.test(text)) return '高能回顾';
   if (/发布会/.test(text)) return '发布会';
   if (/^宣传片/.test(text)) return '宣传片';
+  if (/^第\s*\d+\s*期衍生/.test(text)) return (text.match(/^第\s*\d+\s*期衍生/) || [''])[0].replace(/\s+/g, '');
+  if (/^未播/.test(text)) return '未播集锦';
+  if (/^(游戏)?纯享/.test(text)) return '游戏纯享';
+  if (/^独家陪看/.test(text)) return '独家陪看';
+  if (/^花絮合集/.test(text)) return '花絮合集';
   if (/路透/.test(text)) return '路透';
   if (/^侧拍/.test(text)) return '侧拍';
   if (/^MV/.test(text)) return 'MV';
@@ -280,11 +286,14 @@ function clipLabel(title) {
 }
 function clipGroup(title) {
   const text = String(title || '');
-  if (/^第\s*\d+\s*期预告/.test(text)) return 'trailer';
+  if (/^第\s*\d+\s*期(?:衍生)?预告/.test(text)) return 'trailer';
   if (/^抢先看/.test(text)) return 'preview';
   if (/^(高能回顾|高光回顾)/.test(text)) return 'recap';
   if (/发布会/.test(text)) return 'press';
   if (/^宣传片/.test(text)) return 'promo';
+  if (/^未播/.test(text)) return 'unreleased';
+  if (/^(游戏)?纯享/.test(text)) return 'pure';
+  if (/第\s*\d+\s*期衍生|^独家陪看|^花絮合集/.test(text)) return 'extra';
   return 'material';
 }
 /* 选集名对齐爱奇艺：第1期(一) / 第1期(二) / 抢鲜 / 发布会，不再把物料标成「正片 N」。 */
@@ -316,11 +325,16 @@ function episodeRank(label) {
 }
 function buildCandidates(album, baseRows) {
   const actual = baseRows.filter((row) => row.contentType === 1);
+  const previews = baseRows.filter((row) => row.contentType !== 1);
   if (actual.length) {
     actual.sort((a, b) => (a.order || 0) - (b.order || 0));
     /* 正片只放真正的期数（第N期 / 抢鲜）；发布会、宣传片这类按物料分组，
        否则「正片」里会多出发布会，和爱奇艺的选集不一致。 */
-    const isEpisodeRow = (row) => /第\s*\d+\s*期|抢鲜|抢先看/.test(String(row.title || ''));
+    const isEpisodeRow = (row) => {
+      const title = String(row.title || '');
+      if (/(衍生|花絮|纯享|未播|陪看|发布会|宣传片)/.test(title)) return false;
+      return /第\s*\d+\s*期|抢鲜|抢先看/.test(title);
+    };
     const episodes = actual.filter(isEpisodeRow);
     const clips = actual.filter((row) => !isEpisodeRow(row));
     const picks = episodes.slice(-MAX_ITEMS).map((row) => ({
@@ -339,6 +353,21 @@ function buildCandidates(album, baseRows) {
         group: clipGroup(row.title),
         label: clipLabel(row.title),
         title: String(row.title || '').trim(),
+        cover: row.cover || '',
+        pageUrl: ALBUM_URL
+      });
+    });
+    // contentType=3 是未播预告/抢先看；旧版直接过滤掉了，导致「未播」空着。
+    previews.forEach((row) => {
+      const title = String(row.subtitle || row.title || '').trim();
+      if (!title || picks.some((p) => p.tvid === row.tvid)) return;
+      const label = clipLabel(title);
+      picks.push({
+        tvid: row.tvid,
+        kind: 'clip',
+        group: 'unreleased',
+        label: label === '节目物料' ? '预告' : label,
+        title,
         cover: row.cover || '',
         pageUrl: ALBUM_URL
       });
@@ -365,8 +394,16 @@ function buildCandidates(album, baseRows) {
       pageUrl: ALBUM_URL
     });
   }
-  ['trailer', 'preview', 'recap', 'press', 'promo'].forEach((group) => {
+  ['trailer', 'preview', 'recap', 'press', 'promo', 'pure', 'unreleased', 'extra'].forEach((group) => {
     add(prevues.find((p) => clipGroup(p.title) === group), group);
+  });
+  previews.forEach((row) => {
+    add({
+      tvid: row.tvid,
+      title: String(row.subtitle || row.title || '').trim(),
+      durationSec: 0,
+      cover: row.cover || ''
+    }, 'unreleased');
   });
   prevues
     .filter((p) => clipGroup(p.title) === 'material' && String(p.title || '').includes(FOCUS_NAME))
