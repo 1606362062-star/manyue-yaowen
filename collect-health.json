@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-18T20:56:50.540Z",
+  "updated_at": "2026-12-18T21:04:40.378Z",
   "sources": {
     "antiblack": {
       "source": "antiblack",
-      "last_success_at": "2026-12-18T20:56:41.773Z",
-      "last_attempt_at": "2026-12-18T20:56:41.773Z",
+      "last_success_at": "2026-12-18T21:01:42.386Z",
+      "last_attempt_at": "2026-12-18T21:01:42.386Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -24,8 +24,8 @@
     },
     "douyin": {
       "source": "douyin",
-      "last_success_at": "2026-12-18T20:55:53.645Z",
-      "last_attempt_at": "2026-12-18T20:55:53.645Z",
+      "last_success_at": "2026-12-18T21:00:42.741Z",
+      "last_attempt_at": "2026-12-18T21:00:42.741Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -59,22 +59,22 @@
     },
     "iqiyi-rank": {
       "source": "iqiyi-rank",
-      "last_success_at": "2026-12-18T20:56:00.265Z",
-      "last_attempt_at": "2026-12-18T20:56:00.265Z",
+      "last_success_at": "2026-12-18T21:00:48.784Z",
+      "last_attempt_at": "2026-12-18T21:00:48.784Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "mango": {
       "source": "mango",
-      "last_success_at": "2026-12-18T20:55:21.349Z",
-      "last_attempt_at": "2026-12-18T20:55:21.349Z",
+      "last_success_at": "2026-12-18T21:00:26.290Z",
+      "last_attempt_at": "2026-12-18T21:00:26.290Z",
       "consecutive_failures": 0,
       "last_error": null
     },
     "maoyan": {
       "source": "maoyan",
-      "last_success_at": "2026-12-18T20:56:00.294Z",
-      "last_attempt_at": "2026-12-18T20:56:00.294Z",
+      "last_success_at": "2026-12-18T21:00:48.814Z",
+      "last_attempt_at": "2026-12-18T21:00:48.814Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -101,8 +101,8 @@
     },
     "selected-hot": {
       "source": "selected-hot",
-      "last_success_at": "2026-12-18T20:55:30.257Z",
-      "last_attempt_at": "2026-12-18T20:55:30.257Z",
+      "last_success_at": "2026-12-18T21:00:29.342Z",
+      "last_attempt_at": "2026-12-18T21:00:29.342Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -115,8 +115,8 @@
     },
     "third-party": {
       "source": "third-party",
-      "last_success_at": "2026-12-18T20:56:40.715Z",
-      "last_attempt_at": "2026-12-18T20:56:40.715Z",
+      "last_success_at": "2026-12-18T21:01:41.063Z",
+      "last_attempt_at": "2026-12-18T21:01:41.063Z",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -129,11 +129,13 @@
     },
     "weibo": {
       "source": "weibo",
-      "last_success_at": "2026-12-18T20:55:41.191Z",
-      "last_attempt_at": "2026-12-18T20:55:41.191Z",
+      "last_success_at": "2026-12-18T21:00:25.597Z",
+      "last_attempt_at": "2026-12-18T21:00:25.597Z",
       "consecutive_failures": 0,
       "last_error": null
     }
   },
-  "skipped_groups": []
+  "skipped_groups": [
+    "iqiyi"
+  ]
 }
