@@ -1,32 +1,31 @@
 {
   "meta": {
-    "checked_at": "2026-12-18T22:35:46.023Z",
-    "status": "empty",
+    "checked_at": "2026-12-19T04:41:00.986Z",
+    "status": "ok",
     "source": "猫眼专业版 · 微博公开榜单",
-    "source_url": "https://m.weibo.cn/status/5377424213942735",
+    "source_url": "https://m.weibo.cn/status/5377786600494642",
     "account_url": "https://weibo.com/u/5585973943",
     "board": "综艺TOP10",
-    "board_date": "2026-12-17",
-    "published_at": "Fri Dec 18 10:35:03 +0800 2026",
+    "board_date": "2026-12-18",
+    "published_at": "Sat Dec 19 10:35:03 +0800 2026",
     "top_count": 10,
-    "note": "猫眼每天上午发布前一日综艺热度 TOP10；前三名有热度值，4–10 名只有名次；未进 TOP10 记 unlisted，页面显示「-」。",
-    "error": "no 综艺TOP10 post in latest timeline"
+    "note": "猫眼每天上午发布前一日综艺热度 TOP10；前三名有热度值，4–10 名只有名次；未进 TOP10 记 unlisted，页面显示「-」。"
   },
   "programs": {
     "shengsheng": {
       "id": "shengsheng",
       "name": "声生不息 · 天涯共此时",
-      "listed": false,
-      "rank": null,
+      "listed": true,
+      "rank": 10,
       "heat": null,
-      "board_name": null,
+      "board_name": "声生不息·天涯共此时",
       "board_platform": ""
     },
     "yushan2": {
       "id": "yushan2",
       "name": "宇宙闪烁请注意2",
       "listed": true,
-      "rank": 6,
+      "rank": 7,
       "heat": null,
       "board_name": "宇宙闪烁请注意 第2季",
       "board_platform": ""
@@ -37,41 +36,41 @@
       "rank": 1,
       "name": "现在就出发第4季",
       "platform": "腾讯视频",
-      "heat": 9791.31
+      "heat": 9790.94
     },
     {
       "rank": 2,
       "name": "后会友期",
       "platform": "芒果TV",
-      "heat": 9509.93
+      "heat": 9711.55
     },
     {
       "rank": 3,
-      "name": "哈哈哈哈哈特别篇",
-      "platform": "腾讯视频 爱奇艺",
-      "heat": 9298.34
+      "name": "喜人奇妙夜第3季",
+      "platform": "腾讯视频",
+      "heat": 9354.72
     },
     {
       "rank": 4,
-      "name": "偏爱之恋 第二季",
+      "name": "音乐缘计划3",
       "platform": "",
       "heat": null
     },
     {
       "rank": 5,
-      "name": "喜人奇妙夜 第3季",
+      "name": "哈哈哈哈哈特别篇",
       "platform": "",
       "heat": null
     },
     {
       "rank": 6,
-      "name": "宇宙闪烁请注意 第2季",
+      "name": "偏爱之恋 第二季",
       "platform": "",
       "heat": null
     },
     {
       "rank": 7,
-      "name": "音乐缘计划3",
+      "name": "宇宙闪烁请注意 第2季",
       "platform": "",
       "heat": null
     },
@@ -89,7 +88,7 @@
     },
     {
       "rank": 10,
-      "name": "爱的修学旅行 第二季",
+      "name": "声生不息·天涯共此时",
       "platform": "",
       "heat": null
     }
